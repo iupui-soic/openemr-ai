@@ -73,7 +73,10 @@ entity_image = with_package(
         "en_core_sci_lg-0.5.4.tar.gz"
     )
     .pip_install(
-        "pyarrow>=15.0.0",
+        # Capped, because current pyarrow refuses to import under NumPy 1.x and
+        # the spaCy pin above needs NumPy 1.x.
+        "pyarrow>=15.0.0,<18",
+        "numpy==1.26.4",
         "groq>=0.11.0",
         "anthropic>=0.116.0",
         "modal>=1.0.0",
