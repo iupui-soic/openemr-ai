@@ -21,6 +21,7 @@ Round two adds 80 notes and 240 ratings (LLaMA-4-Scout and Qwen3.8-27B): 239 not
 | `revision_sota_metrics.py` | Per note, on the full text: untruncated BERTScore precision, recall and F1; chunked embedding similarity with all-MiniLM-L6-v2, BGE-large and S-PubMedBERT; sentence-level NLI entailment and contradiction against the transcript and against the transcript plus chart; and the share of tokens that the default 510-token and 256-token limits discard | `fareez_sota_metrics.csv` |
 | `revision_round_stratified_analysis.py` | Model comparisons within each rating round (round one: Friedman, pairwise Wilcoxon and mixed models over four models; round two: paired Wilcoxon and mixed models over two models), tests within each rater, and correlations and mixed-model odds ratios of all 22 automated metrics with the ratings, within each round and pooled | `stratified_model_summary.csv`, `stratified_pairwise.csv`, `stratified_clmm.csv`, `stratified_metric_by_model.csv`, `stratified_metric_tests.csv`, `stratified_metric_correlations.csv`, `stratified_metric_clmm.csv`, `stratified_analysis_output.txt` |
 | `revision_beyond_jmir_analyses.py` | SBERT coverage vs. chunk-pooling vs. window-overlap ablation (all-MiniLM-L6-v2), encounter-paired selection agreement with word-count baseline (Rounds 1 and 2), within-model and residualized correlations (4,000 encounter-clustered bootstraps), and 11-model Fareez common-subset ASR WER | `sbert_truncation_control.csv`, `paired_selection_agreement.csv`, `within_model_and_residual_correlations.csv`, `fareez_wer_all11_common.csv` |
+| `revision_asr_normalized_wer.py` | WER after the Whisper English text normalizer for all 11 ASR models on PriMock57 and Fareez, from the stored transcripts, with the case-and-punctuation WER beside it, a bootstrap interval per model, the median and worst file, and a paired bootstrap between every pair of models | `asr_normalized_wer_per_file.csv`, `asr_normalized_wer_summary.csv`, `asr_normalized_wer_pairwise.csv`, `asr_normalized_wer_output.txt` |
 
 `ratings_long.csv` is the merged round-one rating file (one row per rating, with a `failed_generation` flag). `revision_rating_analyses.py` writes it and the R script reads it.
 
@@ -40,6 +41,7 @@ python scripts/revision_round2_analysis.py --repo .
 python scripts/revision_six_model_analysis.py --repo .       # reads round2_ratings_long.csv; about 15 minutes
 python scripts/revision_sota_metrics.py --repo .             # one GPU; about 9 minutes
 python scripts/revision_round_stratified_analysis.py --repo . > rag_models/results/revision/stratified_analysis_output.txt   # reads fareez_sota_metrics.csv; about 7 minutes
+python scripts/revision_asr_normalized_wer.py --repo . > rag_models/results/revision/asr_normalized_wer_output.txt   # needs jiwer and whisper-normalizer; about 1 minute
 ```
 
 ## Requirements
