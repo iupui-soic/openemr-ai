@@ -133,6 +133,31 @@ the board's `## Models` section prints the mapping.
 model at all: `retrieval` (BGE embeddings), `embed_match` and `entity_match`.
 Those three run on CPU and send nothing anywhere.
 
+The three are banked as the floor of the board, and their rows carry the
+approach in the label, for example `BGE-small (embed match)`, because
+`retrieval` and `embed_match` share one encoder id. `--model` is ignored for
+them, so their manifests record no provider and no adapter. `entity_match` runs
+in an image of its own (`evaluate_entity`), because scispaCy pins an older spaCy
+and NumPy than the other runs use. Three things to know before reading their
+rows:
+
+- **Their thresholds were fitted on the 312 CPT notes.** `embed_match` and
+  `entity_match` emit at most two codes per note. An ICD-10 note carries 6.3
+  gold codes on average, so their ICD-10 recall is capped near a third whatever
+  the encoder does. They are run with those defaults and not tuned again,
+  because the dataset has no held out split to tune on.
+- **`retrieval` is not run at gold candidates.** It returns the ten nearest
+  codes with no threshold, so when it is offered only the note's correct codes it
+  returns all of them and scores 1.000 by construction. At full candidates its
+  row is a shortlist measurement: recall 0.938 on CPT (61 codes) and 0.172 on
+  ICD-10 (673 codes) within ten codes. That ICD-10 figure is the ceiling a
+  ten code `retr_llm` shortlist from this encoder would hand to the model.
+- **`embed_match` ties the best models on CPT at gold candidates** (0.958
+  against 0.947 for Claude Sonnet 5). That is a finding about the cell, not
+  about the approach: a CPT note is offered about one candidate, and a
+  similarity threshold says yes to it 92% of the time. On the full CPT
+  catalogue the same approach scores 0.207 against 0.845.
+
 The four hosted models post note text to somebody else's inference service.
 The provider that saw the text is written into every run manifest as
 `external_provider`, so the provenance of a number stays answerable without

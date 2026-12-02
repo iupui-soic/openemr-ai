@@ -14,6 +14,9 @@ CI regenerates this file and fails if the committed copy differs.
 | Qwen3.8 27B | cpt | full | 312 | 0.824 [0.774, 0.871] | 0.492 | 0.903 | 0.556 | 0.821 | 0.0% | 2.3s |
 | GPT-OSS 120B | cpt | full | 312 | 0.785 [0.738, 0.828] | 0.498 | 0.858 | 0.544 | 0.731 | 0.0% | 1.4s |
 | Muse Glimmer 30B | cpt | full | 312 | 0.639 [0.584, 0.690] | 0.436 | 0.678 | 0.519 | 0.526 | 0.0% | 20.9s |
+| BGE-small (embed match) | cpt | full | 312 | 0.207 [0.174, 0.242] | 0.239 | 0.294 | 0.123 | 0.003 | 0.0% | 0.3s |
+| scispaCy + SapBERT (entity match) | cpt | full | 312 | 0.195 [0.154, 0.233] | 0.100 | 0.257 | 0.076 | 0.013 | 0.0% | 0.8s |
+| BGE-small (retrieval, top 10) | cpt | full | 312 | 0.177 [0.171, 0.183] | 0.161 | 0.360 | 0.055 | 0.000 | 0.0% | 0.3s |
 
 ### icd10, full candidates
 
@@ -24,16 +27,21 @@ CI regenerates this file and fails if the committed copy differs.
 | Claude Sonnet 5 | icd10 | full | 578 | 0.514 [0.496, 0.531] | 0.305 | 0.737 | 0.328 | 0.076 | 0.0% | 6.7s |
 | Muse Glimmer 30B | icd10 | full | 578 | 0.423 [0.401, 0.445] | 0.233 | 0.617 | 0.247 | 0.047 | 4.0% | 119.0s |
 | GPT-OSS 120B | icd10 | full | 578 | 0.408 [0.388, 0.428] | 0.211 | 0.618 | 0.241 | 0.054 | 0.0% | 5.5s |
+| BGE-small (retrieval, top 10) | icd10 | full | 578 | 0.133 [0.124, 0.143] | 0.103 | 0.190 | 0.081 | 0.000 | 0.0% | 0.5s |
+| scispaCy + SapBERT (entity match) | icd10 | full | 578 | 0.113 [0.101, 0.126] | 0.046 | 0.203 | 0.050 | 0.010 | 0.0% | 1.2s |
+| BGE-small (embed match) | icd10 | full | 578 | 0.092 [0.081, 0.104] | 0.063 | 0.060 | 0.081 | 0.007 | 0.0% | 0.6s |
 
 ### cpt, gold candidates
 
 | Model | Task | Candidates | n | Micro F1 [95% CI] | Macro F1 | Head F1 | Tail F1 | Exact | Trunc | Latency |
 |---|---|---|---:|---|---:|---:|---:|---:|---:|---:|
+| BGE-small (embed match) | cpt | gold | 312 | 0.958 [0.941, 0.973] | 0.938 | 0.956 | 0.965 | 0.923 | 0.0% | 0.3s |
 | Claude Sonnet 5 | cpt | gold | 312 | 0.947 [0.928, 0.962] | 0.737 | 0.982 | 0.806 | 0.894 | 0.0% | 1.6s |
 | Qwen3.6 27B | cpt | gold | 312 | 0.933 [0.911, 0.953] | 0.704 | 0.967 | 0.797 | 0.869 | 0.0% | 2.6s |
 | GPT-OSS 120B | cpt | gold | 312 | 0.929 [0.907, 0.948] | 0.704 | 0.963 | 0.797 | 0.862 | 0.0% | 0.8s |
 | Qwen3.8 27B | cpt | gold | 312 | 0.917 [0.893, 0.938] | 0.617 | 0.965 | 0.713 | 0.843 | 0.0% | 1.1s |
 | Muse Glimmer 30B | cpt | gold | 150 | 0.551 [0.468, 0.624] | 0.326 | 0.574 | 0.316 | 0.373 | 0.0% | 19.2s |
+| scispaCy + SapBERT (entity match) | cpt | gold | 312 | 0.536 [0.476, 0.597] | 0.353 | 0.557 | 0.458 | 0.356 | 0.0% | 0.8s |
 
 ### icd10, gold candidates
 
@@ -44,6 +52,8 @@ CI regenerates this file and fails if the committed copy differs.
 | GPT-OSS 120B | icd10 | gold | 578 | 0.792 [0.778, 0.804] | 0.559 | 0.915 | 0.679 | 0.260 | 0.0% | 2.4s |
 | Qwen3.8 27B | icd10 | gold | 578 | 0.790 [0.775, 0.803] | 0.531 | 0.918 | 0.663 | 0.277 | 0.0% | 3.6s |
 | Muse Glimmer 30B | icd10 | gold | 150 | 0.706 [0.674, 0.736] | 0.510 | 0.720 | 0.662 | 0.247 | 0.0% | 96.2s |
+| BGE-small (embed match) | icd10 | gold | 578 | 0.440 [0.413, 0.469] | 0.282 | 0.417 | 0.376 | 0.344 | 0.0% | 0.6s |
+| scispaCy + SapBERT (entity match) | icd10 | gold | 578 | 0.329 [0.310, 0.350] | 0.167 | 0.465 | 0.228 | 0.088 | 0.0% | 1.1s |
 
 **Reading the candidate space.** `gold` offers only the note's correct codes, so precision is 1.000 by construction and the F1 is a recall ceiling, not a deployment estimate. `full` offers the whole catalogue and is the condition that predicts real behaviour. A number from one cannot be compared against a number from the other.
 
@@ -55,12 +65,15 @@ The tables above name the model; the exact id is what reproduces it. A quantised
 
 | Model | Served as | Exact id |
 |---|---|---|
+| BGE-small (embed match) | CPU, sentence-transformers | `BAAI/bge-small-en-v1.5` |
+| BGE-small (retrieval, top 10) | CPU, sentence-transformers | `BAAI/bge-small-en-v1.5` |
 | Claude Sonnet 5 | Anthropic API | `claude-sonnet-5` |
 | Gemma 4 26B-A4B | GGUF QAT UD-Q4_K_XL, self-hosted llama.cpp | `google/gemma-4-26B-A4B-it:qat-UD-Q4_K_XL` |
 | GPT-OSS 120B | Groq API | `openai/gpt-oss-120b` |
 | Muse Glimmer 30B | GGUF dynamic K-quant, self-hosted llama.cpp | `meta-models/Muse-Glimmer-30B-GGUF:kquant-dynamic` |
 | Qwen3.6 27B | Groq API | `qwen/qwen3.6-27b` |
 | Qwen3.8 27B | Groq API | `qwen/qwen3.8-27b` |
+| scispaCy + SapBERT (entity match) | CPU, spaCy and sentence-transformers | `en_core_sci_lg+cambridgeltl/SapBERT-from-PubMedBERT-fulltext` |
 
 ## Quarantined runs
 
@@ -80,6 +93,24 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 
 | A | B | Candidates | n | Statistic | Delta (A - B) | 95% CI | Real? |
 |---|---|---|---:|---|---:|---|---|
+| BGE-small (embed match) | Claude Sonnet 5 | gold | 312 | micro_f1 | +0.0118 | [-0.0132, +0.0367] | no |
+| BGE-small (embed match) | Claude Sonnet 5 | gold | 312 | macro_f1 | +0.2013 | [+0.1111, +0.3125] | **yes** |
+| BGE-small (embed match) | Claude Sonnet 5 | gold | 312 | exact_match | +0.0288 | [-0.0160, +0.0737] | no |
+| BGE-small (embed match) | Qwen3.6 27B | gold | 312 | micro_f1 | +0.0257 | [-0.0035, +0.0553] | no |
+| BGE-small (embed match) | Qwen3.6 27B | gold | 312 | macro_f1 | +0.2344 | [+0.1352, +0.3553] | **yes** |
+| BGE-small (embed match) | Qwen3.6 27B | gold | 312 | exact_match | +0.0545 | [+0.0032, +0.1058] | **yes** |
+| BGE-small (embed match) | GPT-OSS 120B | gold | 312 | micro_f1 | +0.0292 | [+0.0000, +0.0578] | no |
+| BGE-small (embed match) | GPT-OSS 120B | gold | 312 | macro_f1 | +0.2344 | [+0.1366, +0.3376] | **yes** |
+| BGE-small (embed match) | GPT-OSS 120B | gold | 312 | exact_match | +0.0609 | [+0.0096, +0.1091] | **yes** |
+| BGE-small (embed match) | Qwen3.8 27B | gold | 312 | micro_f1 | +0.0417 | [+0.0115, +0.0722] | **yes** |
+| BGE-small (embed match) | Qwen3.8 27B | gold | 312 | macro_f1 | +0.3210 | [+0.2261, +0.4394] | **yes** |
+| BGE-small (embed match) | Qwen3.8 27B | gold | 312 | exact_match | +0.0801 | [+0.0288, +0.1314] | **yes** |
+| BGE-small (embed match) | Muse Glimmer 30B | gold | 150 | micro_f1 | +0.3685 | [+0.2901, +0.4562] | **yes** |
+| BGE-small (embed match) | Muse Glimmer 30B | gold | 150 | macro_f1 | +0.6401 | [+0.5135, +0.7533] | **yes** |
+| BGE-small (embed match) | Muse Glimmer 30B | gold | 150 | exact_match | +0.4733 | [+0.3865, +0.5667] | **yes** |
+| BGE-small (embed match) | scispaCy + SapBERT (entity match) | gold | 312 | micro_f1 | +0.4223 | [+0.3667, +0.4841] | **yes** |
+| BGE-small (embed match) | scispaCy + SapBERT (entity match) | gold | 312 | macro_f1 | +0.5851 | [+0.5118, +0.6578] | **yes** |
+| BGE-small (embed match) | scispaCy + SapBERT (entity match) | gold | 312 | exact_match | +0.5673 | [+0.5096, +0.6250] | **yes** |
 | Claude Sonnet 5 | Qwen3.6 27B | gold | 312 | micro_f1 | +0.0138 | [+0.0017, +0.0266] | **yes** |
 | Claude Sonnet 5 | Qwen3.6 27B | gold | 312 | macro_f1 | +0.0331 | [-0.0194, +0.0865] | no |
 | Claude Sonnet 5 | Qwen3.6 27B | gold | 312 | exact_match | +0.0256 | [+0.0032, +0.0481] | **yes** |
@@ -92,6 +123,9 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | Claude Sonnet 5 | Muse Glimmer 30B | gold | 150 | micro_f1 | +0.4013 | [+0.3258, +0.4866] | **yes** |
 | Claude Sonnet 5 | Muse Glimmer 30B | gold | 150 | macro_f1 | +0.4364 | [+0.3283, +0.5355] | **yes** |
 | Claude Sonnet 5 | Muse Glimmer 30B | gold | 150 | exact_match | +0.5333 | [+0.4467, +0.6133] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | gold | 312 | micro_f1 | +0.4105 | [+0.3496, +0.4697] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | gold | 312 | macro_f1 | +0.3838 | [+0.2784, +0.4682] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | gold | 312 | exact_match | +0.5385 | [+0.4744, +0.5994] | **yes** |
 | Qwen3.6 27B | GPT-OSS 120B | gold | 312 | micro_f1 | +0.0035 | [-0.0139, +0.0193] | no |
 | Qwen3.6 27B | GPT-OSS 120B | gold | 312 | macro_f1 | -0.0001 | [-0.0636, +0.0517] | no |
 | Qwen3.6 27B | GPT-OSS 120B | gold | 312 | exact_match | +0.0064 | [-0.0256, +0.0353] | no |
@@ -101,15 +135,24 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | Qwen3.6 27B | Muse Glimmer 30B | gold | 150 | micro_f1 | +0.3759 | [+0.3018, +0.4610] | **yes** |
 | Qwen3.6 27B | Muse Glimmer 30B | gold | 150 | macro_f1 | +0.3921 | [+0.2628, +0.4803] | **yes** |
 | Qwen3.6 27B | Muse Glimmer 30B | gold | 150 | exact_match | +0.4867 | [+0.4000, +0.5733] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | gold | 312 | micro_f1 | +0.3966 | [+0.3409, +0.4521] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | gold | 312 | macro_f1 | +0.3507 | [+0.2527, +0.4364] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | gold | 312 | exact_match | +0.5128 | [+0.4519, +0.5705] | **yes** |
 | GPT-OSS 120B | Qwen3.8 27B | gold | 312 | micro_f1 | +0.0125 | [-0.0054, +0.0301] | no |
 | GPT-OSS 120B | Qwen3.8 27B | gold | 312 | macro_f1 | +0.0866 | [+0.0338, +0.1472] | **yes** |
 | GPT-OSS 120B | Qwen3.8 27B | gold | 312 | exact_match | +0.0192 | [-0.0128, +0.0513] | no |
 | GPT-OSS 120B | Muse Glimmer 30B | gold | 150 | micro_f1 | +0.3833 | [+0.3080, +0.4659] | **yes** |
 | GPT-OSS 120B | Muse Glimmer 30B | gold | 150 | macro_f1 | +0.4164 | [+0.2707, +0.4955] | **yes** |
 | GPT-OSS 120B | Muse Glimmer 30B | gold | 150 | exact_match | +0.5000 | [+0.4133, +0.5800] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | gold | 312 | micro_f1 | +0.3931 | [+0.3322, +0.4514] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | gold | 312 | macro_f1 | +0.3508 | [+0.2632, +0.4372] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | gold | 312 | exact_match | +0.5064 | [+0.4422, +0.5674] | **yes** |
 | Qwen3.8 27B | Muse Glimmer 30B | gold | 150 | micro_f1 | +0.3609 | [+0.2887, +0.4422] | **yes** |
 | Qwen3.8 27B | Muse Glimmer 30B | gold | 150 | macro_f1 | +0.2930 | [+0.1666, +0.3762] | **yes** |
 | Qwen3.8 27B | Muse Glimmer 30B | gold | 150 | exact_match | +0.4600 | [+0.3800, +0.5467] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | gold | 312 | micro_f1 | +0.3806 | [+0.3231, +0.4388] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | gold | 312 | macro_f1 | +0.2642 | [+0.1727, +0.3408] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | gold | 312 | exact_match | +0.4872 | [+0.4295, +0.5481] | **yes** |
 | Qwen3.6 27B | Claude Sonnet 5 | full | 312 | micro_f1 | +0.0199 | [-0.0018, +0.0410] | no |
 | Qwen3.6 27B | Claude Sonnet 5 | full | 312 | macro_f1 | +0.0558 | [-0.0067, +0.1070] | no |
 | Qwen3.6 27B | Claude Sonnet 5 | full | 312 | exact_match | +0.0128 | [-0.0064, +0.0353] | no |
@@ -122,6 +165,15 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | Qwen3.6 27B | Muse Glimmer 30B | full | 312 | micro_f1 | +0.2061 | [+0.1623, +0.2556] | **yes** |
 | Qwen3.6 27B | Muse Glimmer 30B | full | 312 | macro_f1 | +0.0904 | [+0.0396, +0.1498] | **yes** |
 | Qwen3.6 27B | Muse Glimmer 30B | full | 312 | exact_match | +0.3205 | [+0.2692, +0.3782] | **yes** |
+| Qwen3.6 27B | BGE-small (embed match) | full | 312 | micro_f1 | +0.6379 | [+0.5788, +0.6929] | **yes** |
+| Qwen3.6 27B | BGE-small (embed match) | full | 312 | macro_f1 | +0.2873 | [+0.2365, +0.3788] | **yes** |
+| Qwen3.6 27B | BGE-small (embed match) | full | 312 | exact_match | +0.8429 | [+0.8013, +0.8846] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | full | 312 | micro_f1 | +0.6495 | [+0.6002, +0.7054] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | full | 312 | macro_f1 | +0.4264 | [+0.3713, +0.5327] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | full | 312 | exact_match | +0.8333 | [+0.7917, +0.8782] | **yes** |
+| Qwen3.6 27B | BGE-small (retrieval, top 10) | full | 312 | micro_f1 | +0.6676 | [+0.6209, +0.7113] | **yes** |
+| Qwen3.6 27B | BGE-small (retrieval, top 10) | full | 312 | macro_f1 | +0.3653 | [+0.2982, +0.4383] | **yes** |
+| Qwen3.6 27B | BGE-small (retrieval, top 10) | full | 312 | exact_match | +0.8462 | [+0.8045, +0.8878] | **yes** |
 | Claude Sonnet 5 | Qwen3.8 27B | full | 312 | micro_f1 | +0.0011 | [-0.0200, +0.0217] | no |
 | Claude Sonnet 5 | Qwen3.8 27B | full | 312 | macro_f1 | -0.0215 | [-0.0665, +0.0274] | no |
 | Claude Sonnet 5 | Qwen3.8 27B | full | 312 | exact_match | +0.0128 | [-0.0096, +0.0353] | no |
@@ -131,12 +183,30 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | Claude Sonnet 5 | Muse Glimmer 30B | full | 312 | micro_f1 | +0.1862 | [+0.1399, +0.2368] | **yes** |
 | Claude Sonnet 5 | Muse Glimmer 30B | full | 312 | macro_f1 | +0.0346 | [-0.0323, +0.1195] | no |
 | Claude Sonnet 5 | Muse Glimmer 30B | full | 312 | exact_match | +0.3077 | [+0.2532, +0.3654] | **yes** |
+| Claude Sonnet 5 | BGE-small (embed match) | full | 312 | micro_f1 | +0.6180 | [+0.5571, +0.6786] | **yes** |
+| Claude Sonnet 5 | BGE-small (embed match) | full | 312 | macro_f1 | +0.2315 | [+0.1737, +0.3407] | **yes** |
+| Claude Sonnet 5 | BGE-small (embed match) | full | 312 | exact_match | +0.8301 | [+0.7885, +0.8718] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | full | 312 | micro_f1 | +0.6297 | [+0.5741, +0.6899] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | full | 312 | macro_f1 | +0.3706 | [+0.3214, +0.4884] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | full | 312 | exact_match | +0.8205 | [+0.7788, +0.8654] | **yes** |
+| Claude Sonnet 5 | BGE-small (retrieval, top 10) | full | 312 | micro_f1 | +0.6477 | [+0.5990, +0.6969] | **yes** |
+| Claude Sonnet 5 | BGE-small (retrieval, top 10) | full | 312 | macro_f1 | +0.3095 | [+0.2462, +0.3883] | **yes** |
+| Claude Sonnet 5 | BGE-small (retrieval, top 10) | full | 312 | exact_match | +0.8333 | [+0.7917, +0.8750] | **yes** |
 | Qwen3.8 27B | GPT-OSS 120B | full | 312 | micro_f1 | +0.0390 | [+0.0098, +0.0691] | **yes** |
 | Qwen3.8 27B | GPT-OSS 120B | full | 312 | macro_f1 | -0.0060 | [-0.0463, +0.0463] | no |
 | Qwen3.8 27B | GPT-OSS 120B | full | 312 | exact_match | +0.0897 | [+0.0513, +0.1282] | **yes** |
 | Qwen3.8 27B | Muse Glimmer 30B | full | 312 | micro_f1 | +0.1852 | [+0.1430, +0.2312] | **yes** |
 | Qwen3.8 27B | Muse Glimmer 30B | full | 312 | macro_f1 | +0.0561 | [+0.0094, +0.1149] | **yes** |
 | Qwen3.8 27B | Muse Glimmer 30B | full | 312 | exact_match | +0.2949 | [+0.2436, +0.3462] | **yes** |
+| Qwen3.8 27B | BGE-small (embed match) | full | 312 | micro_f1 | +0.6170 | [+0.5579, +0.6757] | **yes** |
+| Qwen3.8 27B | BGE-small (embed match) | full | 312 | macro_f1 | +0.2530 | [+0.1976, +0.3599] | **yes** |
+| Qwen3.8 27B | BGE-small (embed match) | full | 312 | exact_match | +0.8173 | [+0.7756, +0.8590] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | full | 312 | micro_f1 | +0.6286 | [+0.5757, +0.6881] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | full | 312 | macro_f1 | +0.3921 | [+0.3365, +0.5068] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | full | 312 | exact_match | +0.8077 | [+0.7660, +0.8494] | **yes** |
+| Qwen3.8 27B | BGE-small (retrieval, top 10) | full | 312 | micro_f1 | +0.6466 | [+0.6022, +0.6954] | **yes** |
+| Qwen3.8 27B | BGE-small (retrieval, top 10) | full | 312 | macro_f1 | +0.3310 | [+0.2663, +0.4071] | **yes** |
+| Qwen3.8 27B | BGE-small (retrieval, top 10) | full | 312 | exact_match | +0.8205 | [+0.7788, +0.8622] | **yes** |
 | Qwen3.6 27B | Claude Sonnet 5 | gold | 578 | micro_f1 | +0.0021 | [-0.0092, +0.0139] | no |
 | Qwen3.6 27B | Claude Sonnet 5 | gold | 578 | macro_f1 | +0.0007 | [-0.0167, +0.0169] | no |
 | Qwen3.6 27B | Claude Sonnet 5 | gold | 578 | exact_match | +0.0087 | [-0.0156, +0.0346] | no |
@@ -149,6 +219,12 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | Qwen3.6 27B | Muse Glimmer 30B | gold | 150 | micro_f1 | +0.0674 | [+0.0386, +0.0952] | **yes** |
 | Qwen3.6 27B | Muse Glimmer 30B | gold | 150 | macro_f1 | +0.0668 | [+0.0319, +0.0987] | **yes** |
 | Qwen3.6 27B | Muse Glimmer 30B | gold | 150 | exact_match | +0.1200 | [+0.0667, +0.1800] | **yes** |
+| Qwen3.6 27B | BGE-small (embed match) | gold | 578 | micro_f1 | +0.3755 | [+0.3435, +0.4034] | **yes** |
+| Qwen3.6 27B | BGE-small (embed match) | gold | 578 | macro_f1 | +0.2890 | [+0.2620, +0.3281] | **yes** |
+| Qwen3.6 27B | BGE-small (embed match) | gold | 578 | exact_match | +0.0138 | [-0.0312, +0.0554] | no |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | gold | 578 | micro_f1 | +0.4862 | [+0.4631, +0.5074] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | gold | 578 | macro_f1 | +0.4038 | [+0.3796, +0.4387] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | gold | 578 | exact_match | +0.2699 | [+0.2335, +0.3080] | **yes** |
 | Claude Sonnet 5 | GPT-OSS 120B | gold | 578 | micro_f1 | +0.0215 | [+0.0107, +0.0321] | **yes** |
 | Claude Sonnet 5 | GPT-OSS 120B | gold | 578 | macro_f1 | +0.0110 | [-0.0017, +0.0358] | no |
 | Claude Sonnet 5 | GPT-OSS 120B | gold | 578 | exact_match | +0.0900 | [+0.0606, +0.1194] | **yes** |
@@ -158,18 +234,63 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | Claude Sonnet 5 | Muse Glimmer 30B | gold | 150 | micro_f1 | +0.0529 | [+0.0283, +0.0789] | **yes** |
 | Claude Sonnet 5 | Muse Glimmer 30B | gold | 150 | macro_f1 | +0.0542 | [+0.0264, +0.0772] | **yes** |
 | Claude Sonnet 5 | Muse Glimmer 30B | gold | 150 | exact_match | +0.1000 | [+0.0533, +0.1533] | **yes** |
+| Claude Sonnet 5 | BGE-small (embed match) | gold | 578 | micro_f1 | +0.3734 | [+0.3434, +0.3995] | **yes** |
+| Claude Sonnet 5 | BGE-small (embed match) | gold | 578 | macro_f1 | +0.2883 | [+0.2680, +0.3243] | **yes** |
+| Claude Sonnet 5 | BGE-small (embed match) | gold | 578 | exact_match | +0.0052 | [-0.0381, +0.0450] | no |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | gold | 578 | micro_f1 | +0.4842 | [+0.4639, +0.5054] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | gold | 578 | macro_f1 | +0.4032 | [+0.3840, +0.4354] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | gold | 578 | exact_match | +0.2612 | [+0.2249, +0.2994] | **yes** |
 | GPT-OSS 120B | Qwen3.8 27B | gold | 578 | micro_f1 | +0.0018 | [-0.0076, +0.0113] | no |
 | GPT-OSS 120B | Qwen3.8 27B | gold | 578 | macro_f1 | +0.0277 | [-0.0009, +0.0391] | no |
 | GPT-OSS 120B | Qwen3.8 27B | gold | 578 | exact_match | -0.0173 | [-0.0433, +0.0122] | no |
 | GPT-OSS 120B | Muse Glimmer 30B | gold | 150 | micro_f1 | +0.0523 | [+0.0255, +0.0788] | **yes** |
 | GPT-OSS 120B | Muse Glimmer 30B | gold | 150 | macro_f1 | +0.0498 | [+0.0164, +0.0796] | **yes** |
 | GPT-OSS 120B | Muse Glimmer 30B | gold | 150 | exact_match | +0.0467 | [-0.0067, +0.1067] | no |
+| GPT-OSS 120B | BGE-small (embed match) | gold | 578 | micro_f1 | +0.3519 | [+0.3205, +0.3802] | **yes** |
+| GPT-OSS 120B | BGE-small (embed match) | gold | 578 | macro_f1 | +0.2773 | [+0.2473, +0.3101] | **yes** |
+| GPT-OSS 120B | BGE-small (embed match) | gold | 578 | exact_match | -0.0848 | [-0.1246, -0.0484] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | gold | 578 | micro_f1 | +0.4627 | [+0.4388, +0.4852] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | gold | 578 | macro_f1 | +0.3921 | [+0.3670, +0.4194] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | gold | 578 | exact_match | +0.1713 | [+0.1367, +0.2059] | **yes** |
 | Qwen3.8 27B | Muse Glimmer 30B | gold | 150 | micro_f1 | +0.0554 | [+0.0331, +0.0788] | **yes** |
 | Qwen3.8 27B | Muse Glimmer 30B | gold | 150 | macro_f1 | +0.0347 | [+0.0141, +0.0655] | **yes** |
 | Qwen3.8 27B | Muse Glimmer 30B | gold | 150 | exact_match | +0.0667 | [+0.0200, +0.1267] | **yes** |
+| Qwen3.8 27B | BGE-small (embed match) | gold | 578 | micro_f1 | +0.3501 | [+0.3180, +0.3777] | **yes** |
+| Qwen3.8 27B | BGE-small (embed match) | gold | 578 | macro_f1 | +0.2496 | [+0.2287, +0.2881] | **yes** |
+| Qwen3.8 27B | BGE-small (embed match) | gold | 578 | exact_match | -0.0675 | [-0.1107, -0.0294] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | gold | 578 | micro_f1 | +0.4609 | [+0.4374, +0.4826] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | gold | 578 | macro_f1 | +0.3644 | [+0.3457, +0.3982] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | gold | 578 | exact_match | +0.1886 | [+0.1540, +0.2266] | **yes** |
 | GPT-OSS 120B | Muse Glimmer 30B | full | 312 | micro_f1 | +0.1462 | [+0.1021, +0.1913] | **yes** |
 | GPT-OSS 120B | Muse Glimmer 30B | full | 312 | macro_f1 | +0.0621 | [-0.0074, +0.1256] | no |
 | GPT-OSS 120B | Muse Glimmer 30B | full | 312 | exact_match | +0.2051 | [+0.1538, +0.2596] | **yes** |
+| GPT-OSS 120B | BGE-small (embed match) | full | 312 | micro_f1 | +0.5779 | [+0.5211, +0.6343] | **yes** |
+| GPT-OSS 120B | BGE-small (embed match) | full | 312 | macro_f1 | +0.2590 | [+0.1931, +0.3563] | **yes** |
+| GPT-OSS 120B | BGE-small (embed match) | full | 312 | exact_match | +0.7276 | [+0.6763, +0.7756] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | full | 312 | micro_f1 | +0.5896 | [+0.5409, +0.6470] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | full | 312 | macro_f1 | +0.3981 | [+0.3311, +0.5096] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | full | 312 | exact_match | +0.7179 | [+0.6699, +0.7660] | **yes** |
+| GPT-OSS 120B | BGE-small (retrieval, top 10) | full | 312 | micro_f1 | +0.6076 | [+0.5648, +0.6501] | **yes** |
+| GPT-OSS 120B | BGE-small (retrieval, top 10) | full | 312 | macro_f1 | +0.3370 | [+0.2639, +0.4117] | **yes** |
+| GPT-OSS 120B | BGE-small (retrieval, top 10) | full | 312 | exact_match | +0.7308 | [+0.6826, +0.7788] | **yes** |
+| Muse Glimmer 30B | BGE-small (embed match) | gold | 150 | micro_f1 | +0.3827 | [+0.3186, +0.4369] | **yes** |
+| Muse Glimmer 30B | BGE-small (embed match) | gold | 150 | macro_f1 | +0.3350 | [+0.3051, +0.3771] | **yes** |
+| Muse Glimmer 30B | BGE-small (embed match) | gold | 150 | exact_match | -0.2400 | [-0.3135, -0.1733] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | gold | 150 | micro_f1 | +0.4757 | [+0.4316, +0.5183] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | gold | 150 | macro_f1 | +0.3876 | [+0.3561, +0.4244] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | gold | 150 | exact_match | +0.1067 | [+0.0400, +0.1733] | **yes** |
+| Muse Glimmer 30B | BGE-small (embed match) | full | 312 | micro_f1 | +0.4318 | [+0.3715, +0.4903] | **yes** |
+| Muse Glimmer 30B | BGE-small (embed match) | full | 312 | macro_f1 | +0.1969 | [+0.1374, +0.2942] | **yes** |
+| Muse Glimmer 30B | BGE-small (embed match) | full | 312 | exact_match | +0.5224 | [+0.4679, +0.5769] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | full | 312 | micro_f1 | +0.4434 | [+0.3886, +0.5005] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | full | 312 | macro_f1 | +0.3360 | [+0.2884, +0.4347] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | full | 312 | exact_match | +0.5128 | [+0.4583, +0.5673] | **yes** |
+| Muse Glimmer 30B | BGE-small (retrieval, top 10) | full | 312 | micro_f1 | +0.4615 | [+0.4112, +0.5117] | **yes** |
+| Muse Glimmer 30B | BGE-small (retrieval, top 10) | full | 312 | macro_f1 | +0.2749 | [+0.1935, +0.3577] | **yes** |
+| Muse Glimmer 30B | BGE-small (retrieval, top 10) | full | 312 | exact_match | +0.5256 | [+0.4744, +0.5801] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | gold | 150 | micro_f1 | +0.4077 | [+0.2910, +0.5104] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | gold | 150 | macro_f1 | +0.0279 | [-0.0369, +0.1543] | no |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | gold | 150 | exact_match | +0.3267 | [+0.2467, +0.4067] | **yes** |
 | Qwen3.6 27B | Qwen3.8 27B | full | 578 | micro_f1 | +0.0025 | [-0.0127, +0.0174] | no |
 | Qwen3.6 27B | Qwen3.8 27B | full | 578 | macro_f1 | +0.0321 | [+0.0073, +0.0451] | **yes** |
 | Qwen3.6 27B | Qwen3.8 27B | full | 578 | exact_match | -0.0104 | [-0.0277, +0.0052] | no |
@@ -182,6 +303,15 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | Qwen3.6 27B | GPT-OSS 120B | full | 578 | micro_f1 | +0.1202 | [+0.1020, +0.1399] | **yes** |
 | Qwen3.6 27B | GPT-OSS 120B | full | 578 | macro_f1 | +0.1317 | [+0.1145, +0.1562] | **yes** |
 | Qwen3.6 27B | GPT-OSS 120B | full | 578 | exact_match | +0.0121 | [-0.0070, +0.0294] | no |
+| Qwen3.6 27B | BGE-small (retrieval, top 10) | full | 578 | micro_f1 | +0.3951 | [+0.3775, +0.4123] | **yes** |
+| Qwen3.6 27B | BGE-small (retrieval, top 10) | full | 578 | macro_f1 | +0.2394 | [+0.2201, +0.2653] | **yes** |
+| Qwen3.6 27B | BGE-small (retrieval, top 10) | full | 578 | exact_match | +0.0657 | [+0.0467, +0.0865] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | full | 578 | micro_f1 | +0.4148 | [+0.3952, +0.4349] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | full | 578 | macro_f1 | +0.2965 | [+0.2811, +0.3243] | **yes** |
+| Qwen3.6 27B | scispaCy + SapBERT (entity match) | full | 578 | exact_match | +0.0554 | [+0.0346, +0.0779] | **yes** |
+| Qwen3.6 27B | BGE-small (embed match) | full | 578 | micro_f1 | +0.4361 | [+0.4164, +0.4561] | **yes** |
+| Qwen3.6 27B | BGE-small (embed match) | full | 578 | macro_f1 | +0.2793 | [+0.2662, +0.3109] | **yes** |
+| Qwen3.6 27B | BGE-small (embed match) | full | 578 | exact_match | +0.0588 | [+0.0381, +0.0796] | **yes** |
 | Qwen3.8 27B | Claude Sonnet 5 | full | 578 | micro_f1 | +0.0121 | [-0.0011, +0.0264] | no |
 | Qwen3.8 27B | Claude Sonnet 5 | full | 578 | macro_f1 | +0.0051 | [-0.0055, +0.0275] | no |
 | Qwen3.8 27B | Claude Sonnet 5 | full | 578 | exact_match | +0.0000 | [-0.0190, +0.0191] | no |
@@ -191,17 +321,82 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | Qwen3.8 27B | GPT-OSS 120B | full | 578 | micro_f1 | +0.1177 | [+0.0997, +0.1361] | **yes** |
 | Qwen3.8 27B | GPT-OSS 120B | full | 578 | macro_f1 | +0.0997 | [+0.0914, +0.1268] | **yes** |
 | Qwen3.8 27B | GPT-OSS 120B | full | 578 | exact_match | +0.0225 | [+0.0035, +0.0415] | **yes** |
+| Qwen3.8 27B | BGE-small (retrieval, top 10) | full | 578 | micro_f1 | +0.3926 | [+0.3743, +0.4113] | **yes** |
+| Qwen3.8 27B | BGE-small (retrieval, top 10) | full | 578 | macro_f1 | +0.2073 | [+0.1931, +0.2387] | **yes** |
+| Qwen3.8 27B | BGE-small (retrieval, top 10) | full | 578 | exact_match | +0.0761 | [+0.0554, +0.0986] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | full | 578 | micro_f1 | +0.4123 | [+0.3929, +0.4315] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | full | 578 | macro_f1 | +0.2644 | [+0.2555, +0.2981] | **yes** |
+| Qwen3.8 27B | scispaCy + SapBERT (entity match) | full | 578 | exact_match | +0.0657 | [+0.0450, +0.0883] | **yes** |
+| Qwen3.8 27B | BGE-small (embed match) | full | 578 | micro_f1 | +0.4336 | [+0.4131, +0.4526] | **yes** |
+| Qwen3.8 27B | BGE-small (embed match) | full | 578 | macro_f1 | +0.2472 | [+0.2384, +0.2864] | **yes** |
+| Qwen3.8 27B | BGE-small (embed match) | full | 578 | exact_match | +0.0692 | [+0.0502, +0.0917] | **yes** |
 | Claude Sonnet 5 | Muse Glimmer 30B | full | 578 | micro_f1 | +0.0902 | [+0.0671, +0.1137] | **yes** |
 | Claude Sonnet 5 | Muse Glimmer 30B | full | 578 | macro_f1 | +0.0729 | [+0.0532, +0.0980] | **yes** |
 | Claude Sonnet 5 | Muse Glimmer 30B | full | 578 | exact_match | +0.0294 | [+0.0087, +0.0502] | **yes** |
 | Claude Sonnet 5 | GPT-OSS 120B | full | 578 | micro_f1 | +0.1056 | [+0.0881, +0.1245] | **yes** |
 | Claude Sonnet 5 | GPT-OSS 120B | full | 578 | macro_f1 | +0.0945 | [+0.0800, +0.1166] | **yes** |
 | Claude Sonnet 5 | GPT-OSS 120B | full | 578 | exact_match | +0.0225 | [+0.0052, +0.0398] | **yes** |
+| Claude Sonnet 5 | BGE-small (retrieval, top 10) | full | 578 | micro_f1 | +0.3805 | [+0.3594, +0.4008] | **yes** |
+| Claude Sonnet 5 | BGE-small (retrieval, top 10) | full | 578 | macro_f1 | +0.2022 | [+0.1861, +0.2262] | **yes** |
+| Claude Sonnet 5 | BGE-small (retrieval, top 10) | full | 578 | exact_match | +0.0761 | [+0.0571, +0.0969] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | full | 578 | micro_f1 | +0.4002 | [+0.3807, +0.4209] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | full | 578 | macro_f1 | +0.2593 | [+0.2467, +0.2846] | **yes** |
+| Claude Sonnet 5 | scispaCy + SapBERT (entity match) | full | 578 | exact_match | +0.0657 | [+0.0450, +0.0865] | **yes** |
+| Claude Sonnet 5 | BGE-small (embed match) | full | 578 | micro_f1 | +0.4214 | [+0.3991, +0.4432] | **yes** |
+| Claude Sonnet 5 | BGE-small (embed match) | full | 578 | macro_f1 | +0.2421 | [+0.2309, +0.2715] | **yes** |
+| Claude Sonnet 5 | BGE-small (embed match) | full | 578 | exact_match | +0.0692 | [+0.0484, +0.0900] | **yes** |
+| BGE-small (embed match) | scispaCy + SapBERT (entity match) | gold | 578 | micro_f1 | +0.1107 | [+0.0948, +0.1281] | **yes** |
+| BGE-small (embed match) | scispaCy + SapBERT (entity match) | gold | 578 | macro_f1 | +0.1148 | [+0.0979, +0.1320] | **yes** |
+| BGE-small (embed match) | scispaCy + SapBERT (entity match) | gold | 578 | exact_match | +0.2561 | [+0.2232, +0.2924] | **yes** |
 | Muse Glimmer 30B | GPT-OSS 120B | full | 578 | micro_f1 | +0.0154 | [-0.0092, +0.0397] | no |
 | Muse Glimmer 30B | GPT-OSS 120B | full | 578 | macro_f1 | +0.0216 | [-0.0018, +0.0464] | no |
 | Muse Glimmer 30B | GPT-OSS 120B | full | 578 | exact_match | -0.0069 | [-0.0260, +0.0121] | no |
+| Muse Glimmer 30B | BGE-small (retrieval, top 10) | full | 578 | micro_f1 | +0.2903 | [+0.2665, +0.3134] | **yes** |
+| Muse Glimmer 30B | BGE-small (retrieval, top 10) | full | 578 | macro_f1 | +0.1292 | [+0.1082, +0.1503] | **yes** |
+| Muse Glimmer 30B | BGE-small (retrieval, top 10) | full | 578 | exact_match | +0.0467 | [+0.0311, +0.0657] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | full | 578 | micro_f1 | +0.3100 | [+0.2849, +0.3327] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | full | 578 | macro_f1 | +0.1864 | [+0.1709, +0.2115] | **yes** |
+| Muse Glimmer 30B | scispaCy + SapBERT (entity match) | full | 578 | exact_match | +0.0363 | [+0.0190, +0.0554] | **yes** |
+| Muse Glimmer 30B | BGE-small (embed match) | full | 578 | micro_f1 | +0.3313 | [+0.3062, +0.3545] | **yes** |
+| Muse Glimmer 30B | BGE-small (embed match) | full | 578 | macro_f1 | +0.1692 | [+0.1536, +0.1969] | **yes** |
+| Muse Glimmer 30B | BGE-small (embed match) | full | 578 | exact_match | +0.0398 | [+0.0225, +0.0588] | **yes** |
+| GPT-OSS 120B | BGE-small (retrieval, top 10) | full | 578 | micro_f1 | +0.2749 | [+0.2517, +0.2971] | **yes** |
+| GPT-OSS 120B | BGE-small (retrieval, top 10) | full | 578 | macro_f1 | +0.1076 | [+0.0857, +0.1274] | **yes** |
+| GPT-OSS 120B | BGE-small (retrieval, top 10) | full | 578 | exact_match | +0.0536 | [+0.0381, +0.0744] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | full | 578 | micro_f1 | +0.2945 | [+0.2724, +0.3162] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | full | 578 | macro_f1 | +0.1648 | [+0.1479, +0.1856] | **yes** |
+| GPT-OSS 120B | scispaCy + SapBERT (entity match) | full | 578 | exact_match | +0.0433 | [+0.0260, +0.0623] | **yes** |
+| GPT-OSS 120B | BGE-small (embed match) | full | 578 | micro_f1 | +0.3158 | [+0.2937, +0.3399] | **yes** |
+| GPT-OSS 120B | BGE-small (embed match) | full | 578 | macro_f1 | +0.1476 | [+0.1315, +0.1729] | **yes** |
+| GPT-OSS 120B | BGE-small (embed match) | full | 578 | exact_match | +0.0467 | [+0.0294, +0.0675] | **yes** |
+| BGE-small (embed match) | scispaCy + SapBERT (entity match) | full | 312 | micro_f1 | +0.0116 | [-0.0373, +0.0632] | no |
+| BGE-small (embed match) | scispaCy + SapBERT (entity match) | full | 312 | macro_f1 | +0.1391 | [+0.0932, +0.2008] | **yes** |
+| BGE-small (embed match) | scispaCy + SapBERT (entity match) | full | 312 | exact_match | -0.0096 | [-0.0256, +0.0032] | no |
+| BGE-small (embed match) | BGE-small (retrieval, top 10) | full | 312 | micro_f1 | +0.0297 | [-0.0044, +0.0642] | no |
+| BGE-small (embed match) | BGE-small (retrieval, top 10) | full | 312 | macro_f1 | +0.0780 | [+0.0094, +0.1157] | **yes** |
+| BGE-small (embed match) | BGE-small (retrieval, top 10) | full | 312 | exact_match | +0.0032 | [+0.0000, +0.0096] | no |
+| scispaCy + SapBERT (entity match) | BGE-small (retrieval, top 10) | full | 312 | micro_f1 | +0.0181 | [-0.0225, +0.0580] | no |
+| scispaCy + SapBERT (entity match) | BGE-small (retrieval, top 10) | full | 312 | macro_f1 | -0.0611 | [-0.1399, -0.0307] | **yes** |
+| scispaCy + SapBERT (entity match) | BGE-small (retrieval, top 10) | full | 312 | exact_match | +0.0128 | [+0.0032, +0.0256] | **yes** |
+| BGE-small (retrieval, top 10) | scispaCy + SapBERT (entity match) | full | 578 | micro_f1 | +0.0197 | [+0.0056, +0.0344] | **yes** |
+| BGE-small (retrieval, top 10) | scispaCy + SapBERT (entity match) | full | 578 | macro_f1 | +0.0572 | [+0.0491, +0.0718] | **yes** |
+| BGE-small (retrieval, top 10) | scispaCy + SapBERT (entity match) | full | 578 | exact_match | -0.0104 | [-0.0190, -0.0035] | **yes** |
+| BGE-small (retrieval, top 10) | BGE-small (embed match) | full | 578 | micro_f1 | +0.0410 | [+0.0291, +0.0516] | **yes** |
+| BGE-small (retrieval, top 10) | BGE-small (embed match) | full | 578 | macro_f1 | +0.0400 | [+0.0355, +0.0561] | **yes** |
+| BGE-small (retrieval, top 10) | BGE-small (embed match) | full | 578 | exact_match | -0.0069 | [-0.0138, -0.0017] | **yes** |
+| scispaCy + SapBERT (entity match) | BGE-small (embed match) | full | 578 | micro_f1 | +0.0213 | [+0.0065, +0.0357] | **yes** |
+| scispaCy + SapBERT (entity match) | BGE-small (embed match) | full | 578 | macro_f1 | -0.0172 | [-0.0248, -0.0050] | **yes** |
+| scispaCy + SapBERT (entity match) | BGE-small (embed match) | full | 578 | exact_match | +0.0035 | [-0.0052, +0.0121] | no |
 
 ## Frequency bands
+
+### BGE-small (embed match), cpt, candidates gold
+
+| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| head | 10 | 251 | 1.000 | 0.916 | 0.956 | 0.989 |
+| torso | 0 | 0 | 0.000 | 0.000 | 0.000 | 0.000 |
+| tail | 51 | 74 | 1.000 | 0.932 | 0.965 | 0.928 |
 
 ### Claude Sonnet 5, cpt, candidates gold
 
@@ -323,6 +518,14 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | torso | 0 | 0 | 0.000 | 0.000 | 0.000 | 0.000 |
 | tail | 13 | 16 | 1.000 | 0.188 | 0.316 | 0.231 |
 
+### scispaCy + SapBERT (entity match), cpt, candidates gold
+
+| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| head | 10 | 251 | 1.000 | 0.386 | 0.557 | 0.546 |
+| torso | 0 | 0 | 0.000 | 0.000 | 0.000 | 0.000 |
+| tail | 51 | 74 | 1.000 | 0.297 | 0.458 | 0.315 |
+
 ### Qwen3.6 27B, icd10, candidates full
 
 | Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
@@ -347,6 +550,14 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | torso | 147 | 1979 | 0.657 | 0.460 | 0.541 | 0.436 |
 | tail | 516 | 1032 | 0.348 | 0.310 | 0.328 | 0.260 |
 
+### BGE-small (embed match), icd10, candidates gold
+
+| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| head | 10 | 627 | 1.000 | 0.263 | 0.417 | 0.419 |
+| torso | 147 | 1979 | 1.000 | 0.314 | 0.478 | 0.415 |
+| tail | 516 | 1032 | 1.000 | 0.232 | 0.376 | 0.241 |
+
 ### Muse Glimmer 30B, icd10, candidates full
 
 | Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
@@ -363,8 +574,68 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 | torso | 147 | 1979 | 0.627 | 0.326 | 0.429 | 0.306 |
 | tail | 516 | 1032 | 0.302 | 0.201 | 0.241 | 0.177 |
 
+### scispaCy + SapBERT (entity match), icd10, candidates gold
+
+| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| head | 10 | 627 | 1.000 | 0.303 | 0.465 | 0.478 |
+| torso | 147 | 1979 | 1.000 | 0.199 | 0.331 | 0.263 |
+| tail | 516 | 1032 | 1.000 | 0.129 | 0.228 | 0.133 |
+
+### BGE-small (embed match), cpt, candidates full
+
+| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| head | 10 | 251 | 0.322 | 0.271 | 0.294 | 0.348 |
+| torso | 0 | 0 | 0.000 | 0.000 | 0.000 | 0.000 |
+| tail | 51 | 74 | 0.073 | 0.405 | 0.123 | 0.218 |
+
+### scispaCy + SapBERT (entity match), cpt, candidates full
+
+| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| head | 10 | 251 | 0.340 | 0.207 | 0.257 | 0.212 |
+| torso | 0 | 0 | 0.000 | 0.000 | 0.000 | 0.000 |
+| tail | 51 | 74 | 0.058 | 0.108 | 0.076 | 0.078 |
+
+### BGE-small (retrieval, top 10), cpt, candidates full
+
+| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| head | 10 | 251 | 0.220 | 0.988 | 0.360 | 0.335 |
+| torso | 0 | 0 | 0.000 | 0.000 | 0.000 | 0.000 |
+| tail | 51 | 74 | 0.029 | 0.770 | 0.055 | 0.127 |
+
+### BGE-small (retrieval, top 10), icd10, candidates full
+
+| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| head | 10 | 627 | 0.336 | 0.132 | 0.190 | 0.143 |
+| torso | 147 | 1979 | 0.197 | 0.177 | 0.187 | 0.155 |
+| tail | 516 | 1032 | 0.052 | 0.188 | 0.081 | 0.088 |
+
+### scispaCy + SapBERT (entity match), icd10, candidates full
+
+| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| head | 10 | 627 | 0.553 | 0.124 | 0.203 | 0.221 |
+| torso | 147 | 1979 | 0.352 | 0.076 | 0.125 | 0.100 |
+| tail | 516 | 1032 | 0.076 | 0.038 | 0.050 | 0.027 |
+
+### BGE-small (embed match), icd10, candidates full
+
+| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| head | 10 | 627 | 0.455 | 0.032 | 0.060 | 0.044 |
+| torso | 147 | 1979 | 0.345 | 0.065 | 0.110 | 0.092 |
+| tail | 516 | 1032 | 0.098 | 0.070 | 0.081 | 0.055 |
+
 ## Provenance
 
+- `cpt__embed_match__BAAI-bge-small-en-v1.5__candfull__20261202T112033Z`: dataset `3e4376d906ea`, git `5f561de48fd2`, provider modal only
+- `cpt__embed_match__BAAI-bge-small-en-v1.5__candgold__20261202T112034Z`: dataset `3e4376d906ea`, git `5f561de48fd2`, provider modal only
+- `cpt__entity_match__en_core_sci_lg+cambridgeltl-SapBERT-from-PubMedBERT-fulltext__candfull__20261202T112512Z`: dataset `3e4376d906ea`, git `d105f51b2f79`, provider modal only
+- `cpt__entity_match__en_core_sci_lg+cambridgeltl-SapBERT-from-PubMedBERT-fulltext__candgold__20261202T112511Z`: dataset `3e4376d906ea`, git `d105f51b2f79`, provider modal only
 - `cpt__llm__claude-sonnet-5__candfull__20260813T221331Z`: dataset `3e4376d906ea`, git `a733c932f154`, provider anthropic
 - `cpt__llm__claude-sonnet-5__candfull__20260814T105003Z`: dataset `3e4376d906ea`, git `f4cedc389ae9`, provider anthropic
 - `cpt__llm__claude-sonnet-5__candfull__20260814T151929Z`: dataset `3e4376d906ea`, git `31e9d0946d10`, provider anthropic
@@ -431,6 +702,11 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 - `cpt__llm__qwen-qwen3.6-27b__candgold__20260907T050517Z`: dataset `3e4376d906ea`, git `7929823bf638`, provider groq
 - `cpt__llm__qwen-qwen3.8-27b__candfull__20260907T134328Z`: dataset `3e4376d906ea`, git `366d17205258`, provider groq
 - `cpt__llm__qwen-qwen3.8-27b__candgold__20260907T133858Z`: dataset `3e4376d906ea`, git `366d17205258`, provider groq
+- `cpt__retrieval__BAAI-bge-small-en-v1.5__candfull__20261202T112030Z`: dataset `3e4376d906ea`, git `5f561de48fd2`, provider modal only
+- `icd10__embed_match__BAAI-bge-small-en-v1.5__candfull__20261202T112031Z`: dataset `0b6d503e3b12`, git `5f561de48fd2`, provider modal only
+- `icd10__embed_match__BAAI-bge-small-en-v1.5__candgold__20261202T112029Z`: dataset `0b6d503e3b12`, git `5f561de48fd2`, provider modal only
+- `icd10__entity_match__en_core_sci_lg+cambridgeltl-SapBERT-from-PubMedBERT-fulltext__candfull__20261202T112512Z`: dataset `0b6d503e3b12`, git `d105f51b2f79`, provider modal only
+- `icd10__entity_match__en_core_sci_lg+cambridgeltl-SapBERT-from-PubMedBERT-fulltext__candgold__20261202T112509Z`: dataset `0b6d503e3b12`, git `d105f51b2f79`, provider modal only
 - `icd10__llm__claude-sonnet-5__candfull__20260813T214135Z`: dataset `0b6d503e3b12`, git `a733c932f154`, provider anthropic
 - `icd10__llm__claude-sonnet-5__candfull__20260814T104912Z`: dataset `0b6d503e3b12`, git `f4cedc389ae9`, provider anthropic
 - `icd10__llm__claude-sonnet-5__candfull__20260814T151753Z`: dataset `0b6d503e3b12`, git `31e9d0946d10`, provider anthropic
@@ -495,3 +771,4 @@ Paired bootstrap over the same notes. A difference counts as real only when the 
 - `icd10__llm__qwen-qwen3.6-27b__candgold__20260907T045120Z`: dataset `0b6d503e3b12`, git `7929823bf638`, provider groq
 - `icd10__llm__qwen-qwen3.8-27b__candfull__20260907T124447Z`: dataset `0b6d503e3b12`, git `366d17205258`, provider groq
 - `icd10__llm__qwen-qwen3.8-27b__candgold__20260907T123431Z`: dataset `0b6d503e3b12`, git `366d17205258`, provider groq
+- `icd10__retrieval__BAAI-bge-small-en-v1.5__candfull__20261202T112030Z`: dataset `0b6d503e3b12`, git `5f561de48fd2`, provider modal only
