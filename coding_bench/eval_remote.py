@@ -29,18 +29,9 @@ app = modal.App("coding-bench-eval")
 
 gold_volume = modal.Volume.from_name("coding-benchmark-gold", create_if_missing=False)
 
-image = (
-    modal.Image.debian_slim(python_version="3.12")
-    .pip_install(
-        "pyarrow>=15.0.0",
-        "numpy>=1.26",
-        "groq>=0.11.0",
-        "anthropic>=0.116.0",
-        "modal>=1.0.0",
-        "sentence-transformers>=3.0.0",
-    )
-    .env({"CODING_BENCH_GOLD_ROOT": GOLD_MOUNT, "PYTHONPATH": "/root"})
-    .add_local_dir(
+def with_package(base: modal.Image) -> modal.Image:
+    """Add the benchmark package to an image, as its last layer."""
+    return base.env({"CODING_BENCH_GOLD_ROOT": GOLD_MOUNT, "PYTHONPATH": "/root"}).add_local_dir(
         PACKAGE_DIR,
         remote_path="/root/coding_bench",
         # The run records are deliberately NOT excluded. They are the cache
@@ -53,6 +44,40 @@ image = (
             "**/*.parquet",
             "**/__pycache__/**",
         ),
+    )
+
+
+image = with_package(
+    modal.Image.debian_slim(python_version="3.12").pip_install(
+        "pyarrow>=15.0.0",
+        "numpy>=1.26",
+        "groq>=0.11.0",
+        "anthropic>=0.116.0",
+        "modal>=1.0.0",
+        "sentence-transformers>=3.0.0",
+    )
+)
+
+# entity_match needs scispaCy and its en_core_sci_lg model, which is not on PyPI
+# and pins an older spaCy. It gets an image of its own so that the image every
+# other run uses does not grow by a gigabyte or inherit those pins. The Python
+# version and the three pins are the combination that
+# rag_models/evaluation/entity_evaluator_service.py already builds on Modal.
+entity_image = with_package(
+    modal.Image.debian_slim(python_version="3.11")
+    .pip_install("numpy==1.26.4")
+    .pip_install("spacy==3.7.5")
+    .pip_install("scispacy==0.5.4")
+    .run_commands(
+        "pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/"
+        "en_core_sci_lg-0.5.4.tar.gz"
+    )
+    .pip_install(
+        "pyarrow>=15.0.0",
+        "groq>=0.11.0",
+        "anthropic>=0.116.0",
+        "modal>=1.0.0",
+        "sentence-transformers>=3.0.0",
     )
 )
 
@@ -97,6 +122,11 @@ LOCAL_MODELS = set(ADAPTER_FILES) - set(EXTERNAL_PROVIDERS)
 # call site, because the failure mode of forgetting one is a corrupted cache
 # rather than an exception.
 SINGLE_THREADED_APPROACHES = {"retrieval", "retr_llm", "embed_match", "entity_match"}
+
+# Approaches that use no language model. `--model` is ignored for them, so the
+# model's provider and adapter must not be written into their run manifest:
+# nothing was sent anywhere, and no adapter produced the answer.
+MODEL_FREE_APPROACHES = {"retrieval", "embed_match", "entity_match"}
 
 
 def local_git_state() -> tuple[str, bool]:
@@ -207,22 +237,7 @@ def build_predictor(
     raise ValueError(f"Unknown approach {approach!r}")
 
 
-@app.function(
-    image=image,
-    volumes={GOLD_MOUNT: gold_volume},
-    # Both provider secrets. Modal resolves every secret in an app at startup,
-    # so `anthropic-api` must exist before this is deployed or every run breaks,
-    # including the ones that never touch Anthropic:
-    #     modal secret create anthropic-api ANTHROPIC_API_KEY=<key>
-    secrets=[
-        modal.Secret.from_name("groq-api-key"),
-        modal.Secret.from_name("anthropic-api"),
-    ],
-    timeout=14400,
-    memory=8192,
-    cpu=4.0,
-)
-def evaluate(
+def _evaluate(
     task: str = "icd10",
     approach: str = "llm",
     model: str = "qwen3.6-27b",
@@ -238,7 +253,8 @@ def evaluate(
     """Score one approach against one task. Returns a text free run record."""
     from coding_bench.bench import loaders, runner
 
-    provider = EXTERNAL_PROVIDERS.get(model)
+    model_free = approach in MODEL_FREE_APPROACHES
+    provider = None if model_free else EXTERNAL_PROVIDERS.get(model)
     if provider and task in ("cpt", "icd10"):
         # States what is happening, not that it is allowed. The old wording
         # asserted the provider was "cleared for MIMIC derived data" for every
@@ -268,18 +284,33 @@ def evaluate(
     predictor = build_predictor(
         approach, model, dataset.code_system, max_tokens, reasoning_strength
     )
-    adapter_path = Path("/root/coding_bench/adapters") / ADAPTER_FILES.get(model, "api_groq.py")
+    adapter_path = (
+        None
+        if model_free
+        else Path("/root/coding_bench/adapters") / ADAPTER_FILES.get(model, "api_groq.py")
+    )
     prompt_text = None
     if hasattr(predictor, "build_prompt"):
         prompt_text = predictor.build_prompt(dataset.notes[0], [])[0]
+
+    # A model free approach has no token budget and no reasoning strength, so
+    # neither is recorded for it. Its own settings are properties of the
+    # predictor, and those are what the manifest should show.
+    if model_free:
+        parameters = {"approach": approach}
+        for name in ("top_k", "threshold", "entity_similarity", "min_coverage"):
+            if hasattr(predictor, name):
+                parameters[name] = getattr(predictor, name)
+    else:
+        parameters = {"max_tokens": max_tokens, "approach": approach, "concurrency": concurrency,
+                      "reasoning_strength": reasoning_strength, "recompute_empty": recompute_empty}
 
     record = runner.run(
         predictor,
         dataset,
         candidate_space=space,
         limit=limit,
-        parameters={"max_tokens": max_tokens, "approach": approach, "concurrency": concurrency,
-                    "reasoning_strength": reasoning_strength, "recompute_empty": recompute_empty},
+        parameters=parameters,
         adapter_path=adapter_path,
         prompt_text=prompt_text,
         external_provider=provider,
@@ -292,6 +323,66 @@ def evaluate(
     )
     print(runner.summarise(record), flush=True)
     return record
+
+
+@app.function(
+    image=image,
+    volumes={GOLD_MOUNT: gold_volume},
+    # Both provider secrets. Modal resolves every secret in an app at startup,
+    # so `anthropic-api` must exist before this is deployed or every run breaks,
+    # including the ones that never touch Anthropic:
+    #     modal secret create anthropic-api ANTHROPIC_API_KEY=<key>
+    secrets=[
+        modal.Secret.from_name("groq-api-key"),
+        modal.Secret.from_name("anthropic-api"),
+    ],
+    timeout=14400,
+    memory=8192,
+    cpu=4.0,
+)
+def evaluate(
+    task: str = "icd10",
+    approach: str = "llm",
+    model: str = "qwen3.6-27b",
+    candidate_space: str = "gold",
+    limit: int | None = None,
+    max_tokens: int = 16384,
+    concurrency: int = 1,
+    reasoning_strength: str = "medium",
+    cache: str = "auto",
+    git_sha: str | None = None,
+    recompute_empty: bool = False,
+) -> dict:
+    """Score one approach against one task. Returns a text free run record."""
+    return _evaluate(
+        task=task, approach=approach, model=model, candidate_space=candidate_space,
+        limit=limit, max_tokens=max_tokens, concurrency=concurrency,
+        reasoning_strength=reasoning_strength, cache=cache, git_sha=git_sha,
+        recompute_empty=recompute_empty,
+    )
+
+
+@app.function(
+    image=entity_image,
+    volumes={GOLD_MOUNT: gold_volume},
+    # No provider secret: this function runs `entity_match` only, which sends
+    # nothing anywhere.
+    timeout=14400,
+    memory=16384,
+    cpu=8.0,
+)
+def evaluate_entity(
+    task: str = "icd10",
+    candidate_space: str = "gold",
+    limit: int | None = None,
+    cache: str = "auto",
+    git_sha: str | None = None,
+) -> dict:
+    """Score `entity_match` in the image that carries scispaCy."""
+    return _evaluate(
+        task=task, approach="entity_match", candidate_space=candidate_space,
+        limit=limit, cache=cache, git_sha=git_sha,
+    )
 
 
 @app.local_entrypoint()
@@ -310,19 +401,28 @@ def main(
     sha, dirty = local_git_state()
     if dirty:
         print("Working tree is dirty; this run will not be exactly reproducible.")
-    record = evaluate.remote(
-        task=task,
-        approach=approach,
-        model=model,
-        candidate_space=candidate_space,
-        limit=limit or None,
-        max_tokens=max_tokens,
-        concurrency=concurrency,
-        reasoning_strength=reasoning_strength,
-        cache=cache,
-        git_sha=sha,
-        recompute_empty=recompute_empty,
-    )
+    if approach == "entity_match":
+        record = evaluate_entity.remote(
+            task=task,
+            candidate_space=candidate_space,
+            limit=limit or None,
+            cache=cache,
+            git_sha=sha,
+        )
+    else:
+        record = evaluate.remote(
+            task=task,
+            approach=approach,
+            model=model,
+            candidate_space=candidate_space,
+            limit=limit or None,
+            max_tokens=max_tokens,
+            concurrency=concurrency,
+            reasoning_strength=reasoning_strength,
+            cache=cache,
+            git_sha=sha,
+            recompute_empty=recompute_empty,
+        )
 
     runs_dir = PACKAGE_DIR / "results" / "runs"
     runs_dir.mkdir(parents=True, exist_ok=True)

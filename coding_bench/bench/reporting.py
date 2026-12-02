@@ -74,12 +74,44 @@ MODEL_NAMES: dict[str, tuple[str, str]] = {
     # Groq does not publish its serving precision, so a tag here would be a claim
     # about somebody else's stack. Named the same way the 3.6 row above is.
     "qwen/qwen3.8-27b": ("Qwen3.8 27B", "Groq API"),
+    # The encoders behind the approaches that use no language model. They run on
+    # CPU inside Modal and send nothing anywhere.
+    "BAAI/bge-small-en-v1.5": ("BGE-small", "CPU, sentence-transformers"),
+    "en_core_sci_lg+cambridgeltl/SapBERT-from-PubMedBERT-fulltext": (
+        "scispaCy + SapBERT",
+        "CPU, spaCy and sentence-transformers",
+    ),
+}
+
+# What an approach other than `llm` adds to a row label. Two approaches can
+# share one model id, as `retrieval` and `embed_match` share the BGE encoder,
+# and a shortlisted run shares its id with the plain run of the same model. The
+# label has to tell them apart or two different rows read as one model.
+APPROACH_SUFFIX: dict[str, str] = {
+    "retrieval": "retrieval, top 10",
+    "embed_match": "embed match",
+    "entity_match": "entity match",
+    "retr_llm": "after retrieval shortlist",
 }
 
 
 def display_name(model_id: str) -> str:
     """The table label for a model id, or the id itself if it has no entry."""
     return MODEL_NAMES.get(model_id, (model_id, ""))[0]
+
+
+def approach_of(manifest: dict) -> str:
+    """The approach a record was produced by. Records without one are `llm`."""
+    return manifest.get("approach") or "llm"
+
+
+def run_label(manifest: dict) -> str:
+    """The table label for a run: its model, and its approach when not `llm`."""
+    name = display_name(manifest["model_id"])
+    approach = approach_of(manifest)
+    if approach == "llm":
+        return name
+    return f"{name} ({APPROACH_SUFFIX.get(approach, approach)})"
 
 
 def _models_section(runs: list[dict]) -> list[str]:
@@ -89,7 +121,7 @@ def _models_section(runs: list[dict]) -> list[str]:
     its model too, and a reader who meets `Gemma 4 26B-A4B` under Quarantined
     has the same question as one who meets a name in Results.
     """
-    seen = {run["manifest"]["model_id"] for run in runs}
+    seen = {(run_label(run["manifest"]), run["manifest"]["model_id"]) for run in runs}
     if not seen:
         return []
 
@@ -103,8 +135,8 @@ def _models_section(runs: list[dict]) -> list[str]:
         "| Model | Served as | Exact id |",
         "|---|---|---|",
     ]
-    rows = [(display_name(model_id), MODEL_NAMES.get(model_id, (model_id, "n/a"))[1], model_id)
-            for model_id in seen]
+    rows = [(label, MODEL_NAMES.get(model_id, (model_id, "n/a"))[1], model_id)
+            for label, model_id in seen]
     # Case insensitive, or `GPT-OSS` sorts above `Gemma` on the capital and the
     # list stops looking alphabetical to anyone reading it.
     for name, served, model_id in sorted(rows, key=lambda row: (row[0].lower(), row[2])):
@@ -134,7 +166,7 @@ def _row(run: dict) -> str:
     low, high = metrics["uncertainty"]["micro_f1_ci95"]
     bands = metrics["bands"]
     return (
-        f"| {display_name(manifest['model_id'])} "
+        f"| {run_label(manifest)} "
         f"| {manifest['task']} "
         f"| {manifest['candidate_space']} "
         f"| {manifest['n_notes']} "
@@ -242,8 +274,8 @@ def _paired_section(valid: list[dict]) -> list[str]:
         for statistic in ("micro_f1", "macro_f1", "exact_match"):
             outcome = m.paired_bootstrap(rows_a, rows_b, statistic=statistic)
             lines.append(
-                f"| {display_name(a['manifest']['model_id'])} "
-                f"| {display_name(b['manifest']['model_id'])} "
+                f"| {run_label(a['manifest'])} "
+                f"| {run_label(b['manifest'])} "
                 f"| {a['manifest']['candidate_space']} | {len(shared)} | {statistic} "
                 f"| {outcome['delta']:+.4f} "
                 f"| [{outcome['ci_low']:+.4f}, {outcome['ci_high']:+.4f}] "
@@ -254,7 +286,12 @@ def _paired_section(valid: list[dict]) -> list[str]:
 
 
 def deduplicate(runs: list[dict]) -> list[dict]:
-    """Keep one run per model, task and candidate space: the best covered one.
+    """Keep one run per approach, model, task and candidate space: the best covered one.
+
+    The approach is part of the key because two approaches can share a model id.
+    Without it a `retrieval` record and an `embed_match` record, both on the BGE
+    encoder, would supersede each other, and a shortlisted run would supersede
+    the plain run of the same model.
 
     Reruns are routine, because every step is cache seeded and re-running a
     finished configuration costs almost nothing, so records for the same
@@ -291,7 +328,12 @@ def deduplicate(runs: list[dict]) -> list[dict]:
     best: dict[tuple, tuple] = {}
     for run in runs:
         manifest = run["manifest"]
-        key = (manifest["model_id"], manifest["task"], str(manifest["candidate_space"]))
+        key = (
+            approach_of(manifest),
+            manifest["model_id"],
+            manifest["task"],
+            str(manifest["candidate_space"]),
+        )
         # Every term is read defensively. `started_at` only breaks ties between
         # runs of equal length, so a record without one still sorts correctly on
         # coverage; reading it directly took the whole leaderboard down with a
@@ -368,7 +410,7 @@ def summary_block(runs: list[dict]) -> str:
         tied = [other for other in ranked[1:] if not _separated(run, other)]
         tied_anywhere = tied_anywhere or bool(tied)
         names = ", ".join(
-            display_name(r["manifest"]["model_id"]) for r in (run, *tied)
+            run_label(r["manifest"]) for r in (run, *tied)
         )
         if tied:
             names += " (tied)"
@@ -469,7 +511,7 @@ def render(runs: list[dict]) -> str:
         for run in invalid:
             manifest, ops = run["manifest"], run["metrics"]["operational"]
             lines.append(
-                f"| {display_name(manifest['model_id'])} | {manifest['task']} "
+                f"| {run_label(manifest)} | {manifest['task']} "
                 f"| {manifest['candidate_space']} "
                 f"| {manifest['n_notes']} | {ops['error_rate']:.1%} | {ops['truncation_rate']:.1%} "
                 f"| {run['metrics']['core']['micro_f1']:.3f} |"
@@ -483,7 +525,7 @@ def render(runs: list[dict]) -> str:
         for run in valid:
             manifest = run["manifest"]
             lines += [
-                f"### {display_name(manifest['model_id'])}, {manifest['task']}, "
+                f"### {run_label(manifest)}, {manifest['task']}, "
                 f"candidates {manifest['candidate_space']}",
                 "",
                 "| Band | Codes | Gold mentions | Micro P | Micro R | Micro F1 | Macro F1 |",

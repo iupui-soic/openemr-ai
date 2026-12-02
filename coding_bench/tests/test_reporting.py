@@ -235,6 +235,47 @@ def test_coverage_still_outranks_a_cleaner_short_run():
     assert [run["manifest"]["run_id"] for run in kept] == ["long"]
 
 
+def test_two_approaches_on_one_model_id_do_not_supersede_each_other():
+    """`retrieval` and `embed_match` share the BGE encoder and are different rows.
+
+    Keyed on the model id alone, whichever ran with more notes, or ran later,
+    replaced the other on the board, and the survivor carried a label that did
+    not say which approach it was.
+    """
+    retrieval = make_run("retrieval", 0.10)
+    embed = make_run("embed", 0.30)
+    for run, approach in ((retrieval, "retrieval"), (embed, "embed_match")):
+        run["manifest"]["model_id"] = "BAAI/bge-small-en-v1.5"
+        run["manifest"]["approach"] = approach
+
+    kept = reporting.deduplicate([retrieval, embed])
+    assert sorted(run["manifest"]["run_id"] for run in kept) == ["embed", "retrieval"]
+
+    rendered = reporting.render([retrieval, embed])
+    assert "| BGE-small (retrieval, top 10) |" in rendered
+    assert "| BGE-small (embed match) |" in rendered
+
+
+def test_a_shortlisted_run_does_not_supersede_the_plain_run_of_its_model():
+    plain = make_run("plain", 0.5)
+    shortlisted = make_run("shortlisted", 0.6)
+    for run in (plain, shortlisted):
+        run["manifest"]["model_id"] = "qwen/qwen3.6-27b"
+    plain["manifest"]["approach"] = "llm"
+    shortlisted["manifest"]["approach"] = "retr_llm"
+
+    rendered = reporting.render([plain, shortlisted])
+    assert "| Qwen3.6 27B |" in rendered
+    assert "| Qwen3.6 27B (after retrieval shortlist) |" in rendered
+
+
+def test_a_record_without_an_approach_is_labelled_as_a_plain_model():
+    """Hand written and early records carry no approach and must keep their label."""
+    run = make_run("old", 0.5)
+    run["manifest"]["model_id"] = "qwen/qwen3.6-27b"
+    assert reporting.run_label(run["manifest"]) == "Qwen3.6 27B"
+
+
 # --------------------------------------------------------------------------
 # Model names: the tables are read by people, the ids are matched by machines
 
