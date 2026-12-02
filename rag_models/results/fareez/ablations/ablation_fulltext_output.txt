@@ -1,0 +1,236 @@
+Device: mps; torch 2.15.0
+Loaded 1519 summaries: production 159, norag 160, k1 160, k3 160, k5 160, embed_clinicalbert 160, embed_pubmedbert 160, prompt_minimal 80, prompt_hallucination_guarded 80, temp_0.1 80, temp_0.5 80, temp_0.7 80
+  not scored: production medgemma-4b MSK0037 failed generation
+[bertscore] read from the work directory
+[sbert] read from the work directory
+[bge] read from the work directory
+[pubmedbert] read from the work directory
+[nli] read from the work directory
+
+Check against fareez_sota_metrics.csv on 159 production summaries (largest absolute difference, Pearson r):
+  bert_f1_full                     0.0002  r=1.0000
+  bert_p_full                      0.0002  r=1.0000
+  bert_r_full                      0.0004  r=1.0000
+  sbert_full                       0.0002  r=1.0000
+  bge_large_full                   0.0001  r=1.0000
+  pubmedbert_full                  0.0001  r=1.0000
+  nli_entail_transcript            0.0070  r=0.9999
+  nli_contra_transcript            0.0044  r=0.9999
+  nli_supported_frac_transcript    0.0192  r=0.9999
+  nli_entail_inputs                0.0067  r=1.0000
+  nli_contra_inputs                0.0137  r=0.9999
+  nli_supported_frac_inputs        0.0182  r=0.9999
+
+====================================================================================================
+PRODUCTION MINUS CELL, PER MODEL: comparisons whose bootstrap interval excludes zero
+====================================================================================================
+metric                       bert_f1_full bert_p_full bert_r_full sbert_full bge_large_full pubmedbert_full nli_entail_transcript nli_contra_transcript nli_supported_frac_transcript nli_entail_inputs nli_contra_inputs nli_supported_frac_inputs scispacy_entity_recall medcat_entity_recall summary_words
+cell                                                                                                                                                                                                                                                                                                         
+norag                                 1/4         3/4         2/4        1/4            1/4             0/4                   2/4                   2/4                           1/4               2/4               2/4                       0/4                    0/4                  0/4           2/4
+k1                                    0/4         0/4         0/4        1/4            0/4             0/4                   1/4                   0/4                           1/4               0/4               0/4                       1/4                    0/4                  0/4           1/4
+k3                                    0/4         0/4         0/4        0/4            0/4             0/4                   1/4                   0/4                           1/4               1/4               1/4                       1/4                    0/3                  0/3           1/4
+k5                                    0/4         0/4         0/4        1/4            0/4             0/4                   0/4                   0/4                           0/4               0/4               0/4                       0/4                    0/3                  0/3           0/4
+embed_clinicalbert                    0/4         0/4         0/4        0/4            0/4             0/4                   0/4                   0/4                           0/4               0/4               0/4                       0/4                    0/3                  1/3           0/4
+embed_pubmedbert                      0/4         0/4         0/4        0/4            0/4             0/4                   1/4                   0/4                           1/4               0/4               0/4                       1/4                    0/3                  0/3           0/4
+prompt_minimal                        2/2         2/2         2/2        1/2            2/2             1/2                   2/2                   2/2                           2/2               2/2               2/2                       2/2                    2/2                  0/2           2/2
+prompt_hallucination_guarded          2/2         2/2         2/2        2/2            0/2             1/2                   2/2                   0/2                           2/2               2/2               2/2                       2/2                    1/2                  2/2           2/2
+temp_0.1                              0/2         0/2         0/2        0/2            0/2             0/2                   0/2                   0/2                           0/2               0/2               0/2                       0/2                    0/2                  0/2           2/2
+temp_0.5                              0/2         0/2         0/2        1/2            0/2             0/2                   0/2                   1/2                           0/2               0/2               0/2                       0/2                    0/2                  0/2           1/2
+temp_0.7                              0/2         0/2         0/2        0/2            0/2             0/2                   1/2                   0/2                           1/2               0/2               0/2                       1/2                    0/2                  1/2           1/2
+all metrics: 95 of 502 per-model comparisons exclude zero
+metrics that followed the ratings: 20 of 166 per-model comparisons exclude zero
+note length: 12 of 34 per-model comparisons exclude zero
+
+====================================================================================================
+PRODUCTION MINUS CELL, MODELS POOLED (conversations resampled)
+A positive delta means the production pipeline scores higher than the cell.
+====================================================================================================
+
+norag (n=159 paired summaries)
+    bert_f1_full                     production    0.8140  cell    0.8126  delta   +0.0014 [  -0.0008,   +0.0036]  Wilcoxon p=0.3937
+    bert_p_full                      production    0.8243  cell    0.8223  delta   +0.0020 [  -0.0021,   +0.0062]  Wilcoxon p=0.0734
+  * bert_r_full                      production    0.8043  cell    0.8036  delta   +0.0007 [  +0.0001,   +0.0013]  Wilcoxon p=0.0256
+    sbert_full                       production    0.6294  cell    0.6177  delta   +0.0117 [  -0.0015,   +0.0251]  Wilcoxon p=0.6375
+  * bge_large_full                   production    0.7932  cell    0.7872  delta   +0.0061 [  +0.0023,   +0.0098]  Wilcoxon p=0.0087
+    pubmedbert_full                  production    0.9706  cell    0.9695  delta   +0.0012 [  -0.0002,   +0.0025]  Wilcoxon p=0.7911
+    nli_entail_transcript            production    0.6143  cell    0.6179  delta   -0.0036 [  -0.0147,   +0.0089]  Wilcoxon p=0.0381
+    nli_contra_transcript            production    0.2035  cell    0.2093  delta   -0.0059 [  -0.0127,   +0.0008]  Wilcoxon p=0.5798
+    nli_supported_frac_transcript    production    0.5364  cell    0.5424  delta   -0.0060 [  -0.0261,   +0.0141]  Wilcoxon p=0.0222
+    nli_entail_inputs                production    0.6281  cell    0.6240  delta   +0.0041 [  -0.0081,   +0.0165]  Wilcoxon p=0.2726
+    nli_contra_inputs                production    0.2476  cell    0.2544  delta   -0.0068 [  -0.0214,   +0.0066]  Wilcoxon p=0.2726
+    nli_supported_frac_inputs        production    0.5621  cell    0.5615  delta   +0.0005 [  -0.0182,   +0.0194]  Wilcoxon p=0.1793
+    scispacy_entity_recall           production    0.3673  cell    0.3607  delta   +0.0066 [  -0.0033,   +0.0166]  Wilcoxon p=0.2266
+    medcat_entity_recall             production    0.3841  cell    0.3778  delta   +0.0062 [  -0.0028,   +0.0152]  Wilcoxon p=0.2840
+    summary_words                    production  790.8428  cell  816.8491  delta  -26.0063 [ -80.2482,  +27.2295]  Wilcoxon p=0.1274
+
+k1 (n=159 paired summaries)
+    bert_f1_full                     production    0.8140  cell    0.8136  delta   +0.0004 [  -0.0017,   +0.0026]  Wilcoxon p=0.7938
+    bert_p_full                      production    0.8243  cell    0.8244  delta   -0.0002 [  -0.0040,   +0.0037]  Wilcoxon p=0.1382
+  * bert_r_full                      production    0.8043  cell    0.8034  delta   +0.0009 [  +0.0001,   +0.0017]  Wilcoxon p=0.0215
+    sbert_full                       production    0.6294  cell    0.6257  delta   +0.0037 [  -0.0060,   +0.0139]  Wilcoxon p=0.5190
+    bge_large_full                   production    0.7932  cell    0.7913  delta   +0.0019 [  -0.0011,   +0.0051]  Wilcoxon p=0.3522
+    pubmedbert_full                  production    0.9706  cell    0.9699  delta   +0.0007 [  -0.0004,   +0.0020]  Wilcoxon p=0.4289
+  * nli_entail_transcript            production    0.6143  cell    0.6271  delta   -0.0128 [  -0.0252,   -0.0003]  Wilcoxon p=0.0067
+    nli_contra_transcript            production    0.2035  cell    0.2050  delta   -0.0015 [  -0.0116,   +0.0079]  Wilcoxon p=0.9124
+    nli_supported_frac_transcript    production    0.5364  cell    0.5554  delta   -0.0190 [  -0.0406,   +0.0039]  Wilcoxon p=0.0087
+    nli_entail_inputs                production    0.6281  cell    0.6317  delta   -0.0036 [  -0.0187,   +0.0121]  Wilcoxon p=0.1328
+    nli_contra_inputs                production    0.2476  cell    0.2444  delta   +0.0032 [  -0.0099,   +0.0161]  Wilcoxon p=0.3434
+    nli_supported_frac_inputs        production    0.5621  cell    0.5711  delta   -0.0091 [  -0.0322,   +0.0165]  Wilcoxon p=0.1024
+    scispacy_entity_recall           production    0.3673  cell    0.3639  delta   +0.0034 [  -0.0057,   +0.0124]  Wilcoxon p=0.5001
+    medcat_entity_recall             production    0.3841  cell    0.3837  delta   +0.0004 [  -0.0096,   +0.0100]  Wilcoxon p=0.7841
+    summary_words                    production  790.8428  cell  791.5031  delta   -0.6604 [ -42.6275,  +41.3614]  Wilcoxon p=0.4111
+
+k3 (n=159 paired summaries)
+    bert_f1_full                     production    0.8140  cell    0.8139  delta   +0.0001 [  -0.0023,   +0.0025]  Wilcoxon p=0.5809
+    bert_p_full                      production    0.8243  cell    0.8247  delta   -0.0004 [  -0.0048,   +0.0035]  Wilcoxon p=0.8506
+    bert_r_full                      production    0.8043  cell    0.8036  delta   +0.0007 [  -0.0002,   +0.0015]  Wilcoxon p=0.0694
+    sbert_full                       production    0.6294  cell    0.6250  delta   +0.0044 [  -0.0082,   +0.0171]  Wilcoxon p=0.5657
+    bge_large_full                   production    0.7932  cell    0.7901  delta   +0.0031 [  -0.0011,   +0.0073]  Wilcoxon p=0.0040
+    pubmedbert_full                  production    0.9706  cell    0.9699  delta   +0.0008 [  -0.0006,   +0.0022]  Wilcoxon p=0.1255
+    nli_entail_transcript            production    0.6143  cell    0.6219  delta   -0.0075 [  -0.0188,   +0.0029]  Wilcoxon p=0.3880
+    nli_contra_transcript            production    0.2035  cell    0.2003  delta   +0.0032 [  -0.0044,   +0.0107]  Wilcoxon p=0.3730
+    nli_supported_frac_transcript    production    0.5364  cell    0.5483  delta   -0.0119 [  -0.0310,   +0.0063]  Wilcoxon p=0.2434
+    nli_entail_inputs                production    0.6281  cell    0.6313  delta   -0.0032 [  -0.0157,   +0.0090]  Wilcoxon p=0.8500
+    nli_contra_inputs                production    0.2476  cell    0.2412  delta   +0.0064 [  -0.0076,   +0.0203]  Wilcoxon p=0.2260
+    nli_supported_frac_inputs        production    0.5621  cell    0.5712  delta   -0.0091 [  -0.0280,   +0.0094]  Wilcoxon p=0.2995
+    scispacy_entity_recall           production    0.3892  cell    0.3839  delta   +0.0053 [  -0.0037,   +0.0142]  Wilcoxon p=0.2306
+    medcat_entity_recall             production    0.4096  cell    0.4041  delta   +0.0055 [  -0.0014,   +0.0123]  Wilcoxon p=0.3122
+    summary_words                    production  790.8428  cell  791.5660  delta   -0.7233 [ -45.3808,  +42.8506]  Wilcoxon p=0.2086
+
+k5 (n=159 paired summaries)
+    bert_f1_full                     production    0.8140  cell    0.8148  delta   -0.0008 [  -0.0024,   +0.0007]  Wilcoxon p=0.1293
+    bert_p_full                      production    0.8243  cell    0.8255  delta   -0.0012 [  -0.0039,   +0.0014]  Wilcoxon p=0.0863
+    bert_r_full                      production    0.8043  cell    0.8047  delta   -0.0004 [  -0.0011,   +0.0004]  Wilcoxon p=0.3144
+    sbert_full                       production    0.6294  cell    0.6302  delta   -0.0008 [  -0.0095,   +0.0080]  Wilcoxon p=0.4628
+    bge_large_full                   production    0.7932  cell    0.7942  delta   -0.0010 [  -0.0045,   +0.0025]  Wilcoxon p=0.9643
+    pubmedbert_full                  production    0.9706  cell    0.9710  delta   -0.0003 [  -0.0015,   +0.0008]  Wilcoxon p=0.8540
+  * nli_entail_transcript            production    0.6143  cell    0.6265  delta   -0.0121 [  -0.0239,   -0.0001]  Wilcoxon p=0.1668
+    nli_contra_transcript            production    0.2035  cell    0.1999  delta   +0.0036 [  -0.0030,   +0.0102]  Wilcoxon p=0.8124
+  * nli_supported_frac_transcript    production    0.5364  cell    0.5595  delta   -0.0231 [  -0.0409,   -0.0051]  Wilcoxon p=0.0204
+    nli_entail_inputs                production    0.6281  cell    0.6369  delta   -0.0088 [  -0.0200,   +0.0025]  Wilcoxon p=0.2681
+  * nli_contra_inputs                production    0.2476  cell    0.2363  delta   +0.0113 [  +0.0024,   +0.0207]  Wilcoxon p=0.4199
+    nli_supported_frac_inputs        production    0.5621  cell    0.5794  delta   -0.0174 [  -0.0340,   +0.0015]  Wilcoxon p=0.0418
+    scispacy_entity_recall           production    0.3892  cell    0.3842  delta   +0.0050 [  -0.0037,   +0.0133]  Wilcoxon p=0.1723
+    medcat_entity_recall             production    0.4096  cell    0.4081  delta   +0.0015 [  -0.0071,   +0.0097]  Wilcoxon p=0.7999
+    summary_words                    production  790.8428  cell  799.0314  delta   -8.1887 [ -40.6584,  +24.6293]  Wilcoxon p=0.7304
+
+embed_clinicalbert (n=159 paired summaries)
+    bert_f1_full                     production    0.8140  cell    0.8148  delta   -0.0008 [  -0.0027,   +0.0011]  Wilcoxon p=0.7309
+    bert_p_full                      production    0.8243  cell    0.8261  delta   -0.0018 [  -0.0054,   +0.0016]  Wilcoxon p=0.5057
+    bert_r_full                      production    0.8043  cell    0.8040  delta   +0.0003 [  -0.0004,   +0.0011]  Wilcoxon p=0.3694
+    sbert_full                       production    0.6294  cell    0.6302  delta   -0.0008 [  -0.0115,   +0.0094]  Wilcoxon p=0.7180
+    bge_large_full                   production    0.7932  cell    0.7912  delta   +0.0020 [  -0.0011,   +0.0052]  Wilcoxon p=0.4851
+    pubmedbert_full                  production    0.9706  cell    0.9707  delta   -0.0000 [  -0.0012,   +0.0011]  Wilcoxon p=0.7244
+    nli_entail_transcript            production    0.6143  cell    0.6204  delta   -0.0061 [  -0.0163,   +0.0041]  Wilcoxon p=0.1570
+    nli_contra_transcript            production    0.2035  cell    0.2029  delta   +0.0006 [  -0.0069,   +0.0079]  Wilcoxon p=0.8513
+    nli_supported_frac_transcript    production    0.5364  cell    0.5481  delta   -0.0117 [  -0.0289,   +0.0062]  Wilcoxon p=0.0966
+    nli_entail_inputs                production    0.6281  cell    0.6303  delta   -0.0022 [  -0.0149,   +0.0109]  Wilcoxon p=0.2894
+    nli_contra_inputs                production    0.2476  cell    0.2450  delta   +0.0026 [  -0.0117,   +0.0171]  Wilcoxon p=0.8689
+    nli_supported_frac_inputs        production    0.5621  cell    0.5736  delta   -0.0115 [  -0.0297,   +0.0069]  Wilcoxon p=0.0360
+    scispacy_entity_recall           production    0.3892  cell    0.3842  delta   +0.0050 [  -0.0033,   +0.0137]  Wilcoxon p=0.2633
+    medcat_entity_recall             production    0.4096  cell    0.4082  delta   +0.0014 [  -0.0070,   +0.0093]  Wilcoxon p=0.7574
+    summary_words                    production  790.8428  cell  787.2201  delta   +3.6226 [ -33.3220,  +42.6595]  Wilcoxon p=0.7905
+
+embed_pubmedbert (n=159 paired summaries)
+    bert_f1_full                     production    0.8140  cell    0.8140  delta   +0.0000 [  -0.0018,   +0.0020]  Wilcoxon p=0.4926
+    bert_p_full                      production    0.8243  cell    0.8246  delta   -0.0003 [  -0.0036,   +0.0033]  Wilcoxon p=0.5472
+    bert_r_full                      production    0.8043  cell    0.8040  delta   +0.0003 [  -0.0004,   +0.0010]  Wilcoxon p=0.7052
+    sbert_full                       production    0.6294  cell    0.6292  delta   +0.0002 [  -0.0074,   +0.0080]  Wilcoxon p=0.6963
+    bge_large_full                   production    0.7932  cell    0.7928  delta   +0.0004 [  -0.0026,   +0.0035]  Wilcoxon p=0.4861
+    pubmedbert_full                  production    0.9706  cell    0.9705  delta   +0.0001 [  -0.0008,   +0.0011]  Wilcoxon p=0.8097
+    nli_entail_transcript            production    0.6143  cell    0.6239  delta   -0.0096 [  -0.0231,   +0.0038]  Wilcoxon p=0.0780
+    nli_contra_transcript            production    0.2035  cell    0.2005  delta   +0.0030 [  -0.0050,   +0.0108]  Wilcoxon p=0.3486
+    nli_supported_frac_transcript    production    0.5364  cell    0.5468  delta   -0.0104 [  -0.0298,   +0.0084]  Wilcoxon p=0.1308
+    nli_entail_inputs                production    0.6281  cell    0.6329  delta   -0.0048 [  -0.0178,   +0.0083]  Wilcoxon p=0.1280
+    nli_contra_inputs                production    0.2476  cell    0.2469  delta   +0.0007 [  -0.0149,   +0.0152]  Wilcoxon p=0.3005
+    nli_supported_frac_inputs        production    0.5621  cell    0.5688  delta   -0.0067 [  -0.0262,   +0.0124]  Wilcoxon p=0.1768
+    scispacy_entity_recall           production    0.3892  cell    0.3862  delta   +0.0030 [  -0.0040,   +0.0101]  Wilcoxon p=0.5183
+    medcat_entity_recall             production    0.4096  cell    0.4092  delta   +0.0003 [  -0.0075,   +0.0086]  Wilcoxon p=0.9024
+    summary_words                    production  790.8428  cell  798.9811  delta   -8.1384 [ -50.2480,  +32.8968]  Wilcoxon p=0.9328
+
+prompt_minimal (n=80 paired summaries)
+  * bert_f1_full                     production    0.8115  cell    0.7962  delta   +0.0153 [  +0.0142,   +0.0165]  Wilcoxon p=0.0000
+  * bert_p_full                      production    0.8170  cell    0.7904  delta   +0.0266 [  +0.0248,   +0.0285]  Wilcoxon p=0.0000
+  * bert_r_full                      production    0.8061  cell    0.8021  delta   +0.0041 [  +0.0033,   +0.0048]  Wilcoxon p=0.0000
+    sbert_full                       production    0.6479  cell    0.6534  delta   -0.0056 [  -0.0125,   +0.0016]  Wilcoxon p=0.0713
+  * bge_large_full                   production    0.7985  cell    0.8199  delta   -0.0213 [  -0.0249,   -0.0176]  Wilcoxon p=0.0000
+  * pubmedbert_full                  production    0.9718  cell    0.9729  delta   -0.0011 [  -0.0018,   -0.0003]  Wilcoxon p=0.0056
+  * nli_entail_transcript            production    0.5389  cell    0.4650  delta   +0.0739 [  +0.0613,   +0.0875]  Wilcoxon p=0.0000
+  * nli_contra_transcript            production    0.2098  cell    0.2337  delta   -0.0240 [  -0.0296,   -0.0186]  Wilcoxon p=0.0000
+  * nli_supported_frac_transcript    production    0.4334  cell    0.3075  delta   +0.1259 [  +0.1065,   +0.1462]  Wilcoxon p=0.0000
+  * nli_entail_inputs                production    0.5454  cell    0.4607  delta   +0.0847 [  +0.0720,   +0.0987]  Wilcoxon p=0.0000
+  * nli_contra_inputs                production    0.2768  cell    0.3367  delta   -0.0598 [  -0.0698,   -0.0498]  Wilcoxon p=0.0000
+  * nli_supported_frac_inputs        production    0.4539  cell    0.3212  delta   +0.1327 [  +0.1140,   +0.1521]  Wilcoxon p=0.0000
+  * scispacy_entity_recall           production    0.3884  cell    0.3538  delta   +0.0346 [  +0.0242,   +0.0446]  Wilcoxon p=0.0000
+    medcat_entity_recall             production    0.4123  cell    0.4115  delta   +0.0008 [  -0.0105,   +0.0117]  Wilcoxon p=0.9381
+  * summary_words                    production  880.7250  cell 1048.9875  delta -168.2625 [-201.7891, -134.8613]  Wilcoxon p=0.0000
+
+prompt_hallucination_guarded (n=80 paired summaries)
+  * bert_f1_full                     production    0.8115  cell    0.8183  delta   -0.0068 [  -0.0080,   -0.0056]  Wilcoxon p=0.0000
+  * bert_p_full                      production    0.8170  cell    0.8329  delta   -0.0159 [  -0.0181,   -0.0135]  Wilcoxon p=0.0000
+  * bert_r_full                      production    0.8061  cell    0.8043  delta   +0.0019 [  +0.0013,   +0.0024]  Wilcoxon p=0.0000
+  * sbert_full                       production    0.6479  cell    0.6657  delta   -0.0179 [  -0.0249,   -0.0111]  Wilcoxon p=0.0000
+    bge_large_full                   production    0.7985  cell    0.7976  delta   +0.0009 [  -0.0022,   +0.0040]  Wilcoxon p=0.5235
+  * pubmedbert_full                  production    0.9718  cell    0.9728  delta   -0.0009 [  -0.0018,   -0.0001]  Wilcoxon p=0.0305
+  * nli_entail_transcript            production    0.5389  cell    0.6553  delta   -0.1164 [  -0.1321,   -0.1007]  Wilcoxon p=0.0000
+    nli_contra_transcript            production    0.2098  cell    0.2150  delta   -0.0053 [  -0.0149,   +0.0045]  Wilcoxon p=0.2458
+  * nli_supported_frac_transcript    production    0.4334  cell    0.6083  delta   -0.1749 [  -0.1983,   -0.1517]  Wilcoxon p=0.0000
+  * nli_entail_inputs                production    0.5454  cell    0.6511  delta   -0.1057 [  -0.1202,   -0.0917]  Wilcoxon p=0.0000
+  * nli_contra_inputs                production    0.2768  cell    0.2424  delta   +0.0344 [  +0.0233,   +0.0452]  Wilcoxon p=0.0000
+  * nli_supported_frac_inputs        production    0.4539  cell    0.6063  delta   -0.1524 [  -0.1732,   -0.1314]  Wilcoxon p=0.0000
+  * scispacy_entity_recall           production    0.3884  cell    0.3741  delta   +0.0143 [  +0.0014,   +0.0271]  Wilcoxon p=0.0417
+  * medcat_entity_recall             production    0.4123  cell    0.3911  delta   +0.0211 [  +0.0111,   +0.0308]  Wilcoxon p=0.0002
+  * summary_words                    production  880.7250  cell  615.0000  delta +265.7250 [+235.2747, +298.0000]  Wilcoxon p=0.0000
+
+temp_0.1 (n=80 paired summaries)
+    bert_f1_full                     production    0.8115  cell    0.8119  delta   -0.0004 [  -0.0013,   +0.0004]  Wilcoxon p=0.3775
+    bert_p_full                      production    0.8170  cell    0.8186  delta   -0.0016 [  -0.0032,   +0.0001]  Wilcoxon p=0.0504
+  * bert_r_full                      production    0.8061  cell    0.8055  delta   +0.0006 [  +0.0000,   +0.0012]  Wilcoxon p=0.0504
+    sbert_full                       production    0.6479  cell    0.6478  delta   +0.0000 [  -0.0056,   +0.0057]  Wilcoxon p=0.8894
+    bge_large_full                   production    0.7985  cell    0.8000  delta   -0.0015 [  -0.0043,   +0.0012]  Wilcoxon p=0.2658
+    pubmedbert_full                  production    0.9718  cell    0.9716  delta   +0.0002 [  -0.0004,   +0.0009]  Wilcoxon p=0.1872
+    nli_entail_transcript            production    0.5389  cell    0.5449  delta   -0.0060 [  -0.0169,   +0.0047]  Wilcoxon p=0.4287
+    nli_contra_transcript            production    0.2098  cell    0.2081  delta   +0.0017 [  -0.0073,   +0.0101]  Wilcoxon p=0.5393
+    nli_supported_frac_transcript    production    0.4334  cell    0.4393  delta   -0.0059 [  -0.0233,   +0.0108]  Wilcoxon p=0.6672
+    nli_entail_inputs                production    0.5454  cell    0.5505  delta   -0.0051 [  -0.0153,   +0.0055]  Wilcoxon p=0.4315
+    nli_contra_inputs                production    0.2768  cell    0.2739  delta   +0.0030 [  -0.0094,   +0.0149]  Wilcoxon p=0.5267
+    nli_supported_frac_inputs        production    0.4539  cell    0.4581  delta   -0.0043 [  -0.0200,   +0.0117]  Wilcoxon p=0.6418
+    scispacy_entity_recall           production    0.3884  cell    0.3823  delta   +0.0061 [  -0.0026,   +0.0146]  Wilcoxon p=0.1146
+    medcat_entity_recall             production    0.4123  cell    0.4064  delta   +0.0059 [  -0.0022,   +0.0138]  Wilcoxon p=0.3017
+  * summary_words                    production  880.7250  cell  832.4250  delta  +48.3000 [ +23.8356,  +72.8753]  Wilcoxon p=0.0006
+
+temp_0.5 (n=80 paired summaries)
+    bert_f1_full                     production    0.8115  cell    0.8120  delta   -0.0005 [  -0.0014,   +0.0004]  Wilcoxon p=0.2268
+    bert_p_full                      production    0.8170  cell    0.8184  delta   -0.0014 [  -0.0030,   +0.0004]  Wilcoxon p=0.1225
+    bert_r_full                      production    0.8061  cell    0.8059  delta   +0.0003 [  -0.0003,   +0.0008]  Wilcoxon p=0.3749
+    sbert_full                       production    0.6479  cell    0.6529  delta   -0.0050 [  -0.0099,   +0.0001]  Wilcoxon p=0.0655
+    bge_large_full                   production    0.7985  cell    0.7996  delta   -0.0011 [  -0.0036,   +0.0014]  Wilcoxon p=0.5204
+    pubmedbert_full                  production    0.9718  cell    0.9721  delta   -0.0002 [  -0.0009,   +0.0004]  Wilcoxon p=0.3521
+    nli_entail_transcript            production    0.5389  cell    0.5431  delta   -0.0043 [  -0.0124,   +0.0035]  Wilcoxon p=0.7335
+    nli_contra_transcript            production    0.2098  cell    0.2033  delta   +0.0065 [  -0.0011,   +0.0142]  Wilcoxon p=0.1557
+    nli_supported_frac_transcript    production    0.4334  cell    0.4365  delta   -0.0030 [  -0.0171,   +0.0101]  Wilcoxon p=0.9105
+    nli_entail_inputs                production    0.5454  cell    0.5470  delta   -0.0016 [  -0.0097,   +0.0063]  Wilcoxon p=0.8366
+    nli_contra_inputs                production    0.2768  cell    0.2684  delta   +0.0084 [  -0.0038,   +0.0206]  Wilcoxon p=0.3047
+    nli_supported_frac_inputs        production    0.4539  cell    0.4536  delta   +0.0002 [  -0.0131,   +0.0129]  Wilcoxon p=0.8705
+    scispacy_entity_recall           production    0.3884  cell    0.3882  delta   +0.0001 [  -0.0101,   +0.0102]  Wilcoxon p=0.9106
+    medcat_entity_recall             production    0.4123  cell    0.4145  delta   -0.0023 [  -0.0110,   +0.0062]  Wilcoxon p=0.5867
+  * summary_words                    production  880.7250  cell  847.8375  delta  +32.8875 [  +7.3119,  +57.8503]  Wilcoxon p=0.0086
+
+temp_0.7 (n=80 paired summaries)
+    bert_f1_full                     production    0.8115  cell    0.8117  delta   -0.0002 [  -0.0011,   +0.0007]  Wilcoxon p=0.5945
+    bert_p_full                      production    0.8170  cell    0.8180  delta   -0.0010 [  -0.0026,   +0.0006]  Wilcoxon p=0.2537
+  * bert_r_full                      production    0.8061  cell    0.8056  delta   +0.0005 [  +0.0000,   +0.0010]  Wilcoxon p=0.0904
+    sbert_full                       production    0.6479  cell    0.6468  delta   +0.0010 [  -0.0057,   +0.0077]  Wilcoxon p=0.8894
+    bge_large_full                   production    0.7985  cell    0.7980  delta   +0.0005 [  -0.0022,   +0.0033]  Wilcoxon p=0.6349
+    pubmedbert_full                  production    0.9718  cell    0.9719  delta   -0.0000 [  -0.0007,   +0.0006]  Wilcoxon p=0.6486
+  * nli_entail_transcript            production    0.5389  cell    0.5523  delta   -0.0135 [  -0.0241,   -0.0028]  Wilcoxon p=0.0420
+    nli_contra_transcript            production    0.2098  cell    0.2083  delta   +0.0015 [  -0.0068,   +0.0100]  Wilcoxon p=0.7119
+  * nli_supported_frac_transcript    production    0.4334  cell    0.4536  delta   -0.0202 [  -0.0382,   -0.0025]  Wilcoxon p=0.0394
+  * nli_entail_inputs                production    0.5454  cell    0.5564  delta   -0.0109 [  -0.0224,   -0.0001]  Wilcoxon p=0.0752
+    nli_contra_inputs                production    0.2768  cell    0.2725  delta   +0.0044 [  -0.0068,   +0.0158]  Wilcoxon p=0.7443
+    nli_supported_frac_inputs        production    0.4539  cell    0.4708  delta   -0.0170 [  -0.0332,   +0.0001]  Wilcoxon p=0.0601
+    scispacy_entity_recall           production    0.3884  cell    0.3869  delta   +0.0015 [  -0.0078,   +0.0105]  Wilcoxon p=0.7818
+  * medcat_entity_recall             production    0.4123  cell    0.4031  delta   +0.0092 [  +0.0012,   +0.0175]  Wilcoxon p=0.0454
+  * summary_words                    production  880.7250  cell  848.1875  delta  +32.5375 [ +10.5750,  +53.2387]  Wilcoxon p=0.0069
+
+Saved fareez_ablation_fulltext_metrics.csv (1519 rows), ablation_fulltext_means.csv and ablation_fulltext_bootstrap_ci.csv (667 rows) in rag_models/results/fareez/ablations/

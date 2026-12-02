@@ -22,6 +22,8 @@ Round two adds 80 notes and 240 ratings (LLaMA-4-Scout and Qwen3.8-27B): 239 not
 | `revision_round_stratified_analysis.py` | Model comparisons within each rating round (round one: Friedman, pairwise Wilcoxon and mixed models over four models; round two: paired Wilcoxon and mixed models over two models), tests within each rater, and correlations and mixed-model odds ratios of all 22 automated metrics with the ratings, within each round and pooled | `stratified_model_summary.csv`, `stratified_pairwise.csv`, `stratified_clmm.csv`, `stratified_metric_by_model.csv`, `stratified_metric_tests.csv`, `stratified_metric_correlations.csv`, `stratified_metric_clmm.csv`, `stratified_analysis_output.txt` |
 | `revision_beyond_jmir_analyses.py` | SBERT coverage vs. chunk-pooling vs. window-overlap ablation (all-MiniLM-L6-v2), encounter-paired selection agreement with word-count baseline (Rounds 1 and 2), within-model and residualized correlations (4,000 encounter-clustered bootstraps), and 11-model Fareez common-subset ASR WER | `sbert_truncation_control.csv`, `paired_selection_agreement.csv`, `within_model_and_residual_correlations.csv`, `fareez_wer_all11_common.csv` |
 | `revision_asr_normalized_wer.py` | WER after the Whisper English text normalizer for all 11 ASR models on PriMock57 and Fareez, from the stored transcripts, with the case-and-punctuation WER beside it, a bootstrap interval per model, the median and worst file, and a paired bootstrap between every pair of models | `asr_normalized_wer_per_file.csv`, `asr_normalized_wer_summary.csv`, `asr_normalized_wer_pairwise.csv`, `asr_normalized_wer_output.txt` |
+| `revision_ablation_fulltext_metrics.py` | The full-text metrics of `revision_sota_metrics.py` for the 1,519 stored production and ablation summaries of the Fareez n=40 RAG ablation, and the production-versus-cell comparison per model and with models pooled (paired bootstrap over conversations and Wilcoxon), with entity recall and note length tested the same way | in `rag_models/results/fareez/ablations/`: `fareez_ablation_fulltext_metrics.csv`, `ablation_fulltext_means.csv`, `ablation_fulltext_bootstrap_ci.csv`, `ablation_fulltext_output.txt` |
+| `revision_ablation_nli_modal.py` | Runs the NLI stage of the script above on a Modal GPU and writes its stage file into the local work directory | a stage file in `--work-dir` |
 
 `ratings_long.csv` is the merged round-one rating file (one row per rating, with a `failed_generation` flag). `revision_rating_analyses.py` writes it and the R script reads it.
 
@@ -42,6 +44,17 @@ python scripts/revision_six_model_analysis.py --repo .       # reads round2_rati
 python scripts/revision_sota_metrics.py --repo .             # one GPU; about 9 minutes
 python scripts/revision_round_stratified_analysis.py --repo . > rag_models/results/revision/stratified_analysis_output.txt   # reads fareez_sota_metrics.csv; about 7 minutes
 python scripts/revision_asr_normalized_wer.py --repo . > rag_models/results/revision/asr_normalized_wer_output.txt   # needs jiwer and whisper-normalizer; about 1 minute
+python scripts/revision_ablation_fulltext_metrics.py --repo . > rag_models/results/fareez/ablations/ablation_fulltext_output.txt   # one CUDA GPU, about 1 hour; see below without one
+```
+
+Without a local CUDA GPU, `revision_ablation_fulltext_metrics.py` runs in three steps that share one work directory. The
+stored files were computed this way: the BERTScore and embedding stages on Apple MPS in full precision (about 15 minutes),
+and the NLI stage on a Modal L40S in half precision (42 minutes).
+
+```
+python scripts/revision_ablation_fulltext_metrics.py --repo . --work-dir WORK --stages bertscore,sbert,bge,pubmedbert
+modal run scripts/revision_ablation_nli_modal.py --work-dir WORK
+python scripts/revision_ablation_fulltext_metrics.py --repo . --work-dir WORK > rag_models/results/fareez/ablations/ablation_fulltext_output.txt
 ```
 
 ## Requirements
@@ -64,6 +77,8 @@ python scripts/revision_asr_normalized_wer.py --repo . > rag_models/results/revi
 
 No script sends MIMIC-IV text or schema library content to an external model API. The entity evaluator runs
 self-hosted scispaCy and MedCAT models in a Modal container and receives only the generated notes and the public Fareez transcripts.
+`revision_ablation_nli_modal.py` runs self-hosted retrieval and NLI models in a Modal container. It receives the generated
+notes, the Fareez transcripts and the chart extracts in `rag_models/data/fareez_openemr_extracts`, which are in this repository.
 
 New scripts write the column `sbert_similarity`. Older files keep `sbert_coherence`; it is the same quantity.
 
