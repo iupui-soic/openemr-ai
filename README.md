@@ -44,7 +44,7 @@ Comprehensive evaluation of Automatic Speech Recognition (ASR) models for medica
 | **Voxtral Mini 3B** | Mistral | Multimodal speech-LM (added 2026-04); lowest WER on the institutional recordings (6.51%) |
 | **Qwen3-ASR-1.7B** | Alibaba | Speech-LM (added 2026-11); lowest PriMock57 WER (14.66%) |
 | Granite Speech 5.0 2B | IBM | Speech-LM (added 2026-11); long recordings are cut at quiet points into pieces of at most 100 s |
-| **Ishiki ASR 1.0** | Ishiki Labs | Seven open speech models in one 13.3 B-parameter checkpoint, with a router that merges their outputs (added 2026-11); lowest Kaggle WER (10.98%). Its text is already normalized, see the note under the results |
+| **Ishiki ASR 1.0** | Ishiki Labs | Seven open speech models in one 13.3 B-parameter checkpoint, with a router that merges their outputs (added 2026-11); lowest Kaggle WER (10.98%), and lowest WER on PriMock57 and Fareez after text normalization. Its text is already normalized, see the note under the results |
 | Groq Whisper | Groq | API-based Whisper Large v3 Turbo |
 | MedASR | Google | Conformer architecture pre-trained for medical dictation |
 
@@ -80,13 +80,42 @@ Bold = lowest in that column.
 
 #### WER (%) after text normalization
 
-The three models run by `speech_llm_wer.py`, scored after the Whisper English text normalizer is applied to both the reference and the transcript (numbers as digits, contractions expanded, fillers such as "um" dropped; column `wer_norm` of their result files). Normalization lowers every model's WER, so these values are not comparable with the table above. Bold = lowest in that column.
+WER after the Whisper English text normalizer is applied to both the reference and the transcript (numbers as digits, contractions expanded, fillers such as "um" dropped). Normalization changes every model's WER, so these values are not comparable with the table above. Bold = lowest in that column.
 
-| Model | Institutional (n=6) | Kaggle (n=385) | PriMock57 (n=57) | Fareez OSCE (n=270) |
-|-------|:-------------------:|:--------------:|:----------------:|:--------------------:|
-| Ishiki ASR 1.0            | **4.91**  | **10.05**  | **11.56**      | **8.47**            |
-| Qwen3-ASR-1.7B            | 5.32      | 12.75      | 11.63          | 10.28               |
-| Granite Speech 5.0 2B     | 5.97      | 13.59      | 15.10          | 10.88               |
+**PriMock57 and Fareez OSCE, all 11 models.** The result files of these two datasets store the transcripts, so every model was scored again from the stored text and no audio was transcribed again (`scripts/revision_asr_normalized_wer.py`). The interval is a bootstrap over files. "Rank" is the model's rank on the case-and-punctuation WER of the table above, then its rank after normalization.
+
+| Model | PriMock57 (n=57) | 95% CI | Rank | Fareez OSCE | 95% CI | Files | Rank §§ |
+|-------|:----------------:|:------:|:----:|:-----------:|:------:|:-----:|:-------:|
+| Ishiki ASR 1.0            | **11.62** | 11.01 to 12.25 | 8 → 1   | **8.49** | 8.21 to 8.77   | 270 | 9 → 1 |
+| Qwen3-ASR-1.7B            | 11.64     | 10.56 to 13.10 | 1 → 2   | 10.26 †† | 8.83 to 12.85  | 270 | 6 → 4 |
+| Parakeet TDT 1.1B         | 12.85     | 12.12 to 13.58 | 2 → 3   | 11.04    | 10.72 to 11.37 | 250 | 5 → 7 |
+| Parakeet TDT 0.6B v2      | 13.45     | 12.64 to 14.28 | 3 → 4   | 9.79     | 9.52 to 10.06  | 250 | 1 → 2 |
+| Groq Whisper v3 Turbo     | 14.66     | 13.81 to 15.52 | 4 → 5   | 10.28    | 10.02 to 10.54 | 270 | 4 → 3 |
+| Granite Speech 5.0 2B     | 15.14     | 14.23 to 16.09 | 5 → 6   | 10.86    | 10.60 to 11.12 | 270 | 3 → 6 |
+| Canary 1B-v2              | 17.30     | 15.84 to 19.02 | 7 → 7   | 12.49    | 11.98 to 13.04 | 270 | 7 → 8 |
+| Whisper Large v3 Turbo    | 17.82     | 16.52 to 19.22 | 6 → 8   | 15.13    | 14.46 to 15.82 | 270 | 8 → 9 |
+| Voxtral Mini 3B           | 18.03 ‡‡  | 15.48 to 21.13 | 10 → 9  | 11.11    | 10.61 to 11.63 | 270 | 2 → 5 |
+| Whisper Large v3          | 19.19     | 17.39 to 21.50 | 9 → 10  | 13.11    | 12.09 to 14.36 | 83  | Not ranked |
+| MedASR                    | 65.98     | 62.99 to 68.91 | 11 → 11 | 41.56    | 39.69 to 43.41 | 270 | 10 → 10 |
+
+§§ Fareez ranks use the 250 files completed by the ten models other than Whisper Large v3, so they can differ from the order of the means, which use every file a model completed. On those 250 files Voxtral Mini 3B scores 10.36.
+†† One recording (`MSK0008`) scored 333%: 5,559 transcribed words for a reference of 1,417 words, a repetition loop. It accounts for the wide interval. The median over files is 8.84.
+‡‡ The worst recording scored 63.2%. The median over files is 15.25.
+
+- **Ishiki ASR 1.0 has the lowest normalized WER on both datasets.** On Fareez a paired bootstrap over files separates it from every other model (1.35 points below Parakeet TDT 0.6B v2 on the 250 files both completed, 95% CI 1.16 to 1.54). On PriMock57 it is not separated from Qwen3-ASR-1.7B (difference 0.01 points, 95% CI -1.24 to 0.74).
+- **Its low rank in the main table is a formatting effect.** It moves from 8th of 11 to 1st on PriMock57 and from 9th of 10 to 1st on Fareez, because its output is already normalized (see §).
+- **Most differences between models are larger than the file-to-file variation.** The paired bootstrap separates 48 of 55 model pairs on PriMock57 and 44 of 55 on Fareez. The pairs it does not separate are mostly those with Qwen3-ASR-1.7B on Fareez (7 of the 11; its interval is widened by the one recording above) and those among Canary 1B-v2, Voxtral Mini 3B and the two self-hosted Whisper models on PriMock57 (6 of the 7).
+- **MedASR is the one model that normalization does not help on PriMock57** (64.59 to 65.98).
+
+The values for Ishiki ASR 1.0, Qwen3-ASR-1.7B and Granite Speech 5.0 2B differ by at most 0.06 points from the `wer_norm` means that `speech_llm_wer.py` stored for them (11.56, 11.63 and 15.10 on PriMock57; 8.47, 10.28 and 10.88 on Fareez), because the word lists of the normalizer differ between versions of the `whisper-normalizer` package. The case-and-punctuation WER recomputed by the same script matches the main table exactly. Per-file scores, the summary and all 55 pairwise comparisons per dataset are in `rag_models/results/revision/asr_normalized_wer_*`.
+
+**Institutional and Kaggle, three models.** The result files of these two datasets hold scores only, with no text, so only the three models run by `speech_llm_wer.py` have a normalized score there (column `wer_norm` of their result files).
+
+| Model | Institutional (n=6) | Kaggle (n=385) |
+|-------|:-------------------:|:--------------:|
+| Ishiki ASR 1.0            | **4.91**  | **10.05**  |
+| Qwen3-ASR-1.7B            | 5.32      | 12.75      |
+| Granite Speech 5.0 2B     | 5.97      | 13.59      |
 
 #### GPU and cost
 
@@ -113,20 +142,23 @@ Qwen3-ASR-1.7B, Granite Speech 5.0 2B and Ishiki ASR 1.0 were added on 2026-11-2
 
 Fareez WER is computed with the "D:" and "P:" speaker labels removed from every reference. Two references with text-encoding errors (RES0002, RES0054) are excluded, which leaves 270 of the 272 files. Earlier versions of this table removed the labels for Voxtral Mini 3B only, which inflated the Fareez WER of every other model; those values (for example 14.50% for Voxtral and 18.63% for Parakeet TDT 0.6B v2) are superseded. Per-file values are in `rag_models/results/revision/fareez_wer_labels_removed.csv` and are reproduced by `scripts/revision_asr_fareez_wer.py`.
 
+The normalized PriMock57 and Fareez values of all 11 models are from `scripts/revision_asr_normalized_wer.py`, which reads the reference and transcript stored in `openemr_whisper_wer/results/primock57-*.csv` and `fareez-*.csv`, applies the same Fareez label removal and exclusions, and compares models with a paired bootstrap over files (10,000 resamples).
+
 On the 250 Fareez files completed by seven of the eight models, Parakeet TDT 0.6B v2 is still lowest (12.51%), followed by Voxtral Mini 3B (13.14%), Groq Whisper v3 Turbo (13.59%), and Parakeet TDT 1.1B (14.19%).
 
 **Dataset-level headline numbers:**
 - Institutional (6 custom medical recordings): Voxtral Mini 3B wins (6.51%), followed by Qwen3-ASR-1.7B (7.24%) and Granite Speech 5.0 2B (7.58%); all conversational ASRs ≤10% except Whisper Large variants and Ishiki ASR 1.0, whose 15.06% falls to 4.91% once its normalized text is scored like for like.
 - Kaggle (385 short-form medical utterances, `validate` split): Ishiki ASR 1.0 wins (10.98%), ahead of Qwen3-ASR-1.7B (13.22%), Granite Speech 5.0 2B (14.41%) and Parakeet TDT 0.6B v2 (14.57%). Canary 1B-v2 and Groq Whisper follow (both 15.05%), then Voxtral Mini 3B (15.20%).
-- PriMock57 (57 primary-care consultations, ~9h, real clinicians): Qwen3-ASR-1.7B wins (14.66%), ahead of Parakeet TDT 1.1B (17.06%) and Parakeet TDT 0.6B v2 (18.16%). Voxtral drops to 25.15% on these stereo-mixed doctor/patient recordings.
-- Fareez OSCE (272 multi-specialty interviews, 51.9 h, mono; 270 scored): Parakeet TDT 0.6B v2 is lowest (12.51% on the 250 files it completed), followed by Granite Speech 5.0 2B (13.54%), Groq Whisper v3 Turbo (13.61%) and Voxtral Mini 3B (13.87%), all three on all 270 files.
+- PriMock57 (57 primary-care consultations, ~9h, real clinicians): Qwen3-ASR-1.7B wins (14.66%), ahead of Parakeet TDT 1.1B (17.06%) and Parakeet TDT 0.6B v2 (18.16%). Voxtral drops to 25.15% on these stereo-mixed doctor/patient recordings. After text normalization Ishiki ASR 1.0 (11.62%) and Qwen3-ASR-1.7B (11.64%) are lowest and are not separated from each other.
+- Fareez OSCE (272 multi-specialty interviews, 51.9 h, mono; 270 scored): Parakeet TDT 0.6B v2 is lowest (12.51% on the 250 files it completed), followed by Granite Speech 5.0 2B (13.54%), Groq Whisper v3 Turbo (13.61%) and Voxtral Mini 3B (13.87%), all three on all 270 files. After text normalization Ishiki ASR 1.0 is lowest (8.49%), ahead of Parakeet TDT 0.6B v2 (9.79%).
 
 **Key Findings (revised after the Fareez WER correction):**
-- **No model is best on every dataset.** Voxtral Mini 3B has the lowest WER on the institutional recordings (6.51%), Ishiki ASR 1.0 on Kaggle (10.98%), Qwen3-ASR-1.7B on PriMock57 (14.66%), and Parakeet TDT 0.6B v2 on Fareez OSCE (12.51%).
+- **No model is best on every dataset when only case and punctuation are removed.** Voxtral Mini 3B has the lowest WER on the institutional recordings (6.51%), Ishiki ASR 1.0 on Kaggle (10.98%), Qwen3-ASR-1.7B on PriMock57 (14.66%), and Parakeet TDT 0.6B v2 on Fareez OSCE (12.51%).
+- **The ranking depends on the text normalization.** After the Whisper normalizer, Ishiki ASR 1.0 has the lowest WER on PriMock57 (11.62%, tied with Qwen3-ASR-1.7B at 11.64%) and on Fareez OSCE (8.49%, separated from all ten other models), having ranked 8th and 9th before it. All 11 models have a normalized score on these two datasets only.
 - **The deployed transcription service runs Parakeet TDT 1.1B** on an A10G GPU (`smart-ambient-listening/transcription-service/modal_asr.py`). Any of the benchmarked models can be substituted without changes elsewhere.
-- **Voxtral Mini 3B** takes about 25 s per Fareez file on an L40S-class GPU, against 1 to 3 s for the Parakeet and Whisper Turbo models, and has the highest WER of the general-purpose models on PriMock57 (25.15%).
+- **Voxtral Mini 3B** takes about 25 s per Fareez file on an L40S-class GPU, against 1 to 3 s for the Parakeet and Whisper Turbo models, and has the highest WER of the general-purpose models on PriMock57 (25.15%; 18.03% after normalization, with a median over recordings of 15.25%).
 - **Groq Whisper v3 Turbo** is within 4 percentage points of the best model on every dataset and completed every file.
-- **Parakeet TDT 0.6B v2** has lower Fareez WER than its 1.1B parent (12.51% vs 14.19% on the same 250 files) at about half the parameter count.
+- **Parakeet TDT 0.6B v2** has lower Fareez WER than its 1.1B parent (12.51% vs 14.19% on the same 250 files; 9.79% vs 11.04% after normalization) at about half the parameter count. On PriMock57 the 1.1B model is lower (17.06% vs 18.16%; 12.85% vs 13.45% after normalization).
 - **Canary 1B-v2** completed every file, with WER from 8.58% to 21.54% across datasets.
 - **MedASR** has the highest WER on every dataset (39.25% to 64.59%).
 
@@ -246,6 +278,16 @@ Canonical artefacts in [`rag_models/results/fareez/ablations/`](rag_models/resul
 - `ablation_analysis_n40.ipynb` — reproducibility notebook
 
 **Headline result:** Of 136 production-vs-cell comparisons across 4 metrics, **only 26 (19%) had bootstrap CIs that excluded zero**, almost all in the prompt-variant cells (`prompt_minimal` 8/4, `prompt_hallucination_guarded` 6/4). The no-RAG, k-sweep, and embedding-substitution cells produced effects within run-to-run noise on the transcript-as-reference metric set. This is consistent with — and methodologically reinforces — the paper's central finding that automated metrics fail to discriminate the model-quality differences clinicians clearly identified (composite 2.95–3.74 on the same 40 conversations).
+
+**Full-text rescoring.** The four metrics above include the default BERTScore and SBERT, which read only the first 510 and 256 tokens of each text, and those truncated scores did not follow the clinician ratings (pooled rho 0.01 for default SBERT against 0.53 for full-text SBERT). `scripts/revision_ablation_fulltext_metrics.py` scored the stored summaries again, 159 production and 1,360 ablation, with the full-text metrics used for the rated notes: untruncated BERTScore, chunk-pooled SBERT, BGE-large and S-PubMedBERT similarity, and sentence-level NLI support against the transcript and against the transcript plus chart. Nothing was generated again. Entity recall and note length were tested the same way, which gives 15 measures per cell. Deltas are production minus cell with a paired bootstrap over conversations (B=5000).
+
+- **The null for the retrieval cells holds on the full text.** With the four models pooled, 7 of 90 comparisons across the no-RAG, k=1, k=3, k=5 and two embedding cells exclude zero (no-RAG 2, k=1 2, k=3 0, k=5 3, ClinicalBERT 0, PubMedBERT 0, each of 15). Entity recall in the k=3, k=5 and embedding cells covers three models, because it was not computed for MedGemma 4B there.
+- **No-RAG against production (159 paired notes):** full-text SBERT +0.012 (95% CI -0.002 to 0.025), scispaCy entity recall +0.007 (-0.003 to 0.017), MedCAT entity recall +0.006 (-0.003 to 0.015), NLI-supported share of sentences -0.006 (-0.026 to 0.014). Only BGE-large similarity (+0.006, 0.002 to 0.010) and BERTScore recall (+0.0007) exclude zero, and the BGE-large difference comes mostly from MedGemma 4B.
+- **The prompt cells have real effects, and they move with note length.** These cells and the temperature cells cover GPT-OSS 120B and GPT-OSS 20B only (80 paired notes). The hallucination-guarded prompt gives notes of 615 words against 881, with the share of sentences supported by the transcript at 0.61 against 0.43 and entity recall lower by 0.014 (scispaCy) and 0.021 (MedCAT). The minimal prompt gives notes of 1,049 words against 881, with the supported share at 0.31 against 0.43 and scispaCy recall lower by 0.035. Each prompt cell differs from production on 13 of the 15 measures.
+- **The temperature cells change little.** Notes are 33 to 48 words shorter than production, and 2, 1 and 6 of 15 measures exclude zero at temperature 0.1, 0.5 and 0.7.
+- Per model, 95 of 502 comparisons exclude zero, 12 of them on note length.
+
+Outputs are `fareez_ablation_fulltext_metrics.csv` (per summary), `ablation_fulltext_means.csv`, `ablation_fulltext_bootstrap_ci.csv` and `ablation_fulltext_output.txt` in the same folder. This rules out truncation as the reason for the null. It does not show that retrieval has no clinical effect, because much of the association of these metrics with the ratings follows the model and the note length. A clinician-rated no-RAG arm would be needed for that.
 
 The n=6 institutional ablation results (evaluated against gold-standard SOAP references) remain the more sensitive indicator of the RAG pipeline's contribution; the n=40 replication is a sensitivity check rather than a replacement.
 
