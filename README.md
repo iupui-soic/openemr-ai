@@ -245,7 +245,7 @@ Results are aggregated across 3 independent runs using `rag_models/evaluation/ag
 - **LLaMA 4 Scout had the highest BERTScore F1, SBERT similarity and ROUGE-L but the lowest clinician ratings.** At the note level BERTScore was unrelated to the composite rating (Spearman rho -0.06, 95% CI -0.22 to 0.10).
 - **Entity recall tracked completeness.** MedCAT entity recall correlated with rated completeness (rho 0.54, 95% CI 0.43 to 0.65; 0.36 after adjusting for note length).
 - The scripts and outputs for these analyses are listed in [`scripts/README.md`](scripts/README.md).
-- Amazon Ergo 1.0, which the fellows did not rate, and the LLM judge used to compare it are in [`rag_models/README.md`](rag_models/README.md#amazon-ergo-10-and-the-llm-judge).
+- An LLM judge (Gemini 4 Neon) also scored every note of the six models, and Amazon Ergo 1.0, which the fellows did not rate, was added with judge scores and automated metrics: see [`rag_models/README.md`](rag_models/README.md#llm-judge).
 
 **Full-precision MedGemma 27B (institutional six cases):** `google/medgemma-27b-text-it` in bfloat16 on a Modal A100-80GB, three passes, gave BLEU 0.092, ROUGE-L 0.353, SBERT 0.810, BERTScore F1 0.871, scispaCy recall 0.618 and MedCAT recall 0.629. Every metric is within 0.013 of the 4-bit run. Per-run files are in `rag_models/results/institutional/medgemma-27b/`.
 

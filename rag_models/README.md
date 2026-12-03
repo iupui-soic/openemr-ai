@@ -1,6 +1,6 @@
 # RAG SOAP Note Generation and Evaluation
 
-The retrieval-augmented generation (RAG) pipeline that writes a SOAP-format note from a patient-provider transcript and an OpenEMR chart extract, with its evaluations: six institutional cases with RAG ablations, the Fareez OSCE experiment rated by three physician fellows, and Amazon Ergo 1.0 with an LLM judge.
+The retrieval-augmented generation (RAG) pipeline that writes a SOAP-format note from a patient-provider transcript and an OpenEMR chart extract, with its evaluations: six institutional cases with RAG ablations, and the Fareez OSCE experiment, where every note was rated by an LLM judge and the notes of six models by three physician fellows.
 
 ## Pipeline
 
@@ -39,9 +39,11 @@ The six institutional transcripts, extracts and reference notes hold institution
 
 40 conversations from [Fareez et al.](https://springernature.figshare.com/collections/5545842), each paired with a condition-matched, MIMIC-IV-derived chart. Six models wrote notes from identical inputs, and three physician fellows rated 239 of them on six 5-point dimensions with the model hidden. The rating tables are in the [main README](../README.md#fareez-osce-experiment-40-conversations-x-6-models-239-rated-notes) and the analysis scripts in [`scripts/README.md`](../scripts/README.md).
 
-## Amazon Ergo 1.0 and the LLM Judge
+## LLM Judge
 
-Amazon Ergo 1.0 (on Bedrock) wrote notes for the same 40 conversations after the fellows had finished, so it has no clinician rating. It is compared through automated metrics and an LLM judge. The judge is Gemini 4 Neon, given the fellows' instrument and the same blinded material. It was chosen because it was closest to the fellows on a 95-note screening set (advantage probability 0.736, against 0.612 for Claude Opus 5.5 and 0.506 for GPT-6.2 Astra).
+Gemini 4 Neon scored every Fareez note with the fellows' instrument and the same blinded material: the 239 clinician-rated notes of the six models and the 80 notes of Amazon Ergo 1.0. It was chosen because it was closest to the fellows on a 95-note screening set (advantage probability 0.736, against 0.612 for Claude Opus 5.5 and 0.506 for GPT-6.2 Astra). Over the six rated models its composite follows the fellows' (Spearman rho 0.89 across the model means, 0.52 across the 239 notes).
+
+Amazon Ergo 1.0 (on Bedrock) wrote its notes after the fellows had finished. It is the one model here without a clinician rating, so the judge and the automated metrics are its only evaluation.
 
 | Model | Words | MedCAT recall | SBERT, full text | Clinician composite | Gemini 4 Neon composite |
 |-------|-------|---------------|------------------|---------------------|-------------------------|
