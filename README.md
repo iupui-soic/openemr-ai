@@ -192,7 +192,7 @@ Results are aggregated across 3 independent runs using `rag_models/evaluation/ag
 
 **Evaluation Metrics:**
 - **BLEU & ROUGE-L**: Lexical overlap and structural recall
-- **SBERT Similarity**: Global semantic coherence (0.80-0.90 indicates clinical equivalence)
+- **SBERT Similarity**: Sentence-embedding similarity to the reference (a similarity score, not a measure of clinical quality)
 - **BERTScore F1**: Local semantic accuracy for clinical details
 - **SciSpaCy/MedCAT Entity Recall**: Medical entity extraction coverage
 
@@ -245,6 +245,7 @@ Results are aggregated across 3 independent runs using `rag_models/evaluation/ag
 - **LLaMA 4 Scout had the highest BERTScore F1, SBERT similarity and ROUGE-L but the lowest clinician ratings.** At the note level BERTScore was unrelated to the composite rating (Spearman rho -0.06, 95% CI -0.22 to 0.10).
 - **Entity recall tracked completeness.** MedCAT entity recall correlated with rated completeness (rho 0.54, 95% CI 0.43 to 0.65; 0.36 after adjusting for note length).
 - The scripts and outputs for these analyses are listed in [`scripts/README.md`](scripts/README.md).
+- Amazon Ergo 1.0, which the fellows did not rate, and the LLM judge used to compare it are in [`rag_models/README.md`](rag_models/README.md#amazon-ergo-10-and-the-llm-judge).
 
 **Full-precision MedGemma 27B (institutional six cases):** `google/medgemma-27b-text-it` in bfloat16 on a Modal A100-80GB, three passes, gave BLEU 0.092, ROUGE-L 0.353, SBERT 0.810, BERTScore F1 0.871, scispaCy recall 0.618 and MedCAT recall 0.629. Every metric is within 0.013 of the 4-bit run. Per-run files are in `rag_models/results/institutional/medgemma-27b/`.
 
@@ -252,17 +253,17 @@ Results are aggregated across 3 independent runs using `rag_models/evaluation/ag
 
 Three ablations on the same six institutional conversations, 3 runs per LLM (7 LLMs × 2 conditions = 42 runs for the no-RAG baseline alone):
 
-1. **No-RAG baseline** — schema retrieval disabled.
-2. **Retrieval-depth sweep** — k ∈ {1, 2, 3, 5}.
-3. **Embedding-model substitution** — all-MiniLM-L6-v2 vs. ClinicalBERT vs. PubMedBERT.
+1. **No-RAG baseline**: schema retrieval disabled.
+2. **Retrieval-depth sweep**: k ∈ {1, 2, 3, 5}.
+3. **Embedding-model substitution**: all-MiniLM-L6-v2 vs. ClinicalBERT vs. PubMedBERT.
 
 Canonical numeric outputs and a reproducibility notebook:
 
-- [`rag_models/results/institutional/institutional_rag_6case.csv`](rag_models/results/institutional/institutional_rag_6case.csv) — RAG on (k=2).
-- [`rag_models/results/institutional/institutional_norag_6case.csv`](rag_models/results/institutional/institutional_norag_6case.csv) — no-RAG baseline.
-- [`rag_models/results/institutional/ablation_analysis.ipynb`](rag_models/results/institutional/ablation_analysis.ipynb) — loads both CSVs, reports deltas, and recomputes every ablation figure quoted below.
+- [`rag_models/results/institutional/institutional_rag_6case.csv`](rag_models/results/institutional/institutional_rag_6case.csv): RAG on (k=2).
+- [`rag_models/results/institutional/institutional_norag_6case.csv`](rag_models/results/institutional/institutional_norag_6case.csv): no-RAG baseline.
+- [`rag_models/results/institutional/ablation_analysis.ipynb`](rag_models/results/institutional/ablation_analysis.ipynb): loads both CSVs, reports deltas, and recomputes the RAG against no-RAG figures quoted below.
 
-Findings: disabling retrieval degrades the entity- and structure-sensitive metrics across all seven LLMs (MedCAT −0.020 to −0.060, ROUGE-L −0.005 to −0.050, BERTScore F1 −0.020 to −0.060); BLEU and SBERT show the same directional pattern but several cells (e.g., GPT-OSS-120B BLEU 0.071→0.069) are within three-run variance. k=3 and k=5 degraded quality vs. k=2 on the gold-referenced n=6 cases; on the Fareez transcript-reference ablation (Table 2c) the same sweep fell within run-to-run variance. ClinicalBERT and PubMedBERT matched all-MiniLM-L6-v2 at higher latency. Full methodology in [`rag_models/README.md`](rag_models/README.md#rag-ablation-study-institutional-6-case-evaluation).
+Findings: disabling retrieval degrades the entity- and structure-sensitive metrics across all seven LLMs (MedCAT −0.020 to −0.060, ROUGE-L −0.005 to −0.050, BERTScore F1 −0.020 to −0.060); BLEU and SBERT show the same directional pattern but several cells (e.g., GPT-OSS-120B BLEU 0.071→0.069) are within three-run variance. k=3 and k=5 degraded quality vs. k=2 on the gold-referenced n=6 cases; on the Fareez transcript-reference ablation (Table 2c) the same sweep fell within run-to-run variance. ClinicalBERT and PubMedBERT matched all-MiniLM-L6-v2 at higher latency. The k and embedding findings on the six cases are from the original runs, and no result file for them is stored in this repository. Full methodology in [`rag_models/README.md`](rag_models/README.md#rag-ablation-study-institutional-6-case-evaluation).
 
 ### RAG Ablation Replication on Fareez n=40
 
@@ -270,14 +271,14 @@ The n=6 ablation above was replicated on the 40 Fareez OSCE conversations used f
 
 Canonical artefacts in [`rag_models/results/fareez/ablations/`](rag_models/results/fareez/ablations/):
 
-- `fareez_ablation_metrics.csv` — per-summary text + entity metrics (1,354 rows)
-- `ablation_means.csv` — per-(cell, model) means
-- `ablation_deltas.csv` — production-minus-cell deltas
-- `ablation_bootstrap_ci.csv` — paired bootstrap 95% CIs (B=5000)
-- `ablation_wilcoxon.csv` — Wilcoxon signed-rank p-values
-- `ablation_analysis_n40.ipynb` — reproducibility notebook
+- `fareez_ablation_metrics.csv`: per-summary text + entity metrics (1,354 rows)
+- `ablation_means.csv`: per-(cell, model) means
+- `ablation_deltas.csv`: production-minus-cell deltas
+- `ablation_bootstrap_ci.csv`: paired bootstrap 95% CIs (B=5000)
+- `ablation_wilcoxon.csv`: Wilcoxon signed-rank p-values
+- `ablation_analysis_n40.ipynb`: reproducibility notebook
 
-**Headline result:** Of 136 production-vs-cell comparisons across 4 metrics, **only 26 (19%) had bootstrap CIs that excluded zero**, almost all in the prompt-variant cells (`prompt_minimal` 8/4, `prompt_hallucination_guarded` 6/4). The no-RAG, k-sweep, and embedding-substitution cells produced effects within run-to-run noise on the transcript-as-reference metric set. This is consistent with — and methodologically reinforces — the paper's central finding that automated metrics fail to discriminate the model-quality differences clinicians clearly identified (composite 2.95–3.74 on the same 40 conversations).
+**Headline result:** Of 136 production-vs-cell comparisons across 4 metrics, **only 26 (19%) had bootstrap CIs that excluded zero**, almost all in the prompt-variant cells (`prompt_minimal` 8/4, `prompt_hallucination_guarded` 6/4). The no-RAG, k-sweep, and embedding-substitution cells produced effects within run-to-run noise on the transcript-as-reference metric set. This is consistent with, and methodologically reinforces, the paper's central finding that automated metrics fail to discriminate the model-quality differences clinicians clearly identified (composite 3.00 to 3.74 on the same 40 conversations).
 
 **Full-text rescoring.** The four metrics above include the default BERTScore and SBERT, which read only the first 510 and 256 tokens of each text, and those truncated scores did not follow the clinician ratings (pooled rho 0.01 for default SBERT against 0.53 for full-text SBERT). `scripts/revision_ablation_fulltext_metrics.py` scored the stored summaries again, 159 production and 1,360 ablation, with the full-text metrics used for the rated notes: untruncated BERTScore, chunk-pooled SBERT, BGE-large and S-PubMedBERT similarity, and sentence-level NLI support against the transcript and against the transcript plus chart. Nothing was generated again. Entity recall and note length were tested the same way, which gives 15 measures per cell. Deltas are production minus cell with a paired bootstrap over conversations (B=5000).
 
