@@ -1,0 +1,541 @@
+Clinician ratings: 717 of 239 notes by 3 raters; round one 159 notes, round two 80 notes
+Screening set: 16 conversations, 95 rated notes; held out: 24 conversations, 144 rated notes
+
+== Judges and coverage (first pass)
+claude-opus-5-5        scored 159 of 239 rated notes (screening 95 of 95, held out 64 of 144), 14 of amazon-ergo, 0 of amazon-ergo-1000w
+claude-opus-5-5-low    scored 95 of 239 rated notes (screening 95 of 95, held out 0 of 144), 0 of amazon-ergo, 0 of amazon-ergo-1000w
+gemini-4-neon          scored 239 of 239 rated notes (screening 95 of 95, held out 144 of 144), 40 of amazon-ergo, 40 of amazon-ergo-1000w
+gpt-6.2-astra          scored 95 of 239 rated notes (screening 95 of 95, held out 0 of 144), 0 of amazon-ergo, 0 of amazon-ergo-1000w
+gpt-6.2-astra-low      scored 95 of 239 rated notes (screening 95 of 95, held out 0 of 144), 0 of amazon-ergo, 0 of amazon-ergo-1000w
+
+== 1. Alternative annotator test (advantage probability: share of notes on which the judge is at least
+   as close to the other two raters as the left-out rater is; 'rater' is the same share for the rater)
+
+claude-opus-5-5, screening  (95 notes)
+measure             judge         95% CI  rater   passes at epsilon 0.2 / 0.15 / 0.1 (raters won)
+accuracy             0.74   0.66 to 0.82    0.78   yes (2 of 3) / yes (2 of 3) / no  (1 of 3)
+completeness         0.74   0.65 to 0.84    0.86   no  (1 of 3) / no  (1 of 3) / no  (0 of 3)
+organization         0.28   0.23 to 0.33    0.92   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+conciseness          0.75   0.68 to 0.81    0.80   no  (1 of 3) / no  (1 of 3) / no  (1 of 3)
+clinical_utility     0.63   0.56 to 0.70    0.85   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+overall_quality      0.53   0.47 to 0.59    0.91   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+composite            0.24   0.18 to 0.30    0.84   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+six dimensions       0.61   0.58 to 0.65    0.85
+
+claude-opus-5-5-low, screening  (95 notes)
+measure             judge         95% CI  rater   passes at epsilon 0.2 / 0.15 / 0.1 (raters won)
+accuracy             0.67   0.58 to 0.77    0.80   no  (1 of 3) / no  (1 of 3) / no  (0 of 3)
+completeness         0.78   0.67 to 0.86    0.84   no  (1 of 3) / no  (1 of 3) / no  (1 of 3)
+organization         0.34   0.27 to 0.40    0.93   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+conciseness          0.62   0.56 to 0.68    0.87   no  (1 of 3) / no  (1 of 3) / no  (1 of 3)
+clinical_utility     0.63   0.57 to 0.70    0.84   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+overall_quality      0.53   0.47 to 0.59    0.88   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+composite            0.24   0.18 to 0.29    0.86   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+six dimensions       0.59   0.55 to 0.63    0.86
+
+gemini-4-neon, screening  (95 notes)
+measure             judge         95% CI  rater   passes at epsilon 0.2 / 0.15 / 0.1 (raters won)
+accuracy             0.74   0.66 to 0.82    0.75   no  (1 of 3) / no  (1 of 3) / no  (1 of 3)
+completeness         0.82   0.77 to 0.88    0.84   yes (2 of 3) / no  (1 of 3) / no  (1 of 3)
+organization         0.48   0.41 to 0.55    0.92   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+conciseness          0.76   0.72 to 0.82    0.73   yes (2 of 3) / yes (2 of 3) / no  (1 of 3)
+clinical_utility     0.80   0.73 to 0.86    0.77   yes (2 of 3) / yes (2 of 3) / no  (1 of 3)
+overall_quality      0.81   0.74 to 0.88    0.79   yes (2 of 3) / no  (1 of 3) / no  (1 of 3)
+composite            0.49   0.42 to 0.56    0.68   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+six dimensions       0.74   0.70 to 0.77    0.80
+
+gemini-4-neon, held out  (144 notes)
+measure             judge         95% CI  rater   passes at epsilon 0.2 / 0.15 / 0.1 (raters won)
+accuracy             0.78   0.72 to 0.83    0.78   yes (2 of 3) / no  (1 of 3) / no  (1 of 3)
+completeness         0.80   0.74 to 0.85    0.86   yes (2 of 3) / no  (1 of 3) / no  (1 of 3)
+organization         0.51   0.47 to 0.56    0.89   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+conciseness          0.81   0.75 to 0.86    0.75   yes (2 of 3) / yes (2 of 3) / yes (2 of 3)
+clinical_utility     0.76   0.70 to 0.83    0.86   no  (1 of 3) / no  (1 of 3) / no  (1 of 3)
+overall_quality      0.74   0.67 to 0.81    0.86   no  (1 of 3) / no  (1 of 3) / no  (1 of 3)
+composite            0.46   0.40 to 0.53    0.67   no  (1 of 3) / no  (1 of 3) / no  (1 of 3)
+six dimensions       0.73   0.70 to 0.76    0.83
+
+gemini-4-neon, all rated notes  (239 notes)
+measure             judge         95% CI  rater   passes at epsilon 0.2 / 0.15 / 0.1 (raters won)
+accuracy             0.76   0.71 to 0.80    0.77   yes (2 of 3) / no  (1 of 3) / no  (1 of 3)
+completeness         0.81   0.77 to 0.85    0.85   yes (2 of 3) / yes (2 of 3) / no  (1 of 3)
+organization         0.50   0.46 to 0.54    0.90   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+conciseness          0.79   0.75 to 0.83    0.74   yes (2 of 3) / yes (2 of 3) / yes (2 of 3)
+clinical_utility     0.78   0.73 to 0.82    0.82   yes (2 of 3) / no  (1 of 3) / no  (1 of 3)
+overall_quality      0.77   0.72 to 0.82    0.83   no  (1 of 3) / no  (1 of 3) / no  (1 of 3)
+composite            0.47   0.42 to 0.52    0.67   no  (1 of 3) / no  (1 of 3) / no  (0 of 3)
+six dimensions       0.73   0.71 to 0.76    0.82
+
+gpt-6.2-astra, screening  (95 notes)
+measure             judge         95% CI  rater   passes at epsilon 0.2 / 0.15 / 0.1 (raters won)
+accuracy             0.56   0.48 to 0.65    0.84   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+completeness         0.44   0.36 to 0.52    0.93   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+organization         0.38   0.32 to 0.43    0.90   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+conciseness          0.53   0.47 to 0.59    0.93   no  (1 of 3) / no  (0 of 3) / no  (0 of 3)
+clinical_utility     0.63   0.56 to 0.70    0.82   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+overall_quality      0.50   0.41 to 0.59    0.89   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+composite            0.18   0.12 to 0.24    0.90   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+six dimensions       0.51   0.46 to 0.55    0.89
+
+gpt-6.2-astra-low, screening  (95 notes)
+measure             judge         95% CI  rater   passes at epsilon 0.2 / 0.15 / 0.1 (raters won)
+accuracy             0.56   0.48 to 0.65    0.84   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+completeness         0.53   0.45 to 0.60    0.92   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+organization         0.35   0.30 to 0.40    0.91   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+conciseness          0.44   0.35 to 0.52    0.96   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+clinical_utility     0.65   0.57 to 0.72    0.82   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+overall_quality      0.53   0.45 to 0.62    0.89   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+composite            0.16   0.11 to 0.21    0.90   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+six dimensions       0.51   0.47 to 0.55    0.89
+
+mean of judges, screening  (95 notes)
+measure             judge         95% CI  rater   passes at epsilon 0.2 / 0.15 / 0.1 (raters won)
+accuracy             0.50   0.40 to 0.60    0.59   yes (2 of 3) / no  (0 of 3) / no  (0 of 3)
+completeness         0.44   0.36 to 0.52    0.73   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+organization         0.22   0.16 to 0.28    0.84   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+conciseness          0.49   0.43 to 0.55    0.64   no  (1 of 3) / no  (1 of 3) / no  (1 of 3)
+clinical_utility     0.48   0.41 to 0.55    0.61   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+overall_quality      0.42   0.34 to 0.49    0.66   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+composite            0.22   0.17 to 0.27    0.80   no  (0 of 3) / no  (0 of 3) / no  (0 of 3)
+six dimensions       0.43   0.38 to 0.47    0.68
+
+== 2. Agreement with the mean clinician rating of a note (Spearman rho unless stated)
+
+claude-opus-5-5, screening  (95 notes)
+measure              rho         95% CI       in model in conv. adj. len with len judge-clin. abs. diff judge:2 raters rater:2 raters
+accuracy            0.45   0.32 to 0.57    0.11 to 0.88      0.38     0.54    -0.19       -0.69      0.76           0.43           0.41
+completeness        0.65   0.56 to 0.75    0.02 to 0.49      0.65     0.58     0.36       -0.58      0.61           0.63           0.63
+organization        0.71   0.58 to 0.82    0.38 to 0.80      0.76     0.69     0.29       -0.94      0.94           0.71           0.78
+conciseness         0.32   0.17 to 0.47    0.33 to 0.64      0.32     0.18    -0.54       -0.78      0.84           0.33           0.29
+clinical_utility    0.62   0.46 to 0.75    0.50 to 0.81      0.54     0.66     0.01       -0.90      0.92           0.59           0.58
+overall_quality     0.50   0.31 to 0.67    0.43 to 0.91      0.33     0.55    -0.05       -1.05      1.06           0.49           0.55
+composite           0.58   0.42 to 0.73    0.30 to 0.98      0.55     0.62    -0.00       -0.82      0.83           0.57           0.69
+
+claude-opus-5-5-low, screening  (95 notes)
+measure              rho         95% CI       in model in conv. adj. len with len judge-clin. abs. diff judge:2 raters rater:2 raters
+accuracy            0.47   0.31 to 0.62    0.23 to 0.78      0.47     0.54    -0.14       -0.77      0.84           0.45           0.41
+completeness        0.71   0.59 to 0.80    0.43 to 0.61      0.67     0.66     0.35       -0.48      0.56           0.68           0.63
+organization        0.67   0.58 to 0.76    0.26 to 0.88      0.67     0.67     0.22       -0.95      0.95           0.67           0.78
+conciseness         0.45   0.31 to 0.57    0.37 to 0.87      0.40     0.34    -0.53       -1.06      1.06           0.44           0.29
+clinical_utility    0.64   0.50 to 0.76    0.29 to 0.78      0.62     0.66     0.06       -0.87      0.91           0.61           0.58
+overall_quality     0.62   0.45 to 0.75    0.42 to 0.84      0.51     0.66    -0.02       -1.02      1.04           0.59           0.55
+composite           0.69   0.54 to 0.81    0.51 to 0.91      0.69     0.74     0.00       -0.86      0.86           0.67           0.69
+
+gemini-4-neon, screening  (95 notes)
+measure              rho         95% CI       in model in conv. adj. len with len judge-clin. abs. diff judge:2 raters rater:2 raters
+accuracy            0.34   0.19 to 0.47    0.20 to 0.76      0.28     0.38    -0.05       +0.05      0.71           0.33           0.41
+completeness        0.65   0.53 to 0.75    0.02 to 0.51      0.61     0.55     0.44       -0.34      0.51           0.63           0.63
+organization        0.70   0.61 to 0.77    0.15 to 0.82      0.70     0.63     0.39       -0.70      0.72           0.69           0.78
+conciseness         0.20   0.02 to 0.34    0.26 to 0.77      0.18     0.15    -0.17       -0.40      0.69           0.23           0.29
+clinical_utility    0.53   0.36 to 0.67    0.31 to 0.77      0.51     0.51     0.17       -0.25      0.62           0.52           0.58
+overall_quality     0.52   0.35 to 0.66    0.01 to 0.72      0.48     0.51     0.13       -0.25      0.55           0.51           0.55
+composite           0.53   0.33 to 0.67    0.23 to 0.81      0.54     0.49     0.22       -0.32      0.50           0.52           0.69
+
+gemini-4-neon, held out  (144 notes)
+measure              rho         95% CI       in model in conv. adj. len with len judge-clin. abs. diff judge:2 raters rater:2 raters
+accuracy            0.20   0.07 to 0.33   -0.15 to 0.33      0.27     0.21     0.00       -0.09      0.69           0.20           0.37
+completeness        0.73   0.66 to 0.79    0.24 to 0.66      0.75     0.59     0.54       -0.42      0.54           0.70           0.65
+organization        0.63   0.54 to 0.71    0.05 to 0.72      0.66     0.52     0.42       -0.68      0.73           0.63           0.68
+conciseness         0.31   0.15 to 0.45    0.27 to 0.83      0.36     0.30    -0.06       -0.47      0.70           0.32           0.39
+clinical_utility    0.52   0.44 to 0.59    0.17 to 0.63      0.52     0.47     0.24       -0.40      0.65           0.49           0.59
+overall_quality     0.45   0.34 to 0.55    0.18 to 0.57      0.49     0.42     0.18       -0.43      0.67           0.44           0.58
+composite           0.52   0.41 to 0.62    0.25 to 0.60      0.57     0.46     0.28       -0.42      0.56           0.50           0.64
+
+gemini-4-neon, all rated notes  (239 notes)
+measure              rho         95% CI       in model in conv. adj. len with len judge-clin. abs. diff judge:2 raters rater:2 raters
+accuracy            0.26   0.16 to 0.36    0.14 to 0.46      0.28     0.28    -0.02       -0.03      0.69           0.25           0.38
+completeness        0.70   0.63 to 0.76    0.29 to 0.63      0.70     0.58     0.49       -0.39      0.53           0.67           0.64
+organization        0.65   0.59 to 0.71    0.06 to 0.73      0.68     0.56     0.41       -0.69      0.73           0.65           0.72
+conciseness         0.27   0.15 to 0.37    0.28 to 0.83      0.30     0.24    -0.11       -0.44      0.70           0.29           0.35
+clinical_utility    0.51   0.43 to 0.59    0.20 to 0.65      0.51     0.48     0.20       -0.34      0.64           0.50           0.58
+overall_quality     0.47   0.38 to 0.56    0.09 to 0.64      0.49     0.45     0.15       -0.36      0.62           0.46           0.56
+composite           0.52   0.43 to 0.60    0.21 to 0.64      0.56     0.47     0.25       -0.38      0.53           0.50           0.65
+
+gpt-6.2-astra, screening  (95 notes)
+measure              rho         95% CI       in model in conv. adj. len with len judge-clin. abs. diff judge:2 raters rater:2 raters
+accuracy            0.29   0.12 to 0.42    0.40 to 0.81      0.13     0.34    -0.12       -1.05      1.07           0.28           0.41
+completeness        0.62   0.42 to 0.74    0.09 to 0.70      0.52     0.55     0.33       -1.06      1.07           0.60           0.63
+organization        0.64   0.50 to 0.75    0.22 to 0.72      0.69     0.60     0.30       -0.75      0.78           0.64           0.78
+conciseness         0.22   0.07 to 0.36    0.24 to 0.75      0.28     0.05    -0.54       -1.28      1.28           0.26           0.29
+clinical_utility    0.37   0.17 to 0.53    0.35 to 0.76      0.20     0.43    -0.10       -0.82      0.90           0.36           0.58
+overall_quality     0.38   0.15 to 0.57    0.34 to 0.85      0.16     0.44    -0.10       -1.07      1.10           0.37           0.55
+composite           0.41   0.17 to 0.60    0.54 to 0.78      0.25     0.46    -0.04       -1.00      1.01           0.40           0.69
+
+gpt-6.2-astra-low, screening  (95 notes)
+measure              rho         95% CI       in model in conv. adj. len with len judge-clin. abs. diff judge:2 raters rater:2 raters
+accuracy            0.30   0.14 to 0.44    0.27 to 0.80      0.15     0.36    -0.13       -1.04      1.08           0.29           0.41
+completeness        0.65   0.48 to 0.78    0.03 to 0.84      0.55     0.60     0.32       -0.90      0.93           0.62           0.63
+organization        0.67   0.53 to 0.77    0.15 to 0.66      0.67     0.64     0.29       -0.78      0.81           0.67           0.78
+conciseness         0.23   0.03 to 0.39    0.05 to 0.52      0.23     0.06    -0.53       -1.42      1.42           0.24           0.29
+clinical_utility    0.38   0.20 to 0.53    0.34 to 0.76      0.20     0.46    -0.14       -0.79      0.88           0.37           0.58
+overall_quality     0.33   0.11 to 0.53    0.34 to 0.85      0.17     0.41    -0.16       -1.03      1.07           0.33           0.55
+composite           0.43   0.21 to 0.59    0.60 to 0.77      0.29     0.48    -0.05       -0.99      1.00           0.42           0.69
+
+mean of judges, screening  (95 notes)
+measure              rho         95% CI       in model in conv. adj. len with len judge-clin. abs. diff judge:2 raters rater:2 raters
+accuracy            0.44   0.29 to 0.56    0.42 to 0.86      0.36     0.51    -0.17       -0.70      0.77           0.42           0.41
+completeness        0.75   0.62 to 0.84    0.06 to 0.75      0.70     0.68     0.45       -0.67      0.69           0.72           0.63
+organization        0.74   0.68 to 0.80    0.37 to 0.85      0.78     0.69     0.37       -0.82      0.83           0.73           0.78
+conciseness         0.32   0.16 to 0.45    0.50 to 0.84      0.30     0.18    -0.54       -0.99      0.99           0.34           0.29
+clinical_utility    0.60   0.43 to 0.73    0.52 to 0.88      0.52     0.63     0.03       -0.72      0.77           0.58           0.58
+overall_quality     0.52   0.33 to 0.68    0.39 to 0.85      0.38     0.57    -0.05       -0.89      0.89           0.51           0.55
+composite           0.59   0.41 to 0.73    0.66 to 0.87      0.54     0.61     0.03       -0.80      0.80           0.57           0.69
+
+== 3. The judge as a fourth rater: mean over the three raters, beside the mean over the three rater pairs
+judge                  notes            dimension          kappa judge kappa raters alpha judge alpha raters exact judge exact raters
+claude-opus-5-5        screening        accuracy                  0.27         0.27        0.15         0.22        0.34         0.32
+claude-opus-5-5        screening        completeness              0.45         0.51        0.36         0.47        0.48         0.51
+claude-opus-5-5        screening        organization              0.41         0.67       -0.08         0.56        0.13         0.74
+claude-opus-5-5        screening        conciseness               0.30         0.29       -0.00        -0.05        0.36         0.28
+claude-opus-5-5        screening        clinical_utility          0.33         0.47        0.20         0.47        0.27         0.37
+claude-opus-5-5        screening        overall_quality           0.22         0.48       -0.01         0.48        0.24         0.47
+claude-opus-5-5-low    screening        accuracy                  0.26         0.27        0.11         0.22        0.28         0.32
+claude-opus-5-5-low    screening        completeness              0.51         0.51        0.44         0.47        0.50         0.51
+claude-opus-5-5-low    screening        organization              0.42         0.67       -0.00         0.56        0.19         0.74
+claude-opus-5-5-low    screening        conciseness               0.24         0.29       -0.12        -0.05        0.26         0.28
+claude-opus-5-5-low    screening        clinical_utility          0.36         0.47        0.23         0.47        0.27         0.37
+claude-opus-5-5-low    screening        overall_quality           0.28         0.48        0.08         0.48        0.22         0.47
+gemini-4-neon          screening        accuracy                  0.28         0.27        0.27         0.22        0.32         0.32
+gemini-4-neon          screening        completeness              0.51         0.51        0.47         0.47        0.54         0.51
+gemini-4-neon          screening        organization              0.55         0.67        0.23         0.56        0.34         0.74
+gemini-4-neon          screening        conciseness               0.31         0.29        0.06        -0.05        0.37         0.28
+gemini-4-neon          screening        clinical_utility          0.48         0.47        0.46         0.47        0.44         0.37
+gemini-4-neon          screening        overall_quality           0.48         0.48        0.46         0.48        0.51         0.47
+gemini-4-neon          held out         accuracy                  0.17         0.24        0.16         0.18        0.41         0.37
+gemini-4-neon          held out         completeness              0.51         0.49        0.47         0.49        0.49         0.52
+gemini-4-neon          held out         organization              0.49         0.54        0.18         0.42        0.34         0.69
+gemini-4-neon          held out         conciseness               0.33         0.30        0.11        -0.03        0.39         0.25
+gemini-4-neon          held out         clinical_utility          0.41         0.49        0.38         0.48        0.44         0.48
+gemini-4-neon          held out         overall_quality           0.38         0.50        0.33         0.49        0.45         0.50
+gemini-4-neon          all rated notes  accuracy                  0.22         0.25        0.21         0.20        0.37         0.35
+gemini-4-neon          all rated notes  completeness              0.51         0.50        0.47         0.48        0.51         0.52
+gemini-4-neon          all rated notes  organization              0.51         0.59        0.20         0.47        0.34         0.71
+gemini-4-neon          all rated notes  conciseness               0.32         0.30        0.09        -0.03        0.38         0.26
+gemini-4-neon          all rated notes  clinical_utility          0.44         0.48        0.41         0.47        0.44         0.43
+gemini-4-neon          all rated notes  overall_quality           0.42         0.49        0.38         0.49        0.47         0.49
+gpt-6.2-astra          screening        accuracy                  0.12         0.27       -0.17         0.22        0.25         0.32
+gpt-6.2-astra          screening        completeness              0.28         0.51       -0.01         0.47        0.21         0.51
+gpt-6.2-astra          screening        organization              0.40         0.67       -0.08         0.56        0.21         0.74
+gpt-6.2-astra          screening        conciseness               0.15         0.29       -0.31        -0.05        0.19         0.28
+gpt-6.2-astra          screening        clinical_utility          0.22         0.47        0.06         0.47        0.32         0.37
+gpt-6.2-astra          screening        overall_quality           0.17         0.48       -0.08         0.48        0.24         0.47
+gpt-6.2-astra-low      screening        accuracy                  0.12         0.27       -0.15         0.22        0.24         0.32
+gpt-6.2-astra-low      screening        completeness              0.34         0.51        0.13         0.47        0.27         0.51
+gpt-6.2-astra-low      screening        organization              0.39         0.67       -0.10         0.56        0.19         0.74
+gpt-6.2-astra-low      screening        conciseness               0.11         0.29       -0.41        -0.05        0.15         0.28
+gpt-6.2-astra-low      screening        clinical_utility          0.23         0.47        0.10         0.47        0.33         0.37
+gpt-6.2-astra-low      screening        overall_quality           0.16         0.48       -0.07         0.48        0.27         0.47
+
+== 4. Paired selection: of two notes of one conversation from models rated in the same round, the share of
+   pairs in which the judge prefers the note the clinicians preferred (a judge tie counts as half)
+              judge      measure  screening_pairs  screening_agreement  screening_judge_ties  held_out_pairs  held_out_agreement  held_out_judge_ties  all_rated_notes_pairs  all_rated_notes_agreement  all_rated_notes_judge_ties
+    claude-opus-5-5    composite              106                0.708                    10               0                 NaN                    0                      0                        NaN                           0
+    claude-opus-5-5     accuracy               79                0.639                    43               0                 NaN                    0                      0                        NaN                           0
+    claude-opus-5-5 completeness               94                0.793                    29               0                 NaN                    0                      0                        NaN                           0
+claude-opus-5-5-low    composite              106                0.726                    12               0                 NaN                    0                      0                        NaN                           0
+claude-opus-5-5-low     accuracy               79                0.671                    42               0                 NaN                    0                      0                        NaN                           0
+claude-opus-5-5-low completeness               94                0.803                    31               0                 NaN                    0                      0                        NaN                           0
+      gemini-4-neon    composite              106                0.731                     7             165               0.788                   16                    271                      0.766                          23
+      gemini-4-neon     accuracy               79                0.627                    35             125               0.700                   57                    204                      0.672                          92
+      gemini-4-neon completeness               94                0.793                    27             144               0.840                   38                    238                      0.821                          65
+      gpt-6.2-astra    composite              106                0.590                    25               0                 NaN                    0                      0                        NaN                           0
+      gpt-6.2-astra     accuracy               79                0.519                    52               0                 NaN                    0                      0                        NaN                           0
+      gpt-6.2-astra completeness               94                0.755                    38               0                 NaN                    0                      0                        NaN                           0
+  gpt-6.2-astra-low    composite              106                0.608                    19               0                 NaN                    0                      0                        NaN                           0
+  gpt-6.2-astra-low     accuracy               79                0.513                    53               0                 NaN                    0                      0                        NaN                           0
+  gpt-6.2-astra-low completeness               94                0.787                    34               0                 NaN                    0                      0                        NaN                           0
+     mean of judges    composite              106                0.755                     4               0                 NaN                    0                      0                        NaN                           0
+     mean of judges     accuracy               79                0.658                    14               0                 NaN                    0                      0                        NaN                           0
+     mean of judges completeness               94                0.862                     8               0                 NaN                    0                      0                        NaN                           0
+        longer note    composite              106                0.717                     0             165               0.655                    0                    271                      0.679                           0
+        longer note     accuracy               79                0.620                     0             125               0.584                    0                    204                      0.598                           0
+        longer note completeness               94                0.798                     0             144               0.840                    0                    238                      0.824                           0
+
+== 5. Mean scores by model: the clinicians, then each judge
+
+--- screening: clinicians
+               accuracy  completeness  organization  conciseness  clinical_utility  overall_quality  composite
+model                                                                                                         
+gpt-oss-120b       2.79          4.21          5.00         3.67              3.60             3.50       3.80
+gpt-oss-20b        2.54          3.92          5.00         3.96              3.38             3.19       3.66
+qwen3-32b          2.50          3.81          4.92         3.69              3.38             3.23       3.59
+medgemma-4b        2.27          3.02          3.84         3.24              2.44             2.31       2.86
+qwen3.8-27b        2.75          4.15          4.92         3.27              3.52             3.40       3.67
+llama-4-scout      2.00          3.12          3.77         3.40              2.56             2.52       2.90
+
+--- screening: claude-opus-5-5   (Spearman rho with the clinician composite over the six rated models: 0.64)
+               accuracy  completeness  organization  conciseness  clinical_utility  overall_quality  composite
+model                                                                                                         
+gpt-oss-120b       1.44          3.44          4.00         2.38              2.19             1.69       2.52
+gpt-oss-20b        1.75          3.12          4.06         2.94              2.31             1.94       2.69
+qwen3-32b          1.62          3.31          3.69         2.44              2.19             1.88       2.52
+medgemma-4b        1.60          2.13          2.80         2.80              1.80             1.73       2.14
+qwen3.8-27b        2.38          3.94          3.94         3.00              2.94             2.62       3.14
+llama-4-scout      1.94          2.81          3.31         3.00              2.06             2.00       2.52
+
+--- screening: claude-opus-5-5-low   (Spearman rho with the clinician composite over the six rated models: 0.83)
+               accuracy  completeness  organization  conciseness  clinical_utility  overall_quality  composite
+model                                                                                                         
+gpt-oss-120b       1.50          3.56          4.12         2.19              2.25             1.88       2.58
+gpt-oss-20b        1.56          3.12          4.06         2.69              2.31             2.00       2.62
+qwen3-32b          1.56          3.50          3.50         2.25              2.31             1.94       2.51
+medgemma-4b        1.53          2.27          2.87         2.47              1.73             1.60       2.08
+qwen3.8-27b        2.38          3.94          4.12         2.62              2.94             2.69       3.11
+llama-4-scout      1.69          2.94          3.06         2.69              2.12             1.94       2.41
+
+--- screening: gemini-4-neon   (Spearman rho with the clinician composite over the six rated models: 0.94)
+               accuracy  completeness  organization  conciseness  clinical_utility  overall_quality  composite
+model                                                                                                         
+gpt-oss-120b       2.12          3.75          4.56         3.19              2.81             2.62       3.18
+gpt-oss-20b        2.06          3.12          4.19         3.31              2.69             2.69       3.01
+qwen3-32b          2.31          3.56          3.88         2.38              3.06             2.81       3.00
+medgemma-4b        2.07          2.33          3.00         2.80              2.00             2.00       2.37
+qwen3.8-27b        3.62          4.25          4.62         3.94              3.94             3.75       4.02
+llama-4-scout      2.94          3.12          3.00         3.19              2.88             2.75       2.98
+
+--- screening: gpt-6.2-astra   (Spearman rho with the clinician composite over the six rated models: 0.31)
+               accuracy  completeness  organization  conciseness  clinical_utility  overall_quality  composite
+model                                                                                                         
+gpt-oss-120b       1.00          2.81          4.06         2.06              2.00             1.56       2.25
+gpt-oss-20b        1.06          2.38          4.00         2.19              2.06             1.69       2.23
+qwen3-32b          1.50          2.75          4.00         1.94              2.50             1.88       2.43
+medgemma-4b        1.40          1.80          3.27         2.40              2.13             1.73       2.12
+qwen3.8-27b        1.88          3.50          4.12         2.38              2.75             2.62       2.88
+llama-4-scout      1.75          2.62          3.50         2.62              2.56             2.25       2.55
+
+--- screening: gpt-6.2-astra-low   (Spearman rho with the clinician composite over the six rated models: 0.20)
+               accuracy  completeness  organization  conciseness  clinical_utility  overall_quality  composite
+model                                                                                                         
+gpt-oss-120b       1.00          2.94          4.00         1.88              1.94             1.56       2.22
+gpt-oss-20b        1.06          2.75          4.00         2.06              2.19             1.62       2.28
+qwen3-32b          1.44          2.81          4.00         1.94              2.56             2.00       2.46
+medgemma-4b        1.53          1.80          3.27         2.33              2.13             1.73       2.13
+qwen3.8-27b        1.81          3.69          4.06         2.19              2.75             2.62       2.85
+llama-4-scout      1.81          2.81          3.44         2.31              2.62             2.44       2.57
+
+--- screening: mean of judges   (Spearman rho with the clinician composite over the six rated models: 0.20)
+               accuracy  completeness  organization  conciseness  clinical_utility  overall_quality  composite
+model                                                                                                         
+gpt-oss-120b       1.41          3.30          4.15         2.34              2.24             1.86       2.55
+gpt-oss-20b        1.50          2.90          4.06         2.64              2.31             1.99       2.57
+qwen3-32b          1.69          3.19          3.81         2.19              2.52             2.10       2.58
+medgemma-4b        1.63          2.07          3.04         2.56              1.96             1.76       2.17
+qwen3.8-27b        2.41          3.86          4.18         2.82              3.06             2.86       3.20
+llama-4-scout      2.02          2.86          3.26         2.76              2.45             2.28       2.61
+
+--- screening: judge composite minus clinician composite, by the model that wrote the note, less the judge's mean difference
+(a positive value: the judge is more favourable to that model's notes than to the others, relative to the clinicians)
+model                gpt-oss-120b  gpt-oss-20b  qwen3-32b  medgemma-4b  qwen3.8-27b  llama-4-scout
+claude-opus-5-5             -0.45        -0.15      -0.24         0.11         0.29           0.45
+claude-opus-5-5-low         -0.35        -0.18      -0.22         0.08         0.31           0.37
+gemini-4-neon               -0.30        -0.34      -0.27        -0.17         0.67           0.40
+gpt-6.2-astra               -0.54        -0.43      -0.16         0.27         0.21           0.66
+gpt-6.2-astra-low           -0.58        -0.39      -0.13         0.27         0.18           0.67
+mean of judges              -0.45        -0.30      -0.20         0.11         0.33           0.51
+
+--- all rated notes: clinicians
+               accuracy  completeness  organization  conciseness  clinical_utility  overall_quality  composite
+model                                                                                                         
+gpt-oss-120b       2.70          4.14          5.00         3.64              3.54             3.44       3.74
+gpt-oss-20b        2.62          3.92          5.00         3.92              3.47             3.35       3.71
+qwen3-32b          2.50          3.82          4.94         3.70              3.42             3.29       3.61
+medgemma-4b        2.41          3.02          3.98         3.39              2.66             2.55       3.00
+qwen3.8-27b        2.85          4.22          4.88         3.28              3.67             3.54       3.74
+llama-4-scout      2.10          3.11          3.67         3.21              2.58             2.52       2.86
+
+--- all rated notes: gemini-4-neon   (Spearman rho with the clinician composite over the six rated models: 0.89)
+                   accuracy  completeness  organization  conciseness  clinical_utility  overall_quality  composite
+model                                                                                                             
+gpt-oss-120b           2.08          3.78          4.53         3.10              2.82             2.68       3.16
+gpt-oss-20b            2.05          3.15          4.20         3.25              2.58             2.52       2.96
+qwen3-32b              2.22          3.42          3.88         2.45              2.98             2.68       2.94
+medgemma-4b            2.26          2.31          3.03         2.85              2.13             2.10       2.44
+qwen3.8-27b            3.50          4.25          4.70         3.85              3.95             3.88       4.02
+llama-4-scout          2.88          2.98          3.00         3.00              2.82             2.68       2.89
+amazon-ergo            4.82          5.00          5.00         3.45              4.80             4.38       4.58
+amazon-ergo-1000w      4.82          4.92          5.00         4.53              4.97             4.88       4.85
+
+--- all rated notes: judge composite minus clinician composite, by the model that wrote the note, less the judge's mean difference
+(a positive value: the judge is more favourable to that model's notes than to the others, relative to the clinicians)
+model          gpt-oss-120b  gpt-oss-20b  qwen3-32b  medgemma-4b  qwen3.8-27b  llama-4-scout
+gemini-4-neon         -0.21        -0.38       -0.3        -0.18         0.66            0.4
+
+== 6. Selection on the screening notes
+   (advantage probability over the six dimensions; rater: the same share for a clinician left out in turn;
+    dims passed: dimensions on which the judge passes the alternative annotator test at epsilon 0.2)
+judge                  notes               n adv. prob.           95% CI  rater dims passed rho comp. abs. diff judge-clin. pairs agree
+claude-opus-5-5        screening          95      0.612   0.580 to 0.645   0.852       1 of 6      0.58      0.83       -0.82        0.71
+claude-opus-5-5-low    screening          95      0.595   0.555 to 0.629   0.858       0 of 6      0.69      0.86       -0.86        0.73
+gemini-4-neon          screening          95      0.736   0.697 to 0.773   0.799       4 of 6      0.53      0.50       -0.32        0.73
+gemini-4-neon          held out          144      0.733   0.700 to 0.763   0.833       3 of 6      0.52      0.56       -0.42        0.79
+gemini-4-neon          all rated notes   239      0.734   0.711 to 0.757   0.819       4 of 6      0.52      0.53       -0.38        0.77
+gpt-6.2-astra          screening          95      0.506   0.463 to 0.549   0.887       0 of 6      0.41      1.01       -1.00        0.59
+gpt-6.2-astra-low      screening          95      0.509   0.467 to 0.554   0.889       0 of 6      0.43      1.00       -0.99        0.61
+mean of judges         screening          95      0.427   0.379 to 0.472   0.679       1 of 6      0.59      0.80       -0.80        0.75
+mean of judges has fractional scores and so cannot tie with a rater, which lowers its advantage probability;
+compare it with a single judge on rho and on the absolute difference only
+the longer note is better: pairs agree screening 0.72, held out 0.65, all rated notes 0.68
+
+Closest to the clinicians on the screening notes: gemini-4-neon
+   gemini-4-neon minus claude-opus-5-5, screening: +0.124 (+0.082 to +0.171), 95 notes
+   gemini-4-neon minus claude-opus-5-5-low, screening: +0.142 (+0.100 to +0.187), 95 notes
+   gemini-4-neon minus gpt-6.2-astra, screening: +0.230 (+0.181 to +0.277), 95 notes
+   gemini-4-neon minus gpt-6.2-astra-low, screening: +0.227 (+0.182 to +0.270), 95 notes
+   gemini-4-neon minus mean of judges, screening: +0.309 (+0.266 to +0.354), 95 notes
+On the held out notes, which had no part in the choice: 0.733 (0.700 to 0.763) for gemini-4-neon, 0.833 for a clinician, 144 notes
+
+== 8. Models the clinicians did not rate: paired difference from each rated model over conversations
+   (under the judge; positive: the unrated model is scored higher)
+
+claude-opus-5-5
+   accuracy
+      amazon-ergo minus gpt-oss-120b       +2.86 (+2.50 to +3.29), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus gpt-oss-20b        +2.43 (+2.21 to +2.71), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus qwen3-32b          +2.64 (+2.29 to +3.07), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus medgemma-4b        +2.57 (+2.29 to +2.93), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus qwen3.8-27b        +1.71 (+1.36 to +2.14), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus llama-4-scout      +2.29 (+1.71 to +2.86), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+   completeness
+      amazon-ergo minus gpt-oss-120b       +1.43 (+1.21 to +1.71), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus gpt-oss-20b        +1.79 (+1.57 to +2.00), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus qwen3-32b          +1.79 (+1.43 to +2.14), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus medgemma-4b        +2.86 (+2.57 to +3.21), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus qwen3.8-27b        +0.86 (+0.64 to +1.00), higher in 12 and lower in 0 of 14 conversations, Wilcoxon P=0.000532
+      amazon-ergo minus llama-4-scout      +2.21 (+2.00 to +2.43), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+   organization
+      amazon-ergo minus gpt-oss-120b       +0.29 (+0.07 to +0.57), higher in 4 and lower in 0 of 14 conversations, Wilcoxon P=0.0455
+      amazon-ergo minus gpt-oss-20b        +0.14 (-0.14 to +0.43), higher in 3 and lower in 1 of 14 conversations, Wilcoxon P=0.317
+      amazon-ergo minus qwen3-32b          +0.50 (+0.21 to +0.86), higher in 6 and lower in 0 of 14 conversations, Wilcoxon P=0.0196
+      amazon-ergo minus medgemma-4b        +1.21 (+0.64 to +1.79), higher in 10 and lower in 0 of 14 conversations, Wilcoxon P=0.00402
+      amazon-ergo minus qwen3.8-27b        +0.14 (-0.14 to +0.43), higher in 3 and lower in 1 of 14 conversations, Wilcoxon P=0.317
+      amazon-ergo minus llama-4-scout      +1.14 (+0.79 to +1.50), higher in 12 and lower in 0 of 14 conversations, Wilcoxon P=0.00132
+   conciseness
+      amazon-ergo minus gpt-oss-120b       -0.21 (-0.57 to +0.14), higher in 2 and lower in 5 of 14 conversations, Wilcoxon P=0.257
+      amazon-ergo minus gpt-oss-20b        -0.64 (-1.00 to -0.29), higher in 1 and lower in 9 of 14 conversations, Wilcoxon P=0.0126
+      amazon-ergo minus qwen3-32b          -0.29 (-0.64 to +0.21), higher in 1 and lower in 6 of 14 conversations, Wilcoxon P=0.206
+      amazon-ergo minus medgemma-4b        -0.79 (-1.36 to -0.14), higher in 2 and lower in 10 of 14 conversations, Wilcoxon P=0.0433
+      amazon-ergo minus qwen3.8-27b        -0.79 (-1.00 to -0.57), higher in 0 and lower in 11 of 14 conversations, Wilcoxon P=0.000911
+      amazon-ergo minus llama-4-scout      -0.57 (-1.00 to -0.14), higher in 2 and lower in 9 of 14 conversations, Wilcoxon P=0.0325
+   clinical_utility
+      amazon-ergo minus gpt-oss-120b       +1.79 (+1.43 to +2.14), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus gpt-oss-20b        +1.50 (+1.21 to +1.79), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus qwen3-32b          +1.71 (+1.29 to +2.14), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus medgemma-4b        +1.79 (+1.43 to +2.14), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus qwen3.8-27b        +0.79 (+0.43 to +1.14), higher in 8 and lower in 0 of 14 conversations, Wilcoxon P=0.00937
+      amazon-ergo minus llama-4-scout      +1.50 (+1.07 to +1.86), higher in 13 and lower in 0 of 14 conversations, Wilcoxon P=0.00115
+   overall_quality
+      amazon-ergo minus gpt-oss-120b       +2.00 (+1.64 to +2.29), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus gpt-oss-20b        +1.79 (+1.50 to +2.07), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus qwen3-32b          +2.00 (+1.64 to +2.43), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus medgemma-4b        +2.00 (+1.57 to +2.43), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus qwen3.8-27b        +0.93 (+0.57 to +1.29), higher in 10 and lower in 0 of 14 conversations, Wilcoxon P=0.00351
+      amazon-ergo minus llama-4-scout      +1.79 (+1.36 to +2.21), higher in 13 and lower in 0 of 14 conversations, Wilcoxon P=0.00124
+   composite
+      amazon-ergo minus gpt-oss-120b       +1.36 (+1.17 to +1.55), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus gpt-oss-20b        +1.17 (+1.01 to +1.35), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus qwen3-32b          +1.39 (+1.14 to +1.66), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus medgemma-4b        +1.61 (+1.24 to +2.01), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+      amazon-ergo minus qwen3.8-27b        +0.61 (+0.39 to +0.82), higher in 13 and lower in 0 of 14 conversations, Wilcoxon P=0.00144
+      amazon-ergo minus llama-4-scout      +1.39 (+1.10 to +1.70), higher in 14 and lower in 0 of 14 conversations, Wilcoxon P=0.000122
+
+gemini-4-neon   <- the chosen judge
+   accuracy
+      amazon-ergo minus gpt-oss-120b       +2.75 (+2.52 to +2.98), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus gpt-oss-20b        +2.77 (+2.55 to +3.00), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus qwen3-32b          +2.60 (+2.38 to +2.80), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus medgemma-4b        +2.59 (+2.36 to +2.80), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo minus qwen3.8-27b        +1.32 (+1.10 to +1.52), higher in 36 and lower in 0 of 40 conversations, Wilcoxon P=7e-08
+      amazon-ergo minus llama-4-scout      +1.95 (+1.68 to +2.20), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=3.25e-08
+      amazon-ergo-1000w minus gpt-oss-120b       +2.75 (+2.52 to +2.95), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus gpt-oss-20b        +2.77 (+2.58 to +2.98), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus qwen3-32b          +2.60 (+2.38 to +2.80), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus medgemma-4b        +2.56 (+2.33 to +2.79), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo-1000w minus qwen3.8-27b        +1.32 (+1.10 to +1.55), higher in 36 and lower in 0 of 40 conversations, Wilcoxon P=7e-08
+      amazon-ergo-1000w minus llama-4-scout      +1.95 (+1.70 to +2.20), higher in 38 and lower in 0 of 40 conversations, Wilcoxon P=4.55e-08
+      amazon-ergo-1000w minus amazon-ergo        +0.00 (-0.12 to +0.12), higher in 3 and lower in 3 of 40 conversations, Wilcoxon P=1
+   completeness
+      amazon-ergo minus gpt-oss-120b       +1.23 (+1.02 to +1.43), higher in 36 and lower in 0 of 40 conversations, Wilcoxon P=5.1e-08
+      amazon-ergo minus gpt-oss-20b        +1.85 (+1.70 to +2.00), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus qwen3-32b          +1.57 (+1.40 to +1.75), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus medgemma-4b        +2.69 (+2.46 to +2.95), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo minus qwen3.8-27b        +0.75 (+0.60 to +0.90), higher in 29 and lower in 0 of 40 conversations, Wilcoxon P=1.14e-07
+      amazon-ergo minus llama-4-scout      +2.02 (+1.92 to +2.13), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus gpt-oss-120b       +1.15 (+0.93 to +1.38), higher in 36 and lower in 1 of 40 conversations, Wilcoxon P=8.46e-08
+      amazon-ergo-1000w minus gpt-oss-20b        +1.77 (+1.60 to +1.93), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus qwen3-32b          +1.50 (+1.27 to +1.70), higher in 37 and lower in 0 of 40 conversations, Wilcoxon P=4.53e-08
+      amazon-ergo-1000w minus medgemma-4b        +2.62 (+2.38 to +2.85), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo-1000w minus qwen3.8-27b        +0.68 (+0.50 to +0.82), higher in 26 and lower in 0 of 40 conversations, Wilcoxon P=5.34e-07
+      amazon-ergo-1000w minus llama-4-scout      +1.95 (+1.82 to +2.08), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus amazon-ergo        -0.07 (-0.17 to +0.00), higher in 0 and lower in 3 of 40 conversations, Wilcoxon P=0.0833
+   organization
+      amazon-ergo minus gpt-oss-120b       +0.47 (+0.33 to +0.62), higher in 19 and lower in 0 of 40 conversations, Wilcoxon P=1.31e-05
+      amazon-ergo minus gpt-oss-20b        +0.80 (+0.68 to +0.93), higher in 32 and lower in 0 of 40 conversations, Wilcoxon P=1.54e-08
+      amazon-ergo minus qwen3-32b          +1.12 (+1.02 to +1.23), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus medgemma-4b        +1.97 (+1.67 to +2.31), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo minus qwen3.8-27b        +0.30 (+0.17 to +0.45), higher in 12 and lower in 0 of 40 conversations, Wilcoxon P=0.000532
+      amazon-ergo minus llama-4-scout      +2.00 (+1.77 to +2.23), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus gpt-oss-120b       +0.47 (+0.33 to +0.62), higher in 19 and lower in 0 of 40 conversations, Wilcoxon P=1.31e-05
+      amazon-ergo-1000w minus gpt-oss-20b        +0.80 (+0.68 to +0.93), higher in 32 and lower in 0 of 40 conversations, Wilcoxon P=1.54e-08
+      amazon-ergo-1000w minus qwen3-32b          +1.12 (+1.02 to +1.23), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus medgemma-4b        +1.97 (+1.64 to +2.31), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo-1000w minus qwen3.8-27b        +0.30 (+0.15 to +0.45), higher in 12 and lower in 0 of 40 conversations, Wilcoxon P=0.000532
+      amazon-ergo-1000w minus llama-4-scout      +2.00 (+1.77 to +2.23), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus amazon-ergo        +0.00 (+0.00 to +0.00), higher in 0 and lower in 0 of 40 conversations, Wilcoxon P=1
+   conciseness
+      amazon-ergo minus gpt-oss-120b       +0.35 (+0.15 to +0.57), higher in 15 and lower in 3 of 40 conversations, Wilcoxon P=0.00432
+      amazon-ergo minus gpt-oss-20b        +0.20 (+0.00 to +0.40), higher in 13 and lower in 5 of 40 conversations, Wilcoxon P=0.0593
+      amazon-ergo minus qwen3-32b          +1.00 (+0.80 to +1.20), higher in 31 and lower in 0 of 40 conversations, Wilcoxon P=3.45e-07
+      amazon-ergo minus medgemma-4b        +0.59 (+0.28 to +0.90), higher in 19 and lower in 5 of 39 conversations, Wilcoxon P=0.0014
+      amazon-ergo minus qwen3.8-27b        -0.40 (-0.60 to -0.20), higher in 4 and lower in 20 of 40 conversations, Wilcoxon P=0.00109
+      amazon-ergo minus llama-4-scout      +0.45 (+0.17 to +0.72), higher in 18 and lower in 5 of 40 conversations, Wilcoxon P=0.00345
+      amazon-ergo-1000w minus gpt-oss-120b       +1.43 (+1.25 to +1.62), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus gpt-oss-20b        +1.27 (+1.05 to +1.50), higher in 34 and lower in 0 of 40 conversations, Wilcoxon P=1.65e-07
+      amazon-ergo-1000w minus qwen3-32b          +2.08 (+1.85 to +2.30), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus medgemma-4b        +1.69 (+1.31 to +2.08), higher in 32 and lower in 0 of 39 conversations, Wilcoxon P=5.53e-07
+      amazon-ergo-1000w minus qwen3.8-27b        +0.68 (+0.50 to +0.88), higher in 26 and lower in 1 of 40 conversations, Wilcoxon P=2.71e-06
+      amazon-ergo-1000w minus llama-4-scout      +1.52 (+1.25 to +1.82), higher in 33 and lower in 0 of 40 conversations, Wilcoxon P=3.51e-07
+      amazon-ergo-1000w minus amazon-ergo        +1.07 (+0.85 to +1.30), higher in 31 and lower in 0 of 40 conversations, Wilcoxon P=4.77e-07
+   clinical_utility
+      amazon-ergo minus gpt-oss-120b       +1.98 (+1.75 to +2.20), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus gpt-oss-20b        +2.23 (+2.05 to +2.40), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus qwen3-32b          +1.82 (+1.57 to +2.08), higher in 38 and lower in 0 of 40 conversations, Wilcoxon P=3.45e-08
+      amazon-ergo minus medgemma-4b        +2.67 (+2.38 to +2.92), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo minus qwen3.8-27b        +0.85 (+0.65 to +1.05), higher in 29 and lower in 0 of 40 conversations, Wilcoxon P=3.26e-07
+      amazon-ergo minus llama-4-scout      +1.98 (+1.75 to +2.20), higher in 38 and lower in 0 of 40 conversations, Wilcoxon P=2.48e-08
+      amazon-ergo-1000w minus gpt-oss-120b       +2.15 (+1.93 to +2.38), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus gpt-oss-20b        +2.40 (+2.23 to +2.60), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus qwen3-32b          +2.00 (+1.77 to +2.23), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=2.03e-08
+      amazon-ergo-1000w minus medgemma-4b        +2.85 (+2.62 to +3.08), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo-1000w minus qwen3.8-27b        +1.02 (+0.85 to +1.20), higher in 35 and lower in 0 of 40 conversations, Wilcoxon P=2.15e-08
+      amazon-ergo-1000w minus llama-4-scout      +2.15 (+1.98 to +2.30), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus amazon-ergo        +0.17 (+0.07 to +0.30), higher in 7 and lower in 0 of 40 conversations, Wilcoxon P=0.00815
+   overall_quality
+      amazon-ergo minus gpt-oss-120b       +1.70 (+1.43 to +1.95), higher in 38 and lower in 0 of 40 conversations, Wilcoxon P=4.39e-08
+      amazon-ergo minus gpt-oss-20b        +1.85 (+1.62 to +2.08), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=2.93e-08
+      amazon-ergo minus qwen3-32b          +1.70 (+1.48 to +1.95), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=2.51e-08
+      amazon-ergo minus medgemma-4b        +2.28 (+2.05 to +2.51), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo minus qwen3.8-27b        +0.50 (+0.33 to +0.68), higher in 19 and lower in 0 of 40 conversations, Wilcoxon P=2.01e-05
+      amazon-ergo minus llama-4-scout      +1.70 (+1.48 to +1.93), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus gpt-oss-120b       +2.20 (+1.98 to +2.45), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus gpt-oss-20b        +2.35 (+2.12 to +2.55), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=2.1e-08
+      amazon-ergo-1000w minus qwen3-32b          +2.20 (+1.98 to +2.40), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus medgemma-4b        +2.77 (+2.51 to +3.00), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo-1000w minus qwen3.8-27b        +1.00 (+0.88 to +1.12), higher in 37 and lower in 0 of 40 conversations, Wilcoxon P=4.14e-09
+      amazon-ergo-1000w minus llama-4-scout      +2.20 (+2.02 to +2.38), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus amazon-ergo        +0.50 (+0.33 to +0.68), higher in 21 and lower in 1 of 40 conversations, Wilcoxon P=2.01e-05
+   composite
+      amazon-ergo minus gpt-oss-120b       +1.41 (+1.26 to +1.56), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus gpt-oss-20b        +1.62 (+1.51 to +1.73), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus qwen3-32b          +1.64 (+1.51 to +1.77), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo minus medgemma-4b        +2.13 (+1.94 to +2.34), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo minus qwen3.8-27b        +0.55 (+0.45 to +0.66), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=4.92e-08
+      amazon-ergo minus llama-4-scout      +1.68 (+1.55 to +1.83), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus gpt-oss-120b       +1.69 (+1.55 to +1.84), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus gpt-oss-20b        +1.90 (+1.77 to +2.01), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus qwen3-32b          +1.92 (+1.78 to +2.06), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus medgemma-4b        +2.41 (+2.21 to +2.63), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      amazon-ergo-1000w minus qwen3.8-27b        +0.83 (+0.74 to +0.93), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus llama-4-scout      +1.96 (+1.83 to +2.10), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      amazon-ergo-1000w minus amazon-ergo        +0.28 (+0.21 to +0.35), higher in 31 and lower in 1 of 40 conversations, Wilcoxon P=2.55e-06
+
+Note length in words, mean by model: gpt-oss-120b 1005, gpt-oss-20b 756, qwen3-32b 831, medgemma-4b 565, qwen3.8-27b 927, llama-4-scout 529, amazon-ergo 1382, amazon-ergo-1000w 759

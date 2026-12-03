@@ -4,6 +4,10 @@ revision_fareez_metrics.py and revision_entity_metrics.py; transcript as referen
 Writes rag_models/results/revision/fareez_round2_metrics.csv and leaves the round-one file untouched.
 
 Run from the repo root: python scripts/revision_round2_metrics.py --repo . --models qwen3.8-27b
+
+A model that the clinicians did not rate is given its own file, so that the round-two file keeps
+the two rated models:
+    python scripts/revision_round2_metrics.py --repo . --models amazon-ergo --out fareez_ergo_metrics.csv
 """
 import argparse, json, os, sys
 import numpy as np, pandas as pd
@@ -17,6 +21,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="."); ap.add_argument("--models", nargs="+", required=True)
     ap.add_argument("--skip-entities", action="store_true")
+    ap.add_argument("--out", default="fareez_round2_metrics.csv", help="file name in rag_models/results/revision/")
     a = ap.parse_args()
     repo = os.path.abspath(a.repo); R = f"{repo}/rag_models"
     sys.path.insert(0, f"{repo}/scripts"); sys.path.insert(0, f"{R}/evaluation")
@@ -49,7 +54,7 @@ def main():
         rouge_l=rouge.score(it["reference"], it["summary"])["rougeL"].fmeasure,
         sbert_similarity=float(np.dot(se[k], re_[k]) / (np.linalg.norm(se[k]) * np.linalg.norm(re_[k]))),
         bert_f1=float(F1[k]), summary_words=len(it["summary"].split())) for k, it in enumerate(items)])
-    out = f"{R}/results/revision/fareez_round2_metrics.csv"
+    out = f"{R}/results/revision/{a.out}"
     if not a.skip_entities:
         import modal
         from entity_evaluator_service import app, EntityEvaluator

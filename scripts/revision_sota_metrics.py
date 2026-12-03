@@ -13,6 +13,10 @@ Addresses three limitations of default transcript-referenced metrics:
 
 Runs 100% locally on a single GPU using cached Hugging Face weights (no external API calls).
 Output: rag_models/results/revision/fareez_sota_metrics.csv
+
+A model that the clinicians did not rate is scored into its own file. The stored file of the rated
+notes was computed against the transcripts in the rating packet, so the same source is named:
+    python scripts/revision_sota_metrics.py --repo . --models amazon-ergo --out fareez_ergo_sota_metrics.csv --transcripts packet
 """
 import argparse
 import json
@@ -40,9 +44,12 @@ def load_summary(path):
     return "".join(lines[start:]).strip()
 
 
-def load_transcripts(repo, names):
+def load_transcripts(repo, names, source="auto"):
+    """source: "folder" (Clean Transcripts), "packet" (rating packet), or "auto" (the folder if present).
+    The two hold the same words with different line spacing, and the spacing changes the RoBERTa
+    token count, so the untruncated BERTScore differs slightly between them."""
     tdir = f"{repo}/openemr_whisper_wer/data/fareez_osce/Data/Clean Transcripts"
-    if os.path.isdir(tdir):
+    if source == "folder" or (source == "auto" and os.path.isdir(tdir)):
         out = {}
         for n in names:
             try:
@@ -367,20 +374,26 @@ def compute_nli_faithfulness(items, charts, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=".")
+    ap.add_argument("--models", nargs="+", default=MODELS_ALL,
+                    help="summary folders to score; the default is the six rated models")
+    ap.add_argument("--out", default="fareez_sota_metrics.csv", help="file name in rag_models/results/revision/")
+    ap.add_argument("--transcripts", choices=["auto", "packet", "folder"], default="auto",
+                    help="reference text: the rating packet, the Clean Transcripts folder, or the folder if present")
     args = ap.parse_args()
     repo = os.path.abspath(args.repo)
     R = f"{repo}/rag_models"
-    out_path = f"{R}/results/revision/fareez_sota_metrics.csv"
+    out_path = f"{R}/results/revision/{args.out}"
+    models = list(args.models)
 
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device} ({torch.cuda.get_device_name(0) if device.type == 'cuda' else 'CPU'})")
 
     convs = [s["file_name"] for s in json.load(open(f"{R}/data/fareez_selected_40.json"))]
-    transcripts = load_transcripts(repo, convs)
+    transcripts = load_transcripts(repo, convs, args.transcripts)
     charts = load_charts(repo, convs)
 
     items = []
-    for m in MODELS_ALL:
+    for m in models:
         for c in convs:
             if (c, m) in FAILED:
                 continue
@@ -388,8 +401,9 @@ def main():
             s = load_summary(p)
             assert s and not s.startswith("Error generating summary"), (c, m)
             items.append(dict(conversation=c, model=m, summary=s, reference=transcripts[c]))
-    print(f"Loaded {len(items)} rated notes across {len(MODELS_ALL)} models.")
-    assert len(items) == 239
+    print(f"Loaded {len(items)} notes across {len(models)} models.")
+    if models == MODELS_ALL:
+        assert len(items) == 239
 
     base = pd.DataFrame([dict(conversation=it["conversation"], model=it["model"]) for it in items])
     df_bert = compute_full_bertscore(items, device)
@@ -420,7 +434,7 @@ def main():
             "nli_entail_transcript", "nli_contra_transcript", "nli_entail_inputs", "nli_contra_inputs",
             "nli_supported_frac_transcript", "nli_supported_frac_inputs"]
     print("\n=== MEAN SOTA METRICS BY MODEL ===")
-    print(res.groupby("model")[cols].mean().reindex(MODELS_ALL).round(3).to_string())
+    print(res.groupby("model")[cols].mean().reindex(models).round(3).to_string())
 
 
 if __name__ == "__main__":

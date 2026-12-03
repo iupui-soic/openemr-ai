@@ -24,6 +24,9 @@ Round two adds 80 notes and 240 ratings (LLaMA-4-Scout and Qwen3.8-27B): 239 not
 | `revision_asr_normalized_wer.py` | WER after the Whisper English text normalizer for all 11 ASR models on PriMock57 and Fareez, from the stored transcripts, with the case-and-punctuation WER beside it, a bootstrap interval per model, the median and worst file, and a paired bootstrap between every pair of models | `asr_normalized_wer_per_file.csv`, `asr_normalized_wer_summary.csv`, `asr_normalized_wer_pairwise.csv`, `asr_normalized_wer_output.txt` |
 | `revision_ablation_fulltext_metrics.py` | The full-text metrics of `revision_sota_metrics.py` for the 1,519 stored production and ablation summaries of the Fareez n=40 RAG ablation, and the production-versus-cell comparison per model and with models pooled (paired bootstrap over conversations and Wilcoxon), with entity recall and note length tested the same way | in `rag_models/results/fareez/ablations/`: `fareez_ablation_fulltext_metrics.csv`, `ablation_fulltext_means.csv`, `ablation_fulltext_bootstrap_ci.csv`, `ablation_fulltext_output.txt` |
 | `revision_ablation_nli_modal.py` | Runs the NLI stage of the script above on a Modal GPU and writes its stage file into the local work directory | a stage file in `--work-dir` |
+| `revision_ergo_comparison.py` | Automated metrics of Amazon Ergo 1.0, which the clinicians did not rate, beside the six rated models, for its notes from the study prompt (`amazon-ergo`) and from the same prompt with a 1,000-word limit (`amazon-ergo-1000w`, see `rag_models/models/run_fareez_round2_bedrock.py --word-limit`): mean by model, rank among the seven, paired differences over conversations, and the correlation of each metric with the clinician composite on the rated notes | `ergo_metric_means.csv`, `ergo_metric_paired_differences.csv`, `ergo_comparison_output.txt`. Its inputs `fareez_ergo_metrics.csv` and `fareez_ergo_sota_metrics.csv` are written by `revision_round2_metrics.py` and `revision_sota_metrics.py` with `--models amazon-ergo --out` |
+| `revision_llm_judge.py` | Scores of an LLM judge for the rated notes and the 40 Amazon Ergo notes. The judge is given the clinician rating instrument and, per note, the transcript, the OpenEMR extract and the note as in the rating packet, with the model hidden. Judges: Claude Opus 5.5, GPT-6.2 Astra and Gemini 4 Neon, each through the API of its own vendor. With `--screen` a judge rates only the 16 screening conversations (a random sample stratified by specialty, seed 2026) | `llm_judge_scores.csv`, `llm_judge_runs.csv`, `llm_judge_screening_set.csv`, and the answers as returned in `llm_judge/raw_{judge}_pass{n}.jsonl` |
+| `revision_llm_judge_analysis.py` | Each judge against the three raters: the alternative annotator test, correlation and agreement with the ratings, paired selection, model means, the choice of the closest judge on the screening conversations with a check of that judge on the 24 held-out conversations, test-retest agreement, and the chosen judge's scores for the unrated model | `llm_judge_alt_test.csv`, `llm_judge_agreement.csv`, `llm_judge_paired_selection.csv`, `llm_judge_model_means.csv`, `llm_judge_unrated_model_differences.csv`, `llm_judge_analysis_output.txt` |
 
 `ratings_long.csv` is the merged round-one rating file (one row per rating, with a `failed_generation` flag). `revision_rating_analyses.py` writes it and the R script reads it.
 
@@ -45,6 +48,16 @@ python scripts/revision_sota_metrics.py --repo .             # one GPU; about 9 
 python scripts/revision_round_stratified_analysis.py --repo . > rag_models/results/revision/stratified_analysis_output.txt   # reads fareez_sota_metrics.csv; about 7 minutes
 python scripts/revision_asr_normalized_wer.py --repo . > rag_models/results/revision/asr_normalized_wer_output.txt   # needs jiwer and whisper-normalizer; about 1 minute
 python scripts/revision_ablation_fulltext_metrics.py --repo . > rag_models/results/fareez/ablations/ablation_fulltext_output.txt   # one CUDA GPU, about 1 hour; see below without one
+python scripts/revision_round2_metrics.py --repo . --models amazon-ergo --out fareez_ergo_metrics.csv   # Amazon Ergo, not rated; runs the entity evaluator on Modal
+python scripts/revision_sota_metrics.py --repo . --models amazon-ergo --out fareez_ergo_sota_metrics.csv --transcripts packet   # one GPU; about 3 minutes
+python scripts/revision_round2_metrics.py --repo . --models amazon-ergo-1000w --out fareez_ergo_1000w_metrics.csv   # Amazon Ergo with a 1,000-word limit added to the prompt
+python scripts/revision_sota_metrics.py --repo . --models amazon-ergo-1000w --out fareez_ergo_1000w_sota_metrics.csv --transcripts packet
+python scripts/revision_ergo_comparison.py --repo . --models amazon-ergo amazon-ergo-1000w --basic fareez_ergo_metrics.csv fareez_ergo_1000w_metrics.csv --sota fareez_ergo_sota_metrics.csv fareez_ergo_1000w_sota_metrics.csv > rag_models/results/revision/ergo_comparison_output.txt
+python scripts/revision_llm_judge.py --repo . --judge claude-opus-5-5 --screen   # once per judge: also gpt-6.2-astra and gemini-4-neon
+python scripts/revision_llm_judge.py --repo . --judge claude-opus-5-5 --effort low --screen   # also gpt-6.2-astra: the same judge at low effort, stored as {judge}-low
+python scripts/revision_llm_judge_analysis.py --repo .       # section 6 names the judge closest to the clinicians on the screening notes
+python scripts/revision_llm_judge.py --repo . --judge gemini-4-neon --extra-models amazon-ergo amazon-ergo-1000w   # the chosen judge: the held-out notes and both sets of Amazon Ergo notes
+python scripts/revision_llm_judge_analysis.py --repo . > rag_models/results/revision/llm_judge_analysis_output.txt
 ```
 
 Without a local CUDA GPU, `revision_ablation_fulltext_metrics.py` runs in three steps that share one work directory. The
@@ -66,7 +79,19 @@ python scripts/revision_ablation_fulltext_metrics.py --repo . --work-dir WORK > 
   cache only, so download them first: `roberta-large`, `sentence-transformers/all-MiniLM-L6-v2`, `BAAI/bge-large-en-v1.5`,
   `pritamdeka/S-PubMedBert-MS-MARCO`, and `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`. The stored file was
   computed in half precision on an RTX 3090 (24 GB) with torch 2.8.0 and transformers 4.57.6. It reads the transcripts from
-  the "Clean Transcripts" folder or, if that is absent, from the round-one rating packet.
+  the "Clean Transcripts" folder or, if that is absent, from the round-one rating packet. The stored file was computed from
+  the rating packet. The two sources hold the same words with different line spacing, which changes the RoBERTa token
+  count, so the untruncated BERTScore differs by up to 0.005 per note between them. `--transcripts packet` reproduces the
+  stored BERTScore and embedding columns exactly, and the NLI columns to within 0.0005.
+- `revision_llm_judge.py` needs Python 3.10 or later with the packages `anthropic`, `openai` and `google-genai`, and the key of
+  each judge's vendor in the environment or in `rag_models/.env`: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`.
+  `--dry` builds the prompts and prints their sizes without calling a model. The analysis script needs only numpy, pandas,
+  scipy and krippendorff. A judge reads 9,000 to 16,000 tokens per note and its reasoning is billed as output, so the cost is
+  in the reading and not in the scores: about $0.04 per note for Claude Opus 5.5 and GPT-6.2 Astra with the transcript cached,
+  and about $0.06 for Gemini 4 Neon at thinking level low, which gave no cache hit. The stored run compared the three judges
+  on the 95 rated notes of the screening conversations and ran only the chosen judge on the rest. `llm_judge_runs.csv` has the
+  token counts and the cost at list prices. `llm_judge/superseded/` holds two partial runs made before the settings were
+  fixed (Gemini at thinking level high, and GPT-6.2 Astra before its prompt cache was set); no table reads them.
 - R: package `ordinal` (the crossed model was fitted with ordinal 2026.7.26 on R 4.5.3).
 - Transcripts: the Fareez "Clean Transcripts" folder under `openemr_whisper_wer/data/fareez_osce/Data/`, or, if that is
   absent, the reference text stored in `openemr_whisper_wer/results/fareez-groq.csv`.
@@ -79,6 +104,10 @@ No script sends MIMIC-IV text or schema library content to an external model API
 self-hosted scispaCy and MedCAT models in a Modal container and receives only the generated notes and the public Fareez transcripts.
 `revision_ablation_nli_modal.py` runs self-hosted retrieval and NLI models in a Modal container. It receives the generated
 notes, the Fareez transcripts and the chart extracts in `rag_models/data/fareez_openemr_extracts`, which are in this repository.
+
+`revision_llm_judge.py` is the one script here that calls an external model API. For each note it sends the Fareez transcript,
+the chart extract from `rag_models/data/fareez_openemr_extracts` and the generated note to the API of the judge's vendor
+(Anthropic, OpenAI or Google). It sends no schema library content and no clinician rating.
 
 New scripts write the column `sbert_similarity`. Older files keep `sbert_coherence`; it is the same quantity.
 

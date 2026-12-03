@@ -1,0 +1,53 @@
+Model: us.amazon.ergo-1.0
+Patient: RES0008
+Detected Disease: Pneumonia
+Generated: 2026-12-03 06:49:22
+Time: 17.94s
+Tokens: 13,784 in / 6,938 out
+============================================================
+
+Patient Information
+
+The OpenEMR extract identifies Abraham Schneider, born 10 January 1928, male, with patient and unit number 475. The referenced encounter is number 35135, dated 19 January 2021. The interview provides the current symptom history.
+
+Subjective
+
+Chief Complaint
+
+Three days of progressively worsening cough, increased sputum production, difficulty breathing, fever, and sharp right sided chest and upper abdominal pain.
+
+History of Present Illness
+
+The patient reports becoming unwell approximately three days before the interview, with symptoms beginning around Monday and worsening each day. He has had a chronic cough for several years, previously attributed by his family physician to smoking or bronchitis. The current cough is distinctly different, occurring several times per hour and producing dark greenish yellow sputum that fills tissues. He also reports dyspnea and general malaise, with the day of the interview being his worst.
+
+He describes sharp pain over the right lower chest and adjacent upper abdominal area, beginning shortly after the cough. The pain occurs predominantly with coughing and deep inspiration, particularly when taking a deep breath after a coughing episode. It is not associated with walking or other activity. He denies previous similar pain and reports no left sided chest pain. Acetaminophen and ibuprofen provided slight, temporary relief of the pain.
+
+He felt feverish for several days and measured his temperature at 38.6°C earlier on the day of presentation. He denies recent travel or known contact with a sick individual, although he volunteers at a homeless shelter several times weekly and is therefore around many people. He identifies no new exposures, routine changes, positional factors, or other triggers. No gastrointestinal, urinary, or neurological review of systems was documented.
+
+Past Medical and Surgical History
+
+The patient reports type 2 diabetes mellitus treated with metformin, insulin, and an SGLT2 inhibitor whose name he could not recall. He states that diabetes has affected his kidneys. He also reports hypertension and chronic cough. OpenEMR additionally documents ischemic heart disease, abnormal cardiac imaging, and coronary artery bypass grafting in 1993; progressive diabetic kidney disease with microalbuminuria and proteinuria; recurrent urinary tract infections; obesity; severe anxiety; and historical substance use disorder with several overdose entries. Renal transplantation was recorded on 14 March 2017.
+
+Medications and Allergies
+
+Patient reported home medications are amlodipine, metformin, an unnamed SGLT2 inhibitor, insulin, and a multivitamin. OpenEMR also lists amlodipine 2.5 mg, hydrochlorothiazide 25 mg, tacrolimus, simvastatin 20 mg, metoprolol succinate extended release 100 mg, nitroglycerin spray, albuterol, enoxaparin, acetaminophen, naproxen sodium, and sodium fluoride oral gel. These entries require reconciliation with the patient’s current regimen. He reports environmental allergies but no known medication allergies.
+
+Social and Family History
+
+He lives with his wife in a nearby house. He has smoked approximately one pack of cigarettes daily for 30 years. He denies current alcohol use or recreational drug use. His father had a myocardial infarction in his seventies, and his mother had hypertension.
+
+Objective
+
+The only current temperature documented is the patient’s self measured value of 38.6°C. A separate OpenEMR vital sign record dated 7 June 2011 shows heart rate 62 beats per minute and respiratory rate 16 breaths per minute; blood pressure, temperature, oxygen saturation, and weight were not recorded. Height was 167.7 cm and BMI 29.11. No current physical examination findings are available.
+
+Available laboratory results, without collection dates or reference ranges, include hematocrit 40.36%, erythrocyte count 4.74 million/uL, MCH 31.37 pg, RDW 13.52%, neutrophils 2.79 thousand/uL, monocytes 1.13 thousand/uL, basophils 0.218 thousand/uL, lymphocytes 22.80%, eosinophils 3.24%, ferritin 1547.24 ug/L, estimated GFR 9.51 mL/min, INR 4.70, blood urea nitrogen 8.81 mg/dL, calcium 8.66 mg/dL, albumin 4.62 g/dL, AST 20.27 U/L, alkaline phosphatase 55.45 U/L, arterial bicarbonate 23.61 mmol/L, and arterial PaCO2 35.72 mmHg. No microbiology results or current imaging reports are available.
+
+Assessment
+
+Pneumonia is the matched OpenEMR diagnosis, recorded on 28 December 2020. The interview describes an acute, progressive respiratory illness with productive cough, dyspnea, fever, and pleuritic pain, although the supplied examination and imaging data are insufficient to independently confirm the diagnosis.
+
+OpenEMR subsequently records suspected and then confirmed COVID-19 on 28 December 2020, accompanied by cough, dyspnea, wheezing, fever, pneumonia, hypoxemia, respiratory distress, acute respiratory failure, and viral sepsis. Further entries document acute deep venous thrombosis on 31 December 2020, followed by acquired coagulation disorder, cardiac injury, heart failure, and acute respiratory distress syndrome on 4 January 2021. The 19 January 2021 encounter lists death certification as its chief complaint; the cause of death field is unknown.
+
+Plan
+
+The interviewing clinician planned to review the findings with the supervising physician and return to discuss next steps. No new prescriptions, diagnostic orders, discharge instructions, or follow-up arrangements are documented in the transcript. The OpenEMR medication entries represent recorded treatment history and should not be interpreted as a new discharge plan.

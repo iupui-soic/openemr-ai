@@ -6,6 +6,20 @@ Defaults target LLaMA-4-Scout through the US inference profile. Settings: temper
 at most 4,096 output tokens. Needs AWS credentials with bedrock:InvokeModel in a US region
 and model access enabled. Confirm that model invocation logging is off before sending charts.
 
+Amazon Ergo 1.0 refuses the temperature field and reasons before it answers, and the reasoning
+counts against the output limit. It is run with --no-temperature and a larger limit:
+    python models/run_fareez_round2_bedrock.py --prompts /path/prompts.json \
+        --model us.amazon.ergo-1.0 --short-name amazon-ergo --no-temperature --max-tokens 32768
+
+The prompt asks for a comprehensive summary and sets no length, and Ergo's notes came out longer
+than those of every rated model (1,382 words on average against 529 to 1,005). --word-limit N adds
+one instruction to the prompt, after its last numbered instruction and with nothing else changed:
+"10. Keep the whole summary to no more than N words. Be concise and do not repeat information
+across sections." The rated models were not given this instruction, so such a run is a model of its
+own, under its own --short-name:
+    python models/run_fareez_round2_bedrock.py --prompts /path/prompts.json \
+        --model us.amazon.ergo-1.0 --short-name amazon-ergo-1000w --no-temperature --max-tokens 32768 --word-limit 1000
+
 Usage:
     python models/run_fareez_round2_bedrock.py --prompts /path/prompts.json [--dry] [--limit 1]
 """
@@ -20,6 +34,10 @@ def main():
     ap.add_argument("--short-name", default="llama-4-scout")
     ap.add_argument("--region", default="us-east-1")
     ap.add_argument("--max-tokens", type=int, default=4096)
+    ap.add_argument("--no-temperature", action="store_true",
+                    help="leave the temperature out of the request, for models that refuse the field")
+    ap.add_argument("--word-limit", type=int, default=0,
+                    help="add an instruction to keep the summary to at most this many words")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--dry", action="store_true", help="one call with no study data, to check access")
     a = ap.parse_args()
@@ -32,7 +50,16 @@ def main():
         print("invocation logging configured:", bool(log.get("loggingConfig")))
     except Exception as e:
         print("could not read invocation logging configuration:", str(e)[:120])
+    inference = {"maxTokens": a.max_tokens}
+    if not a.no_temperature:
+        inference["temperature"] = 0.3
     items = json.load(open(os.path.expanduser(a.prompts)))
+    if a.word_limit:
+        last = "9. Do NOT use any markdown syntax - plain text only"
+        for it in items:
+            assert it["user"].count(last) == 1, f"{it['conversation']}: the prompt does not end its instructions as expected"
+            it["user"] = it["user"].replace(last, f"{last}\n10. Keep the whole summary to no more than {a.word_limit} words. "
+                                                  "Be concise and do not repeat information across sections.")
     if a.dry:
         items = [{"conversation": "DRY", "detected_condition": "", "system": "You are concise.",
                   "user": "Reply with the single word: ready"}]
@@ -56,7 +83,7 @@ def main():
             try:
                 r = br.converse(modelId=a.model, system=[{"text": it["system"]}],
                                 messages=[{"role": "user", "content": [{"text": it["user"]}]}],
-                                inferenceConfig={"temperature": 0.3, "maxTokens": a.max_tokens})
+                                inferenceConfig=inference)
                 break
             except br.exceptions.ResourceNotFoundException as e:
                 print(f"{it['conversation']} refused (attempt {attempt + 1}): {str(e)[:90]}", flush=True)
@@ -65,7 +92,10 @@ def main():
             raise RuntimeError(f"{it['conversation']}: refused 12 times")
         text = "".join(b.get("text", "") for b in r["output"]["message"]["content"]).strip()
         results.append(dict(conversation=it["conversation"], detected_condition=it["detected_condition"], summary=text,
-                            total_time=round(time.time() - t0, 2), input_tokens=r["usage"]["inputTokens"],
+                            total_time=round(time.time() - t0, 2),
+                            # A model that caches the prompt reports the cached part separately.
+                            input_tokens=sum(r["usage"].get(k, 0) for k in
+                                             ("inputTokens", "cacheReadInputTokens", "cacheWriteInputTokens")),
                             output_tokens=r["usage"]["outputTokens"], finish_reason=r["stopReason"]))
         print(it["conversation"], results[-1]["output_tokens"], results[-1]["finish_reason"], flush=True)
         if not a.dry:

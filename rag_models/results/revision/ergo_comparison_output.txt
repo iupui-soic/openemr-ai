@@ -1,0 +1,361 @@
+Notes: qwen3.8-27b 40, gpt-oss-120b 40, gpt-oss-20b 40, qwen3-32b 40, medgemma-4b 39, llama-4-scout 40, amazon-ergo 40, amazon-ergo-1000w 40
+
+== Mean by model (amazon-ergo, amazon-ergo-1000w: not rated by the clinicians)
+model                                         qwen3.8-27b  gpt-oss-120b  gpt-oss-20b  qwen3-32b  medgemma-4b  llama-4-scout  amazon-ergo  amazon-ergo-1000w
+Note length (words)                               927.025      1005.100      756.350    831.475      564.795        529.250     1381.625            759.075
+BLEU                                                0.025         0.011        0.009      0.015        0.011          0.014        0.024              0.012
+ROUGE-L                                             0.143         0.115        0.118      0.129        0.145          0.147        0.139              0.138
+SBERT (default, 256 tokens)                         0.504         0.511        0.529      0.491        0.506          0.534        0.496              0.507
+BERTScore F1 (default, 510 tokens)                  0.803         0.799        0.799      0.802        0.801          0.807        0.808              0.799
+MedCAT entity recall                                0.489         0.429        0.396      0.404        0.306          0.359        0.548              0.460
+scispaCy entity recall                              0.480         0.404        0.373      0.391        0.300          0.360        0.528              0.443
+MedCAT entity precision                             0.262         0.192        0.228      0.260        0.404          0.366        0.225              0.275
+scispaCy entity precision                           0.322         0.227        0.280      0.317        0.490          0.449        0.275              0.331
+BERTScore F1 (full text)                            0.817         0.809        0.814      0.822        0.811          0.822        0.815              0.813
+SBERT (full text)                                   0.651         0.646        0.650      0.651        0.569          0.598        0.631              0.627
+BGE-large (full text)                               0.808         0.803        0.794      0.800        0.775          0.776        0.813              0.800
+S-PubMedBERT (full text)                            0.974         0.972        0.972      0.974        0.965          0.969        0.972              0.969
+NLI supported sentences (transcript)                0.656         0.401        0.466      0.550        0.733          0.689        0.605              0.651
+NLI supported sentences (transcript + chart)        0.706         0.425        0.483      0.573        0.773          0.752        0.674              0.705
+NLI contradiction (transcript)                      0.174         0.211        0.208      0.208        0.185          0.170        0.178              0.175
+NLI contradiction (transcript + chart)              0.211         0.290        0.263      0.215        0.221          0.197        0.218              0.215
+clinician_composite                                 3.740         3.744        3.714      3.612        3.001          2.864          NaN                NaN
+
+== amazon-ergo: rank among the six rated models and itself, and what each metric says about rated quality
+   (rho: Spearman correlation with the clinician composite over the 239 rated notes; adj.: adjusted for note length)
+metric                                                amazon-ergo  rank   range of rated models    rho   adj.
+Note length (words)                                      1381.625     -    529.250 to 1005.100    +0.39  (outside)
+BLEU                                                        0.024     2      0.009 to 0.025       +0.04  -0.12
+ROUGE-L                                                     0.139     4      0.115 to 0.147       -0.15  -0.03
+SBERT (default, 256 tokens)                                 0.496     6      0.491 to 0.534       +0.01  +0.08
+BERTScore F1 (default, 510 tokens)                          0.808     1      0.799 to 0.807       -0.05  +0.00 (outside)
+MedCAT entity recall                                        0.548     1      0.306 to 0.489       +0.36  +0.22 (outside)
+scispaCy entity recall                                      0.528     1      0.300 to 0.480       +0.40  +0.28 (outside)
+MedCAT entity precision                                     0.225     6      0.192 to 0.404       -0.32  -0.11
+scispaCy entity precision                                   0.275     6      0.227 to 0.490       -0.28  -0.06
+BERTScore F1 (full text)                                    0.815     4      0.809 to 0.822       +0.06  +0.20
+SBERT (full text)                                           0.631     5      0.569 to 0.651       +0.53  +0.51
+BGE-large (full text)                                       0.813     1      0.775 to 0.808       +0.46  +0.39 (outside)
+S-PubMedBERT (full text)                                    0.972     5      0.965 to 0.974       +0.45  +0.41
+NLI supported sentences (transcript)                        0.605     4      0.401 to 0.733       -0.24  -0.04
+NLI supported sentences (transcript + chart)                0.674     4      0.425 to 0.773       -0.31  -0.12
+NLI contradiction (transcript)                              0.178     3      0.170 to 0.211       +0.06  -0.00
+NLI contradiction (transcript + chart)                      0.218     4      0.197 to 0.290       +0.12  -0.04
+
+== amazon-ergo minus each other model, paired over conversations (95% bootstrap interval; * excludes zero)
+
+Note length (words)
+   minus qwen3.8-27b         +454.600 (+373.124 to +531.127)* higher in 38 of 40
+   minus gpt-oss-120b        +376.525 (+300.244 to +450.502)* higher in 38 of 40
+   minus gpt-oss-20b         +625.275 (+554.873 to +693.851)* higher in 40 of 40
+   minus qwen3-32b           +550.150 (+475.475 to +621.351)* higher in 38 of 40
+   minus medgemma-4b         +821.923 (+678.585 to +952.181)* higher in 35 of 39
+   minus llama-4-scout       +852.375 (+776.421 to +926.433)* higher in 40 of 40
+
+BLEU
+   minus qwen3.8-27b           -0.001 (-0.004 to +0.002)  higher in 20 of 40
+   minus gpt-oss-120b          +0.012 (+0.010 to +0.015)* higher in 37 of 40
+   minus gpt-oss-20b           +0.015 (+0.012 to +0.017)* higher in 36 of 40
+   minus qwen3-32b             +0.008 (+0.006 to +0.011)* higher in 34 of 40
+   minus medgemma-4b           +0.013 (+0.009 to +0.017)* higher in 34 of 39
+   minus llama-4-scout         +0.010 (+0.006 to +0.013)* higher in 32 of 40
+
+ROUGE-L
+   minus qwen3.8-27b           -0.003 (-0.010 to +0.003)  higher in 13 of 40
+   minus gpt-oss-120b          +0.025 (+0.019 to +0.031)* higher in 37 of 40
+   minus gpt-oss-20b           +0.021 (+0.016 to +0.027)* higher in 34 of 40
+   minus qwen3-32b             +0.010 (+0.005 to +0.016)* higher in 26 of 40
+   minus medgemma-4b           -0.006 (-0.021 to +0.008)  higher in 18 of 39
+   minus llama-4-scout         -0.008 (-0.016 to +0.001)  higher in 13 of 40
+
+SBERT (default, 256 tokens)
+   minus qwen3.8-27b           -0.009 (-0.029 to +0.011)  higher in 17 of 40
+   minus gpt-oss-120b          -0.015 (-0.037 to +0.004)  higher in 16 of 40
+   minus gpt-oss-20b           -0.034 (-0.061 to -0.006)* higher in 15 of 40
+   minus qwen3-32b             +0.005 (-0.027 to +0.037)  higher in 22 of 40
+   minus medgemma-4b           -0.015 (-0.040 to +0.009)  higher in 14 of 39
+   minus llama-4-scout         -0.038 (-0.058 to -0.019)* higher in 13 of 40
+
+BERTScore F1 (default, 510 tokens)
+   minus qwen3.8-27b           +0.005 (+0.003 to +0.006)* higher in 33 of 40
+   minus gpt-oss-120b          +0.008 (+0.007 to +0.010)* higher in 36 of 40
+   minus gpt-oss-20b           +0.009 (+0.007 to +0.011)* higher in 36 of 40
+   minus qwen3-32b             +0.005 (+0.003 to +0.008)* higher in 31 of 40
+   minus medgemma-4b           +0.006 (+0.002 to +0.010)* higher in 28 of 39
+   minus llama-4-scout         +0.000 (-0.002 to +0.002)  higher in 20 of 40
+
+MedCAT entity recall
+   minus qwen3.8-27b           +0.059 (+0.039 to +0.079)* higher in 31 of 40
+   minus gpt-oss-120b          +0.119 (+0.099 to +0.141)* higher in 39 of 40
+   minus gpt-oss-20b           +0.152 (+0.132 to +0.172)* higher in 40 of 40
+   minus qwen3-32b             +0.143 (+0.126 to +0.161)* higher in 40 of 40
+   minus medgemma-4b           +0.241 (+0.213 to +0.271)* higher in 39 of 39
+   minus llama-4-scout         +0.189 (+0.167 to +0.211)* higher in 40 of 40
+
+scispaCy entity recall
+   minus qwen3.8-27b           +0.048 (+0.030 to +0.067)* higher in 28 of 40
+   minus gpt-oss-120b          +0.124 (+0.107 to +0.141)* higher in 40 of 40
+   minus gpt-oss-20b           +0.155 (+0.140 to +0.171)* higher in 40 of 40
+   minus qwen3-32b             +0.137 (+0.119 to +0.156)* higher in 39 of 40
+   minus medgemma-4b           +0.226 (+0.196 to +0.257)* higher in 39 of 39
+   minus llama-4-scout         +0.168 (+0.148 to +0.187)* higher in 40 of 40
+
+MedCAT entity precision
+   minus qwen3.8-27b           -0.037 (-0.053 to -0.021)* higher in 7 of 40
+   minus gpt-oss-120b          +0.033 (+0.019 to +0.047)* higher in 30 of 40
+   minus gpt-oss-20b           -0.003 (-0.018 to +0.012)  higher in 16 of 40
+   minus qwen3-32b             -0.035 (-0.051 to -0.019)* higher in 9 of 40
+   minus medgemma-4b           -0.181 (-0.213 to -0.149)* higher in 2 of 39
+   minus llama-4-scout         -0.141 (-0.161 to -0.121)* higher in 1 of 40
+
+scispaCy entity precision
+   minus qwen3.8-27b           -0.047 (-0.065 to -0.027)* higher in 6 of 40
+   minus gpt-oss-120b          +0.049 (+0.034 to +0.065)* higher in 35 of 40
+   minus gpt-oss-20b           -0.005 (-0.022 to +0.012)  higher in 15 of 40
+   minus qwen3-32b             -0.042 (-0.061 to -0.022)* higher in 6 of 40
+   minus medgemma-4b           -0.219 (-0.258 to -0.181)* higher in 2 of 39
+   minus llama-4-scout         -0.173 (-0.196 to -0.152)* higher in 0 of 40
+
+BERTScore F1 (full text)
+   minus qwen3.8-27b           -0.002 (-0.004 to +0.000)  higher in 13 of 40
+   minus gpt-oss-120b          +0.006 (+0.004 to +0.008)* higher in 33 of 40
+   minus gpt-oss-20b           +0.001 (-0.001 to +0.003)  higher in 21 of 40
+   minus qwen3-32b             -0.007 (-0.009 to -0.005)* higher in 5 of 40
+   minus medgemma-4b           +0.004 (-0.003 to +0.011)  higher in 17 of 39
+   minus llama-4-scout         -0.007 (-0.009 to -0.005)* higher in 4 of 40
+
+SBERT (full text)
+   minus qwen3.8-27b           -0.020 (-0.031 to -0.009)* higher in 13 of 40
+   minus gpt-oss-120b          -0.015 (-0.025 to -0.005)* higher in 10 of 40
+   minus gpt-oss-20b           -0.019 (-0.032 to -0.005)* higher in 10 of 40
+   minus qwen3-32b             -0.020 (-0.031 to -0.009)* higher in 10 of 40
+   minus medgemma-4b           +0.061 (+0.029 to +0.099)* higher in 31 of 39
+   minus llama-4-scout         +0.032 (+0.022 to +0.044)* higher in 35 of 40
+
+BGE-large (full text)
+   minus qwen3.8-27b           +0.005 (-0.000 to +0.011)  higher in 24 of 40
+   minus gpt-oss-120b          +0.010 (+0.005 to +0.016)* higher in 31 of 40
+   minus gpt-oss-20b           +0.019 (+0.014 to +0.025)* higher in 33 of 40
+   minus qwen3-32b             +0.013 (+0.007 to +0.020)* higher in 30 of 40
+   minus medgemma-4b           +0.038 (+0.027 to +0.049)* higher in 36 of 39
+   minus llama-4-scout         +0.037 (+0.030 to +0.044)* higher in 39 of 40
+
+S-PubMedBERT (full text)
+   minus qwen3.8-27b           -0.002 (-0.003 to -0.000)* higher in 11 of 40
+   minus gpt-oss-120b          -0.000 (-0.001 to +0.001)  higher in 22 of 40
+   minus gpt-oss-20b           -0.000 (-0.002 to +0.001)  higher in 20 of 40
+   minus qwen3-32b             -0.002 (-0.004 to -0.000)* higher in 13 of 40
+   minus medgemma-4b           +0.006 (+0.003 to +0.011)* higher in 27 of 39
+   minus llama-4-scout         +0.003 (+0.001 to +0.005)* higher in 27 of 40
+
+NLI supported sentences (transcript)
+   minus qwen3.8-27b           -0.052 (-0.085 to -0.019)* higher in 13 of 40
+   minus gpt-oss-120b          +0.203 (+0.172 to +0.235)* higher in 38 of 40
+   minus gpt-oss-20b           +0.139 (+0.106 to +0.171)* higher in 38 of 40
+   minus qwen3-32b             +0.055 (+0.017 to +0.092)* higher in 25 of 40
+   minus medgemma-4b           -0.133 (-0.196 to -0.065)* higher in 7 of 39
+   minus llama-4-scout         -0.084 (-0.118 to -0.050)* higher in 7 of 40
+
+NLI supported sentences (transcript + chart)
+   minus qwen3.8-27b           -0.032 (-0.058 to -0.007)* higher in 13 of 40
+   minus gpt-oss-120b          +0.248 (+0.218 to +0.277)* higher in 38 of 40
+   minus gpt-oss-20b           +0.191 (+0.163 to +0.221)* higher in 40 of 40
+   minus qwen3-32b             +0.100 (+0.066 to +0.133)* higher in 33 of 40
+   minus medgemma-4b           -0.102 (-0.158 to -0.038)* higher in 8 of 39
+   minus llama-4-scout         -0.079 (-0.110 to -0.049)* higher in 12 of 40
+
+NLI contradiction (transcript)
+   minus qwen3.8-27b           +0.004 (-0.007 to +0.016)  higher in 22 of 40
+   minus gpt-oss-120b          -0.033 (-0.047 to -0.020)* higher in 9 of 40
+   minus gpt-oss-20b           -0.030 (-0.043 to -0.017)* higher in 7 of 40
+   minus qwen3-32b             -0.031 (-0.045 to -0.015)* higher in 10 of 40
+   minus medgemma-4b           -0.007 (-0.028 to +0.014)  higher in 19 of 39
+   minus llama-4-scout         +0.008 (-0.006 to +0.021)  higher in 23 of 40
+
+NLI contradiction (transcript + chart)
+   minus qwen3.8-27b           +0.007 (-0.007 to +0.022)  higher in 24 of 40
+   minus gpt-oss-120b          -0.071 (-0.091 to -0.052)* higher in 7 of 40
+   minus gpt-oss-20b           -0.045 (-0.063 to -0.027)* higher in 8 of 40
+   minus qwen3-32b             +0.003 (-0.010 to +0.016)  higher in 23 of 40
+   minus medgemma-4b           -0.001 (-0.044 to +0.036)  higher in 24 of 39
+   minus llama-4-scout         +0.022 (+0.008 to +0.035)* higher in 27 of 40
+
+Of 102 comparisons of amazon-ergo with a rated model, 79 exclude zero.
+
+== amazon-ergo-1000w: rank among the six rated models and itself, and what each metric says about rated quality
+   (rho: Spearman correlation with the clinician composite over the 239 rated notes; adj.: adjusted for note length)
+metric                                          amazon-ergo-1000w  rank   range of rated models    rho   adj.
+Note length (words)                                       759.075     -    529.250 to 1005.100    +0.39 
+BLEU                                                        0.012     4      0.009 to 0.025       +0.04  -0.12
+ROUGE-L                                                     0.138     4      0.115 to 0.147       -0.15  -0.03
+SBERT (default, 256 tokens)                                 0.507     4      0.491 to 0.534       +0.01  +0.08
+BERTScore F1 (default, 510 tokens)                          0.799     7      0.799 to 0.807       -0.05  +0.00 (outside)
+MedCAT entity recall                                        0.460     2      0.306 to 0.489       +0.36  +0.22
+scispaCy entity recall                                      0.443     2      0.300 to 0.480       +0.40  +0.28
+MedCAT entity precision                                     0.275     3      0.192 to 0.404       -0.32  -0.11
+scispaCy entity precision                                   0.331     3      0.227 to 0.490       -0.28  -0.06
+BERTScore F1 (full text)                                    0.813     5      0.809 to 0.822       +0.06  +0.20
+SBERT (full text)                                           0.627     5      0.569 to 0.651       +0.53  +0.51
+BGE-large (full text)                                       0.800     4      0.775 to 0.808       +0.46  +0.39
+S-PubMedBERT (full text)                                    0.969     5      0.965 to 0.974       +0.45  +0.41
+NLI supported sentences (transcript)                        0.651     4      0.401 to 0.733       -0.24  -0.04
+NLI supported sentences (transcript + chart)                0.705     4      0.425 to 0.773       -0.31  -0.12
+NLI contradiction (transcript)                              0.175     3      0.170 to 0.211       +0.06  -0.00
+NLI contradiction (transcript + chart)                      0.215     3      0.197 to 0.290       +0.12  -0.04
+
+== amazon-ergo-1000w minus each other model, paired over conversations (95% bootstrap interval; * excludes zero)
+
+Note length (words)
+   minus qwen3.8-27b         -167.950 (-207.651 to -129.623)* higher in 3 of 40
+   minus gpt-oss-120b        -246.025 (-288.226 to -202.095)* higher in 2 of 40
+   minus gpt-oss-20b           +2.725 (-27.027 to +33.001)  higher in 17 of 40
+   minus qwen3-32b            -72.400 (-110.158 to -34.723)* higher in 12 of 40
+   minus medgemma-4b         +193.769 (+60.709 to +306.679)* higher in 33 of 39
+   minus llama-4-scout       +229.825 (+197.699 to +261.000)* higher in 39 of 40
+   minus amazon-ergo         -622.550 (-679.652 to -562.493)* higher in 0 of 40
+
+BLEU
+   minus qwen3.8-27b           -0.013 (-0.015 to -0.010)* higher in 3 of 40
+   minus gpt-oss-120b          +0.001 (-0.001 to +0.002)  higher in 22 of 40
+   minus gpt-oss-20b           +0.003 (+0.001 to +0.005)* higher in 31 of 40
+   minus qwen3-32b             -0.003 (-0.005 to -0.001)* higher in 14 of 40
+   minus medgemma-4b           +0.001 (-0.003 to +0.005)  higher in 29 of 39
+   minus llama-4-scout         -0.002 (-0.005 to +0.001)  higher in 23 of 40
+   minus amazon-ergo           -0.012 (-0.014 to -0.010)* higher in 3 of 40
+
+ROUGE-L
+   minus qwen3.8-27b           -0.005 (-0.010 to +0.000)  higher in 17 of 40
+   minus gpt-oss-120b          +0.023 (+0.018 to +0.027)* higher in 38 of 40
+   minus gpt-oss-20b           +0.020 (+0.015 to +0.024)* higher in 36 of 40
+   minus qwen3-32b             +0.008 (+0.004 to +0.013)* higher in 29 of 40
+   minus medgemma-4b           -0.007 (-0.020 to +0.006)  higher in 20 of 39
+   minus llama-4-scout         -0.010 (-0.015 to -0.004)* higher in 12 of 40
+   minus amazon-ergo           -0.002 (-0.007 to +0.004)  higher in 20 of 40
+
+SBERT (default, 256 tokens)
+   minus qwen3.8-27b           +0.003 (-0.015 to +0.021)  higher in 19 of 40
+   minus gpt-oss-120b          -0.004 (-0.022 to +0.014)  higher in 18 of 40
+   minus gpt-oss-20b           -0.022 (-0.045 to -0.000)* higher in 18 of 40
+   minus qwen3-32b             +0.016 (-0.015 to +0.049)  higher in 23 of 40
+   minus medgemma-4b           -0.003 (-0.029 to +0.023)  higher in 18 of 39
+   minus llama-4-scout         -0.027 (-0.043 to -0.011)* higher in 12 of 40
+   minus amazon-ergo           +0.011 (-0.005 to +0.027)  higher in 23 of 40
+
+BERTScore F1 (default, 510 tokens)
+   minus qwen3.8-27b           -0.004 (-0.007 to -0.002)* higher in 13 of 40
+   minus gpt-oss-120b          -0.001 (-0.002 to +0.001)  higher in 19 of 40
+   minus gpt-oss-20b           -0.000 (-0.002 to +0.002)  higher in 22 of 40
+   minus qwen3-32b             -0.004 (-0.006 to -0.001)* higher in 14 of 40
+   minus medgemma-4b           -0.003 (-0.007 to +0.002)  higher in 12 of 39
+   minus llama-4-scout         -0.009 (-0.011 to -0.007)* higher in 3 of 40
+   minus amazon-ergo           -0.009 (-0.011 to -0.007)* higher in 1 of 40
+
+MedCAT entity recall
+   minus qwen3.8-27b           -0.029 (-0.048 to -0.009)* higher in 10 of 40
+   minus gpt-oss-120b          +0.031 (+0.015 to +0.049)* higher in 29 of 40
+   minus gpt-oss-20b           +0.064 (+0.045 to +0.082)* higher in 35 of 40
+   minus qwen3-32b             +0.056 (+0.040 to +0.071)* higher in 35 of 40
+   minus medgemma-4b           +0.156 (+0.129 to +0.184)* higher in 37 of 39
+   minus llama-4-scout         +0.101 (+0.083 to +0.119)* higher in 39 of 40
+   minus amazon-ergo           -0.088 (-0.102 to -0.074)* higher in 1 of 40
+
+scispaCy entity recall
+   minus qwen3.8-27b           -0.037 (-0.055 to -0.018)* higher in 9 of 40
+   minus gpt-oss-120b          +0.039 (+0.024 to +0.054)* higher in 31 of 40
+   minus gpt-oss-20b           +0.070 (+0.052 to +0.089)* higher in 36 of 40
+   minus qwen3-32b             +0.052 (+0.036 to +0.068)* higher in 32 of 40
+   minus medgemma-4b           +0.143 (+0.117 to +0.169)* higher in 39 of 39
+   minus llama-4-scout         +0.083 (+0.065 to +0.100)* higher in 38 of 40
+   minus amazon-ergo           -0.085 (-0.100 to -0.069)* higher in 0 of 40
+
+MedCAT entity precision
+   minus qwen3.8-27b           +0.013 (-0.001 to +0.027)  higher in 21 of 40
+   minus gpt-oss-120b          +0.083 (+0.073 to +0.095)* higher in 40 of 40
+   minus gpt-oss-20b           +0.047 (+0.034 to +0.061)* higher in 36 of 40
+   minus qwen3-32b             +0.015 (+0.003 to +0.029)* higher in 23 of 40
+   minus medgemma-4b           -0.128 (-0.156 to -0.099)* higher in 3 of 39
+   minus llama-4-scout         -0.091 (-0.108 to -0.075)* higher in 3 of 40
+   minus amazon-ergo           +0.050 (+0.040 to +0.060)* higher in 37 of 40
+
+scispaCy entity precision
+   minus qwen3.8-27b           +0.009 (-0.006 to +0.024)  higher in 22 of 40
+   minus gpt-oss-120b          +0.105 (+0.093 to +0.117)* higher in 40 of 40
+   minus gpt-oss-20b           +0.051 (+0.038 to +0.065)* higher in 36 of 40
+   minus qwen3-32b             +0.014 (-0.000 to +0.029)  higher in 26 of 40
+   minus medgemma-4b           -0.160 (-0.193 to -0.126)* higher in 2 of 39
+   minus llama-4-scout         -0.118 (-0.139 to -0.098)* higher in 1 of 40
+   minus amazon-ergo           +0.056 (+0.042 to +0.069)* higher in 37 of 40
+
+BERTScore F1 (full text)
+   minus qwen3.8-27b           -0.004 (-0.006 to -0.002)* higher in 10 of 40
+   minus gpt-oss-120b          +0.004 (+0.002 to +0.006)* higher in 30 of 40
+   minus gpt-oss-20b           -0.001 (-0.003 to +0.001)  higher in 19 of 40
+   minus qwen3-32b             -0.009 (-0.011 to -0.006)* higher in 3 of 40
+   minus medgemma-4b           +0.002 (-0.005 to +0.009)  higher in 14 of 39
+   minus llama-4-scout         -0.009 (-0.011 to -0.007)* higher in 3 of 40
+   minus amazon-ergo           -0.002 (-0.003 to -0.001)* higher in 14 of 40
+
+SBERT (full text)
+   minus qwen3.8-27b           -0.024 (-0.039 to -0.010)* higher in 13 of 40
+   minus gpt-oss-120b          -0.019 (-0.032 to -0.006)* higher in 14 of 40
+   minus gpt-oss-20b           -0.023 (-0.038 to -0.007)* higher in 13 of 40
+   minus qwen3-32b             -0.024 (-0.039 to -0.009)* higher in 10 of 40
+   minus medgemma-4b           +0.056 (+0.025 to +0.094)* higher in 28 of 39
+   minus llama-4-scout         +0.029 (+0.015 to +0.043)* higher in 28 of 40
+   minus amazon-ergo           -0.004 (-0.015 to +0.006)  higher in 21 of 40
+
+BGE-large (full text)
+   minus qwen3.8-27b           -0.008 (-0.013 to -0.002)* higher in 14 of 40
+   minus gpt-oss-120b          -0.002 (-0.008 to +0.004)  higher in 16 of 40
+   minus gpt-oss-20b           +0.006 (+0.001 to +0.012)* higher in 24 of 40
+   minus qwen3-32b             -0.000 (-0.007 to +0.007)  higher in 17 of 40
+   minus medgemma-4b           +0.025 (+0.014 to +0.036)* higher in 30 of 39
+   minus llama-4-scout         +0.024 (+0.017 to +0.032)* higher in 36 of 40
+   minus amazon-ergo           -0.013 (-0.018 to -0.008)* higher in 12 of 40
+
+S-PubMedBERT (full text)
+   minus qwen3.8-27b           -0.004 (-0.006 to -0.002)* higher in 11 of 40
+   minus gpt-oss-120b          -0.002 (-0.004 to -0.001)* higher in 12 of 40
+   minus gpt-oss-20b           -0.003 (-0.004 to -0.001)* higher in 11 of 40
+   minus qwen3-32b             -0.004 (-0.006 to -0.002)* higher in 7 of 40
+   minus medgemma-4b           +0.004 (+0.001 to +0.009)* higher in 23 of 39
+   minus llama-4-scout         +0.001 (-0.001 to +0.003)  higher in 20 of 40
+   minus amazon-ergo           -0.002 (-0.004 to -0.001)* higher in 13 of 40
+
+NLI supported sentences (transcript)
+   minus qwen3.8-27b           -0.005 (-0.037 to +0.028)  higher in 20 of 40
+   minus gpt-oss-120b          +0.250 (+0.218 to +0.282)* higher in 40 of 40
+   minus gpt-oss-20b           +0.186 (+0.151 to +0.221)* higher in 38 of 40
+   minus qwen3-32b             +0.101 (+0.063 to +0.138)* higher in 31 of 40
+   minus medgemma-4b           -0.080 (-0.142 to -0.008)* higher in 7 of 39
+   minus llama-4-scout         -0.037 (-0.075 to -0.000)* higher in 15 of 40
+   minus amazon-ergo           +0.047 (+0.015 to +0.077)* higher in 32 of 40
+
+NLI supported sentences (transcript + chart)
+   minus qwen3.8-27b           -0.000 (-0.028 to +0.027)  higher in 21 of 40
+   minus gpt-oss-120b          +0.280 (+0.246 to +0.314)* higher in 40 of 40
+   minus gpt-oss-20b           +0.223 (+0.189 to +0.257)* higher in 39 of 40
+   minus qwen3-32b             +0.132 (+0.096 to +0.169)* higher in 34 of 40
+   minus medgemma-4b           -0.065 (-0.125 to +0.005)  higher in 8 of 39
+   minus llama-4-scout         -0.047 (-0.081 to -0.011)* higher in 12 of 40
+   minus amazon-ergo           +0.032 (+0.002 to +0.060)* higher in 27 of 40
+
+NLI contradiction (transcript)
+   minus qwen3.8-27b           +0.001 (-0.012 to +0.013)  higher in 23 of 40
+   minus gpt-oss-120b          -0.037 (-0.053 to -0.021)* higher in 10 of 40
+   minus gpt-oss-20b           -0.033 (-0.049 to -0.019)* higher in 6 of 40
+   minus qwen3-32b             -0.034 (-0.049 to -0.019)* higher in 9 of 40
+   minus medgemma-4b           -0.010 (-0.036 to +0.013)  higher in 18 of 39
+   minus llama-4-scout         +0.005 (-0.011 to +0.020)  higher in 23 of 40
+   minus amazon-ergo           -0.003 (-0.012 to +0.005)  higher in 22 of 40
+
+NLI contradiction (transcript + chart)
+   minus qwen3.8-27b           +0.004 (-0.014 to +0.021)  higher in 22 of 40
+   minus gpt-oss-120b          -0.075 (-0.094 to -0.056)* higher in 5 of 40
+   minus gpt-oss-20b           -0.049 (-0.069 to -0.029)* higher in 11 of 40
+   minus qwen3-32b             -0.001 (-0.016 to +0.015)  higher in 19 of 40
+   minus medgemma-4b           -0.007 (-0.050 to +0.033)  higher in 24 of 39
+   minus llama-4-scout         +0.018 (+0.002 to +0.033)* higher in 26 of 40
+   minus amazon-ergo           -0.004 (-0.015 to +0.008)  higher in 19 of 40
+
+Of 102 comparisons of amazon-ergo-1000w with a rated model, 72 exclude zero.
