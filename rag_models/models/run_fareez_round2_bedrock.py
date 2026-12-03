@@ -20,11 +20,45 @@ own, under its own --short-name:
     python models/run_fareez_round2_bedrock.py --prompts /path/prompts.json \
         --model us.amazon.ergo-1.0 --short-name amazon-ergo-1000w --no-temperature --max-tokens 32768 --word-limit 1000
 
+Kimi K3.1 Pro - Highspeed (moonshotai.kimi-k3.1) also refuses the temperature field and reasons
+before it answers, at its highest effort unless told otherwise. It was run with the settings of
+Amazon Ergo and with zero data retention required:
+    python models/run_fareez_round2_bedrock.py --prompts /path/prompts.json \
+        --model global.moonshotai.kimi-k3.1 --short-name kimi-k3.1-pro --no-temperature --max-tokens 32768 \
+        --require-zdr --workers 4
+The US profile (us.moonshotai.kimi-k3.1) wrote the first two notes and then stopped answering, so the
+other 38 went through the global profile, which may process a request in any commercial AWS Region.
+The file of each note names the profile that wrote it.
+
+--require-zdr stops the run unless Bedrock's data retention mode for these requests is "none" (zero
+data retention: nothing is written to storage). The mode is set per Region on the account or on the
+default project, and the project's mode wins unless it is "inherit". With "inherit" on both, each
+model keeps its own default, which AWS does not publish for every model.
+
 Usage:
     python models/run_fareez_round2_bedrock.py --prompts /path/prompts.json [--dry] [--limit 1]
 """
-import argparse, csv, json, os, time
+import argparse, csv, json, os, threading, time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+
+
+def retention_mode(region):
+    """The data retention mode that applies to a request without a project in this Region. Read with
+    signed requests, because boto3 before the 2026 releases has no call for it."""
+    import boto3, urllib.request
+    from botocore.auth import SigV4Auth
+    from botocore.awsrequest import AWSRequest
+    creds = boto3.Session().get_credentials().get_frozen_credentials()
+
+    def get(path):
+        url = f"https://bedrock.{region}.amazonaws.com{path}"
+        req = AWSRequest(method="GET", url=url)
+        SigV4Auth(creds, "bedrock", region).add_auth(req)
+        with urllib.request.urlopen(urllib.request.Request(url, headers=dict(req.headers)), timeout=30) as r:
+            return json.load(r)
+    project = get("/projects/default")["dataRetention"]["mode"]
+    return project if project != "inherit" else get("/data-retention")["mode"]
 
 
 def main():
@@ -38,6 +72,9 @@ def main():
                     help="leave the temperature out of the request, for models that refuse the field")
     ap.add_argument("--word-limit", type=int, default=0,
                     help="add an instruction to keep the summary to at most this many words")
+    ap.add_argument("--require-zdr", action="store_true",
+                    help="stop unless the data retention mode for these requests is none")
+    ap.add_argument("--workers", type=int, default=1, help="notes generated at the same time")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--dry", action="store_true", help="one call with no study data, to check access")
     a = ap.parse_args()
@@ -50,6 +87,13 @@ def main():
         print("invocation logging configured:", bool(log.get("loggingConfig")))
     except Exception as e:
         print("could not read invocation logging configuration:", str(e)[:120])
+    try:
+        mode = retention_mode(a.region)
+    except Exception as e:
+        mode = f"unknown ({str(e)[:100]})"
+    print("data retention mode:", mode)
+    if a.require_zdr and mode != "none":
+        raise SystemExit("--require-zdr: the data retention mode is not none, so nothing was sent")
     inference = {"maxTokens": a.max_tokens}
     if not a.no_temperature:
         inference["temperature"] = 0.3
@@ -72,10 +116,11 @@ def main():
     done = {}
     if os.path.exists(cache) and not a.dry:
         done = {json.loads(l)["conversation"]: json.loads(l) for l in open(cache)}
-    results = []
-    for it in items:
+    lock = threading.Lock()
+
+    def generate(it):
         if it["conversation"] in done:
-            results.append(done[it["conversation"]]); continue
+            return done[it["conversation"]]
         t0 = time.time()
         # The US inference profile routes across regions. A region where this Legacy model has not
         # been used in the last 30 days refuses the call, so a refused call is retried.
@@ -91,22 +136,27 @@ def main():
         else:
             raise RuntimeError(f"{it['conversation']}: refused 12 times")
         text = "".join(b.get("text", "") for b in r["output"]["message"]["content"]).strip()
-        results.append(dict(conversation=it["conversation"], detected_condition=it["detected_condition"], summary=text,
-                            total_time=round(time.time() - t0, 2),
-                            # A model that caches the prompt reports the cached part separately.
-                            input_tokens=sum(r["usage"].get(k, 0) for k in
-                                             ("inputTokens", "cacheReadInputTokens", "cacheWriteInputTokens")),
-                            output_tokens=r["usage"]["outputTokens"], finish_reason=r["stopReason"]))
-        print(it["conversation"], results[-1]["output_tokens"], results[-1]["finish_reason"], flush=True)
-        if not a.dry:
-            with open(cache, "a") as f:
-                f.write(json.dumps(results[-1]) + "\n")
+        rec = dict(conversation=it["conversation"], detected_condition=it["detected_condition"], summary=text,
+                   total_time=round(time.time() - t0, 2),
+                   # A model that caches the prompt reports the cached part separately.
+                   input_tokens=sum(r["usage"].get(k, 0) for k in
+                                    ("inputTokens", "cacheReadInputTokens", "cacheWriteInputTokens")),
+                   output_tokens=r["usage"]["outputTokens"], finish_reason=r["stopReason"], model=a.model)
+        with lock:
+            print(it["conversation"], rec["output_tokens"], rec["finish_reason"], flush=True)
+            if not a.dry:
+                with open(cache, "a") as f:
+                    f.write(json.dumps(rec) + "\n")
+        return rec
+
+    with ThreadPoolExecutor(max_workers=a.workers) as pool:
+        results = list(pool.map(generate, items))
     if a.dry:
         print(results); return
     os.makedirs(sdir, exist_ok=True)
     for r in results:
         with open(os.path.join(sdir, f"{r['conversation']}.txt"), "w", encoding="utf-8") as f:
-            f.write(f"Model: {a.model}\nPatient: {r['conversation']}\nDetected Disease: {r['detected_condition']}\n")
+            f.write(f"Model: {r.get('model', a.model)}\nPatient: {r['conversation']}\nDetected Disease: {r['detected_condition']}\n")
             f.write(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\nTime: {r['total_time']:.2f}s\n")
             f.write(f"Tokens: {r['input_tokens']:,} in / {r['output_tokens']:,} out\n" + "=" * 60 + "\n\n")
             f.write(r["summary"])

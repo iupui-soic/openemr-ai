@@ -220,3 +220,139 @@ amazon-ergo-1000w,nli_contra_inputs,NLI contradiction (transcript + chart),qwen3
 amazon-ergo-1000w,nli_contra_inputs,NLI contradiction (transcript + chart),medgemma-4b,39,-0.006535298931292997,-0.050373025663579124,0.03275845654499836,False,24
 amazon-ergo-1000w,nli_contra_inputs,NLI contradiction (transcript + chart),llama-4-scout,40,0.0179969383403659,0.002188444077037281,0.033153247213922446,True,26
 amazon-ergo-1000w,nli_contra_inputs,NLI contradiction (transcript + chart),amazon-ergo,40,-0.0037578316405415487,-0.015381098990328605,0.00797890885733068,False,19
+kimi-k3.1-pro,summary_words,Note length (words),qwen3.8-27b,40,484.625,420.865,544.9506250000001,True,39
+kimi-k3.1-pro,summary_words,Note length (words),gpt-oss-120b,40,406.55,341.724375,471.9306249999999,True,39
+kimi-k3.1-pro,summary_words,Note length (words),gpt-oss-20b,40,655.3,591.775,721.3081249999998,True,40
+kimi-k3.1-pro,summary_words,Note length (words),qwen3-32b,40,580.175,504.34875,651.175625,True,39
+kimi-k3.1-pro,summary_words,Note length (words),medgemma-4b,39,851.5128205128206,710.3173076923077,979.951923076923,True,35
+kimi-k3.1-pro,summary_words,Note length (words),llama-4-scout,40,882.4,815.125,949.225,True,40
+kimi-k3.1-pro,summary_words,Note length (words),amazon-ergo,40,30.025,-26.728125,87.65124999999999,False,22
+kimi-k3.1-pro,summary_words,Note length (words),amazon-ergo-1000w,40,652.575,596.2218750000001,707.2012500000001,True,40
+kimi-k3.1-pro,bleu,BLEU,qwen3.8-27b,40,0.0029582982001503453,-0.00022786174468381756,0.006097653293422255,False,25
+kimi-k3.1-pro,bleu,BLEU,gpt-oss-120b,40,0.016207181163913044,0.013647317013216548,0.018700896747585807,True,39
+kimi-k3.1-pro,bleu,BLEU,gpt-oss-20b,40,0.018421746410607127,0.016017066568410097,0.020795594827040978,True,39
+kimi-k3.1-pro,bleu,BLEU,qwen3-32b,40,0.012258811153834967,0.00973256498597987,0.014751115433460568,True,38
+kimi-k3.1-pro,bleu,BLEU,medgemma-4b,39,0.01674240882511245,0.012721156317837327,0.020360848056583128,True,35
+kimi-k3.1-pro,bleu,BLEU,llama-4-scout,40,0.013664210888948009,0.010370883269520027,0.016762182961853993,True,35
+kimi-k3.1-pro,bleu,BLEU,amazon-ergo,40,0.0038351840765905127,0.002050977018023132,0.005689493146057669,True,27
+kimi-k3.1-pro,bleu,BLEU,amazon-ergo-1000w,40,0.015633265050666856,0.013605714420345437,0.01774216456093406,True,40
+kimi-k3.1-pro,rouge_l,ROUGE-L,qwen3.8-27b,40,-0.0005225648236195483,-0.006074638115135269,0.005700046793077918,False,17
+kimi-k3.1-pro,rouge_l,ROUGE-L,gpt-oss-120b,40,0.027550976663395566,0.02165946437857051,0.03339894294176407,True,37
+kimi-k3.1-pro,rouge_l,ROUGE-L,gpt-oss-20b,40,0.02416582761369871,0.01906505951899825,0.029300001760910126,True,38
+kimi-k3.1-pro,rouge_l,ROUGE-L,qwen3-32b,40,0.013039402759463655,0.00833869710425245,0.017599804512315166,True,36
+kimi-k3.1-pro,rouge_l,ROUGE-L,medgemma-4b,39,-0.0032367276380118435,-0.017284530042247344,0.010764993779787691,False,20
+kimi-k3.1-pro,rouge_l,ROUGE-L,llama-4-scout,40,-0.0049090310080385805,-0.012406894865889832,0.0029804910704075665,False,17
+kimi-k3.1-pro,rouge_l,ROUGE-L,amazon-ergo,40,0.0029378582549453103,-0.0008122949144596681,0.006602081657143202,False,21
+kimi-k3.1-pro,rouge_l,ROUGE-L,amazon-ergo-1000w,40,0.004652667861519516,0.00021509059029895387,0.009235801326926621,True,27
+kimi-k3.1-pro,sbert_similarity,"SBERT (default, 256 tokens)",qwen3.8-27b,40,0.022392112761735923,0.006066580303013332,0.03837533015757801,True,25
+kimi-k3.1-pro,sbert_similarity,"SBERT (default, 256 tokens)",gpt-oss-120b,40,0.015668962150812156,-0.006407972350716588,0.036192572936415666,False,28
+kimi-k3.1-pro,sbert_similarity,"SBERT (default, 256 tokens)",gpt-oss-20b,40,-0.002496239542961112,-0.02752209682017565,0.021115332357585434,False,20
+kimi-k3.1-pro,sbert_similarity,"SBERT (default, 256 tokens)",qwen3-32b,40,0.035978209227323546,0.0018603364843875166,0.07207848501391709,True,25
+kimi-k3.1-pro,sbert_similarity,"SBERT (default, 256 tokens)",medgemma-4b,39,0.017844354495024077,-0.005755180903734304,0.04154103442262381,False,23
+kimi-k3.1-pro,sbert_similarity,"SBERT (default, 256 tokens)",llama-4-scout,40,-0.0069381318986415875,-0.02416528161615133,0.010110227204859256,False,16
+kimi-k3.1-pro,sbert_similarity,"SBERT (default, 256 tokens)",amazon-ergo,40,0.031027776747941972,0.010154906306415796,0.05054167397320267,True,27
+kimi-k3.1-pro,sbert_similarity,"SBERT (default, 256 tokens)",amazon-ergo-1000w,40,0.019759488105773933,0.003033746983855974,0.03579363781958818,True,25
+kimi-k3.1-pro,bert_f1,"BERTScore F1 (default, 510 tokens)",qwen3.8-27b,40,0.005944457650184631,0.00428115263581276,0.007591931559145449,True,36
+kimi-k3.1-pro,bert_f1,"BERTScore F1 (default, 510 tokens)",gpt-oss-120b,40,0.00974632501602173,0.007702544741332531,0.0117396504804492,True,37
+kimi-k3.1-pro,bert_f1,"BERTScore F1 (default, 510 tokens)",gpt-oss-20b,40,0.0099405899643898,0.007785287350416183,0.012011667080223559,True,37
+kimi-k3.1-pro,bert_f1,"BERTScore F1 (default, 510 tokens)",qwen3-32b,40,0.006448981165885925,0.004129915945231914,0.008950301446020603,True,33
+kimi-k3.1-pro,bert_f1,"BERTScore F1 (default, 510 tokens)",medgemma-4b,39,0.00721443616426908,0.0036490681079717783,0.01142101100622079,True,27
+kimi-k3.1-pro,bert_f1,"BERTScore F1 (default, 510 tokens)",llama-4-scout,40,0.0014252647757530212,-0.0005451030656695364,0.0034974611178040494,False,22
+kimi-k3.1-pro,bert_f1,"BERTScore F1 (default, 510 tokens)",amazon-ergo,40,0.0012576967477798463,-0.00014809895306825636,0.0026217557489871973,False,25
+kimi-k3.1-pro,bert_f1,"BERTScore F1 (default, 510 tokens)",amazon-ergo-1000w,40,0.010273222625255585,0.008639713786542417,0.011949013210833073,True,38
+kimi-k3.1-pro,medcat_entity_recall,MedCAT entity recall,qwen3.8-27b,40,0.08293203876338509,0.06721590847759126,0.09903716354943395,True,37
+kimi-k3.1-pro,medcat_entity_recall,MedCAT entity recall,gpt-oss-120b,40,0.14293424926566609,0.12538367533073422,0.16021398831521957,True,40
+kimi-k3.1-pro,medcat_entity_recall,MedCAT entity recall,gpt-oss-20b,40,0.17564730651366156,0.159413829068972,0.19217015534939882,True,40
+kimi-k3.1-pro,medcat_entity_recall,MedCAT entity recall,qwen3-32b,40,0.16731942065065267,0.15276777618322193,0.1827922169144592,True,40
+kimi-k3.1-pro,medcat_entity_recall,MedCAT entity recall,medgemma-4b,39,0.26438679928952313,0.23872348250423822,0.29041994668612436,True,39
+kimi-k3.1-pro,medcat_entity_recall,MedCAT entity recall,llama-4-scout,40,0.21300565306967872,0.19566367778228064,0.23063088673307083,True,40
+kimi-k3.1-pro,medcat_entity_recall,MedCAT entity recall,amazon-ergo,40,0.023931783098843314,0.014226361636072665,0.03314599186248021,True,30
+kimi-k3.1-pro,medcat_entity_recall,MedCAT entity recall,amazon-ergo-1000w,40,0.11155512198744053,0.0981758598406366,0.12530633160761678,True,40
+kimi-k3.1-pro,scispacy_entity_recall,scispaCy entity recall,qwen3.8-27b,40,0.06827005750895432,0.05012949264976986,0.08597944713867534,True,34
+kimi-k3.1-pro,scispacy_entity_recall,scispaCy entity recall,gpt-oss-120b,40,0.1436777503012811,0.1263503077646306,0.16021900458652327,True,40
+kimi-k3.1-pro,scispacy_entity_recall,scispaCy entity recall,gpt-oss-20b,40,0.17515915391450748,0.1568362426421956,0.19296011522168133,True,40
+kimi-k3.1-pro,scispacy_entity_recall,scispaCy entity recall,qwen3-32b,40,0.15693155125486474,0.13629297581698088,0.17742901340056544,True,40
+kimi-k3.1-pro,scispacy_entity_recall,scispaCy entity recall,medgemma-4b,39,0.24501325619395145,0.2176282104683289,0.27380283909113184,True,39
+kimi-k3.1-pro,scispacy_entity_recall,scispaCy entity recall,llama-4-scout,40,0.187440835112512,0.16720214030714245,0.20790951430714025,True,40
+kimi-k3.1-pro,scispacy_entity_recall,scispaCy entity recall,amazon-ergo,40,0.01990086729976954,0.00916943227035914,0.030931152534052382,True,24
+kimi-k3.1-pro,scispacy_entity_recall,scispaCy entity recall,amazon-ergo-1000w,40,0.10478737400117813,0.08912243311531222,0.12068081183085491,True,39
+kimi-k3.1-pro,medcat_entity_precision,MedCAT entity precision,qwen3.8-27b,40,-0.03281873347828323,-0.04508814719034541,-0.020177587563887524,True,6
+kimi-k3.1-pro,medcat_entity_precision,MedCAT entity precision,gpt-oss-120b,40,0.03781956516397912,0.025360086508168997,0.05058936332365018,True,33
+kimi-k3.1-pro,medcat_entity_precision,MedCAT entity precision,gpt-oss-20b,40,0.001265179890816076,-0.009769795419746881,0.014203373049869815,False,19
+kimi-k3.1-pro,medcat_entity_precision,MedCAT entity precision,qwen3-32b,40,-0.03022703433306866,-0.044117041116292215,-0.0164452368412243,True,10
+kimi-k3.1-pro,medcat_entity_precision,MedCAT entity precision,medgemma-4b,39,-0.1766876714470867,-0.20682432677986487,-0.14741321580577377,True,2
+kimi-k3.1-pro,medcat_entity_precision,MedCAT entity precision,llama-4-scout,40,-0.1367957224719321,-0.15559321916982885,-0.11810814004330172,True,1
+kimi-k3.1-pro,medcat_entity_precision,MedCAT entity precision,amazon-ergo,40,0.004556869354581239,-0.0039016063750127177,0.012488640124944862,False,24
+kimi-k3.1-pro,medcat_entity_precision,MedCAT entity precision,amazon-ergo-1000w,40,-0.04557228994379643,-0.056467444600466196,-0.034585591319285194,True,3
+kimi-k3.1-pro,scispacy_entity_precision,scispaCy entity precision,qwen3.8-27b,40,-0.03822966516096683,-0.05306769504064199,-0.022273625377299478,True,8
+kimi-k3.1-pro,scispacy_entity_precision,scispaCy entity precision,gpt-oss-120b,40,0.05762132503639411,0.04213279035108877,0.07422265833642566,True,36
+kimi-k3.1-pro,scispacy_entity_precision,scispaCy entity precision,gpt-oss-20b,40,0.003741473981143651,-0.011264992818340761,0.01929003524748844,False,18
+kimi-k3.1-pro,scispacy_entity_precision,scispaCy entity precision,qwen3-32b,40,-0.032707873578031746,-0.05166534180128527,-0.014366452547973124,True,12
+kimi-k3.1-pro,scispacy_entity_precision,scispaCy entity precision,medgemma-4b,39,-0.20954053686189722,-0.24629607435558418,-0.17396522809688358,True,3
+kimi-k3.1-pro,scispacy_entity_precision,scispaCy entity precision,llama-4-scout,40,-0.1646735673320816,-0.18798630156823173,-0.14081809706458887,True,1
+kimi-k3.1-pro,scispacy_entity_precision,scispaCy entity precision,amazon-ergo,40,0.008798846503684435,-0.0025672401371037577,0.020540010936737567,False,23
+kimi-k3.1-pro,scispacy_entity_precision,scispaCy entity precision,amazon-ergo-1000w,40,-0.04700901023205993,-0.06017541094098871,-0.03315740941064921,True,5
+kimi-k3.1-pro,bert_f1_full,BERTScore F1 (full text),qwen3.8-27b,40,0.0005856015417765148,-0.0009013856533655768,0.002175568403322486,False,19
+kimi-k3.1-pro,bert_f1_full,BERTScore F1 (full text),gpt-oss-120b,40,0.008512433979183637,0.006770063977105622,0.010303017894983706,True,36
+kimi-k3.1-pro,bert_f1_full,BERTScore F1 (full text),gpt-oss-20b,40,0.0030187139437349575,0.001380588872635759,0.004779859813504953,True,28
+kimi-k3.1-pro,bert_f1_full,BERTScore F1 (full text),qwen3-32b,40,-0.00462525215740611,-0.006746722997932232,-0.0023944560181338287,True,8
+kimi-k3.1-pro,bert_f1_full,BERTScore F1 (full text),medgemma-4b,39,0.0059313045024973815,-0.0004948517591827064,0.01338116104617806,False,19
+kimi-k3.1-pro,bert_f1_full,BERTScore F1 (full text),llama-4-scout,40,-0.004811655722737268,-0.0065148267980005056,-0.0031099434511150993,True,8
+kimi-k3.1-pro,bert_f1_full,BERTScore F1 (full text),amazon-ergo,40,0.0022784624449713993,0.0012891083187348434,0.003286186276023966,True,30
+kimi-k3.1-pro,bert_f1_full,BERTScore F1 (full text),amazon-ergo-1000w,40,0.004356267763196297,0.0030111409936596526,0.005675325219861082,True,35
+kimi-k3.1-pro,sbert_full,SBERT (full text),qwen3.8-27b,40,-0.0005859375,-0.009566883742809297,0.00862925488501787,False,21
+kimi-k3.1-pro,sbert_full,SBERT (full text),gpt-oss-120b,40,0.00477767586708069,-0.006031784787774086,0.015385613292455675,False,22
+kimi-k3.1-pro,sbert_full,SBERT (full text),gpt-oss-20b,40,0.0007628798484802246,-0.010260164737701416,0.012444211803376671,False,15
+kimi-k3.1-pro,sbert_full,SBERT (full text),qwen3-32b,40,-0.0004504799842834473,-0.010681961737573147,0.009886993505060662,False,21
+kimi-k3.1-pro,sbert_full,SBERT (full text),medgemma-4b,39,0.07911478594327584,0.04883214571537115,0.11723606941791681,True,35
+kimi-k3.1-pro,sbert_full,SBERT (full text),llama-4-scout,40,0.05219675227999687,0.039699000809341675,0.06450050843879579,True,36
+kimi-k3.1-pro,sbert_full,SBERT (full text),amazon-ergo,40,0.019736704230308533,0.011397939436137676,0.027908982671797273,True,32
+kimi-k3.1-pro,sbert_full,SBERT (full text),amazon-ergo-1000w,40,0.02355112135410309,0.011050519607961178,0.03601418808102607,True,31
+kimi-k3.1-pro,bge_large_full,BGE-large (full text),qwen3.8-27b,40,0.014165398478507996,0.00924350868910551,0.0195211074873805,True,33
+kimi-k3.1-pro,bge_large_full,BGE-large (full text),gpt-oss-120b,40,0.01943460702896118,0.014558650702238083,0.024465051926672456,True,37
+kimi-k3.1-pro,bge_large_full,BGE-large (full text),gpt-oss-20b,40,0.027942697703838348,0.02335840493440628,0.03234419774264097,True,37
+kimi-k3.1-pro,bge_large_full,BGE-large (full text),qwen3-32b,40,0.021822935342788695,0.016664652675390242,0.02794043559581041,True,38
+kimi-k3.1-pro,bge_large_full,BGE-large (full text),medgemma-4b,39,0.04717048009236654,0.03748812224620428,0.05783435201797729,True,38
+kimi-k3.1-pro,bge_large_full,BGE-large (full text),llama-4-scout,40,0.04589790999889374,0.04055722050368786,0.051530417837202545,True,40
+kimi-k3.1-pro,bge_large_full,BGE-large (full text),amazon-ergo,40,0.008957213163375855,0.005338150598108769,0.012505271323025225,True,28
+kimi-k3.1-pro,bge_large_full,BGE-large (full text),amazon-ergo-1000w,40,0.021829327940940856,0.01757027577608824,0.026155960820615293,True,37
+kimi-k3.1-pro,pubmedbert_full,S-PubMedBERT (full text),qwen3.8-27b,40,0.00042671859264374335,-0.0007298583164811128,0.0015755369141697965,False,22
+kimi-k3.1-pro,pubmedbert_full,S-PubMedBERT (full text),gpt-oss-120b,40,0.002246722579002383,0.0011520243436097938,0.0033265620097518143,True,29
+kimi-k3.1-pro,pubmedbert_full,S-PubMedBERT (full text),gpt-oss-20b,40,0.0020065024495124957,0.00084496192634109,0.003248218186199676,True,26
+kimi-k3.1-pro,pubmedbert_full,S-PubMedBERT (full text),qwen3-32b,40,0.00029891282320023414,-0.0011624503880739141,0.001841205209493662,False,17
+kimi-k3.1-pro,pubmedbert_full,S-PubMedBERT (full text),medgemma-4b,39,0.008790656542166696,0.005430429562544207,0.012886181206275254,True,34
+kimi-k3.1-pro,pubmedbert_full,S-PubMedBERT (full text),llama-4-scout,40,0.005152021348476421,0.0033154582604766167,0.007132423743605641,True,33
+kimi-k3.1-pro,pubmedbert_full,S-PubMedBERT (full text),amazon-ergo,40,0.002249988913536091,0.0012525427341461457,0.0032709583640098804,True,28
+kimi-k3.1-pro,pubmedbert_full,S-PubMedBERT (full text),amazon-ergo-1000w,40,0.004546760022640239,0.0031379367411136657,0.006008898168802264,True,34
+kimi-k3.1-pro,nli_supported_frac_transcript,NLI supported sentences (transcript),qwen3.8-27b,40,-0.017647091250354536,-0.042277829970117205,0.008094936052884607,False,15
+kimi-k3.1-pro,nli_supported_frac_transcript,NLI supported sentences (transcript),gpt-oss-120b,40,0.2373524941876753,0.2080801121787982,0.2651046606138244,True,39
+kimi-k3.1-pro,nli_supported_frac_transcript,NLI supported sentences (transcript),gpt-oss-20b,40,0.17303342525568768,0.14662055210677183,0.19919328109371232,True,38
+kimi-k3.1-pro,nli_supported_frac_transcript,NLI supported sentences (transcript),qwen3-32b,40,0.08855681259843814,0.05171710327403265,0.12440262688563813,True,33
+kimi-k3.1-pro,nli_supported_frac_transcript,NLI supported sentences (transcript),medgemma-4b,39,-0.0953494026901456,-0.15244851363186213,-0.028796293927495956,True,8
+kimi-k3.1-pro,nli_supported_frac_transcript,NLI supported sentences (transcript),llama-4-scout,40,-0.05004722532167568,-0.08137413902836362,-0.019243550484275295,True,14
+kimi-k3.1-pro,nli_supported_frac_transcript,NLI supported sentences (transcript),amazon-ergo,40,0.03398972919407808,0.008447969063178452,0.06040852325038014,True,25
+kimi-k3.1-pro,nli_supported_frac_transcript,NLI supported sentences (transcript),amazon-ergo-1000w,40,-0.012808720883620872,-0.038547954856161686,0.013720222144256196,False,17
+kimi-k3.1-pro,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),qwen3.8-27b,40,-0.020429218681346433,-0.041895196007071214,-0.00019588291880699078,True,15
+kimi-k3.1-pro,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),gpt-oss-120b,40,0.25973591789891187,0.2301214336386508,0.2875560060668717,True,39
+kimi-k3.1-pro,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),gpt-oss-20b,40,0.20253326700915292,0.17790727357822525,0.22652837835159642,True,40
+kimi-k3.1-pro,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),qwen3-32b,40,0.11165713615918238,0.07834806153413079,0.14447831372532585,True,35
+kimi-k3.1-pro,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),medgemma-4b,39,-0.08771715840807194,-0.13945998546452726,-0.02755370006047787,True,8
+kimi-k3.1-pro,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),llama-4-scout,40,-0.06728686659752732,-0.09574721366622975,-0.038085499801276526,True,11
+kimi-k3.1-pro,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),amazon-ergo,40,0.011355425110620456,-0.011550127237184795,0.03333613038196531,False,25
+kimi-k3.1-pro,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),amazon-ergo-1000w,40,-0.020380678468980916,-0.04278029917798083,0.0017954467899630195,False,15
+kimi-k3.1-pro,nli_contra_transcript,NLI contradiction (transcript),qwen3.8-27b,40,0.0034867150709032937,-0.00866270721424372,0.016267162715084837,False,23
+kimi-k3.1-pro,nli_contra_transcript,NLI contradiction (transcript),gpt-oss-120b,40,-0.0339190673083067,-0.048213596893474465,-0.018962562698870908,True,7
+kimi-k3.1-pro,nli_contra_transcript,NLI contradiction (transcript),gpt-oss-20b,40,-0.030828858725726604,-0.04345041802618652,-0.019069612841121852,True,7
+kimi-k3.1-pro,nli_contra_transcript,NLI contradiction (transcript),qwen3-32b,40,-0.030991266854107375,-0.046656358032487334,-0.016544269341975466,True,7
+kimi-k3.1-pro,nli_contra_transcript,NLI contradiction (transcript),medgemma-4b,39,-0.0073393723712517666,-0.028800298739224676,0.012983129634402495,False,19
+kimi-k3.1-pro,nli_contra_transcript,NLI contradiction (transcript),llama-4-scout,40,0.007267189957201485,-0.00752327962312847,0.02095489259343594,False,25
+kimi-k3.1-pro,nli_contra_transcript,NLI contradiction (transcript),amazon-ergo,40,-0.0004348650574684147,-0.009469893909990784,0.0080603845603764,False,19
+kimi-k3.1-pro,nli_contra_transcript,NLI contradiction (transcript),amazon-ergo-1000w,40,0.002661997079849246,-0.007355631655082108,0.012582862069830305,False,22
+kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),qwen3.8-27b,40,0.008143278397619734,-0.009030933980830014,0.02564118599519135,False,24
+kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),gpt-oss-120b,40,-0.07063687182962895,-0.08866410456597805,-0.053105018585920344,True,5
+kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),gpt-oss-20b,40,-0.04405432641506195,-0.06112717863172293,-0.026649694833904527,True,8
+kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),qwen3-32b,40,0.003974990546703339,-0.009812034619972109,0.018465572819113724,False,23
+kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),medgemma-4b,39,-5.2881355469042016e-05,-0.03867372321681334,0.033283527529774565,False,27
+kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),llama-4-scout,40,0.022613119333982478,0.009020543238148099,0.03624024622142317,True,30
+kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),amazon-ergo,40,0.0008583493530750344,-0.009834292819723471,0.011185492891818298,False,22
+kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),amazon-ergo-1000w,40,0.004616180993616583,-0.008291640710085629,0.017533876756206133,False,23

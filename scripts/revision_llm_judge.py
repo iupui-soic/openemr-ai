@@ -246,14 +246,15 @@ RATE_PAUSES = (30, 60, 120, 240, 240)  # seconds
 
 def call_patiently(cfg, system, shared, note):
     """A request refused for its rate is sent again after a pause. A request refused for a spending
-    cap is not sent again: only the owner of the account can lift a cap."""
+    cap or for used-up prepaid credits is not sent again: only the owner of the account can lift a
+    cap or add credits."""
     for pause in RATE_PAUSES + (None,):
         try:
             return call_judge(cfg, system, shared, note)
         except Exception as e:
             msg = str(e)
             limited = "429" in msg or "RESOURCE_EXHAUSTED" in msg or "rate limit" in msg.lower()
-            if pause is None or not limited or "spending cap" in msg:
+            if pause is None or not limited or "spending cap" in msg or "credits are depleted" in msg:
                 raise
             time.sleep(pause)
 

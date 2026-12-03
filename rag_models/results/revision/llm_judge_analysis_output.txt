@@ -2,11 +2,11 @@ Clinician ratings: 717 of 239 notes by 3 raters; round one 159 notes, round two 
 Screening set: 16 conversations, 95 rated notes; held out: 24 conversations, 144 rated notes
 
 == Judges and coverage (first pass)
-claude-opus-5-5        scored 159 of 239 rated notes (screening 95 of 95, held out 64 of 144), 14 of amazon-ergo, 0 of amazon-ergo-1000w
-claude-opus-5-5-low    scored 95 of 239 rated notes (screening 95 of 95, held out 0 of 144), 0 of amazon-ergo, 0 of amazon-ergo-1000w
-gemini-4-neon          scored 239 of 239 rated notes (screening 95 of 95, held out 144 of 144), 40 of amazon-ergo, 40 of amazon-ergo-1000w
-gpt-6.2-astra          scored 95 of 239 rated notes (screening 95 of 95, held out 0 of 144), 0 of amazon-ergo, 0 of amazon-ergo-1000w
-gpt-6.2-astra-low      scored 95 of 239 rated notes (screening 95 of 95, held out 0 of 144), 0 of amazon-ergo, 0 of amazon-ergo-1000w
+claude-opus-5-5        scored 159 of 239 rated notes (screening 95 of 95, held out 64 of 144), 14 of amazon-ergo, 0 of amazon-ergo-1000w, 0 of kimi-k3.1-pro
+claude-opus-5-5-low    scored 95 of 239 rated notes (screening 95 of 95, held out 0 of 144), 0 of amazon-ergo, 0 of amazon-ergo-1000w, 0 of kimi-k3.1-pro
+gemini-4-neon          scored 239 of 239 rated notes (screening 95 of 95, held out 144 of 144), 40 of amazon-ergo, 40 of amazon-ergo-1000w, 40 of kimi-k3.1-pro
+gpt-6.2-astra          scored 95 of 239 rated notes (screening 95 of 95, held out 0 of 144), 0 of amazon-ergo, 0 of amazon-ergo-1000w, 0 of kimi-k3.1-pro
+gpt-6.2-astra-low      scored 95 of 239 rated notes (screening 95 of 95, held out 0 of 144), 0 of amazon-ergo, 0 of amazon-ergo-1000w, 0 of kimi-k3.1-pro
 
 == 1. Alternative annotator test (advantage probability: share of notes on which the judge is at least
    as close to the other two raters as the left-out rater is; 'rater' is the same share for the rater)
@@ -354,6 +354,7 @@ qwen3.8-27b            3.50          4.25          4.70         3.85            
 llama-4-scout          2.88          2.98          3.00         3.00              2.82             2.68       2.89
 amazon-ergo            4.82          5.00          5.00         3.45              4.80             4.38       4.58
 amazon-ergo-1000w      4.82          4.92          5.00         4.53              4.97             4.88       4.85
+kimi-k3.1-pro          4.95          4.97          5.00         3.60              4.85             4.60       4.66
 
 --- all rated notes: judge composite minus clinician composite, by the model that wrote the note, less the judge's mean difference
 (a positive value: the judge is more favourable to that model's notes than to the others, relative to the clinicians)
@@ -453,6 +454,14 @@ gemini-4-neon   <- the chosen judge
       amazon-ergo-1000w minus qwen3.8-27b        +1.32 (+1.10 to +1.55), higher in 36 and lower in 0 of 40 conversations, Wilcoxon P=7e-08
       amazon-ergo-1000w minus llama-4-scout      +1.95 (+1.70 to +2.20), higher in 38 and lower in 0 of 40 conversations, Wilcoxon P=4.55e-08
       amazon-ergo-1000w minus amazon-ergo        +0.00 (-0.12 to +0.12), higher in 3 and lower in 3 of 40 conversations, Wilcoxon P=1
+      kimi-k3.1-pro minus gpt-oss-120b       +2.88 (+2.67 to +3.08), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus gpt-oss-20b        +2.90 (+2.73 to +3.08), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus qwen3-32b          +2.73 (+2.52 to +2.92), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus medgemma-4b        +2.69 (+2.51 to +2.85), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      kimi-k3.1-pro minus qwen3.8-27b        +1.45 (+1.20 to +1.70), higher in 36 and lower in 0 of 40 conversations, Wilcoxon P=8.46e-08
+      kimi-k3.1-pro minus llama-4-scout      +2.08 (+1.85 to +2.30), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus amazon-ergo        +0.12 (-0.03 to +0.28), higher in 7 and lower in 2 of 40 conversations, Wilcoxon P=0.0956
+      kimi-k3.1-pro minus amazon-ergo-1000w  +0.12 (+0.00 to +0.25), higher in 7 and lower in 2 of 40 conversations, Wilcoxon P=0.0956
    completeness
       amazon-ergo minus gpt-oss-120b       +1.23 (+1.02 to +1.43), higher in 36 and lower in 0 of 40 conversations, Wilcoxon P=5.1e-08
       amazon-ergo minus gpt-oss-20b        +1.85 (+1.70 to +2.00), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
@@ -467,6 +476,14 @@ gemini-4-neon   <- the chosen judge
       amazon-ergo-1000w minus qwen3.8-27b        +0.68 (+0.50 to +0.82), higher in 26 and lower in 0 of 40 conversations, Wilcoxon P=5.34e-07
       amazon-ergo-1000w minus llama-4-scout      +1.95 (+1.82 to +2.08), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
       amazon-ergo-1000w minus amazon-ergo        -0.07 (-0.17 to +0.00), higher in 0 and lower in 3 of 40 conversations, Wilcoxon P=0.0833
+      kimi-k3.1-pro minus gpt-oss-120b       +1.20 (+1.00 to +1.40), higher in 36 and lower in 0 of 40 conversations, Wilcoxon P=4.5e-08
+      kimi-k3.1-pro minus gpt-oss-20b        +1.82 (+1.67 to +1.98), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus qwen3-32b          +1.55 (+1.38 to +1.70), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus medgemma-4b        +2.69 (+2.46 to +2.95), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      kimi-k3.1-pro minus qwen3.8-27b        +0.72 (+0.55 to +0.90), higher in 29 and lower in 1 of 40 conversations, Wilcoxon P=4.46e-07
+      kimi-k3.1-pro minus llama-4-scout      +2.00 (+1.88 to +2.12), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus amazon-ergo        -0.03 (-0.07 to +0.00), higher in 0 and lower in 1 of 40 conversations, Wilcoxon P=0.317
+      kimi-k3.1-pro minus amazon-ergo-1000w  +0.05 (-0.03 to +0.15), higher in 3 and lower in 1 of 40 conversations, Wilcoxon P=0.317
    organization
       amazon-ergo minus gpt-oss-120b       +0.47 (+0.33 to +0.62), higher in 19 and lower in 0 of 40 conversations, Wilcoxon P=1.31e-05
       amazon-ergo minus gpt-oss-20b        +0.80 (+0.68 to +0.93), higher in 32 and lower in 0 of 40 conversations, Wilcoxon P=1.54e-08
@@ -481,6 +498,14 @@ gemini-4-neon   <- the chosen judge
       amazon-ergo-1000w minus qwen3.8-27b        +0.30 (+0.15 to +0.45), higher in 12 and lower in 0 of 40 conversations, Wilcoxon P=0.000532
       amazon-ergo-1000w minus llama-4-scout      +2.00 (+1.77 to +2.23), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
       amazon-ergo-1000w minus amazon-ergo        +0.00 (+0.00 to +0.00), higher in 0 and lower in 0 of 40 conversations, Wilcoxon P=1
+      kimi-k3.1-pro minus gpt-oss-120b       +0.47 (+0.33 to +0.62), higher in 19 and lower in 0 of 40 conversations, Wilcoxon P=1.31e-05
+      kimi-k3.1-pro minus gpt-oss-20b        +0.80 (+0.68 to +0.93), higher in 32 and lower in 0 of 40 conversations, Wilcoxon P=1.54e-08
+      kimi-k3.1-pro minus qwen3-32b          +1.12 (+1.02 to +1.23), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus medgemma-4b        +1.97 (+1.64 to +2.28), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      kimi-k3.1-pro minus qwen3.8-27b        +0.30 (+0.17 to +0.45), higher in 12 and lower in 0 of 40 conversations, Wilcoxon P=0.000532
+      kimi-k3.1-pro minus llama-4-scout      +2.00 (+1.77 to +2.20), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus amazon-ergo        +0.00 (+0.00 to +0.00), higher in 0 and lower in 0 of 40 conversations, Wilcoxon P=1
+      kimi-k3.1-pro minus amazon-ergo-1000w  +0.00 (+0.00 to +0.00), higher in 0 and lower in 0 of 40 conversations, Wilcoxon P=1
    conciseness
       amazon-ergo minus gpt-oss-120b       +0.35 (+0.15 to +0.57), higher in 15 and lower in 3 of 40 conversations, Wilcoxon P=0.00432
       amazon-ergo minus gpt-oss-20b        +0.20 (+0.00 to +0.40), higher in 13 and lower in 5 of 40 conversations, Wilcoxon P=0.0593
@@ -495,6 +520,14 @@ gemini-4-neon   <- the chosen judge
       amazon-ergo-1000w minus qwen3.8-27b        +0.68 (+0.50 to +0.88), higher in 26 and lower in 1 of 40 conversations, Wilcoxon P=2.71e-06
       amazon-ergo-1000w minus llama-4-scout      +1.52 (+1.25 to +1.82), higher in 33 and lower in 0 of 40 conversations, Wilcoxon P=3.51e-07
       amazon-ergo-1000w minus amazon-ergo        +1.07 (+0.85 to +1.30), higher in 31 and lower in 0 of 40 conversations, Wilcoxon P=4.77e-07
+      kimi-k3.1-pro minus gpt-oss-120b       +0.50 (+0.30 to +0.70), higher in 19 and lower in 1 of 40 conversations, Wilcoxon P=9.19e-05
+      kimi-k3.1-pro minus gpt-oss-20b        +0.35 (+0.12 to +0.57), higher in 18 and lower in 5 of 40 conversations, Wilcoxon P=0.00604
+      kimi-k3.1-pro minus qwen3-32b          +1.15 (+0.95 to +1.35), higher in 34 and lower in 0 of 40 conversations, Wilcoxon P=1.23e-07
+      kimi-k3.1-pro minus medgemma-4b        +0.77 (+0.44 to +1.08), higher in 22 and lower in 3 of 39 conversations, Wilcoxon P=0.000136
+      kimi-k3.1-pro minus qwen3.8-27b        -0.25 (-0.45 to -0.05), higher in 4 and lower in 13 of 40 conversations, Wilcoxon P=0.0253
+      kimi-k3.1-pro minus llama-4-scout      +0.60 (+0.33 to +0.90), higher in 23 and lower in 6 of 40 conversations, Wilcoxon P=0.00068
+      kimi-k3.1-pro minus amazon-ergo        +0.15 (-0.05 to +0.35), higher in 12 and lower in 6 of 40 conversations, Wilcoxon P=0.157
+      kimi-k3.1-pro minus amazon-ergo-1000w  -0.93 (-1.12 to -0.75), higher in 0 and lower in 31 of 40 conversations, Wilcoxon P=1.99e-07
    clinical_utility
       amazon-ergo minus gpt-oss-120b       +1.98 (+1.75 to +2.20), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
       amazon-ergo minus gpt-oss-20b        +2.23 (+2.05 to +2.40), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
@@ -509,6 +542,14 @@ gemini-4-neon   <- the chosen judge
       amazon-ergo-1000w minus qwen3.8-27b        +1.02 (+0.85 to +1.20), higher in 35 and lower in 0 of 40 conversations, Wilcoxon P=2.15e-08
       amazon-ergo-1000w minus llama-4-scout      +2.15 (+1.98 to +2.30), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
       amazon-ergo-1000w minus amazon-ergo        +0.17 (+0.07 to +0.30), higher in 7 and lower in 0 of 40 conversations, Wilcoxon P=0.00815
+      kimi-k3.1-pro minus gpt-oss-120b       +2.02 (+1.75 to +2.30), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=3.32e-08
+      kimi-k3.1-pro minus gpt-oss-20b        +2.27 (+2.08 to +2.48), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus qwen3-32b          +1.88 (+1.68 to +2.10), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus medgemma-4b        +2.74 (+2.49 to +2.97), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      kimi-k3.1-pro minus qwen3.8-27b        +0.90 (+0.68 to +1.10), higher in 31 and lower in 1 of 40 conversations, Wilcoxon P=4.38e-07
+      kimi-k3.1-pro minus llama-4-scout      +2.02 (+1.82 to +2.20), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus amazon-ergo        +0.05 (-0.12 to +0.23), higher in 8 and lower in 6 of 40 conversations, Wilcoxon P=0.593
+      kimi-k3.1-pro minus amazon-ergo-1000w  -0.12 (-0.25 to +0.00), higher in 1 and lower in 6 of 40 conversations, Wilcoxon P=0.0588
    overall_quality
       amazon-ergo minus gpt-oss-120b       +1.70 (+1.43 to +1.95), higher in 38 and lower in 0 of 40 conversations, Wilcoxon P=4.39e-08
       amazon-ergo minus gpt-oss-20b        +1.85 (+1.62 to +2.08), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=2.93e-08
@@ -523,6 +564,14 @@ gemini-4-neon   <- the chosen judge
       amazon-ergo-1000w minus qwen3.8-27b        +1.00 (+0.88 to +1.12), higher in 37 and lower in 0 of 40 conversations, Wilcoxon P=4.14e-09
       amazon-ergo-1000w minus llama-4-scout      +2.20 (+2.02 to +2.38), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
       amazon-ergo-1000w minus amazon-ergo        +0.50 (+0.33 to +0.68), higher in 21 and lower in 1 of 40 conversations, Wilcoxon P=2.01e-05
+      kimi-k3.1-pro minus gpt-oss-120b       +1.93 (+1.70 to +2.15), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=2.65e-08
+      kimi-k3.1-pro minus gpt-oss-20b        +2.08 (+1.85 to +2.30), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=2.75e-08
+      kimi-k3.1-pro minus qwen3-32b          +1.93 (+1.73 to +2.12), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus medgemma-4b        +2.51 (+2.28 to +2.74), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      kimi-k3.1-pro minus qwen3.8-27b        +0.72 (+0.53 to +0.93), higher in 26 and lower in 0 of 40 conversations, Wilcoxon P=7.86e-07
+      kimi-k3.1-pro minus llama-4-scout      +1.93 (+1.70 to +2.12), higher in 39 and lower in 0 of 40 conversations, Wilcoxon P=2e-08
+      kimi-k3.1-pro minus amazon-ergo        +0.23 (+0.00 to +0.42), higher in 15 and lower in 6 of 40 conversations, Wilcoxon P=0.0495
+      kimi-k3.1-pro minus amazon-ergo-1000w  -0.28 (-0.45 to -0.10), higher in 3 and lower in 14 of 40 conversations, Wilcoxon P=0.00763
    composite
       amazon-ergo minus gpt-oss-120b       +1.41 (+1.26 to +1.56), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
       amazon-ergo minus gpt-oss-20b        +1.62 (+1.51 to +1.73), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
@@ -537,5 +586,13 @@ gemini-4-neon   <- the chosen judge
       amazon-ergo-1000w minus qwen3.8-27b        +0.83 (+0.74 to +0.93), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
       amazon-ergo-1000w minus llama-4-scout      +1.96 (+1.83 to +2.10), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
       amazon-ergo-1000w minus amazon-ergo        +0.28 (+0.21 to +0.35), higher in 31 and lower in 1 of 40 conversations, Wilcoxon P=2.55e-06
+      kimi-k3.1-pro minus gpt-oss-120b       +1.50 (+1.35 to +1.65), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus gpt-oss-20b        +1.70 (+1.57 to +1.83), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus qwen3-32b          +1.72 (+1.59 to +1.85), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus medgemma-4b        +2.23 (+2.03 to +2.43), higher in 39 and lower in 0 of 39 conversations, Wilcoxon P=3.64e-12
+      kimi-k3.1-pro minus qwen3.8-27b        +0.64 (+0.52 to +0.76), higher in 36 and lower in 2 of 40 conversations, Wilcoxon P=9.88e-08
+      kimi-k3.1-pro minus llama-4-scout      +1.77 (+1.62 to +1.93), higher in 40 and lower in 0 of 40 conversations, Wilcoxon P=1.82e-12
+      kimi-k3.1-pro minus amazon-ergo        +0.09 (-0.01 to +0.19), higher in 21 and lower in 9 of 40 conversations, Wilcoxon P=0.109
+      kimi-k3.1-pro minus amazon-ergo-1000w  -0.19 (-0.28 to -0.11), higher in 4 and lower in 29 of 40 conversations, Wilcoxon P=0.00016
 
-Note length in words, mean by model: gpt-oss-120b 1005, gpt-oss-20b 756, qwen3-32b 831, medgemma-4b 565, qwen3.8-27b 927, llama-4-scout 529, amazon-ergo 1382, amazon-ergo-1000w 759
+Note length in words, mean by model: gpt-oss-120b 1005, gpt-oss-20b 756, qwen3-32b 831, medgemma-4b 565, qwen3.8-27b 927, llama-4-scout 529, amazon-ergo 1382, amazon-ergo-1000w 759, kimi-k3.1-pro 1412
