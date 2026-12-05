@@ -51,6 +51,22 @@ def load_model():
     return model, processor, device
 
 
+def max_new_tokens_for(audio_path: str) -> int:
+    """Token limit scaled to the length of the recording.
+
+    About 8 tokens per second of audio is well above fast speech, so the limit
+    does not cut a transcript short, and a transcript that starts to repeat
+    itself still stops. The stored PriMock57 and Fareez transcripts were made
+    with a fixed limit of 2,048, which ended 14 PriMock57 and 28 Fareez
+    transcripts early (scripts/revision_asr_voxtral_cap.py).
+    """
+    try:
+        seconds = sf.info(audio_path).duration
+    except Exception:  # noqa: BLE001  unreadable header: fall back to the upper limit
+        return 8192
+    return min(8192, 128 + int(seconds * 8))
+
+
 def transcribe_file(model, processor, device: str, audio_path: str) -> str:
     """Voxtral transcription via apply_transcription_request helper."""
     inputs = processor.apply_transcription_request(
@@ -59,7 +75,7 @@ def transcribe_file(model, processor, device: str, audio_path: str) -> str:
         model_id=MODEL_ID,
     )
     inputs = inputs.to(device, dtype=model.dtype)
-    out = model.generate(**inputs, max_new_tokens=2048)
+    out = model.generate(**inputs, max_new_tokens=max_new_tokens_for(audio_path))
     decoded = processor.batch_decode(
         out[:, inputs.input_ids.shape[1]:],
         skip_special_tokens=True,

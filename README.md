@@ -40,7 +40,7 @@ Bold = lowest in that column.
 
 | Model | GPU used | Institutional (n=6) | Kaggle (n=385) | PriMock57 (n=57) | Fareez OSCE (n=270) |
 |-------|----------|:-------------------:|:--------------:|:----------------:|:--------------------:|
-| Voxtral Mini 3B (Mistral)          | L40S ‖                | **6.51** ¶ | 15.20     | 25.15          | 13.87               |
+| Voxtral Mini 3B (Mistral)          | L40S ‖                | **6.51** ¶ | 15.20     | 25.15 ◊        | 13.87 ◊             |
 | Qwen3-ASR-1.7B (Alibaba)           | A10G                  | 7.24      | 13.22      | **14.66**      | 14.55               |
 | Granite Speech 5.0 2B (IBM) #      | A10G                  | 7.58      | 14.41      | 19.75          | 13.54               |
 | Parakeet TDT 1.1B (NVIDIA)         | A100, A10G for Kaggle | 8.30      | 16.28      | 17.06          | 14.19 †             |
@@ -48,7 +48,7 @@ Bold = lowest in that column.
 | Groq Whisper v3 Turbo              | None (Groq API)       | 8.48      | 15.05      | 18.87          | 13.61               |
 | Canary 1B-v2 (NVIDIA)              | A10G                  | 8.58      | 15.05      | 21.54          | 15.25               |
 | Whisper Edge                       | Not recorded          | 9.93      | 35.01      | Not run        | Not run             |
-| Whisper Large v3 Turbo (OpenAI)    | A100, A10G for Kaggle | 13.88     | 23.88      | 21.00          | 19.03               |
+| Whisper Large v3 Turbo (OpenAI)    | A100, A10G for Kaggle | 13.88     | 23.88 ¤    | 21.00          | 19.03               |
 | Ishiki ASR 1.0 (Ishiki Labs) §     | L40S                  | 15.06     | **10.98**  | 22.17          | 20.83               |
 | Whisper Large v3 (OpenAI)          | A100, A10G for Kaggle | 17.11 ‡   | 19.35      | 22.28          | 17.80 *             |
 | MedASR (Google)                    | A10G                  | 43.94     | 39.25      | 64.59          | 43.95               |
@@ -57,7 +57,9 @@ Bold = lowest in that column.
 - \* 83 of 270 files. The run was stopped by a Modal billing limit.
 - ‡ One recording (`gerd`) scored 54.65% with 360 inserted words and no deletions, a repetition loop. The other five average 9.61%. Earlier versions of this table gave 13.26%, which a bug in `whisper_wer.py` had produced with Whisper Large v3 Turbo.
 - ¶ Earlier versions gave 5.71%. That run (`run_voxtral_institutional.py`) scored Voxtral against the Whisper Edge transcripts instead of the reference transcripts. It is now scored against the reference like every other model, and its transcripts from the earlier run score 6.63% against the same reference.
-- ‖ The GPU of the Modal runs. The PriMock57 and Fareez values of these two models are from local scripts on an RTX 6000 Ada (48 GB, the same class of GPU as an L40S).
+- ‖ The GPU of the Modal runs. Voxtral Mini 3B's PriMock57 and Fareez values and Parakeet TDT 0.6B v2's PriMock57 value are from local scripts on an RTX 6000 Ada (48 GB, the same class of GPU as an L40S). Parakeet TDT 0.6B v2's Fareez value is from the Modal run on a 40 GB A100.
+- ◊ The Voxtral scripts allowed at most 2,048 new tokens per recording, and long recordings need more. 14 of the 57 PriMock57 transcripts and 28 of the 270 Fareez transcripts are incomplete: they stop before the recording ends, and two of the PriMock57 ones end in a repetition loop that ran to the limit. These values therefore overstate Voxtral's WER on long recordings. On the recordings where its transcript is complete, Voxtral scores 18.80 on PriMock57 (43 files, fourth of the eleven models on those files) and 12.92 on Fareez (242 files, second). The scripts now scale the limit to the length of the recording. The affected recordings have not been transcribed again (`scripts/revision_asr_voxtral_cap.py`).
+- ¤ One 12-word utterance scored 3,666.7% (432 inserted words, a repetition loop). Without it the mean is 14.39%, and the median over the 385 files is 7.14%. Groq Whisper v3 Turbo, the same model through the Groq API, scores 15.05%.
 - § Ishiki ASR 1.0 is seven open speech models in one 13.3 B-parameter checkpoint, with a router that merges their outputs. It returns text that is already normalized, for example "i have" for "I've" and "3" for "three". This table removes only case and punctuation, so it counts each of those rewrites as an error. The next table scores it like for like.
 - \# Granite Speech cuts long recordings at quiet points into pieces of at most 100 s.
 - **Fareez references.** The "D:" and "P:" speaker labels are removed from every reference, and two references with text-encoding errors are excluded, which leaves 270 of 272 files. Earlier versions removed the labels for Voxtral only, which inflated the WER of every other model. Those values (for example 14.50% for Voxtral) are superseded.
@@ -77,15 +79,15 @@ WER after the Whisper English text normalizer is applied to both the reference a
 | Granite Speech 5.0 2B     | 15.14     | 14.23 to 16.09 | 5 → 6   | 10.86    | 10.60 to 11.12 | 270 | 3 → 6 |
 | Canary 1B-v2              | 17.30     | 15.84 to 19.02 | 7 → 7   | 12.49    | 11.98 to 13.04 | 270 | 7 → 8 |
 | Whisper Large v3 Turbo    | 17.82     | 16.52 to 19.22 | 6 → 8   | 15.13    | 14.46 to 15.82 | 270 | 8 → 9 |
-| Voxtral Mini 3B           | 18.03 ‡‡  | 15.48 to 21.13 | 10 → 9  | 11.11    | 10.61 to 11.63 | 270 | 2 → 5 |
+| Voxtral Mini 3B ◊         | 18.03 ‡‡  | 15.48 to 21.13 | 10 → 9  | 11.11    | 10.61 to 11.63 | 270 | 2 → 5 |
 | Whisper Large v3          | 19.19     | 17.39 to 21.50 | 9 → 10  | 13.11    | 12.09 to 14.36 | 83  | Not ranked |
 | MedASR                    | 65.98     | 62.99 to 68.91 | 11 → 11 | 41.56    | 39.69 to 43.41 | 270 | 10 → 10 |
 
-- §§ Fareez ranks use the 250 files completed by the ten models other than Whisper Large v3, so they can differ from the order of the means, which use every file a model completed. On those 250 files Voxtral Mini 3B scores 10.36.
-- †† One recording (`MSK0008`) scored 333%: 5,559 transcribed words for a reference of 1,417 words, a repetition loop. It accounts for the wide interval. The median over files is 8.84.
-- ‡‡ The worst recording scored 63.2%. The median over files is 15.25.
+- §§ Fareez ranks use the 250 files completed by the ten models other than Whisper Large v3, so they can differ from the order of the means, which use every file a model completed. On those 250 files Voxtral Mini 3B scores 10.36. It is lower there because 17 of the 20 recordings left out are ones where its transcript is incomplete (◊ above).
+- †† One recording (`MSK0008`) scored 333%: 5,559 transcribed words for a reference of 1,417 words, a repetition loop. It accounts for the wide interval. The median over files is 8.84. The intervals in this table are percentile bootstrap intervals. A bias-corrected (BCa) interval, which allows for that one file, is 8.97 to 16.04 for this cell. For the other cells it is within 0.4 points of the percentile interval, except on PriMock57 for Qwen3-ASR-1.7B (10.75 to 13.86), Voxtral Mini 3B (15.89 to 21.89) and Whisper Large v3 (17.71 to 22.60). Both are in `asr_normalized_wer_summary.csv`.
+- ‡‡ The worst recording scored 63.2%. The median over files is 15.25. On the 43 PriMock57 recordings where the Voxtral transcript is complete (◊ above) it scores 14.07, fifth of eleven, and on the 242 such Fareez recordings 10.17, third.
 
-The institutional and Kaggle result files hold scores only, with no text, so only three models have a normalized score there: Ishiki ASR 1.0 (4.91 and 10.05), Qwen3-ASR-1.7B (5.32 and 12.75) and Granite Speech 5.0 2B (5.97 and 13.59).
+The institutional and Kaggle result files of the WER workflow hold scores only, with no text, so only three models have a normalized score there: Ishiki ASR 1.0 (4.91 and 10.05), Qwen3-ASR-1.7B (5.32 and 12.75) and Granite Speech 5.0 2B (5.97 and 13.59). Two other sets of transcripts are stored and have not been scored this way: Parakeet TDT 0.6B v2 on Kaggle and Whisper Edge.
 
 ### GPU and cost
 
@@ -98,16 +100,17 @@ Four models recorded how fast they ran on the PriMock57 and Fareez recordings (8
 | Qwen3-ASR-1.7B            | A10G | 18 to 20 | 20.6 GiB     | about $0.06      |
 | Voxtral Mini 3B           | Local RTX 6000 Ada | 21 to 27 | Not recorded | $0.07 to $0.10 at the L40S price |
 
-These figures count transcription time only. Starting a container, loading the model and idle time add to the bill. Ishiki ASR 1.0's weights alone are 24.8 GiB, so it does not fit a 24 GB GPU.
+These figures count transcription time only. Starting a container, loading the model and idle time add to the bill. Voxtral was timed one recording at a time and the other three in batches, and its time on the incomplete transcripts (◊ above) ends at the token limit, so the speeds are not like for like. Ishiki ASR 1.0's weights alone are 24.8 GiB, so it does not fit a 24 GB GPU.
 
 ### Key findings
 
 - **No model is best on every dataset when only case and punctuation are removed.** Voxtral Mini 3B is lowest on the institutional recordings (6.51%), Ishiki ASR 1.0 on Kaggle (10.98%), Qwen3-ASR-1.7B on PriMock57 (14.66%) and Parakeet TDT 0.6B v2 on Fareez OSCE (12.51% on the 250 files it completed, and first on the 250 files that ten models completed).
-- **The ranking depends on the text normalization.** After the Whisper normalizer, Ishiki ASR 1.0 is lowest on PriMock57 (11.62%) and on Fareez (8.49%), having ranked 8th and 9th before it, because its output is already normalized. On Fareez a paired bootstrap over files separates it from every other model (1.35 points below Parakeet TDT 0.6B v2 on the 250 files both completed, 95% CI 1.16 to 1.54). On PriMock57 it is not separated from Qwen3-ASR-1.7B (difference 0.01 points, 95% CI -1.24 to 0.74).
-- **Most differences between models are larger than the file-to-file variation.** The paired bootstrap separates 48 of 55 model pairs on PriMock57 and 44 of 55 on Fareez. All 55 comparisons per dataset are in `rag_models/results/revision/asr_normalized_wer_*`.
+- **The ranking depends on the text normalization.** After the Whisper normalizer, Ishiki ASR 1.0 is lowest on PriMock57 (11.62%) and on Fareez (8.49%), having ranked 8th and 9th before it, because its output is already normalized. On Fareez a paired bootstrap over files separates it from every other model, also after Holm adjustment (1.35 points below Parakeet TDT 0.6B v2 on the 250 files both completed, 95% CI 1.16 to 1.54). On PriMock57 it is not separated from Qwen3-ASR-1.7B (difference 0.01 points, 95% CI -1.24 to 0.74).
+- **Most differences between models are larger than the file-to-file variation.** The paired bootstrap separates 48 of 55 model pairs on PriMock57 and 44 of 55 on Fareez, and 44 and 43 after Holm adjustment over the 55 pairs. The adjustment removes two pairs that are adjacent in the PriMock57 ranking (Qwen3-ASR-1.7B and Parakeet TDT 1.1B, Groq Whisper v3 Turbo and Granite Speech 5.0 2B). All 55 comparisons per dataset are in `rag_models/results/revision/asr_normalized_wer_*`.
 - **The deployed transcription service runs Parakeet TDT 1.1B** on an A10G GPU (`smart-ambient-listening/transcription-service/modal_asr.py`). Any benchmarked model can be substituted without changes elsewhere.
 - **Parakeet TDT 0.6B v2** has lower Fareez WER than its 1.1B parent (12.51% against 14.19% on the same 250 files; 9.79% against 11.04% after normalization) at about half the parameter count. On PriMock57 the 1.1B model is lower (17.06% against 18.16%).
-- **Voxtral Mini 3B** takes about 25 s per Fareez file on an L40S-class GPU, against 1 to 3 s for the Parakeet and Whisper Turbo models, and has the highest WER of the general-purpose models on PriMock57 (25.15%; 18.03% after normalization).
+- **Voxtral Mini 3B** takes about 25 s per Fareez file on an L40S-class GPU, against 1 to 3 s for the Parakeet and Whisper Turbo models. Its PriMock57 and Fareez values are limited by the scripts and not only by the model (◊ above). Over all 57 PriMock57 recordings it has the highest WER of the general-purpose models with case and punctuation removed (25.15%). On the 43 recordings where its transcript is complete it is fourth of eleven (18.80%).
+- **Every value is a mean of per-file WER**, so one file can move it a long way: a single 12-word utterance adds 9.5 points to Whisper Large v3 Turbo on Kaggle (¤ above). The corpus-level WER, all errors over all reference words, is in the `wer_norm_pooled` column of `asr_normalized_wer_summary.csv`. On PriMock57 and Fareez it changes no model's normalized rank by more than one place.
 - **Groq Whisper v3 Turbo** completed every file and is within 4.3 percentage points of the lowest WER on every dataset.
 - **MedASR**, a Conformer pre-trained for medical dictation, has the highest WER on every dataset (39.25% to 64.59%), and it is the one model that normalization does not help on PriMock57 (64.59 to 65.98).
 

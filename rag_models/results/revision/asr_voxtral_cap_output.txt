@@ -1,0 +1,46 @@
+
+====================================================================================================
+PriMock57: 14 of 57 Voxtral transcripts are incomplete (14 where the last 20 or more reference words have no match, 0 more that end in a repeated word)
+====================================================================================================
+Groq Whisper v3 Turbo transcripts flagged by the same rule: 0 of 57
+Incomplete transcripts: reference 791 to 2703 words, transcript 1296 to 1943 words, median share of the reference after the last match 9.0%
+Longest complete Voxtral transcript: 1616 words
+
+WER (%) on the 43 recordings whose Voxtral transcript is complete. A model that did not
+complete every one of them is scored on those it did (see the files column).
+                 model  files  wer_basic  wer_norm  rank_basic  rank_norm
+        Qwen3-ASR-1.7B     43      14.39     11.25           1          1
+        Ishiki ASR 1.0     43      21.94     11.75          10          2
+     Parakeet TDT 1.1B     43      17.01     12.76           2          3
+  Parakeet TDT 0.6B v2     43      18.19     13.42           3          4
+       Voxtral Mini 3B     43      18.80     14.07           4          5
+ Groq Whisper v3 Turbo     43      18.92     14.66           5          6
+ Granite Speech 5.0 2B     43      19.84     15.18           6          7
+          Canary 1B-v2     43      21.62     17.32           9          8
+Whisper Large v3 Turbo     43      20.68     17.52           7          9
+      Whisper Large v3     43      21.44     18.30           8         10
+                MedASR     43      64.37     65.96          11         11
+
+====================================================================================================
+Fareez OSCE: 28 of 270 Voxtral transcripts are incomplete (28 where the last 20 or more reference words have no match, 0 more that end in a repeated word)
+====================================================================================================
+Groq Whisper v3 Turbo transcripts flagged by the same rule: 0 of 270
+Incomplete transcripts: reference 1633 to 2196 words, transcript 1481 to 1629 words, median share of the reference after the last match 8.1%
+Longest complete Voxtral transcript: 1731 words
+
+WER (%) on the 242 recordings whose Voxtral transcript is complete. A model that did not
+complete every one of them is scored on those it did (see the files column).
+                 model  files  wer_basic  wer_norm  rank_basic  rank_norm
+        Ishiki ASR 1.0    242      20.81      8.47          10          1
+  Parakeet TDT 0.6B v2    239      12.49      9.81           1          2
+       Voxtral Mini 3B    242      12.92     10.17           2          3
+ Groq Whisper v3 Turbo    242      13.61     10.33           4          4
+        Qwen3-ASR-1.7B    242      14.70     10.40           6          5
+ Granite Speech 5.0 2B    242      13.49     10.85           3          6
+     Parakeet TDT 1.1B    239      14.20     11.07           5          7
+          Canary 1B-v2    242      15.23     12.52           7          8
+      Whisper Large v3     66      18.00     13.31           8          9
+Whisper Large v3 Turbo    242      19.13     15.23           9         10
+                MedASR    242      44.55     42.14          11         11
+
+Saved asr_voxtral_cap_files.csv and asr_voxtral_cap_subset.csv in rag_models/results/revision/

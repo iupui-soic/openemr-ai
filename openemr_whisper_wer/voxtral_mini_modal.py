@@ -97,7 +97,12 @@ class VoxtralKaggleEvaluator:
             inputs = self.processor.apply_transcription_request(
                 language="en", audio=wav_path, model_id=MODEL_ID,
             ).to(self.device, dtype=self.model.dtype)
-            out = self.model.generate(**inputs, max_new_tokens=2048)
+            # Token limit scaled to the recording (about 8 tokens per second of audio).
+            # A fixed limit of 2,048 ended long transcripts early.
+            import wave
+            with wave.open(wav_path) as w:
+                seconds = w.getnframes() / w.getframerate()
+            out = self.model.generate(**inputs, max_new_tokens=min(8192, 128 + int(seconds * 8)))
             decoded = self.processor.batch_decode(
                 out[:, inputs.input_ids.shape[1]:], skip_special_tokens=True,
             )

@@ -18,11 +18,13 @@ def table1_asr():
     wer_dir = Path("openemr_whisper_wer")
 
     # Collect results from all datasets
+    # Institutional and Kaggle only. The PriMock57 and Fareez values of the README come from
+    # scripts/revision_asr_fareez_wer.py and scripts/revision_asr_normalized_wer.py, which remove
+    # the Fareez speaker labels and leave out the two unreadable references. The stored `wer`
+    # column of the Fareez files was computed before that correction, so it is not averaged here.
     dataset_patterns = {
-        "Notion": "results/*notion*.csv",
-        "Kaggle": "results/*kaggle*.csv",
-        "PriMock57": "results/primock57-*.csv",
-        "Fareez": "results/fareez-*.csv",
+        "Institutional": "results/institutional-*.csv",
+        "Kaggle": "results/kaggle-*.csv",
     }
 
     results = {}

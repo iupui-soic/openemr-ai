@@ -41,6 +41,7 @@ import unicodedata
 import jiwer
 import numpy as np
 import pandas as pd
+from scipy import stats
 from whisper_normalizer.english import EnglishTextNormalizer
 
 NAMES = {
@@ -114,6 +115,25 @@ def bootstrap_mean_ci(x, rng, B):
     return np.percentile(means, [2.5, 97.5])
 
 
+def bca_mean_ci(x, rng, B):
+    """Bias-corrected and accelerated interval. With one extreme file the percentile interval
+    is too narrow on the high side, and this one is not."""
+    r = stats.bootstrap((x,), np.mean, n_resamples=B, method="BCa", random_state=rng)
+    return r.confidence_interval.low, r.confidence_interval.high
+
+
+def holm(p):
+    """Holm step-down adjustment of a list of P values."""
+    p = np.asarray(p, dtype=float)
+    order = np.argsort(p)
+    adj = np.empty(len(p))
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, (len(p) - rank) * p[i])
+        adj[i] = min(1.0, running)
+    return adj
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=".")
@@ -124,6 +144,9 @@ def main():
     res = f"{repo}/openemr_whisper_wer/results"
     out = f"{repo}/rag_models/results/revision"
     rng = np.random.default_rng(a.seed)
+    # A second generator for the BCa intervals, so that the percentile intervals and the
+    # pairwise resamples draw the same numbers as before those intervals were added.
+    rng_bca = np.random.default_rng(a.seed + 1)
     pd.set_option("display.width", 250)
 
     per_file, summary, pairwise = [], [], []
@@ -163,11 +186,13 @@ def main():
             s = scores[k]
             x = s.wer_norm.to_numpy(dtype=float)
             lo, hi = bootstrap_mean_ci(x, rng, a.resamples)
+            bca_lo, bca_hi = bca_mean_ci(x, rng_bca, a.resamples)
             summary.append(dict(
                 dataset=ds, key=k, model=NAMES[k], files=len(s),
                 wer_basic=round(100 * s.wer_basic.mean(), 2),
                 wer_norm=round(100 * x.mean(), 2),
                 wer_norm_ci_lo=round(100 * lo, 2), wer_norm_ci_hi=round(100 * hi, 2),
+                wer_norm_bca_lo=round(100 * bca_lo, 2), wer_norm_bca_hi=round(100 * bca_hi, 2),
                 wer_norm_pooled=round(100 * s.edits_norm.sum() / s.ref_words_norm.sum(), 2),
                 wer_norm_median=round(100 * float(np.median(x)), 2),
                 worst_file=s.name.iloc[int(np.argmax(x))], worst_wer_norm=round(100 * x.max(), 1),
@@ -181,11 +206,23 @@ def main():
             both = norm_w[[ka, kb]].dropna()
             d = (both[ka] - both[kb]).to_numpy(dtype=float)
             idx = rng.integers(0, len(d), size=(a.resamples, len(d)))
-            lo, hi = np.percentile(d[idx].mean(axis=1), [2.5, 97.5])
+            boot = d[idx].mean(axis=1)
+            lo, hi = np.percentile(boot, [2.5, 97.5])
+            # Two-sided bootstrap P value from the same resamples: twice the smaller share of
+            # resampled mean differences on either side of zero.
+            p = min(1.0, 2 * min((np.sum(boot <= 0) + 1) / (len(boot) + 1),
+                                 (np.sum(boot >= 0) + 1) / (len(boot) + 1)))
             pairwise.append(dict(dataset=ds, model_a=NAMES[ka], model_b=NAMES[kb], n_common=len(d),
                                  delta_norm_a_minus_b=round(100 * d.mean(), 2),
                                  ci_lo=round(100 * lo, 2), ci_hi=round(100 * hi, 2),
-                                 significant=bool(lo > 0 or hi < 0)))
+                                 significant=bool(lo > 0 or hi < 0), p_boot=p))
+
+        # Holm adjustment over the 55 pairs of this dataset.
+        rows = [r for r in pairwise if r["dataset"] == ds]
+        for r, q in zip(rows, holm([r["p_boot"] for r in rows])):
+            r["p_holm"] = round(float(q), 4)
+            r["p_boot"] = round(float(r["p_boot"]), 4)
+            r["significant_holm"] = bool(q < 0.05)
 
         S = pd.DataFrame([r for r in summary if r["dataset"] == ds]).sort_values("wer_norm")
         print("\nPer-model scores, sorted by normalized WER (percent). The interval is a bootstrap over files.\n"
@@ -201,7 +238,12 @@ def main():
         print(f"\nLowest normalized WER: {best}. Not separated from it by the paired bootstrap: "
               f"{', '.join(tied_names) or 'none'}.")
         n_sig = int(P.significant.sum())
-        print(f"Model pairs with a significant difference: {n_sig} of {len(P)}.")
+        print(f"Model pairs with a significant difference: {n_sig} of {len(P)}. "
+              f"After Holm adjustment over the {len(P)} pairs: {int(P.significant_holm.sum())}.")
+        lost = P[P.significant & ~P.significant_holm]
+        for r in lost.itertuples(index=False):
+            print(f"  no longer significant after Holm: {r.model_a} vs {r.model_b} "
+                  f"(P {r.p_boot:.4f}, adjusted {r.p_holm:.4f})")
         adjacent = [(order[i], order[i + 1]) for i in range(len(order) - 1)]
         print("\nAdjacent models in the normalized ranking (delta is first minus second, percentage points):")
         for m1, m2 in adjacent:
