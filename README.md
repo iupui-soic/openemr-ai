@@ -12,9 +12,9 @@ The app is registered as an OAuth2 client inside OpenEMR and launches from the p
 
 ```
 smart-ambient-listening/
-├── frontend/                 # SMART on FHIR app — launches from OpenEMR, handles OAuth2, captures audio
+├── frontend/                 # SMART on FHIR app: launches from OpenEMR, handles OAuth2, captures audio
 ├── transcription-service/    # Speech-to-text API gateway, calls Modal GPU for ASR inference
-├── rag-text-summarization/   # SOAP note generation — ChromaDB schema retrieval, LLM summarization
+├── rag-text-summarization/   # SOAP note generation: ChromaDB schema retrieval, LLM summarization
 ├── chromadb/                 # MIMIC-IV SOAP-schema vector store bootstrap
 └── config/                   # systemd units, Apache reverse-proxy, .env.example
 ```
@@ -23,33 +23,37 @@ Setup and quick-start: [`smart-ambient-listening/README.md`](smart-ambient-liste
 
 ## Research experiments ([`experiments`](../../tree/experiments) branch)
 
-The `experiments` branch contains the benchmarks, ablations, and statistical analyses that informed model selection for the deployed app. Four experiment tracks:
+The `experiments` branch contains the benchmarks, ablations, and statistical analyses that informed model selection for the deployed app. There are four experiment tracks. The first two are the ambient listening and summarization work. The other two are separate studies with their own data, and results from one should not be read as part of another.
 
 ### 1. ASR word-error-rate benchmark
-13 ASR models evaluated on **335 clinical conversations and 385 short-form utterances** across four datasets (institutional IU recordings, Kaggle medical dictation, PriMock57, Fareez OSCE).
+Eleven ASR models, and stored Whisper Edge transcripts, evaluated on **335 clinical conversations and 385 short-form utterances** across four datasets (institutional IU recordings, Kaggle medical dictation, PriMock57, Fareez OSCE).
 
-- **No model is best on every dataset.** Voxtral Mini 3B (Mistral) has the lowest WER on the institutional recordings (**5.71%**), Parakeet TDT 0.6B v2 (NVIDIA) on Fareez OSCE (**12.51%**) and on the Kaggle utterances (14.57%), and Parakeet TDT 1.1B on PriMock57 (17.06%).
+- **No model is best on every dataset.** With case and punctuation removed, Voxtral Mini 3B (Mistral) has the lowest WER on the six institutional recordings (**6.51%**), Ishiki ASR 1.0 on the Kaggle utterances (10.98%), Qwen3-ASR-1.7B on PriMock57 (14.66%), and Parakeet TDT 0.6B v2 (NVIDIA) on Fareez OSCE (**12.51%** on the 250 files it completed).
+- **The ranking depends on text normalization.** After the Whisper English normalizer is applied to reference and transcript, Ishiki ASR 1.0 is lowest on PriMock57 (11.62%) and on Fareez (8.49%), having ranked 8th and 9th before it, because its output is already normalized. On PriMock57 a paired bootstrap does not separate it from Qwen3-ASR-1.7B (11.64%).
 - **The deployed service runs Parakeet TDT 1.1B** on an A10G GPU, and any benchmarked model can be substituted. In the benchmark the Parakeet models took about 1 to 3 s per Fareez file, against about 25 s for Voxtral Mini 3B.
 - **Medical-dictation ASR does not transfer to conversations**: MedASR has the highest WER on every dataset (39% to 65%) despite being pretrained for medical speech. The pipeline has no diarization stage, and WER is computed without speaker labels, so it says nothing about speaker attribution (pyannote 3.1 on PriMock57: mean DER 0.21).
-- Fareez WER is computed on 270 of the 272 files, with speaker labels removed from every reference. An earlier figure of 14.50% for Voxtral came from a run that removed the labels for Voxtral only, and it is superseded.
+- Fareez WER is computed on 270 of the 272 files, with speaker labels removed from every reference. Two earlier Voxtral figures are superseded: 5.71% on the institutional recordings, which was scored against the Whisper Edge transcripts instead of the reference, and 14.50% on Fareez, from a run that removed the labels for Voxtral only.
 
 See [`openemr_whisper_wer/`](../../tree/experiments/openemr_whisper_wer) on the experiments branch.
 
 ### 2. RAG SOAP-note generation + blinded clinician evaluation
-Seven open-weight LLMs (4B to 120B) benchmarked for retrieval-augmented SOAP generation, anchored on 1,000 MIMIC-IV disease schemas. Six models (**GPT-OSS-120B, GPT-OSS-20B, Qwen3-32B, MedGemma-4B, Qwen3.8-27B, LLaMA-4-Scout**) generated 239 notes on 40 Fareez OSCE conversations, which three physician fellows (GI, IR, EM) rated blindly in two rounds across six PDQI-9/QNOTE dimensions: **717 ratings**, analyzed with Friedman and Wilcoxon tests, cumulative link mixed models, Gwet's AC2, and Krippendorff's alpha.
+Seven open-weight LLMs (4B to 120B) were compared against written reference notes on six institutional cases, with generation anchored on 1,000 MIMIC-IV disease schemas. Six models (**GPT-OSS-120B, GPT-OSS-20B, Qwen3-32B, MedGemma-4B, Qwen3.8-27B, LLaMA-4-Scout**) then generated 239 notes on 40 Fareez OSCE conversations, which three physician fellows (GI, IR, EM) rated blindly across six PDQI-9/QNOTE dimensions: **717 ratings**, analyzed with Friedman and Wilcoxon tests, cumulative link mixed models, Gwet's AC2, and Krippendorff's alpha.
 
-- **Composite ratings fell into two groups**: Qwen3.8-27B and GPT-OSS-120B (3.74/5.0), GPT-OSS-20B (3.71), and Qwen3-32B (3.61), against MedGemma-4B (3.00) and LLaMA-4-Scout (2.86). All six dimensions differed between models (P < .001). Mean rated accuracy was low for every model (2.10 to 2.85 of 5), so generated notes need physician review.
-- **Transcript-referenced n-gram and embedding metrics did not follow the physician ratings**: BERTScore F1 spanned only 0.799 to 0.807 across the six models and was highest for LLaMA-4-Scout, the lowest-rated model. Across the 239 notes it was not associated with the composite rating (Spearman rho = -0.06, 95% CI -0.22 to 0.10). MedCAT entity recall was associated with rated completeness (rho = 0.54; 0.36 after adjustment for note length), whereas entity precision and F1 favored the shortest, lowest-rated notes.
-- **Disabling retrieval** produced consistent degradation across all seven LLMs on entity- and structure-sensitive metrics (MedCAT −0.020 to −0.060, ROUGE-L −0.005 to −0.050, BERTScore −0.020 to −0.060).
+- **Models are compared within a rating round.** Round one rated the first four models, and round two, several months later, rated Qwen3.8-27B and LLaMA-4-Scout. Of the 270 scores repeated in round two, 266 were identical to round one, so the repeats do not show whether the raters shifted between rounds, and the pooled six-model analysis is exploratory. In round one the four models differed on organization, completeness, clinical utility, and overall quality (Friedman P < .001) and on conciseness (P = .002), with MedGemma-4B the lowest mean on each. They did not differ on accuracy (P = .16). In round two Qwen3.8-27B was rated above LLaMA-4-Scout on five dimensions (0.75 to 1.21 points, P < .001) and not on conciseness.
+- **Composite ratings** (of 5): GPT-OSS-120B 3.74, GPT-OSS-20B 3.71, Qwen3-32B 3.61, and MedGemma-4B 3.00 in round one. Qwen3.8-27B 3.74 and LLaMA-4-Scout 2.86 in round two. Mean rated accuracy was low for every model (2.10 to 2.85), so generated notes need physician review.
+- **Preference and fact.** Organization, conciseness, clinical utility, and overall quality are preferences. Clinicians document differently even within one specialty ([Cohen et al., 2019](https://doi.org/10.1007/s11606-019-05025-3); [Overhage et al., 2024](https://doi.org/10.1055/s-0044-1782228)), and the raters differed in the same way on which notes were better (Krippendorff's alpha 0.04 to 0.51 across dimensions, against Gwet's AC2 of 0.71 to 0.93). Completeness and accuracy are closer to fact, because both can be checked against the transcript and chart. On accuracy, alpha was 0.10 in round one, where the models did not differ, and 0.47 in round two, where each of the three raters separately rated Qwen3.8-27B above LLaMA-4-Scout.
+- **Automated metrics measured omission, not error or preference.** BERTScore F1 spanned only 0.799 to 0.807 across the six models and was highest for LLaMA-4-Scout, the lowest-rated model. Across the 239 notes it was not associated with the composite rating (Spearman rho = -0.06, 95% CI -0.22 to 0.10). MedCAT entity recall was associated with rated completeness (rho = 0.54; 0.36 after adjustment for note length). Its association with rated accuracy was 0.26 (0.17 after adjustment, 95% CI -0.02 to 0.34), and the NLI measures of support by the transcript had rho between -0.08 and -0.01. No metric here is a usable measure of accuracy.
+- **An LLM judge preferred two unrated models.** Gemini 4 Neon was chosen with the alternative annotator test (advantage probability 0.733 on held-out notes, against 0.833 for a fellow). It scored Amazon Ergo 1.0 and Kimi K3.1 Pro, which no clinician rated, at 4.58 and 4.66 composite against 4.02 for Qwen3.8-27B. Its accuracy scores had rho 0.26 with the fellows', and its offset from the fellows varies by model (-0.38 to +0.66 points), so this is the preference of one judge. Neither the accuracy of those notes nor the size of the margin is established.
+- **The contribution of retrieval is not settled.** On the six institutional cases, disabling retrieval lowered the mean of every metric for all seven LLMs (MedCAT recall by 0.020 to 0.060, ROUGE-L by 0.005 to 0.050, BERTScore by 0.020 to 0.060), but the stored results hold one mean per model and have no intervals. A replication on the 40 Fareez conversations found no retrieval effect: on full-text metrics, 7 of 90 comparisons had intervals that excluded zero, where about 4.5 are expected by chance. Neither ablation has clinician ratings.
 
 See [`rag_models/`](../../tree/experiments/rag_models) on the experiments branch.
 
 ### 3. ELM / CDS rule validation
-16 LLMs evaluated on whether they can validate Expression Logical Model (ELM) JSON — the compiled form of CQL clinical decision rules — against the Clinical Practice Guidelines they are meant to implement. Benchmark: **41 hand-curated, ground-truth-annotated ELM artifacts** (16 valid, 25 invalid: 13 parametric + 12 semantic errors) with 5 trials per model at T=0.1.
+16 LLMs (15 open-weight and one proprietary reference) evaluated on whether they can validate Expression Logical Model (ELM) JSON, the compiled form of CQL clinical decision rules, against the Clinical Practice Guidelines (CPGs) the rules are meant to implement. Benchmark: **41 hand-curated, ground-truth-annotated ELM artifacts** (16 valid, 25 invalid: 13 parametric + 12 semantic errors) with 5 trials per model at T=0.1. Answering "invalid" for every case scores 61.0%, and answering "valid" for every case scores 39.0%.
 
-- **Qwen3-32B leads overall at 90.7% ± 2.0%** accuracy (F1 = 0.88), the only model balancing high sensitivity (0.88) and specificity (0.93). GPT-OSS-120B (85.9%), Qwen3.5-35B-A3B (85.4%), and Llama-3.3-70B (83.4%) follow.
-- The **ELM Simplifier (deterministic key-value extractor) behaves as a quantization-compensation mechanism**: at Q4_K_M deployment precision, dense Gemma 4 31B loses 14.6 pp without it (82.9→68.3), while the 4B-active MoE Gemma 4 26B A4B is unaffected (+2.0 pp). CPG reference is the dominant scaffold — removing it costs 14–33 pp across frontier models.
-- Models **≤4B uniformly fall below the 48.4% naive baseline**, establishing a capability threshold around 20B total / 4B active parameters for ELM validation. Medical pretraining (MedGemma) shows no consistent advantage.
+- **Qwen3-32B has the highest accuracy, 90.7% ± 2.0%** (F1 = 0.88), and is the only model with both sensitivity of at least 0.88 and specificity of at least 0.93. GPT-OSS-120B (85.9%), Qwen3.5-35B-A3B (85.4%), and Llama-3.3-70B (83.4%) follow. One case is 2.4 points, and a 95% Wilson interval for 37 of 41 correct runs from 77.5% to 96.1%, so the order among the eight larger models (79.5% to 90.7%) is not established.
+- **The CPG text is the dominant component.** Removing it costs 14 to 33 points in each of the eight larger models. Removing the ELM Simplifier (a deterministic key-value extractor) costs 2 to 9 points in six of them. The two Gemma 4 models, both at Q4_K_M, go in opposite directions: the dense 31B loses 14.6 points (82.9 to 68.3) and the 26B A4B mixture-of-experts gains 2.0. That is one pair of models with no full-precision run, so the data do not show whether quantization or architecture is the cause.
+- **Small models.** Of the eight models at 4B and below, only MedGemma 1.5 4B (70.2%) is above the 61.0% baseline, and MedGemma 4B (39.0%) answers "valid" for every case. Size is confounded with model family and precision, so this describes these 16 models and is not a parameter threshold.
 
 See [`cdr_elmjson_validator/`](../../tree/experiments/cdr_elmjson_validator) on the experiments branch.
 
@@ -81,10 +85,12 @@ BibTeX:
 }
 ```
 
-**Corresponding author:** Saptarshi Purkayastha, PhD — Department of Biomedical Engineering and Informatics, Luddy School of Informatics, Computing, and Engineering, Indiana University, Indianapolis; Regenstrief Institute, Indianapolis. `saptpurk@iu.edu`.
+This citation covers the ambient listening and summarization work. The CQL-CDS and automated coding studies are separate.
 
-**Funding:** STEM Education Innovation and Research Institute (SEIRI) Seed Grant, Indiana University Indianapolis — *Training Tomorrow's Health AI Leaders: Cross-Disciplinary EMR Innovation for Experiential Learning* (2025–2027, PI: S. Purkayastha).
+**Corresponding author:** Saptarshi Purkayastha, PhD, Department of Biomedical Engineering and Informatics, Luddy School of Informatics, Computing, and Engineering, Indiana University, Indianapolis; Regenstrief Institute, Indianapolis. `saptpurk@iu.edu`.
+
+**Funding:** STEM Education Innovation and Research Institute (SEIRI) Seed Grant, Indiana University Indianapolis: *Training Tomorrow's Health AI Leaders: Cross-Disciplinary EMR Innovation for Experiential Learning* (2025 to 2027, PI: S. Purkayastha).
 
 ## License
 
-MPL-2.0 — see [LICENSE](LICENSE).
+MPL-2.0. See [LICENSE](LICENSE).
