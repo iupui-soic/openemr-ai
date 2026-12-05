@@ -41,7 +41,8 @@ FORBIDDEN_KEYS = {"text", "note_text", "note", "covered_text", "raw", "prompt", 
 
 # Recorded in the run manifest for reproducibility, but deliberately excluded
 # from the cache key: they affect how a run executes, never what it answers.
-NON_SEMANTIC_PARAMETERS = {"concurrency", "recompute_empty"}
+# One definition, in the cache module, shared with `seed_from_records`.
+NON_SEMANTIC_PARAMETERS = cache_module.NON_SEMANTIC_PARAMETERS
 
 
 class ResultWriterError(RuntimeError):
@@ -366,7 +367,10 @@ def run(
 
         # Only successes are cached. A rate limit or a timeout says nothing about
         # the model, and freezing one in would make the next run inherit tonight's
-        # bad luck forever. Truncation is a genuine model outcome, so it caches.
+        # bad luck forever. A truncation that the adapter raised arrives here
+        # with an error set, so it is not cached either and the note is asked
+        # again on the next run. Only an answer that was cut off and still
+        # parsed (`truncated` with no error) is cached.
         if error is None:
             store.put(
                 key,

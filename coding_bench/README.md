@@ -109,9 +109,17 @@ modal run coding_bench/eval_remote.py --task cpt --model muse-glimmer-30b --cand
 ```
 
 `--candidate-space` takes `gold`, an integer, or `full`. That is the label space
-scaling stress: `gold` is the ceiling condition, `full` is the deployment
-condition, and the distractor false positive rate between them is the number
-that predicts how a model behaves against a real catalogue.
+scaling stress: `gold` is the ceiling condition, `full` is the harder and more
+realistic one, and the distractor false positive rate between them shows how a
+model behaves as the list of offered codes grows.
+
+**What `full` is.** It offers every code of the benchmark's label space: the 61
+CPT codes and 673 ICD-10-CM codes that occur in the MDACE Profee gold
+annotations. That is under 1% of either code system, and two codes, ECG `93000`
+and chest radiograph `71045`, are 56% of the CPT gold mentions. Where this
+README and the board say "full catalogue" they mean this label space. A real
+catalogue does not fit in a prompt, which is what `retr_llm` is for, so a `full`
+score is an upper bound on what the same prompt would do in deployment.
 
 ## Models
 
@@ -283,8 +291,12 @@ recomputed. Pass `--cache off` to force a genuine re-run.
 
 **Failures are never cached.** A rate limit or a timeout describes the
 afternoon, not the model, and caching one would freeze a transient error into
-the results permanently. Truncation does cache, because that is the model
-genuinely running out of room.
+the results permanently. A truncation that the adapter raises as `Truncated` is
+recorded with an error and is not cached either, so the note is asked again on
+the next run. Only an answer that was cut off and could still be parsed is
+cached. A model with truncated notes therefore gets another attempt at them
+each time its configuration is run again, which is one reason the number of
+runs per row is printed on the board.
 
 This matters more than it sounds. An interrupted 578 note run used to be a total
 loss, and retrying twenty rate limited notes meant paying for the five hundred
@@ -308,12 +320,37 @@ label cardinality ratio. On top of that, and mandatory in every report:
 
 - **Frequency band table.** Head (top 10 codes), torso, tail (5 or fewer gold
   mentions). A single macro number hides tail collapse; the band table shows it.
-- **Bootstrap 95% intervals** over notes, and paired bootstrap for model to
-  model deltas. A difference counts as real only when the paired interval
-  excludes zero.
+- **Bootstrap 95% intervals** over notes (1,000 resamples), and paired bootstrap
+  for model to model deltas. A difference counts as real only when the paired
+  interval excludes zero.
 - **Evidence overlap** against MDACE's gold spans, which is what a coder
   reviewing a suggestion actually depends on.
 - **Operational**: latency, truncation rate, error rate, token usage.
+
+**What the intervals leave out.** Three limits, none of which a rerun is needed
+to state:
+
+- *Notes are not independent.* The 312 CPT notes come from 49 admissions and
+  the 578 ICD-10 notes from 52 (a median of 6 and 8 notes each, up to 21 and
+  42). Resampling admissions in place of notes makes the interval of a single
+  run 1.1 to 2.1 times as wide: Qwen3.6 on ICD-10 at gold candidates goes from
+  [0.801, 0.829] to [0.784, 0.843]. Paired intervals move in either direction,
+  and of twenty head to head rows checked, one changed its verdict (Qwen3.6
+  against Claude Sonnet 5 on CPT at full candidates, micro F1 +0.020, becomes
+  separated). The check read admission ids from the restricted data and is not
+  in this repository, so the board still resamples notes.
+- *No adjustment for multiple comparisons.* The head to head table holds 294
+  intervals, each at 95%.
+- *Macro F1 intervals are biased.* The label space is rebuilt from each
+  resample, so rare codes drop out of some resamples and the percentile
+  interval is not centred on the reported value. Read the macro F1 rows of the
+  head to head table as approximate.
+
+The board also states, under its Results tables, how many valid records each
+row was chosen from. Rows differ in that: Qwen3.6 and GPT-OSS were run ten or
+eleven times, Claude Sonnet 5 eight times and Qwen3.8 once, and the record with
+the fewest failed notes is the one shown. On Qwen3.6 at ICD-10 full candidates
+the records span 0.513 to 0.528.
 
 Truncation is never silently an empty answer. Adapters raise a typed `Truncated`
 error and the runner records it separately, because "the model ran out of
@@ -325,9 +362,22 @@ the answer arriving in a channel the adapter did not read, which cost 124 of 312
 notes on Gemma 4 before `answer_text` fixed it. It may be the answer being
 unparseable because the model quoted clinical text containing quote marks into
 JSON without escaping them, which `salvage_codes` now recovers. Or it may be
-nothing at all: re-asking the empty notes across every run moved several scores
-by two or three points without anything having changed, so a share of them are
-simply the model answering differently on the day.
+nothing at all: re-asking the empty notes moved several scores by two or three
+points without anything having changed, so a share of them are simply the model
+answering differently on the day.
+
+That second pass was not given to every row. It was run for Qwen3.6 and GPT-OSS
+on all four cells, and for Muse and Gemma 4 at gold candidates. Claude Sonnet 5,
+Qwen3.8 and the Muse full candidate cells did not get one. In the run that made it,
+GPT-OSS on CPT at full candidates went from 0.747 to 0.778 and Muse on CPT at
+gold candidates from 0.488 to 0.551, so a gap of that size between a row that
+had the pass and a row that did not is not evidence about the models. The board lists which rows had it.
+
+**Token budgets differ on two cells.** GPT-OSS ran ICD-10 with `max_tokens`
+4,096 at gold candidates and 8,192 at full candidates. Every other hosted cell
+ran with 16,384. `reasoning_strength` is recorded as `medium` for every row but
+only the Qwen3.8 adapter sends it to the provider. Qwen3.6 and GPT-OSS ran at
+their provider defaults.
 
 A note that came back empty having spent thousands of tokens is the signature of
 the second or third. `scripts/muse_cpt_probe.py` and

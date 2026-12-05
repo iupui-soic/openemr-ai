@@ -45,6 +45,12 @@ import json
 from dataclasses import dataclass
 from typing import Any, Callable, Protocol
 
+# Recorded in the run manifest for reproducibility, but deliberately excluded
+# from the cache key: they affect how a run executes, never what it answers.
+# Defined here because both the runner, which builds the key for a lookup, and
+# `seed_from_records`, which rebuilds it from a record, have to agree on it.
+NON_SEMANTIC_PARAMETERS = frozenset({"concurrency", "recompute_empty"})
+
 CACHE_NAME = "coding-bench-predictions"
 
 
@@ -288,8 +294,12 @@ def seed_from_records(runs_dir, manifest_lookup=None) -> dict[str, dict]:
         manifest = record.get("manifest", {})
         parameters = dict(manifest.get("parameters") or {})
         # Mirror the runner: parameters that steer execution rather than the
-        # answer are excluded from the key.
-        parameters.pop("concurrency", None)
+        # answer are excluded from the key. The same set, not a copy of it. A
+        # copy that listed only `concurrency` left `recompute_empty` in the
+        # seeded key, and eval_remote writes that parameter into every
+        # manifest, so no note of such a record could ever be found again.
+        for name in NON_SEMANTIC_PARAMETERS:
+            parameters.pop(name, None)
 
         for row in record.get("predictions", []):
             if row.get("error") or "n_candidates" not in row:

@@ -293,6 +293,37 @@ def test_recompute_empty_reruns_the_silent_notes_and_keeps_the_rest(shared_store
     assert record["metrics"]["operational"]["cache_hits"] == len(dataset) - len(silent)
 
 
+def test_a_seeded_key_ignores_the_same_parameters_the_runner_ignores(tmp_path):
+    """A record's notes must be found again whatever its execution parameters were.
+
+    eval_remote writes `recompute_empty` into every manifest. The seed used to
+    drop only `concurrency`, so the key rebuilt from such a record was one the
+    runner never asks for.
+    """
+    import json
+
+    def seeded(parameters: dict) -> set[str]:
+        record = {
+            "manifest": {
+                "run_id": "r", "task": "cpt", "model_id": "model-a", "approach": "llm",
+                "approach_version": "v1", "candidate_space": "gold",
+                "dataset_manifest_sha256": "dataset-a", "adapter_sha256": "adapter-a",
+                "prompt_sha256": "prompt-a", "parameters": parameters,
+            },
+            "predictions": [
+                {"note_id": "1", "pred": ["A"], "pred_spans": {}, "n_candidates": 2, "usage": {}},
+            ],
+        }
+        (tmp_path / "run.json").write_text(json.dumps(record), encoding="utf8")
+        return set(cache_module.seed_from_records(tmp_path, manifest_lookup=lambda m, row: {"A", "B"}))
+
+    plain = seeded({"max_tokens": 4096})
+    assert seeded({"max_tokens": 4096, "concurrency": 4}) == plain
+    assert seeded({"max_tokens": 4096, "recompute_empty": False}) == plain
+    assert seeded({"max_tokens": 4096, "recompute_empty": True, "concurrency": 2}) == plain
+    assert seeded({"max_tokens": 8192}) != plain, "a parameter that changes the answer stays in the key"
+
+
 def test_recompute_empty_stays_out_of_the_cache_key():
     """It steers execution, not the answer, so it must not invalidate anything."""
     assert "recompute_empty" in runner.NON_SEMANTIC_PARAMETERS

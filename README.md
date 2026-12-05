@@ -310,7 +310,7 @@ Single-run accuracy at temperature 0.1 (`run_prompt_experiments_41.py`), after t
 
 Multi-label CPT and ICD-10-CM coding on MDACE Profee: 312 MIMIC-III notes over 61 CPT codes, and 578 notes over 673 ICD-10 codes. Compares hosted LLMs (Claude Sonnet 5, GPT-OSS 120B, Qwen3.6 27B) against self-hosted quantised models (Muse Glimmer 30B, Gemma 4 26B-A4B) on the same gold labels, the same prompt and the same candidate lists.
 
-The measurement it exists for is the **gold to full catalogue collapse**. Offering a model only the note's correct codes makes precision 1.000 by construction, so that number is a recall ceiling and not a deployment estimate; the `full` rows are the ones that predict real behaviour, and the two must never be compared against each other.
+The measurement it exists for is the **collapse from gold to full candidates**. Offering a model only the note's correct codes puts precision at or within a rounding of 1.000, so that number is a recall ceiling and not a deployment estimate. The `full` rows offer every code of the benchmark's label space (61 CPT codes and 673 ICD-10-CM codes, under 1% of either code system), so they are the more realistic condition and still easier than coding against a real catalogue. The two must never be compared against each other.
 
 ### Best model per condition
 
@@ -325,11 +325,19 @@ The measurement it exists for is the **gold to full catalogue collapse**. Offeri
 | cpt | gold | BGE-small (embed match), Claude Sonnet 5, Qwen3.6 27B, GPT-OSS 120B (tied) | 312 | 0.958 [0.941, 0.973] | 0.3s |
 | icd10 | gold | Qwen3.6 27B, Claude Sonnet 5 (tied) | 578 | 0.815 [0.801, 0.829] | 6.6s |
 
-Models marked tied are not separated from the first named by a paired bootstrap over the notes they share, so the ordering between them is resampling noise and not a result. The interval, n and latency in such a row describe the first named model only.
+Models marked tied are each not separated from the first named by a paired bootstrap over the notes they share, so the place of the first named model is resampling noise and not a result. The interval, n and latency in such a row describe the first named model only.
+
+Tied with the first named model does not mean tied with each other. By the same test Claude Sonnet 5 is ahead of Qwen3.6 27B (cpt, gold); Claude Sonnet 5 is ahead of GPT-OSS 120B (cpt, gold).
 
 <!-- coding-bench-summary:end -->
 
 **Full board, with bootstrap intervals, frequency bands, head-to-head significance and quarantined runs: [`coding_bench/results/LEADERBOARD.md`](coding_bench/results/LEADERBOARD.md).** Methodology, data tiers, cost and guard rails: [`coding_bench/README.md`](coding_bench/README.md). Both the board and the table above are generated from the committed run records, and CI fails if either is stale.
+
+How to read the table:
+
+- **The rows did not all get the same treatment.** Qwen3.6 and GPT-OSS were run ten or eleven times and Claude Sonnet 5 eight, with the record that had the fewest failed notes shown, and Qwen3.8 was run once. Qwen3.6, GPT-OSS and the two Muse gold cells also had a second pass that asked again for every empty answer. Claude Sonnet 5 and Qwen3.8 did not. The board lists both under its Results tables.
+- **The intervals resample notes, and notes are not independent.** The 312 CPT notes come from 49 admissions and the 578 ICD-10 notes from 52. Resampling admissions makes the interval of a single run 1.1 to 2.1 times as wide. Paired comparisons move in either direction: of the ties above, Qwen3.6 with Claude Sonnet 5 on CPT at full candidates becomes a separation (+0.020). That check is described in the coding bench README and is not part of the generated board.
+- **On the board, the Muse gold rows cover the first 150 notes** in note id order, not a sample, and are not comparable with the rows on all notes.
 
 An earlier package, `automated_coding/`, carried the same CPT task plus traditional NLP baselines (regex, MedCAT v2, scispaCy+SapBERT) and its own ablations. It was retired in `9ef7086` once `coding_bench` covered the same ground with a gold-set contract, a prediction cache and per-run provenance. Its two baselines worth keeping were rewritten rather than moved; the rest, including the UMLS/LOINC/RadLex fetchers and the original ablation tables, stay in git history at commit `e460fab`. Numbers published from that package are not comparable with the board above: different gold set contract, different candidate handling, and no quarantine rule for failed runs.
 

@@ -7,10 +7,11 @@ Two rules shape this file, both learned the hard way in one night:
      prediction, so it is quarantined into its own section with the failure
      rate stated, rather than being tabulated next to real scores.
 
-  2. The candidate space is part of the number. At gold-only candidates
-     precision is 1.000 by construction, so the F1 is a recall ceiling and not
-     a deployment estimate. The table says so, every time, because nobody
-     reading a leaderboard six months from now will infer it.
+  2. The candidate space is part of the number. At gold-only candidates every
+     offered code is correct, so precision is at or within a rounding of 1.000
+     and the F1 is a recall ceiling and not a deployment estimate. The table
+     says so, every time, because nobody reading a leaderboard six months from
+     now will infer it.
 
     python -m coding_bench.bench.reporting            # rewrite LEADERBOARD.md
     python -m coding_bench.bench.reporting --check    # fail if it is stale
@@ -264,8 +265,16 @@ def _paired_section(valid: list[dict]) -> list[str]:
         "when the 95% interval excludes zero; anything else is resampling noise "
         "however large the gap looks in the table above.",
         "",
-        "| A | B | Candidates | n | Statistic | Delta (A - B) | 95% CI | Real? |",
-        "|---|---|---|---:|---|---:|---|---|",
+        f"Two limits on that rule. The intervals are not adjusted for the {3 * len(pairs)} "
+        "comparisons in this table, so of the comparisons with no true difference "
+        "about one in twenty is still marked yes. And the bootstrap resamples notes one "
+        "at a time, although several notes come from one admission and are not "
+        "independent. That makes the intervals in the Results tables too narrow, "
+        "and it can move a paired interval here in either direction. A yes whose "
+        "interval ends close to zero is weak evidence.",
+        "",
+        "| A | B | Task | Candidates | n | Statistic | Delta (A - B) | 95% CI | Real? |",
+        "|---|---|---|---|---:|---|---:|---|---|",
     ]
 
     for a, b in pairs:
@@ -276,6 +285,7 @@ def _paired_section(valid: list[dict]) -> list[str]:
             lines.append(
                 f"| {run_label(a['manifest'])} "
                 f"| {run_label(b['manifest'])} "
+                f"| {a['manifest']['task']} "
                 f"| {a['manifest']['candidate_space']} | {len(shared)} | {statistic} "
                 f"| {outcome['delta']:+.4f} "
                 f"| [{outcome['ci_low']:+.4f}, {outcome['ci_high']:+.4f}] "
@@ -348,6 +358,86 @@ def deduplicate(runs: list[dict]) -> list[dict]:
     return [run for _rank, run in best.values()]
 
 
+def _selection_notes(runs: list[dict], valid: list[dict]) -> list[str]:
+    """What a reader has to know about which run a row stands for.
+
+    Three things that the rows do not show and that are not the same for every
+    model: how many times a configuration was run before one record was chosen,
+    whether its empty answers were asked for again, and whether it covers every
+    note of the task.
+    """
+    lines: list[str] = []
+
+    def key_of(manifest: dict) -> tuple:
+        return (approach_of(manifest), manifest["model_id"], manifest["task"],
+                str(manifest["candidate_space"]))
+
+    shown = {key_of(run["manifest"]) for run in valid}
+    counts: dict[tuple, int] = {}
+    retried: set[tuple] = set()
+    for run in runs:
+        key = key_of(run["manifest"])
+        if key not in shown or not is_valid(run):
+            continue
+        counts[key] = counts.get(key, 0) + 1
+        if (run["manifest"].get("parameters") or {}).get("recompute_empty"):
+            retried.add(key)
+
+    per_label: dict[str, list[int]] = {}
+    for run in valid:
+        per_label.setdefault(run_label(run["manifest"]), []).append(counts[key_of(run["manifest"])])
+    if any(n > 1 for ns in per_label.values() for n in ns):
+        parts = []
+        for label in sorted(per_label, key=str.lower):
+            low, high = min(per_label[label]), max(per_label[label])
+            parts.append(f"{label} {low}" if low == high else f"{label} {low} to {high}")
+        lines += [
+            "**Which run a row shows.** A configuration that was run more than once "
+            "is shown by one record: the one with the most notes, then the fewest "
+            "failed notes, then the latest. A failed note scores as an empty answer, "
+            "so among repeated runs this tends to pick the highest score, and a "
+            "configuration that was run more often had more chances at a clean "
+            "run. Valid records per row: " + ", ".join(parts) + ".",
+            "",
+        ]
+
+    if retried:
+        names = sorted(
+            {f"{run_label(run['manifest'])} ({run['manifest']['task']}, "
+             f"{run['manifest']['candidate_space']})"
+             for run in valid if key_of(run["manifest"]) in retried},
+            key=str.lower,
+        )
+        lines += [
+            "**Second attempts at empty answers.** For these rows a run asked again "
+            "for every note whose stored answer was empty, and the new answers "
+            "stayed in the cache for later runs: " + ", ".join(names) + ". The "
+            "other rows had no such pass, so an empty first answer stands in them.",
+            "",
+        ]
+
+    full_n: dict[str, int] = {}
+    for run in valid:
+        task = run["manifest"]["task"]
+        full_n[task] = max(full_n.get(task, 0), run["manifest"]["n_notes"])
+    short = sorted(
+        {f"{run_label(run['manifest'])} ({run['manifest']['task']}, "
+         f"{run['manifest']['candidate_space']}, n={run['manifest']['n_notes']})"
+         for run in valid if run["manifest"]["n_notes"] < full_n[run["manifest"]["task"]]},
+        key=str.lower,
+    )
+    if short:
+        lines += [
+            "**Rows with a smaller n.** " + ", ".join(short) + ". These runs were "
+            "limited to the first n notes in note id order, which is not a "
+            "random sample of the task's notes. Their scores are not comparable "
+            "with the full rows of the same table, and the head to head table "
+            "compares them on the shared notes only.",
+            "",
+        ]
+    return lines
+
+
 def conditions(valid: list[dict]) -> list[tuple[tuple[str, str], list[dict]]]:
     """Runs grouped by task and candidate space, `full` first, each ranked.
 
@@ -405,10 +495,22 @@ def summary_block(runs: list[dict]) -> str:
         "|---|---|---|---:|---|---:|",
     ]
     tied_anywhere = False
+    # Pairs of tied models that are separated from each other. "Not separated
+    # from the leader" is not transitive: B and C can both sit inside the
+    # leader's noise while B is clearly ahead of C. The row would otherwise
+    # read as a three way tie that the head to head table contradicts.
+    separated_within: list[str] = []
     for (task, space), ranked in conditions(valid):
         run = ranked[0]
         tied = [other for other in ranked[1:] if not _separated(run, other)]
         tied_anywhere = tied_anywhere or bool(tied)
+        for i, upper in enumerate(tied):
+            for lower in tied[i + 1 :]:
+                if _comparable(upper, lower) and _separated(upper, lower):
+                    separated_within.append(
+                        f"{run_label(upper['manifest'])} is ahead of "
+                        f"{run_label(lower['manifest'])} ({task}, {space})"
+                    )
         names = ", ".join(
             run_label(r["manifest"]) for r in (run, *tied)
         )
@@ -425,11 +527,17 @@ def summary_block(runs: list[dict]) -> str:
     if tied_anywhere:
         lines += [
             "",
-            "Models marked tied are not separated from the first named by a "
-            "paired bootstrap over the notes they share, so the ordering "
-            "between them is resampling noise and not a result. The interval, "
+            "Models marked tied are each not separated from the first named by a "
+            "paired bootstrap over the notes they share, so the place of the "
+            "first named model is resampling noise and not a result. The interval, "
             "n and latency in such a row describe the first named model only.",
         ]
+        if separated_within:
+            lines += [
+                "",
+                "Tied with the first named model does not mean tied with each other. "
+                "By the same test " + "; ".join(separated_within) + ".",
+            ]
     lines += ["", SUMMARY_END]
     return "\n".join(lines)
 
@@ -477,11 +585,18 @@ def render(runs: list[dict]) -> str:
 
         lines += [
             "**Reading the candidate space.** `gold` offers only the note's correct "
-            "codes, so precision is 1.000 by construction and the F1 is a recall "
-            "ceiling, not a deployment estimate. `full` offers the whole catalogue "
-            "and is the condition that predicts real behaviour. A number from one "
-            "cannot be compared against a number from the other.",
+            "codes, so precision is 1.000 or within a rounding of it (an answer "
+            "that is not on the offered list is still scored, as an error) and the "
+            "F1 is a recall ceiling, not a deployment estimate. `full` offers every "
+            "code of the benchmark's label space, which is the set of codes that "
+            "occur in the gold annotations and not a whole CPT or ICD-10-CM "
+            "catalogue. It is the harder and more realistic of the two conditions, "
+            "and still easier than coding against a real catalogue. A number from "
+            "one cannot be compared against a number from the other.",
             "",
+        ]
+        lines += _selection_notes(runs, valid)
+        lines += [
             "**Head and tail** are frequency bands over the gold label space: the ten "
             "most frequent codes, and codes with five or fewer gold mentions. The gap "
             "between them is the long-tail collapse a single F1 hides.",
