@@ -24,7 +24,10 @@ python run_validation.py --model gpt-oss-20b --prompt-mode few-shot
 GROQ_API_KEY=your_key python run_prompt_experiments_41.py
 python analyze_prompt_41.py
 
-# Statistical analysis of existing results
+# Statistics on the 41 cases from the stored results: parser re-score, Wilson intervals, McNemar tests
+python analyze_elm_41.py
+
+# Older statistical analysis (31-case version)
 python analyze_elm_results.py
 
 # Groq API directly, without Modal
@@ -45,7 +48,8 @@ GROQ_API_KEY=your_key python run_experiments_direct.py --model gpt-oss-20b
 | `run_prompt_experiments.py` | Earlier prompt runner (31 cases, through Modal) |
 | `modal_gemma_gguf.py`, `run_gemma_gguf.py`, `modal_gemma_nf4.py`, `run_gemma_nf4_modal.py`, `run_small_models_local.py` | Gemma 4 runners (GGUF and NF4) and the local small-model runner |
 | `create_expanded_cases.py`, `create_semantic_cases.py` | Scripts that generated the 6 parametric variants and the 8 semantic error cases |
-| `analyze_elm_results.py` | Wilson intervals, McNemar and Fisher tests, heatmap |
+| `analyze_elm_41.py` | 41-case statistics from the stored trial files: re-score of rows the old parser read wrongly, per-model metrics with both F1 definitions, Wilson intervals, exact McNemar tests |
+| `analyze_elm_results.py` | Older analysis of the 31-case version: Wilson intervals, McNemar and Fisher tests, heatmap |
 | `generate_figure3_heatmap.py` | Per-case heatmap |
 | `test_data/` | 41 ELM JSON files, CPG markdown, `ground_truth.json`, `BENCHMARK.md` |
 | `notebooks/` | Four pre-rendered notebooks: results, error analysis, ablation, prompt strategies |
@@ -60,4 +64,6 @@ GROQ_API_KEY=your_key python run_experiments_direct.py --model gpt-oss-20b
 | `results/analysis/` | Statistical outputs and the Figure 3 heatmap |
 | `results/results-*.csv`, `results/ablation/` | Single-run results from the 31-case version |
 
-The Wilson intervals, McNemar tests and Fisher test stored in `results/analysis/` (`elm_accuracy_wilson_ci.csv`, `elm_mcnemar_pairwise.csv`, `elm_fisher_group.json`) were computed on 2026-04-05 on the 31-case version of the benchmark, before Gemma 4, Qwen3.5 35B A3B and GPT-5.4-mini were added. They have not been recomputed for the 41 cases and 16 models in the main README.
+`results/analysis/` holds two generations of statistics. The files ending in `_41.csv` are written by `analyze_elm_41.py` from the 41-case trial files and are the ones the main README uses. The other files (`elm_accuracy_wilson_ci.csv`, `elm_mcnemar_pairwise.csv`, `elm_fisher_group.json` and the rest) were computed on 2026-04-05 on the 31-case version of the benchmark, before Gemma 4, Qwen3.5 35B A3B and GPT-5.4-mini were added. The Fisher test among them pools model-by-case cells as independent trials and is not used.
+
+The stored runs were scored with an earlier response parser, and the raw answers were not saved. `test_data/BENCHMARK.md` (limitations 5 to 9) describes what that affects, the constructs the simplifier does not carry over, and the difference in how raw JSON was prepared for the ablation.

@@ -6,6 +6,7 @@ Consolidated batch processing - each model loads once and processes all files.
 
 import modal
 import json
+import re
 import time
 from elm_simplifier import compare_format
 
@@ -421,40 +422,69 @@ def build_prompt(elm_json, library_name, cpg_content=None, max_chars=None,
     return prompt
 
 
-def parse_response(response):
-    """Parse LLM's structured response, including optional REASONING from CoT."""
-    lines = [l.strip() for l in response.split('\n') if l.strip()]
+# Tokens that some models leave in their output. MedGemma 1.5 writes "<unused95>"
+# between its draft and its final answer.
+_SPECIAL_TOKEN = re.compile(
+    r'<unused\d+>|<\|[^|>]*\|>|</?s>|<(?:start|end)_of_turn>|<eos>|<pad>')
+_THINK_BLOCK = re.compile(r'<think>.*?</think>', re.S | re.I)
+_VERDICT = re.compile(r'^VALID\s*:\s*(YES|NO|TRUE|FALSE)\b', re.I)
+_NONE_LIKE = re.compile(
+    r'^(none|n/?a|no errors?(?: found)?|no warnings?(?: found)?)\s*(?:[.;:,(\-]|$)',
+    re.I)
 
-    valid = True
+
+def is_none_like(text):
+    """True if a field says there is nothing to report ("None", "**None**", "None.", "N/A")."""
+    t = text.strip().strip('*_`').strip()
+    return t == '' or bool(_NONE_LIKE.match(t))
+
+
+def parse_response(response):
+    """Parse the model's structured answer.
+
+    The verdict is the last "VALID: YES/NO" line. Markdown bold and special
+    tokens are removed first, so "**VALID:** NO" and "None<unused95>VALID: YES"
+    are read correctly. A "YES" with a listed error is still scored invalid, as
+    before, and is marked with conflict=True. An answer with no verdict line
+    gives valid=None and parse_ok=False. It is never read as valid.
+    """
+    text = _THINK_BLOCK.sub('\n', response or '')
+    text = _SPECIAL_TOKEN.sub('\n', text)
+    lines = [l.strip() for l in text.split('\n') if l.strip()]
+
+    verdict = None
     errors = []
     warnings = []
     reasoning = []
     section = None
 
     for line in lines:
-        upper = line.upper()
+        # Header detection ignores Markdown emphasis and heading marks.
+        plain = re.sub(r'^[#>\s]+', '', line).replace('**', '').replace('__', '').strip()
+        upper = plain.upper()
 
-        if upper.startswith('VALID:'):
-            valid = 'YES' in upper
+        m = _VERDICT.match(plain)
+        if m:
+            verdict = m.group(1).upper() in ('YES', 'TRUE')
             section = None
         elif upper.startswith('ERRORS:'):
             section = 'errors'
-            content = line.split(':', 1)[1].strip()
-            if content.lower() != 'none':
+            content = plain.split(':', 1)[1].strip()
+            if not is_none_like(content):
                 errors.append(content)
         elif upper.startswith('WARNINGS:'):
             section = 'warnings'
-            content = line.split(':', 1)[1].strip()
-            if content.lower() != 'none':
+            content = plain.split(':', 1)[1].strip()
+            if not is_none_like(content):
                 warnings.append(content)
         elif upper.startswith('REASONING:'):
             section = 'reasoning'
-            content = line.split(':', 1)[1].strip()
+            content = plain.split(':', 1)[1].strip()
             if content:
                 reasoning.append(content)
         elif line.startswith('-') or line.startswith('*'):
-            item = line[1:].strip()
-            if item.lower() != 'none':
+            item = line.lstrip('-*').strip()
+            if not is_none_like(item):
                 if section == 'warnings':
                     warnings.append(item)
                 elif section == 'errors':
@@ -464,10 +494,13 @@ def parse_response(response):
         elif section == 'reasoning':
             reasoning.append(line)
 
+    parse_ok = verdict is not None
     result = {
-        "valid": valid and len(errors) == 0,
+        "valid": (verdict and len(errors) == 0) if parse_ok else None,
         "errors": errors,
         "warnings": warnings,
+        "parse_ok": parse_ok,
+        "conflict": bool(verdict and errors),
     }
     if reasoning:
         result["reasoning"] = " ".join(reasoning)

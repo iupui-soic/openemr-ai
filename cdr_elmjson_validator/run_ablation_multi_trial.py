@@ -102,6 +102,7 @@ def run_single_trial(client, model_id, groq_model, items, ablation_mode, trial_n
                      "ablation": ablation_mode,
                      "valid": parsed["valid"],
                      "errors": parsed["errors"], "warnings": parsed["warnings"],
+                     "raw_response": answer, "parse_ok": parsed["parse_ok"],
                      "source": "groq", "time_seconds": time.time() - start}
             except Exception as e:
                 print(f"  ERROR: {e}")
@@ -128,7 +129,7 @@ def run_single_trial(client, model_id, groq_model, items, ablation_mode, trial_n
 def save_trial_csv(results, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     fields = ["file", "library", "model", "trial", "ablation", "valid",
-              "time_seconds", "errors", "warnings", "source", "cpg_file",
+              "time_seconds", "errors", "warnings", "raw_response", "parse_ok", "source", "cpg_file",
               "has_cpg", "has_ground_truth", "correct", "expected_valid"]
     with open(path, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')

@@ -195,6 +195,7 @@ test_data/
 | Sensitivity | TP / (TP + FN) — correctly identifies valid ELM |
 | Specificity | TN / (TN + FP) — correctly identifies invalid ELM |
 | F1 | 2·TP / (2·TP + FP + FN) |
+| F1 (invalid as positive) | 2·TN / (2·TN + FP + FN). Reported next to F1, because a model that answers "valid" every time scores 0.56 on F1 and 0.00 here |
 | Parametric accuracy | Correct / 13 parametric cases |
 | Semantic accuracy | Correct / 12 semantic cases |
 | Valid accuracy | Correct / 16 valid cases |
@@ -203,9 +204,16 @@ test_data/
 
 | Test | Purpose |
 |---|---|
-| Fisher's exact test | Group comparison (frontier vs mid-range, frontier vs small) |
-| McNemar's exact test | Pairwise model comparison on matched cases (Bonferroni corrected) |
+| Wilson interval | 95% interval on a model's majority-vote accuracy over the 41 cases |
+| McNemar's exact test | Paired comparison of two models, or of two conditions of one model, on the majority vote per case (Holm adjusted) |
 | Multi-trial variance | Mean ± SD over 5 independent trials at T=0.1 |
+
+The case is the unit of analysis. `analyze_elm_41.py` computes these tests from the
+stored trial files and writes them to `results/analysis/*_41.csv`. An earlier
+Fisher test compared groups of models by pooling every model-by-case cell as an
+independent trial (for example 7 x 41 against 4 x 41). The cells are not
+independent, because the same 41 cases are used for every model, so that test is
+no longer used.
 
 ## Models Evaluated
 
@@ -213,8 +221,8 @@ test_data/
 
 | Model | Params / Active | Infrastructure |
 |---|---|---|
-| Gemma 4 31B | 31B dense | Local RTX 6000 Ada (4-bit quantization) |
-| Gemma 4 26B A4B | 26B / 4B active MoE | Local RTX 6000 Ada (4-bit) |
+| Gemma 4 31B | 31B dense | Modal A100-80GB, llama.cpp, Unsloth GGUF Q4_K_M |
+| Gemma 4 26B A4B | 26B / 4B active MoE | Modal A100-80GB, llama.cpp, Unsloth GGUF Q4_K_M |
 | Qwen3 32B | 32B dense | Groq API |
 | GPT-OSS 120B | 120B / 5.1B active MoE | Groq API |
 | Qwen3.5 35B A3B | 35B / 3B active MoE | OpenRouter API |
@@ -259,12 +267,23 @@ proprietary reference) with 5 trials per condition per model at temperature 0.1:
 
 Results in `results/ablation_multi_trial/`.
 
+The raw ELM JSON was not prepared the same way for every model. The six API
+models received the full JSON. The two Gemma 4 models were run after
+`build_prompt` began to shorten raw JSON with `truncate_elm_json` (24,000
+characters), which reduces some definitions to a name in four of the 41 files.
+The two No Simplification rows are therefore not strictly comparable between the
+Gemma 4 models and the others. `truncate_elm_json` also does not hold its output
+to the character budget, and at the 6,000-character setting it reduces every
+definition of the USPSTF statin and the three IPF files to a name, so the API
+cells of these two conditions would not be reproduced by the current code.
+
 ## Limitations
 
-1. **Sample size**: n=41 provides improved discriminative power over the
-   earlier 31-case version, but fine-grained pairwise ranking of top-tier
-   models (all >85% accuracy) still benefits from larger benchmarks. The
-   primary finding (frontier vs mid-range gap, Fisher p<0.001) is robust.
+1. **Sample size and clustering**: 41 cases do not rank the eight larger
+   models. Exact McNemar tests on the majority vote separate none of the 28
+   pairs (smallest P = .22). The cases are also not independent: they come
+   from 23 guidelines, and 18 of the 25 invalid cases are edited copies of 11
+   valid cases. No interval or test here corrects for that.
 2. **Error type coverage**: 13 parametric + 12 semantic errors across 4
    semantic categories (missing condition, inverted logic, wrong nesting,
    swapped reference). Does not exhaustively test terminology binding
@@ -276,10 +295,49 @@ Results in `results/ablation_multi_trial/`.
    extraction is comprehensive for standard HL7 ELM constructs but may
    miss clinical logic expressed through unusual or custom ELM extensions.
 
+5. **Response parser**: the parser used for the stored runs scored a
+   "VALID: YES" answer as invalid when the ERRORS field was anything other
+   than the literal "none" (for example "**None**" or "None<unused95>VALID:
+   YES"), and read an answer with no "VALID:" line as valid. It affected 54 of
+   the 205 MedGemma 1.5 4B rows and nine chain-of-thought rows of the prompt
+   study, and no row of the eight larger models in the main table or the
+   ablation. `parse_response` is corrected and `analyze_elm_41.py` re-scores
+   the stored rows. Raw answers were not saved for the stored runs, so a cell
+   where every answer was scored valid with no error text (MedGemma 4B,
+   Qwen-2.5-3B, and GPT-OSS under the minimal and structured prompts) cannot
+   be told apart from answers that the parser could not read. The runners now
+   save the raw answer.
+6. **Simplifier omissions**: the simplifier does not carry over `With`
+   relationship clauses, `sort` clauses or `Concatenate` expressions, and it
+   lists every quantity, including laboratory thresholds such as 190 mg/dL,
+   under "Time Intervals (Lookback Periods)". This produces some rejections
+   of valid rules under the full pipeline. `Condition_and_Medication_Count`
+   is rejected in 18 of 40 larger-model trials with the simplifier and 5 of
+   40 without it.
+7. **Three valid labels are contested by the models**: the eight larger
+   models reject `Lung-Cancer-Screening.json` in 40 of 40 trials, the USPSTF
+   statin shared-logic library in 37 of 40 and `Depression_screening.json`
+   in 20 of 40. In each, the guideline's inclusion text states a criterion
+   that the ELM does not implement (pack-years and years since quitting, a
+   10-year risk threshold, a qualifying encounter). For the lung cancer and
+   depression cases the guideline file's own decision-logic block omits the
+   same criterion and matches the ELM. These three files account for 97 of
+   the 200 false negatives of the eight larger models. The labels are
+   unchanged.
+8. **Prompt exemplars and guideline text**: the two few-shot exemplars are
+   test cases (`Falls-Prevention-Screening` and `Hypertension-Screening`).
+   All four models already classified both correctly under the standard
+   prompt. `Osteoporosis-Screening_CPG.md` holds an HTML comment that
+   describes what the ELM checks, and it is sent to the model with the
+   guideline.
+9. **Decoding**: the Groq, OpenRouter and local models ran at temperature
+   0.1. The two Gemma 4 GGUF models ran at temperature 0.1 and top-p 0.95
+   with no fixed seed. GPT-5.4 mini was called with no temperature setting.
+
 ## Reproducibility
 
 All frontier, proprietary, and mid-range model results are means over
-**5 independent trials at temperature 0.1** to quantify stochastic variance.
+**5 independent trials** to quantify stochastic variance (temperature 0.1, except GPT-5.4 mini, see limitation 9).
 Multi-trial protocol (see `run_multi_trial.py` and `run_new_models_multi_trial.py`)
 was applied uniformly across all 16 open-weight models and the GPT-5.4 mini
 proprietary reference.
@@ -330,7 +388,7 @@ Pre-rendered Jupyter notebooks with all analysis outputs:
 
 | Notebook | Contents |
 |---|---|
-| [`01_elm_validation_results.ipynb`](../notebooks/01_elm_validation_results.ipynb) | Main results across 16 models with per-category disaggregation, Fisher test, McNemar pairwise |
+| [`01_elm_validation_results.ipynb`](../notebooks/01_elm_validation_results.ipynb) | Main results across 16 models with per-category disaggregation, Fisher test, McNemar pairwise. The Fisher test is superseded by `analyze_elm_41.py` (see Statistical Tests) |
 | [`02_error_analysis.ipynb`](../notebooks/02_error_analysis.ipynb) | Heatmap, case difficulty, error disaggregation, qualitative examples |
 | [`03_ablation_study.ipynb`](../notebooks/03_ablation_study.ipynb) | Component contribution analysis across 8 frontier models |
 | [`04_prompt_engineering.ipynb`](../notebooks/04_prompt_engineering.ipynb) | 5 strategies × 3 models comparison |

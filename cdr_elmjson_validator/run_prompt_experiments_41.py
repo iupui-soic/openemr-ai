@@ -85,6 +85,7 @@ def run_one(client, model_id, groq_model, items, prompt_mode):
                 r = {"file": item["file_name"], "library": item["library_name"],
                      "model": model_id, "valid": parsed["valid"],
                      "errors": parsed["errors"], "warnings": parsed["warnings"],
+                     "raw_response": answer, "parse_ok": parsed["parse_ok"],
                      "source": "groq", "time_seconds": time.time() - start}
             except Exception as e:
                 print(f"  ERROR: {e}")
@@ -109,7 +110,7 @@ def run_one(client, model_id, groq_model, items, prompt_mode):
 def save_results(results, output_path):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = ["file", "library", "model", "valid", "time_seconds",
-                  "errors", "warnings", "source", "cpg_file", "has_cpg",
+                  "errors", "warnings", "raw_response", "parse_ok", "source", "cpg_file", "has_cpg",
                   "has_ground_truth", "correct", "expected_valid"]
     with open(output_path, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction='ignore')

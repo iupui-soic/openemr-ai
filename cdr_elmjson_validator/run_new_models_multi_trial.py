@@ -272,6 +272,7 @@ def run_single_trial(infer_fn, items, model_id, trial_num):
                      "model": model_id, "trial": trial_num,
                      "valid": parsed["valid"],
                      "errors": parsed["errors"], "warnings": parsed["warnings"],
+                     "raw_response": answer, "parse_ok": parsed["parse_ok"],
                      "source": MODELS[model_id]["provider"],
                      "time_seconds": time.time() - start}
             except Exception as e:
@@ -304,7 +305,7 @@ def run_single_trial(infer_fn, items, model_id, trial_num):
 def save_trial_results(results, output_path):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = ["file", "library", "model", "trial", "valid", "time_seconds",
-                  "errors", "warnings", "source", "cpg_file", "has_cpg",
+                  "errors", "warnings", "raw_response", "parse_ok", "source", "cpg_file", "has_cpg",
                   "has_ground_truth", "correct", "expected_valid"]
     with open(output_path, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction='ignore')

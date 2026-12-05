@@ -231,32 +231,36 @@ Whether an LLM can tell if an ELM JSON rule correctly implements a clinical prac
 
 ### Results (41 Test Cases, 15 open-weight models and 1 proprietary reference)
 
-Means over 5 trials at temperature 0.1 (greedy decoding for the two Gemma 4 GGUF models, which are deterministic). Each model is measured at the precision it is usually deployed at: GPT-OSS at MXFP4 on Groq, Qwen3, Llama 3.3 and Qwen3.5 at fp16 (the Groq and OpenRouter default), Gemma 3 4B through OpenRouter, the two Gemma 4 models as Unsloth GGUF Q4\_K\_M through llama.cpp on Modal, GPT-5.4-mini through the OpenAI API, and the other models of 4B and below locally at bfloat16.
+Means over 5 trials. The Groq, OpenRouter and local models ran at temperature 0.1. The two Gemma 4 GGUF models ran at temperature 0.1 and top-p 0.95, and their five trials gave the same verdict on every case, which is why their SD is 0.0 (the answer text differs between trials). GPT-5.4-mini was called with no temperature setting. Each model is measured at the precision it is usually deployed at: GPT-OSS at MXFP4 on Groq, Qwen3, Llama 3.3 and Qwen3.5 at fp16 (the Groq and OpenRouter default), Gemma 3 4B through OpenRouter, the two Gemma 4 models as Unsloth GGUF Q4\_K\_M through llama.cpp on Modal, GPT-5.4-mini through the OpenAI API, and the other models of 4B and below locally at bfloat16.
 
-| Model | Params | Accuracy | ±SD | Sens. | Spec. | F1 | Param | Semantic |
-|-------|--------|----------|-----|-------|-------|-----|-------|----------|
-| **Qwen3 32B** | 32B | **90.7%** | 2.0 | 0.88 | 0.93 | **0.88** | 100% | 85% |
-| **GPT-OSS 120B** | 120B (5.1B active MoE) | 85.9% | 2.0 | 0.64 | 1.00 | 0.78 | 100% | 100% |
-| **Qwen3.5 35B A3B** | 35B (3B active MoE) | 85.4% | 3.4 | 0.69 | 0.96 | 0.78 | 100% | 92% |
-| **Llama 3.3 70B** | 70B | 83.4% | 1.1 | 0.88 | 0.81 | 0.80 | 100% | 60% |
-| **Gemma 4 31B** | 31B | 82.9% | 0.0 | 0.69 | 0.92 | 0.76 | 85% | **100%** |
-| GPT-5.4-mini (proprietary) | Not disclosed | 81.0% | 3.2 | 0.51 | 1.00 | 0.67 | 100% | 100% |
-| **Gemma 4 26B A4B** | 26B (4B active MoE) | 80.5% | 0.0 | 0.62 | 0.92 | 0.71 | 100% | 83% |
-| **GPT-OSS 20B** | 20B (3.6B active MoE) | 79.5% | 4.1 | 0.60 | 0.92 | 0.70 | 92% | 92% |
-| MedGemma 1.5 4B | 4B | 70.2% | 6.1 | 0.64 | 0.74 | 0.62 | 83% | 65% |
-| Phi-3 Mini | 3.8B | 50.7% | 2.7 | 0.99 | 0.20 | 0.61 | 37% | 2% |
-| Gemma 3 4B | 4B | 48.8% | 0.0 | 1.00 | 0.16 | 0.60 | 31% | 0% |
-| Llama-3.2-1B | 1B | 41.5% | 7.3 | 0.78 | 0.18 | 0.50 | 15% | 22% |
-| MedGemma 4B | 4B | 39.0% | 0.0 | 1.00 | 0.00 | 0.56 | 0% | 0% |
-| Qwen-2.5-3B | 3B | 39.0% | 0.0 | 1.00 | 0.00 | 0.56 | 0% | 0% |
-| Llama-3.2-3B | 3B | 37.6% | 2.8 | 0.93 | 0.02 | 0.54 | 2% | 3% |
-| Qwen-2.5-1.5B | 1.5B | 34.1% | 0.0 | 0.88 | 0.00 | 0.51 | 0% | 0% |
+| Model | Params | Accuracy | ±SD | Sens. | Spec. | F1 | F1 (invalid) | Param | Semantic |
+|-------|--------|----------|-----|-------|-------|-----|-----|-------|----------|
+| **Qwen3 32B** | 32B | **90.7%** | 2.0 | 0.88 | 0.93 | **0.88** | 0.92 | 100% | 85% |
+| **GPT-OSS 120B** | 120B (5.1B active MoE) | 85.9% | 2.0 | 0.64 | 1.00 | 0.78 | 0.90 | 100% | 100% |
+| **Qwen3.5 35B A3B** | 35B (3B active MoE) | 85.4% | 3.4 | 0.69 | 0.96 | 0.78 | 0.89 | 100% | 92% |
+| **Llama 3.3 70B** | 70B | 83.4% | 1.1 | 0.88 | 0.81 | 0.80 | 0.86 | 100% | 60% |
+| **Gemma 4 31B** | 31B | 82.9% | 0.0 | 0.69 | 0.92 | 0.76 | 0.87 | 85% | **100%** |
+| GPT-5.4-mini (proprietary) | Not disclosed | 81.0% | 3.2 | 0.51 | 1.00 | 0.67 | 0.87 | 100% | 100% |
+| **Gemma 4 26B A4B** | 26B (4B active MoE) | 80.5% | 0.0 | 0.62 | 0.92 | 0.71 | 0.85 | 100% | 83% |
+| **GPT-OSS 20B** | 20B (3.6B active MoE) | 79.5% | 4.1 | 0.60 | 0.92 | 0.70 | 0.84 | 92% | 92% |
+| MedGemma 1.5 4B † | 4B | 66.3% | 5.0 | 0.93 | 0.50 | 0.68 | 0.64 | 71% | 27% |
+| Phi-3 Mini | 3.8B | 50.7% | 2.7 | 0.99 | 0.20 | 0.61 | 0.33 | 37% | 2% |
+| Gemma 3 4B | 4B | 48.8% | 0.0 | 1.00 | 0.16 | 0.60 | 0.28 | 31% | 0% |
+| Llama-3.2-1B | 1B | 41.5% | 7.3 | 0.78 | 0.18 | 0.50 | 0.28 | 15% | 22% |
+| MedGemma 4B | 4B | 39.0% | 0.0 | 1.00 | 0.00 | 0.56 | 0.00 | 0% | 0% |
+| Qwen-2.5-3B | 3B | 39.0% | 0.0 | 1.00 | 0.00 | 0.56 | 0.00 | 0% | 0% |
+| Llama-3.2-3B | 3B | 37.6% | 2.8 | 0.93 | 0.02 | 0.54 | 0.04 | 2% | 3% |
+| Qwen-2.5-1.5B | 1.5B | 34.1% | 0.0 | 0.88 | 0.00 | 0.51 | 0.00 | 0% | 0% |
 
 How to read this table:
 
 - **Two baselines.** Answering "valid" for every case scores 39.0% and answering "invalid" for every case scores 61.0%. A model has to beat 61.0% to show any validation ability.
-- **41 cases are few.** One case is 2.4 percentage points. The ±SD column is variation between trials of the same model on the same cases, not uncertainty from the choice of cases. A 95% Wilson interval for 37 of 41 correct runs from 77.5% to 96.1%, so the order among the eight larger models is not established.
-- **The stored significance tests are older.** The Wilson, McNemar and Fisher outputs in `cdr_elmjson_validator/results/analysis/` are from the 31-case version of the benchmark and have not been recomputed for 41 cases.
+- **Two F1 columns.** Sens., Spec. and F1 take a valid rule as the positive class. On that F1 a model that answers "valid" every time scores 0.56. F1 (invalid) takes a defective rule as the positive class, which is the task, and the same model scores 0.00.
+- **41 cases are few.** One case is 2.4 percentage points. The ±SD column is variation between trials of the same model on the same cases, not uncertainty from the choice of cases. A 95% Wilson interval for 37 of 41 correct runs from 77.5% to 96.1%, so the order among the eight larger models is not established. Exact McNemar tests on the majority vote per case separate none of their 28 pairs (smallest P=.22).
+- **The cases are not independent.** They come from 23 guidelines, and 18 of the 25 invalid cases are edited copies of 11 valid cases. The intervals and tests do not correct for that.
+- **† MedGemma 1.5 4B was scored again.** The parser used for these runs scored "VALID: YES" as invalid when the ERRORS field was anything other than the literal "none". 54 of this model's 205 answers ended "None<unused95>VALID: YES" and were scored invalid. Read correctly, its accuracy is 66.3% (it was 70.2% in earlier versions of this table), with specificity 0.50 in place of 0.74 and semantic detection 27% in place of 65%. No row of the eight larger models was affected. The parser is corrected, and `analyze_elm_41.py` re-scores the stored rows.
+- **Three valid labels are contested.** The eight larger models reject `Lung-Cancer-Screening.json` in 40 of 40 trials, the USPSTF statin library in 37 of 40 and `Depression_screening.json` in 20 of 40, which is 97 of their 200 false negatives. In each, the guideline's inclusion text has a criterion that the ELM does not implement. The labels are unchanged, and the detail is in [`BENCHMARK.md`](cdr_elmjson_validator/test_data/BENCHMARK.md) (limitation 7).
+- **Statistics.** `cdr_elmjson_validator/analyze_elm_41.py` computes the Wilson intervals and exact McNemar tests from the stored trial files (`results/analysis/*_41.csv`), with the case as the unit. The other files in that folder are from the 31-case version, and the Fisher test among them is not used.
 
 ### Ablation Study (8 Larger Models × 4 Conditions × 5 trials)
 
@@ -271,29 +275,31 @@ How to read this table:
 **Key findings:**
 
 - **Qwen3 32B has the highest accuracy (90.7%)** and is the only model with both sensitivity of at least 0.88 and specificity of at least 0.93. The eight larger models score 79.5% to 90.7%, all above the 61.0% baseline.
-- **The CPG text is the dominant component.** Removing it lowers accuracy by 14 to 33 points in every one of the eight models, more than removing the simplifier does. Without the CPG the models score 51.7% to 69.3%, which is at about the always-invalid baseline.
+- **The CPG text is the dominant component.** Removing it lowers accuracy by 14 to 33 points in every one of the eight models, more than removing the simplifier does. On the majority vote per case the drop is significant by an exact McNemar test in five of the eight models, and in three after Holm adjustment (Qwen3 32B, Llama 3.3 70B, Qwen3.5 35B A3B). Without the CPG the models score 51.7% to 69.3%, which is at about the always-invalid baseline.
 - **Sensitivity and specificity trade off.** GPT-OSS 120B and GPT-5.4-mini reject every invalid rule (specificity 1.00) and also reject 36% and 49% of the valid ones. Llama 3.3 70B is the next most balanced after Qwen3 32B (0.88 and 0.81).
 - **Parametric errors are the easy class with the simplifier.** Six of the eight larger models find all 13. The exceptions are Gemma 4 31B (85%) and GPT-OSS 20B (92%).
 - **Semantic errors vary more.** GPT-OSS 120B, GPT-5.4-mini and Gemma 4 31B find all 12, and Llama 3.3 70B finds 60%.
-- **The simplifier matters for some models and not others.** Removing it costs 2 to 9 points in six models. The two Gemma 4 models, both at Q4\_K\_M, go in opposite directions: the dense 31B loses 14.6 points (82.9% to 68.3%) and the 26B A4B mixture-of-experts gains 2.0 (80.5% to 82.4%). This is one pair of models, and neither was run at full precision, so these data do not show whether quantization, architecture or something else is the cause.
+- **The simplifier's effect is not established.** Removing it costs 2 to 9 points in six models, and in no model is the difference significant on 41 cases (P from .07 to 1.0). The two Gemma 4 models, both at Q4\_K\_M, go in opposite directions: the dense 31B loses 14.6 points (82.9% to 68.3%) and the 26B A4B mixture-of-experts gains 2.0 (80.5% to 82.4%). This is one pair of models, and neither was run at full precision, so these data do not show whether quantization, architecture or something else is the cause. The raw JSON was also prepared differently: the six API models received it whole, and the two Gemma 4 models received it shortened to 24,000 characters, which reduces some definitions to a name in four files. The 31B's loss is entirely on the other 37 files, so the shortening does not explain it.
+- **The simplifier loses some logic.** It does not carry over `With` clauses, `sort` clauses or `Concatenate` expressions, and it lists laboratory thresholds under the heading for lookback periods. One valid rule (`Condition_and_Medication_Count`) is rejected in 18 of 40 trials with the simplifier and 5 of 40 without it.
 - **The two components interact.** Qwen3.5 35B A3B loses 44 points with both removed against 32 and 7 separately, and Llama 3.3 70B loses 39 against 33 and 2.
-- **Small models.** Of the eight models at 4B and below, only MedGemma 1.5 4B (70.2%) is above the 61.0% baseline, and MedGemma 4B (39.0%) answers "valid" for every case. Size is confounded here with model family and precision, so this is a description of these 16 models and not a parameter threshold.
+- **Small models.** Of the eight models at 4B and below, only MedGemma 1.5 4B (66.3%) is above the 61.0% baseline, by about two cases, and MedGemma 4B (39.0%) is scored "valid" on every case. Size is confounded here with model family and precision, so this is a description of these 16 models and not a parameter threshold.
 
 ### Prompt Strategy Comparison (41 Test Cases, 4 Groq Models × 5 Strategies)
 
-Single-run accuracy at temperature 0.1 (`run_prompt_experiments_41.py`, summarised in `results/analysis/prompt_accuracy_41.csv`). Bold = the best or tied-best strategy per model.
+Single-run accuracy at temperature 0.1 (`run_prompt_experiments_41.py`), after the parser re-score (`results/analysis/prompt_accuracy_rescored_41.csv`). Bold = the best or tied-best strategy per model.
 
 | Strategy | Qwen3-32B | GPT-OSS-120B | GPT-OSS-20B | Llama 3.3 70B |
 |---|:---:|:---:|:---:|:---:|
 | **Few-shot** (2 exemplars) | **92.7** | **90.2** | **85.4** | **85.4** |
 | **Standard** (direct comparison) | **92.7** | 85.4 | 75.6 | **85.4** |
-| Chain-of-thought | 73.2 | 43.9 | 51.2 | 80.5 |
+| Chain-of-thought ‡ | 75.6 | 43.9 | 68.3 | 78.0 |
 | Minimal | 70.7 | 39.0 | 39.0 | **85.4** |
 | Structured checklist | 43.9 | 39.0 | 39.0 | 53.7 |
 
-- **Few-shot is best or tied-best for every model.** It matches standard for Qwen3-32B and Llama 3.3 70B and is 5 to 10 points above it for the two GPT-OSS models.
-- **Chain-of-thought lowered accuracy in three of the four models** (GPT-OSS 120B 85.4 to 43.9, GPT-OSS 20B 75.6 to 51.2, Qwen3-32B 92.7 to 73.2). Llama 3.3 70B was least affected (80.5).
-- **The structured and minimal prompts took both GPT-OSS models to 39.0%**, the score of answering "valid" every time.
+- **Few-shot is best or tied-best for every model, and not significantly better than standard for any** (exact McNemar P from .22 to 1.0). It matches standard for Qwen3-32B and Llama 3.3 70B and is 5 to 10 points above it for the two GPT-OSS models. The two exemplars are test cases (`Falls-Prevention-Screening` and `Hypertension-Screening`). All four models already classified both correctly under the standard prompt.
+- **Chain-of-thought lowered accuracy most for GPT-OSS 120B** (85.4 to 43.9) and Qwen3-32B (92.7 to 75.6). For GPT-OSS 20B (75.6 to 68.3) and Llama 3.3 70B (85.4 to 78.0) the difference is within what 41 cases can resolve.
+- **‡ The chain-of-thought row was scored again.** These prompts do not ask for an exact answer format, and the parser used for the runs scored an answer with "ERRORS: \*\*None\*\*" as invalid. Nine rows changed. Earlier versions of this table gave 73.2, 43.9, 51.2 and 80.5.
+- **The structured and minimal prompts gave both GPT-OSS models 39.0%**, the score of answering "valid" every time. In these four cells all 164 answers were scored valid with no error text. The same parser read an answer that had no "VALID:" line as valid, and the raw answers were not saved, so these data cannot tell a model that answered "valid" from answers the parser could not read.
 - These are single runs, so a difference of one or two cases (2.4 to 4.9 points) between cells is within the trial variation of the main table. The large drops are not.
 
 ## Automated CPT and ICD-10 Coding

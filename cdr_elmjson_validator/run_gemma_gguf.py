@@ -108,13 +108,13 @@ def save_csv(rows, path, is_ablation):
     if is_ablation:
         fields = [
             "file", "library", "model", "trial", "ablation", "valid",
-            "time_seconds", "errors", "warnings", "source", "cpg_file",
+            "time_seconds", "errors", "warnings", "raw_response", "parse_ok", "source", "cpg_file",
             "has_cpg", "has_ground_truth", "correct", "expected_valid",
         ]
     else:
         fields = [
             "file", "library", "model", "trial", "valid", "time_seconds",
-            "errors", "warnings", "source", "cpg_file", "has_cpg",
+            "errors", "warnings", "raw_response", "parse_ok", "source", "cpg_file", "has_cpg",
             "has_ground_truth", "correct", "expected_valid",
         ]
     with open(path, "w", newline="") as f:
@@ -179,6 +179,8 @@ def demux_results(items, answers_by_id, skipped_ids, model_id, n_trials, conditi
                             "valid": parsed["valid"],
                             "errors": parsed["errors"],
                             "warnings": parsed["warnings"],
+                            "raw_response": ans["answer"],
+                            "parse_ok": parsed["parse_ok"],
                             "source": "modal-gguf-q4km",
                             "time_seconds": ans.get("time_seconds", 0),
                         })
