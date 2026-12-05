@@ -363,16 +363,17 @@ gemini-4-neon         -0.21        -0.38       -0.3        -0.18         0.66   
 
 == 6. Selection on the screening notes
    (advantage probability over the six dimensions; rater: the same share for a clinician left out in turn;
-    dims passed: dimensions on which the judge passes the alternative annotator test at epsilon 0.2)
-judge                  notes               n adv. prob.           95% CI  rater dims passed rho comp. abs. diff judge-clin. pairs agree
-claude-opus-5-5        screening          95      0.612   0.580 to 0.645   0.852       1 of 6      0.58      0.83       -0.82        0.71
-claude-opus-5-5-low    screening          95      0.595   0.555 to 0.629   0.858       0 of 6      0.69      0.86       -0.86        0.73
-gemini-4-neon          screening          95      0.736   0.697 to 0.773   0.799       4 of 6      0.53      0.50       -0.32        0.73
-gemini-4-neon          held out          144      0.733   0.700 to 0.763   0.833       3 of 6      0.52      0.56       -0.42        0.79
-gemini-4-neon          all rated notes   239      0.734   0.711 to 0.757   0.819       4 of 6      0.52      0.53       -0.38        0.77
-gpt-6.2-astra          screening          95      0.506   0.463 to 0.549   0.887       0 of 6      0.41      1.01       -1.00        0.59
-gpt-6.2-astra-low      screening          95      0.509   0.467 to 0.554   0.889       0 of 6      0.43      1.00       -0.99        0.61
-mean of judges         screening          95      0.427   0.379 to 0.472   0.679       1 of 6      0.59      0.80       -0.80        0.75
+    dims passed: dimensions on which the judge passes the alternative annotator test at epsilon 0.2,
+    first with each note as an independent instance, then with a standard error clustered on the conversation)
+judge                  notes               n adv. prob.           95% CI  rater dims passed clustered rho comp. abs. diff judge-clin. pairs agree
+claude-opus-5-5        screening          95      0.612   0.580 to 0.645   0.852       1 of 6    0 of 6      0.58      0.83       -0.82        0.71
+claude-opus-5-5-low    screening          95      0.595   0.555 to 0.629   0.858       0 of 6    0 of 6      0.69      0.86       -0.86        0.73
+gemini-4-neon          screening          95      0.736   0.697 to 0.773   0.799       4 of 6    3 of 6      0.53      0.50       -0.32        0.73
+gemini-4-neon          held out          144      0.733   0.700 to 0.763   0.833       3 of 6    2 of 6      0.52      0.56       -0.42        0.79
+gemini-4-neon          all rated notes   239      0.734   0.711 to 0.757   0.819       4 of 6    4 of 6      0.52      0.53       -0.38        0.77
+gpt-6.2-astra          screening          95      0.506   0.463 to 0.549   0.887       0 of 6    0 of 6      0.41      1.01       -1.00        0.59
+gpt-6.2-astra-low      screening          95      0.509   0.467 to 0.554   0.889       0 of 6    0 of 6      0.43      1.00       -0.99        0.61
+mean of judges         screening          95      0.427   0.379 to 0.472   0.679       1 of 6    0 of 6      0.59      0.80       -0.80        0.75
 mean of judges has fractional scores and so cannot tie with a rater, which lowers its advantage probability;
 compare it with a single judge on rho and on the absolute difference only
 the longer note is better: pairs agree screening 0.72, held out 0.65, all rated notes 0.68

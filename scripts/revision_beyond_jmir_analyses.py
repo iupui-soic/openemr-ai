@@ -8,7 +8,9 @@ Supplementary analyses addressing R1 internal review items:
    and Ishiki ASR 1.0, plus normalized WER summary across all 4 corpora.
 
 Run: .venv/bin/python scripts/revision_beyond_jmir_analyses.py
+Part 3 alone needs no GPU and no torch: python scripts/revision_beyond_jmir_analyses.py --only residuals
 """
+import argparse
 import os
 import re
 import json
@@ -16,9 +18,12 @@ import time
 import numpy as np
 import pandas as pd
 from scipy import stats
-import torch
-import torch.nn.functional as F
-from transformers import AutoModel, AutoTokenizer
+try:  # only part 1 needs these
+    import torch
+    import torch.nn.functional as F
+    from transformers import AutoModel, AutoTokenizer
+except ImportError:
+    torch = None
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REV = os.path.join(REPO, "rag_models", "results", "revision")
@@ -109,8 +114,14 @@ def spearman_ci_clustered(df, xcol, ycol, adj_len=False, B=2000, seed=2026):
     return pt, float(lo), float(hi)
 
 
-@torch.no_grad()
 def run_sbert_truncation_control(df):
+    if torch is None:
+        raise SystemExit("part 1 needs torch and transformers")
+    with torch.no_grad():
+        return _run_sbert_truncation_control(df)
+
+
+def _run_sbert_truncation_control(df):
     print("\n=== 1. SBERT COVERAGE VS CHUNK-POOLING VS OVERLAP CONTROL ===")
     t0 = time.time()
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
@@ -307,6 +318,7 @@ def run_within_model_and_residuals(df, B=4000, seed=2026):
     w_all = df["summary_words"].values.astype(float)
     y_comp_all = df["composite"].values.astype(float)
     y_acc_all = df["accuracy"].values.astype(float)
+    y_cpl_all = df["completeness"].values.astype(float)
     orig_enc = df["conversation"].astype("category").cat.codes.values
 
     # Pre-sample 4000 encounter bootstrap index arrays and cluster IDs once
@@ -364,12 +376,14 @@ def run_within_model_and_residuals(df, B=4000, seed=2026):
         include_len = (mcol != "summary_words")
         per_m_comp = [float(stats.spearmanr(df[df.model == m][mcol], df[df.model == m]["composite"]).statistic) for m in MODELS_ALL]
         per_m_acc = [float(stats.spearmanr(df[df.model == m][mcol], df[df.model == m]["accuracy"]).statistic) for m in MODELS_ALL]
+        per_m_cpl = [float(stats.spearmanr(df[df.model == m][mcol], df[df.model == m]["completeness"]).statistic) for m in MODELS_ALL]
         rec = dict(
             metric=mcol, label=mlab,
             within_model_comp_min=min(per_m_comp), within_model_comp_max=max(per_m_comp),
             within_model_acc_min=min(per_m_acc), within_model_acc_max=max(per_m_acc),
         )
-        for dim, y_all in (("composite", y_comp_all), ("accuracy", y_acc_all)):
+        rec["within_model_completeness_min"], rec["within_model_completeness_max"] = min(per_m_cpl), max(per_m_cpl)
+        for dim, y_all in (("composite", y_comp_all), ("accuracy", y_acc_all), ("completeness", y_cpl_all)):
             pt_ml, pt_el, pt_mel = calc_all_modes(x_all, y_all, w_all, mod_dummies_all, orig_enc, n_c, include_len)
             b_ml = np.empty(B); b_el = np.empty(B); b_mel = np.empty(B)
             for bi, (idxs, enc_ids) in enumerate(boot_samples):
@@ -385,7 +399,8 @@ def run_within_model_and_residuals(df, B=4000, seed=2026):
         print(
             f"  {mcol:22s} | within-mod comp [{rec['within_model_comp_min']:+.2f}, {rec['within_model_comp_max']:+.2f}] "
             f"| mod+len comp={rec['model_len_composite']:+.2f} ({rec['model_len_composite_lo']:+.2f}..{rec['model_len_composite_hi']:+.2f}), acc={rec['model_len_accuracy']:+.2f} ({rec['model_len_accuracy_lo']:+.2f}..{rec['model_len_accuracy_hi']:+.2f}) "
-            f"| mod+enc+len comp={rec['model_enc_len_composite']:+.2f} ({rec['model_enc_len_composite_lo']:+.2f}..{rec['model_enc_len_composite_hi']:+.2f}), acc={rec['model_enc_len_accuracy']:+.2f} ({rec['model_enc_len_accuracy_lo']:+.2f}..{rec['model_enc_len_accuracy_hi']:+.2f})",
+            f"| mod+enc+len comp={rec['model_enc_len_composite']:+.2f} ({rec['model_enc_len_composite_lo']:+.2f}..{rec['model_enc_len_composite_hi']:+.2f}), acc={rec['model_enc_len_accuracy']:+.2f} ({rec['model_enc_len_accuracy_lo']:+.2f}..{rec['model_enc_len_accuracy_hi']:+.2f}) "
+            f"| completeness: within-mod [{rec['within_model_completeness_min']:+.2f}, {rec['within_model_completeness_max']:+.2f}], mod+len {rec['model_len_completeness']:+.2f} ({rec['model_len_completeness_lo']:+.2f}..{rec['model_len_completeness_hi']:+.2f}), mod+enc+len {rec['model_enc_len_completeness']:+.2f} ({rec['model_enc_len_completeness_lo']:+.2f}..{rec['model_enc_len_completeness_hi']:+.2f})",
             flush=True,
         )
 
@@ -444,8 +459,16 @@ def run_asr_all11_common():
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", choices=["sbert", "selection", "residuals", "asr"], default=None,
+                    help="run one part; the default is all four")
+    a = ap.parse_args()
     df = load_merged_df()
-    run_sbert_truncation_control(df)
-    run_paired_selection(df)
-    run_within_model_and_residuals(df, B=4000, seed=2026)
-    run_asr_all11_common()
+    if a.only in (None, "sbert"):
+        run_sbert_truncation_control(df)
+    if a.only in (None, "selection"):
+        run_paired_selection(df)
+    if a.only in (None, "residuals"):
+        run_within_model_and_residuals(df, B=4000, seed=2026)
+    if a.only in (None, "asr"):
+        run_asr_all11_common()

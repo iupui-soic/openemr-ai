@@ -1,5 +1,5 @@
 Device: mps; torch 2.15.0
-Loaded 1519 summaries: production 159, norag 160, k1 160, k3 160, k5 160, embed_clinicalbert 160, embed_pubmedbert 160, prompt_minimal 80, prompt_hallucination_guarded 80, temp_0.1 80, temp_0.5 80, temp_0.7 80
+Loaded 1513 summaries: production 159, norag 159, k1 159, k3 159, k5 159, embed_clinicalbert 159, embed_pubmedbert 159, prompt_minimal 80, prompt_hallucination_guarded 80, temp_0.1 80, temp_0.5 80, temp_0.7 80
   not scored: production medgemma-4b MSK0037 failed generation
 [bertscore] read from the work directory
 [sbert] read from the work directory
@@ -80,7 +80,7 @@ k1 (n=159 paired summaries)
     medcat_entity_recall             production    0.3841  cell    0.3837  delta   +0.0004 [  -0.0096,   +0.0100]  Wilcoxon p=0.7841
     summary_words                    production  790.8428  cell  791.5031  delta   -0.6604 [ -42.6275,  +41.3614]  Wilcoxon p=0.4111
 
-k3 (n=159 paired summaries)
+k3 (n=159 paired summaries; n=120 for scispacy_entity_recall, medcat_entity_recall, which have no MedGemma 4B rows in this cell)
     bert_f1_full                     production    0.8140  cell    0.8139  delta   +0.0001 [  -0.0023,   +0.0025]  Wilcoxon p=0.5809
     bert_p_full                      production    0.8243  cell    0.8247  delta   -0.0004 [  -0.0048,   +0.0035]  Wilcoxon p=0.8506
     bert_r_full                      production    0.8043  cell    0.8036  delta   +0.0007 [  -0.0002,   +0.0015]  Wilcoxon p=0.0694
@@ -97,7 +97,7 @@ k3 (n=159 paired summaries)
     medcat_entity_recall             production    0.4096  cell    0.4041  delta   +0.0055 [  -0.0014,   +0.0123]  Wilcoxon p=0.3122
     summary_words                    production  790.8428  cell  791.5660  delta   -0.7233 [ -45.3808,  +42.8506]  Wilcoxon p=0.2086
 
-k5 (n=159 paired summaries)
+k5 (n=159 paired summaries; n=120 for scispacy_entity_recall, medcat_entity_recall, which have no MedGemma 4B rows in this cell)
     bert_f1_full                     production    0.8140  cell    0.8148  delta   -0.0008 [  -0.0024,   +0.0007]  Wilcoxon p=0.1293
     bert_p_full                      production    0.8243  cell    0.8255  delta   -0.0012 [  -0.0039,   +0.0014]  Wilcoxon p=0.0863
     bert_r_full                      production    0.8043  cell    0.8047  delta   -0.0004 [  -0.0011,   +0.0004]  Wilcoxon p=0.3144
@@ -114,7 +114,7 @@ k5 (n=159 paired summaries)
     medcat_entity_recall             production    0.4096  cell    0.4081  delta   +0.0015 [  -0.0071,   +0.0097]  Wilcoxon p=0.7999
     summary_words                    production  790.8428  cell  799.0314  delta   -8.1887 [ -40.6584,  +24.6293]  Wilcoxon p=0.7304
 
-embed_clinicalbert (n=159 paired summaries)
+embed_clinicalbert (n=159 paired summaries; n=120 for scispacy_entity_recall, medcat_entity_recall, which have no MedGemma 4B rows in this cell)
     bert_f1_full                     production    0.8140  cell    0.8148  delta   -0.0008 [  -0.0027,   +0.0011]  Wilcoxon p=0.7309
     bert_p_full                      production    0.8243  cell    0.8261  delta   -0.0018 [  -0.0054,   +0.0016]  Wilcoxon p=0.5057
     bert_r_full                      production    0.8043  cell    0.8040  delta   +0.0003 [  -0.0004,   +0.0011]  Wilcoxon p=0.3694
@@ -131,7 +131,7 @@ embed_clinicalbert (n=159 paired summaries)
     medcat_entity_recall             production    0.4096  cell    0.4082  delta   +0.0014 [  -0.0070,   +0.0093]  Wilcoxon p=0.7574
     summary_words                    production  790.8428  cell  787.2201  delta   +3.6226 [ -33.3220,  +42.6595]  Wilcoxon p=0.7905
 
-embed_pubmedbert (n=159 paired summaries)
+embed_pubmedbert (n=159 paired summaries; n=120 for scispacy_entity_recall, medcat_entity_recall, which have no MedGemma 4B rows in this cell)
     bert_f1_full                     production    0.8140  cell    0.8140  delta   +0.0000 [  -0.0018,   +0.0020]  Wilcoxon p=0.4926
     bert_p_full                      production    0.8243  cell    0.8246  delta   -0.0003 [  -0.0036,   +0.0033]  Wilcoxon p=0.5472
     bert_r_full                      production    0.8043  cell    0.8040  delta   +0.0003 [  -0.0004,   +0.0010]  Wilcoxon p=0.7052
@@ -233,4 +233,4 @@ temp_0.7 (n=80 paired summaries)
   * medcat_entity_recall             production    0.4123  cell    0.4031  delta   +0.0092 [  +0.0012,   +0.0175]  Wilcoxon p=0.0454
   * summary_words                    production  880.7250  cell  848.1875  delta  +32.5375 [ +10.5750,  +53.2387]  Wilcoxon p=0.0069
 
-Saved fareez_ablation_fulltext_metrics.csv (1519 rows), ablation_fulltext_means.csv and ablation_fulltext_bootstrap_ci.csv (667 rows) in rag_models/results/fareez/ablations/
+Saved fareez_ablation_fulltext_metrics.csv (1513 rows), ablation_fulltext_means.csv and ablation_fulltext_bootstrap_ci.csv (667 rows) in rag_models/results/fareez/ablations/

@@ -21,8 +21,10 @@ def ordinal_weights(q):
     n = np.abs(np.subtract.outer(np.arange(q), np.arange(q))) + 1
     W = n*(n-1)/2
     return 1 - W/W.max()
-def gwet_ac2(mat):
-    mat = np.asarray(mat); cats = sorted(np.unique(mat)); q = len(cats); idx = {c:i for i,c in enumerate(cats)}
+def gwet_ac2(mat, categories=(1, 2, 3, 4, 5)):
+    # The categories are the five points of the scale, whether or not every point was used.
+    # Counting only the values that occur made AC2 too low where the raters used four of the five.
+    mat = np.asarray(mat); cats = list(categories); q = len(cats); idx = {c:i for i,c in enumerate(cats)}
     rik = np.zeros((len(mat), q))
     for i, row in enumerate(mat):
         for v in row: rik[i, idx[v]] += 1
@@ -80,6 +82,18 @@ def clmm(df, y_col, with_model=True, nodes=40):
     except np.linalg.LinAlgError: se = np.full(p, np.nan)
     th, beta, s = unpack(r.x)
     return dict(nll=r.fun, beta=beta, se=se, sigma=s)
+
+def or_text(b, s, fmt="{:.2f}"):
+    """Odds ratio with its interval, or a note when the coefficient is not estimable.
+
+    With complete or near-complete separation (for example a rater who gave one model the top
+    score on every note) the coefficient runs to the optimizer bound of 20 and its standard
+    error is zero, undefined or enormous. Such a value is not an estimate.
+    """
+    if not np.isfinite(s) or s <= 0 or s > 10 or abs(b) > 10:
+        return "Not estimable (separation)"
+    return f"{fmt.format(np.exp(b))} ({fmt.format(np.exp(b - 1.96 * s))} to {fmt.format(np.exp(b + 1.96 * s))})"
+
 
 def min_detectable_W(alpha, N, k=4, power=0.8):
     crit = stats.chi2.ppf(1-alpha, k-1)
@@ -153,7 +167,7 @@ def main():
     print("\n== CLMM (model + rater fixed, conversation random), ORs vs gpt-oss-120b")
     for d in DIMS:
         f1 = clmm(m, d, True); f0 = clmm(m, d, False); lr = 2*(f0["nll"]-f1["nll"])
-        ors = [f"{np.exp(b):.3g} ({np.exp(b-1.96*s):.3g} to {np.exp(b+1.96*s):.3g})" for b, s in zip(f1["beta"][:3], f1["se"][:3])]
+        ors = [or_text(b, s, "{:.3g}") for b, s in zip(f1["beta"][:3], f1["se"][:3])]
         print(f"{d:17s} LR={lr:.1f} P={fp(stats.chi2.sf(lr,3))} conv SD={f1['sigma']:.2f} OR 20b/qwen/medgemma: " + "; ".join(ors) + f" | rater2,3 logit: {np.round(f1['beta'][3:],2).tolist()}")
 
     print("\n== Specialty subanalyses")

@@ -98,7 +98,7 @@ overall_quality rater_3 [3.0, 3.02, 3.15, 2.62] P=<.001
 == Agreement
 accuracy          AC2=0.708 alpha=0.104 (95% CI 0.01 to 0.20)
    rater_1 vs rater_2: exact 23.3% within1 81.1% qwk 0.17 AC2 0.65
-   rater_1 vs rater_3: exact 27.0% within1 91.2% qwk 0.26 AC2 0.66
+   rater_1 vs rater_3: exact 27.0% within1 91.2% qwk 0.26 AC2 0.80
    rater_2 vs rater_3: exact 35.2% within1 73.6% qwk 0.13 AC2 0.71
 completeness      AC2=0.875 alpha=0.424 (95% CI 0.33 to 0.51)
    rater_1 vs rater_2: exact 47.2% within1 94.3% qwk 0.43 AC2 0.86
@@ -106,12 +106,12 @@ completeness      AC2=0.875 alpha=0.424 (95% CI 0.33 to 0.51)
    rater_2 vs rater_3: exact 42.1% within1 93.7% qwk 0.39 AC2 0.85
 organization      AC2=0.971 alpha=0.539 (95% CI 0.40 to 0.66)
    rater_1 vs rater_2: exact 78.6% within1 95.6% qwk 0.66 AC2 0.96
-   rater_1 vs rater_3: exact 86.2% within1 98.7% qwk 0.82 AC2 0.96
+   rater_1 vs rater_3: exact 86.2% within1 98.7% qwk 0.82 AC2 0.98
    rater_2 vs rater_3: exact 83.0% within1 100.0% qwk 0.78 AC2 0.98
 conciseness       AC2=0.657 alpha=-0.117 (95% CI -0.24 to 0.01)
    rater_1 vs rater_2: exact 5.0% within1 43.4% qwk 0.18 AC2 0.36
-   rater_1 vs rater_3: exact 17.6% within1 94.3% qwk 0.36 AC2 0.65
-   rater_2 vs rater_3: exact 38.4% within1 93.1% qwk 0.49 AC2 0.75
+   rater_1 vs rater_3: exact 17.6% within1 94.3% qwk 0.36 AC2 0.80
+   rater_2 vs rater_3: exact 38.4% within1 93.1% qwk 0.49 AC2 0.85
 clinical_utility  AC2=0.758 alpha=0.365 (95% CI 0.25 to 0.47)
    rater_1 vs rater_2: exact 26.4% within1 87.4% qwk 0.46 AC2 0.71
    rater_1 vs rater_3: exact 50.3% within1 97.5% qwk 0.53 AC2 0.88
@@ -124,7 +124,7 @@ overall_quality   AC2=0.770 alpha=0.382 (95% CI 0.25 to 0.48)
 == CLMM (model + rater fixed, conversation random), ORs vs gpt-oss-120b
 accuracy          LR=8.4 P=.04 conv SD=1.03 OR 20b/qwen/medgemma: 0.877 (0.537 to 1.43); 0.644 (0.394 to 1.05); 0.515 (0.312 to 0.848) | rater2,3 logit: [-0.83, -2.18]
 completeness      LR=247.3 P=<.001 conv SD=1.42 OR 20b/qwen/medgemma: 0.36 (0.197 to 0.658); 0.208 (0.112 to 0.386); 0.00704 (0.00319 to 0.0155) | rater2,3 logit: [1.32, -1.17]
-organization      LR=279.4 P=<.001 conv SD=1.73 OR 20b/qwen/medgemma: 2.94e+03 (2.94e+03 to 2.94e+03); 1.34e-06 (3.36e-07 to 5.38e-06); 3.86e-09 (8.26e-10 to 1.8e-08) | rater2,3 logit: [3.59, 1.1]
+organization      LR=279.4 P=<.001 conv SD=1.73 OR 20b/qwen/medgemma: Not estimable (separation); Not estimable (separation); Not estimable (separation) | rater2,3 logit: [3.59, 1.1]
 conciseness       LR=23.2 P=<.001 conv SD=0.56 OR 20b/qwen/medgemma: 2.89 (1.68 to 4.99); 1.15 (0.685 to 1.93); 0.829 (0.483 to 1.43) | rater2,3 logit: [6.88, 3.36]
 clinical_utility  LR=99.8 P=<.001 conv SD=1.21 OR 20b/qwen/medgemma: 0.834 (0.511 to 1.36); 0.785 (0.481 to 1.28); 0.0954 (0.0551 to 0.165) | rater2,3 logit: [-0.2, -1.15]
 overall_quality   LR=92.0 P=<.001 conv SD=1.20 OR 20b/qwen/medgemma: 0.81 (0.495 to 1.33); 0.725 (0.444 to 1.19); 0.099 (0.0569 to 0.172) | rater2,3 logit: [0.16, -0.78]

@@ -79,7 +79,9 @@ def load_items(repo, convs, transcripts):
                     skipped.append((cell, m, c, "no file"))
                     continue
                 s = sm.load_summary(p)
-                if not s or s.startswith("Error generating summary"):
+                # A failed generation is stored either as an error message or as the placeholder
+                # "[No summary generated]". Neither is a note, so neither is scored.
+                if not s or s.startswith("Error generating summary") or s.strip().startswith("[No summary generated"):
                     skipped.append((cell, m, c, "failed generation"))
                     continue
                 items.append(dict(cell=cell, conversation=c, model=m, summary=s, reference=transcripts[c]))
@@ -241,7 +243,10 @@ def main():
     pooled = C[C.model == "all"]
     for cell in CELLS:
         sub = pooled[pooled.cell == cell].set_index("metric").reindex(metrics).dropna(subset=["n"])
-        print(f"\n{cell} (n={int(sub.n.max())} paired summaries)")
+        ns = sorted({int(v) for v in sub.n})
+        note = "" if len(ns) == 1 else (f"; n={ns[0]} for " + ", ".join(m for m, r in sub.iterrows() if int(r.n) == ns[0])
+                                        + ", which have no MedGemma 4B rows in this cell")
+        print(f"\n{cell} (n={ns[-1]} paired summaries{note})")
         for m, r in sub.iterrows():
             mark = "*" if r.ci_excludes_zero else " "
             print(f"  {mark} {m:32s} production {r.production_mean:9.4f}  cell {r.cell_mean:9.4f}  "

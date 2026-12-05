@@ -30,7 +30,7 @@ import pandas as pd
 from scipy import stats
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from revision_rating_analyses import gwet_ac2, kripp_alpha, qwk, fp
+from revision_rating_analyses import gwet_ac2, kripp_alpha, qwk, fp, or_text
 from revision_metric_vs_clinician import clmm_x, partial_spearman, cluster_boot, z
 
 DIMS = ["accuracy", "completeness", "organization", "conciseness", "clinical_utility", "overall_quality"]
@@ -258,7 +258,7 @@ def main():
                    conv_sd=round(float(full["sigma"]), 2), converged=full["converged"])
         for j, m in enumerate(R1_MODELS[1:]):
             b, s = full["beta"][j], full["se"][j]
-            row[f"or_{m}"] = "Not estimable" if d == "organization" else f"{np.exp(b):.2f} ({np.exp(b - 1.96 * s):.2f} to {np.exp(b + 1.96 * s):.2f})"
+            row[f"or_{m}"] = "Not estimable" if d == "organization" else or_text(b, s)
         clmm_rows.append(row)
 
     # Round 2 CLMM (Qwen3.8-27B vs LLaMA-4-Scout; ref = llama-4-scout)
@@ -273,7 +273,7 @@ def main():
         row = dict(scope="round_2", dimension=d, n_ratings=len(r2_df), df=1,
                    lr_chi2=round(lr, 1), p=fp(stats.chi2.sf(max(lr, 0), 1)),
                    conv_sd=round(float(full["sigma"]), 2), converged=full["converged"],
-                   or_qwen38_vs_llama4=f"{np.exp(b):.2f} ({np.exp(b - 1.96 * s):.2f} to {np.exp(b + 1.96 * s):.2f})")
+                   or_qwen38_vs_llama4=or_text(b, s))
         clmm_rows.append(row)
         print(f"  R2 CLMM {d:16s}: LR chi2(1)={lr:5.1f} (P={row['p']}), OR(Qwen3.8 vs LLaMA4)={row['or_qwen38_vs_llama4']}, conv_SD={row['conv_sd']}")
 

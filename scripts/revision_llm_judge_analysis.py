@@ -83,7 +83,11 @@ def advantage(H, f):
     return wf, wh
 
 
-def alt_test(H, f, eps):
+def alt_test(H, f, eps, groups=None):
+    """The alternative annotator test. The t test treats each note as an independent instance, as
+    in the published test. The notes here are nested in conversations (several models' notes of
+    one conversation), so with `groups` the same test is also made with a standard error that is
+    robust to that clustering (CR1) and with one fewer degrees of freedom than conversations."""
     wf, wh = advantage(H, f)
     d = wh - wf; n = len(d); ps = []
     for j in range(d.shape[1]):
@@ -91,7 +95,18 @@ def alt_test(H, f, eps):
         ps.append(float(stats.t.cdf((d[:, j].mean() - eps) / (sd / np.sqrt(n)), n - 1)) if sd > 0
                   else float(d[:, j].mean() >= eps))
     reject = by_reject(ps)
-    return dict(rho_f=wf.mean(0), rho_h=wh.mean(0), p=np.array(ps), reject=reject, omega=reject.mean(), rho=wf.mean())
+    out = dict(rho_f=wf.mean(0), rho_h=wh.mean(0), p=np.array(ps), reject=reject, omega=reject.mean(), rho=wf.mean())
+    if groups is not None:
+        codes = pd.factorize(groups)[0]; G = codes.max() + 1; pc = []
+        for j in range(d.shape[1]):
+            resid = d[:, j] - d[:, j].mean()
+            sums = np.bincount(codes, weights=resid, minlength=G)
+            se = np.sqrt(G / (G - 1) * np.sum(sums ** 2)) / n
+            pc.append(float(stats.t.cdf((d[:, j].mean() - eps) / se, G - 1)) if se > 0
+                      else float(d[:, j].mean() >= eps))
+        rc = by_reject(pc)
+        out.update(p_clustered=np.array(pc), reject_clustered=rc, omega_clustered=rc.mean())
+    return out
 
 
 def boot_groups(groups, rng):
@@ -237,11 +252,16 @@ def main():
                            advantage_probability=wf.mean(), rater_advantage_probability=wh.mean())
                 row["ci_lo"], row["ci_hi"] = ci([wf[d].mean() for d in draws])
                 for e in EPSILONS:
-                    t = alt_test(H[m][use], f, e)
+                    t = alt_test(H[m][use], f, e, groups)
                     row[f"winning_rate_eps{e}"] = t["omega"]; row[f"passes_eps{e}"] = bool(t["omega"] >= 0.5)
                     if e == EPSILONS[0]:
                         for k, rt in enumerate(raters):
                             row[f"judge_vs_{rt}"] = t["rho_f"][k]; row[f"{rt}_vs_judge"] = t["rho_h"][k]; row[f"p_{rt}"] = t["p"][k]
+                        row["winning_rate_clustered_eps0.2"] = t["omega_clustered"]
+                        row["passes_clustered_eps0.2"] = bool(t["omega_clustered"] >= 0.5)
+                        row["n_conversations"] = int(len(set(groups)))
+                        for k, rt in enumerate(raters):
+                            row[f"p_clustered_{rt}"] = t["p_clustered"][k]
                 alt_rows.append(row)
             pooled = np.mean(per_dim, axis=0)  # per note, over the six dimensions and the three raters
             rho_notes[(j, sub)] = pd.Series(pooled, index=idx)
@@ -402,10 +422,11 @@ def main():
     # ---- 6. selection ----
     print(f"\n== 6. Selection on the {select_on} notes")
     print("   (advantage probability over the six dimensions; rater: the same share for a clinician left out in turn;")
-    print("    dims passed: dimensions on which the judge passes the alternative annotator test at epsilon 0.2)")
+    print("    dims passed: dimensions on which the judge passes the alternative annotator test at epsilon 0.2,")
+    print("    first with each note as an independent instance, then with a standard error clustered on the conversation)")
     pool = alt[alt.measure == "six dimensions"]
     single = [j for j in names if j != "mean of judges"]
-    print(f"{'judge':22s} {'notes':16s} {'n':>4s} {'adv. prob.':>10s} {'95% CI':>16s} {'rater':>6s} {'dims passed':>11s} "
+    print(f"{'judge':22s} {'notes':16s} {'n':>4s} {'adv. prob.':>10s} {'95% CI':>16s} {'rater':>6s} {'dims passed':>11s} {'clustered':>9s} "
           f"{'rho comp.':>9s} {'abs. diff':>9s} {'judge-clin.':>11s} {'pairs agree':>11s}")
     for j in names:
         for sub in shown:
@@ -417,7 +438,7 @@ def main():
             c = agr[(agr.judge == j) & (agr.notes_set == sub) & (agr.measure == "composite")].iloc[0]
             pa = summary[(summary.judge == j) & (summary.measure == "composite")][f"{sub.replace(' ', '_')}_agreement"]
             print(f"{j:22s} {sub:16s} {int(x.n_notes):4d} {x.advantage_probability:10.3f} {x.ci_lo:7.3f} to {x.ci_hi:<6.3f} "
-                  f"{x.rater_advantage_probability:6.3f} {int(dims['passes_eps0.2'].sum()):>7d} of 6 {fmt(c.rho):>9s} "
+                  f"{x.rater_advantage_probability:6.3f} {int(dims['passes_eps0.2'].sum()):>7d} of 6 {int(dims['passes_clustered_eps0.2'].sum()):>4d} of 6 {fmt(c.rho):>9s} "
                   f"{c.mean_absolute_difference:9.2f} {c.mean_difference:+11.2f} {fmt(float(pa.iloc[0]) if len(pa) else np.nan):>11s}")
     if "mean of judges" in names:
         print("mean of judges has fractional scores and so cannot tie with a rater, which lowers its advantage probability;")
