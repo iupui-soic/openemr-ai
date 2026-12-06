@@ -1,3 +1,12 @@
+"""Note structure extractor, spare copy that calls OpenAI gpt-4o.
+
+This is not the script that built the schema index used for the results in
+this repository. Those note structures were extracted from 1,000 MIMIC-IV
+notes with a locally hosted MedGemma 27B. That MedGemma 27B extractor is not
+available now, and it will be replaced by one that uses MedGemma 2. This
+gpt-4o version was kept as a spare and reads data/Top_100.txt. It is not part
+of any reported run.
+"""
 import os
 import re
 import json
