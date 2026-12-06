@@ -49,6 +49,9 @@ def load_model():
         model_name=MODEL_ID,
         map_location=device,
     )
+    # Enable NVIDIA's official local attention + conv chunking so long (>15 min) recordings do not OOM
+    model.change_attention_model(self_attention_model="rel_pos_local_attn", att_context_size=[256, 256])
+    model.change_subsampling_conv_chunking_factor(1)
     model.eval()
     print(f"  loaded in {time.time() - t0:.1f}s")
     return model

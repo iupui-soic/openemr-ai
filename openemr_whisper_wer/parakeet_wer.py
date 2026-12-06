@@ -11,8 +11,8 @@ Usage:
     python parakeet_wer.py --output results.csv
     python parakeet_wer.py --kaggle  # Evaluate on Kaggle medical speech dataset
     python parakeet_wer.py --kaggle --split validate --output-dir ./results
-    python parakeet_wer.py --local-dataset primock57 --output results/primock57-parakeet.csv
-    python parakeet_wer.py --local-dataset fareez --output results/fareez-parakeet.csv
+    python parakeet_wer.py --local-dataset primock57 --local-attention --output results/primock57-parakeet.csv
+    python parakeet_wer.py --local-dataset fareez --local-attention --output results/fareez-parakeet.csv
 
 Requirements:
     pip install modal jiwer pandas requests notion-client httpx
@@ -28,6 +28,7 @@ if not os.environ.get("MODAL_IS_REMOTE"):
         NotionFetcher,
         WERCalculator,
         calculate_and_save_results,
+        add_normalized_wer,
     )
 
 # ============================================================================
@@ -42,7 +43,7 @@ MODEL_ID = "nvidia/parakeet-tdt-1.1b"
 kaggle_volume = modal.Volume.from_name("medical-speech-dataset")
 
 parakeet_image = (
-    modal.Image.debian_slim(python_version="3.10")
+    modal.Image.debian_slim(python_version="3.11")
     .apt_install("git", "libsndfile1", "ffmpeg", "build-essential")
     .pip_install(
         "cython",
@@ -59,6 +60,11 @@ parakeet_image = (
 
 @app.cls(image=parakeet_image, gpu="A100", timeout=600)
 class ParakeetTranscriber:
+    # Local attention lets recordings longer than about 15 minutes fit in GPU memory.
+    # It changes the transcript of any recording longer than its context, so it is
+    # off unless --local-attention is given.
+    local_attention: bool = modal.parameter(default=False)
+
     @modal.enter()
     def load_model(self):
         import nemo.collections.asr as nemo_asr
@@ -69,6 +75,9 @@ class ParakeetTranscriber:
             model_name=MODEL_ID,
             map_location="cuda"
         )
+        if self.local_attention:
+            self.model.change_attention_model(self_attention_model="rel_pos_local_attn", att_context_size=[256, 256])
+            self.model.change_subsampling_conv_chunking_factor(1)
         self.model.eval()
         print("Model loaded!")
 
@@ -162,6 +171,9 @@ class ParakeetKaggleEvaluator:
             model_name=MODEL_ID,
             map_location="cuda"
         )
+        # Kaggle utterances are shorter than the local attention context, so this changes no transcript.
+        self.model.change_attention_model(self_attention_model="rel_pos_local_attn", att_context_size=[256, 256])
+        self.model.change_subsampling_conv_chunking_factor(1)
         self.model.eval()
         print("Model loaded!")
 
@@ -249,6 +261,7 @@ def run_pipeline(
         database_id: str,
         output_csv: str = "results.csv",
         error_report_path: str = "error_analysis.txt",
+        local_attention: bool = False,
 ):
     """
     Run the complete Parakeet WER pipeline.
@@ -281,7 +294,7 @@ def run_pipeline(
     print("\n[2/5] Starting Parakeet transcription...")
 
     with app.run():
-        transcriber = ParakeetTranscriber()
+        transcriber = ParakeetTranscriber(local_attention=local_attention)
 
         for i, entry in enumerate(entries):
             name = entry["name"]
@@ -335,6 +348,7 @@ def run_pipeline(
 def run_local_pipeline(
         dataset_name: str,
         output_csv: str = "results.csv",
+        local_attention: bool = False,
 ):
     """
     Run Parakeet WER evaluation on a local dataset (PriMock57 or Fareez OSCE).
@@ -367,7 +381,7 @@ def run_local_pipeline(
     results = []
 
     with app.run():
-        transcriber = ParakeetTranscriber()
+        transcriber = ParakeetTranscriber(local_attention=local_attention)
 
         for i, entry in enumerate(entries):
             print(f"\n  [{i+1}/{len(entries)}] {entry['file_name']}")
@@ -454,7 +468,7 @@ def run_kaggle_pipeline(
 
     # Save results
     output_csv = os.path.join(output_dir, f"kaggle-results-{model_name}.csv")
-    df = pd.DataFrame(results)
+    df = add_normalized_wer(pd.DataFrame(results))
     df.to_csv(output_csv, index=False)
 
     # Calculate summary
@@ -530,12 +544,20 @@ def main():
         help="Use a local dataset (PriMock57 or Fareez OSCE)",
     )
 
+    parser.add_argument(
+        "--local-attention",
+        action="store_true",
+        help="Use local attention (context 256) and convolution chunking, for recordings "
+             "too long for full attention (institutional and local dataset modes)",
+    )
+
     args = parser.parse_args()
 
     if args.local_dataset:
         run_local_pipeline(
             dataset_name=args.local_dataset,
             output_csv=args.output,
+            local_attention=args.local_attention,
         )
     elif args.kaggle:
         run_kaggle_pipeline(
@@ -547,6 +569,7 @@ def main():
             database_id=args.database_id,
             output_csv=args.output,
             error_report_path=args.error_report,
+            local_attention=args.local_attention,
         )
 
 

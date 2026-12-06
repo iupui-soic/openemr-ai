@@ -25,6 +25,7 @@ if not os.environ.get("MODAL_IS_REMOTE"):
         NotionFetcher,
         WERCalculator,
         calculate_and_save_results,
+        add_normalized_wer,
     )
 
 app = modal.App("voxtral-kaggle-transcription")
@@ -253,7 +254,7 @@ def main():
         ev = VoxtralKaggleEvaluator()
         results = ev.evaluate_dataset.remote(args.split)
 
-    df = pd.DataFrame(results)
+    df = add_normalized_wer(pd.DataFrame(results))
     out = Path(args.output_dir) / f"kaggle-results-{SHORT}.csv"
     df.to_csv(out, index=False)
     valid = df.dropna(subset=["wer"])

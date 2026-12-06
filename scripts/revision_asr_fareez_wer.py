@@ -21,7 +21,7 @@ NAMES = {"voxtral-mini": "Voxtral Mini 3B", "parakeet": "Parakeet TDT 1.1B", "ca
          "parakeet-tdt-06b-v2": "Parakeet TDT 0.6B v2", "medasr": "MedASR"}
 CORRUPT = {"RES0002", "RES0054"}
 PUNCT = {i: None for i in range(sys.maxunicode + 1) if unicodedata.category(chr(i)).startswith("P")}
-TAG = re.compile(r"(?:(?<=\s)|^)[DP]:(?=\s|$)")
+TAG = re.compile(r"(?:^|(?<=\n))[ \t]*[DPdp]:+\s*|(?:(?<=\s)|^)[DP]:(?=\s|$)")
 
 def words(s):
     return str(s).translate(PUNCT).lower().split()
@@ -58,7 +58,9 @@ def main():
                  wer_common=round(100 * P.loc[common, k].mean(), 2)) for k in NAMES]
     print(f"\nFiles common to all {len(NAMES)} models: {len(common)}")
     print(pd.DataFrame(rows).sort_values("wer").to_string(index=False))
-    P.to_csv("fareez_wer_labels_removed.csv")
+    out_path = a.repo.rstrip("/") + "/rag_models/results/revision/fareez_wer_labels_removed.csv"
+    P.to_csv(out_path)
+    print(f"Saved {out_path}")
 
 if __name__ == "__main__":
     main()

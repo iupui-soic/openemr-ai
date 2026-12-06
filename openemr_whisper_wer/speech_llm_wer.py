@@ -691,7 +691,7 @@ def run_pipeline(
 # Fareez references begin every turn with "D:" or "P:". The labels are not spoken,
 # so they are removed before scoring (the same pattern as
 # scripts/revision_asr_fareez_wer.py, which the README's Fareez column uses).
-FAREEZ_SPEAKER_LABEL = re.compile(r"(?:(?<=\s)|^)[DP]:(?=\s|$)")
+FAREEZ_SPEAKER_LABEL = re.compile(r"(?:^|(?<=\n))[ \t]*[DPdp]:+\s*|(?:(?<=\s)|^)[DP]:(?=\s|$)")
 
 
 def load_local_entries(dataset_name: str) -> list[dict]:

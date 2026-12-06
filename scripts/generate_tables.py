@@ -33,10 +33,12 @@ def table1_asr():
             df = pd.read_csv(csv_file)
             if "wer" not in df.columns:
                 continue
-            # Extract model name from filename
+            # Extract model name from filename (strip redundant "results-" prefix if present)
             stem = csv_file.stem
             parts = stem.split("-", 1)
             model = parts[1] if len(parts) > 1 else stem
+            if model.startswith("results-"):
+                model = model[len("results-"):]
             # Exclude error rows (WER=1.0 from failed transcriptions)
             valid = df[~df["error"].notna()] if "error" in df.columns else df
             if len(valid) == 0:
@@ -48,32 +50,30 @@ def table1_asr():
             if model not in results:
                 results[model] = {}
             results[model][ds_name] = avg_wer
+            if "wer_norm" in valid.columns:
+                results[model][f"{ds_name} norm."] = valid["wer_norm"].mean() * 100
             results[model][f"{ds_name}_n"] = f"{n_ok}/{n_total}"
 
     if not results:
         print("  No ASR results found. Run Part 1 first.")
         return
 
-    datasets = list(dataset_patterns.keys())
+    # Each dataset is followed by its normalized WER (Whisper English text normalizer).
+    datasets = [c for ds in dataset_patterns for c in (ds, f"{ds} norm.")]
     header = f"{'Model':<25}"
     for ds in datasets:
-        header += f"  {ds:<15}"
-    header += f"  {'Avg':<10}"
+        header += f"  {ds:<20}"
     print(header)
     print("-" * 110)
 
     for model in sorted(results.keys()):
         row = f"{model:<25}"
-        vals = []
         for ds in datasets:
             val = results[model].get(ds)
             if val is not None:
-                row += f"  {val:>6.2f}{'':>9}"
-                vals.append(val)
+                row += f"  {val:>6.2f}{'':>14}"
             else:
-                row += f"  {'--':>6}{'':>9}"
-        avg = sum(vals) / len(vals) if vals else 0
-        row += f"  {avg:>6.2f}"
+                row += f"  {'--':>6}{'':>14}"
         print(row)
 
 
@@ -94,42 +94,23 @@ def table2_rag():
 
 
 def table3_elm():
-    """Table 3: ELM validation results across all models."""
+    """Table 3: ELM validation results across all models (41-case multi-trial summary)."""
     print("\n" + "=" * 110)
-    print("TABLE 3: ELM JSON Validation Results (22 test cases: 15 valid + 7 invalid)")
+    print("TABLE 3: ELM JSON Validation Results (41 test cases: 16 valid + 25 invalid, 5 trials)")
     print("=" * 110)
 
-    elm_dir = Path("cdr_elmjson_validator/results")
-    if not elm_dir.exists():
-        print("  No ELM results found. Run Part 3 first.")
+    summary_csv = Path("cdr_elmjson_validator/results/multi_trial/multi_trial_summary.csv")
+    if not summary_csv.exists():
+        print("  No 41-case multi-trial summary found.")
         return
 
-    csv_files = sorted(elm_dir.glob("elm-*.csv"))
-    if not csv_files:
-        csv_files = sorted(elm_dir.glob("results-*.csv"))
-    if not csv_files:
-        csv_files = sorted(elm_dir.glob("results_*.csv"))
-    if not csv_files:
-        print("  No ELM result CSV files found.")
-        return
-
-    header = f"{'Model':<25} {'Accuracy':<12} {'Correct/Total':<15} {'Avg Time (s)':<14}"
+    df = pd.read_csv(summary_csv).sort_values("mean_accuracy", ascending=False)
+    header = f"{'Model':<25} {'Mean Acc':<12} {'SD':<8} {'Min-Max':<16} {'Trials':<8}"
     print(header)
-    print("-" * 70)
-
-    rows = []
-    for csv_file in csv_files:
-        df = pd.read_csv(csv_file)
-        model = csv_file.stem.replace("elm-", "").replace("results-", "").replace("results_", "")
-        total = len(df)
-        correct = df["correct"].sum() if "correct" in df.columns else 0
-        accuracy = correct / total * 100 if total > 0 else 0
-        avg_time = df["time_seconds"].mean() if "time_seconds" in df.columns else 0
-        rows.append((accuracy, model, correct, total, avg_time))
-
-    # Sort by accuracy descending
-    for accuracy, model, correct, total, avg_time in sorted(rows, reverse=True):
-        print(f"{model:<25} {accuracy:>6.1f}%{'':>5} {int(correct)}/{total}{'':>9} {avg_time:>8.2f}")
+    print("-" * 75)
+    for r in df.itertuples(index=False):
+        print(f"{r.model:<25} {r.mean_accuracy*100:>6.1f}%{'':>4} {r.std_accuracy*100:>5.1f}%{'':>2} "
+              f"{r.min_accuracy*100:>5.1f}-{r.max_accuracy*100:<5.1f}%{'':>3} {int(r.n_trials):<8}")
 
 
 if __name__ == "__main__":

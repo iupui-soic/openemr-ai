@@ -222,7 +222,7 @@ jobs:
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
           cd openemr_whisper_wer
-          python whisper_wer.py --output results-whisper-large-v3-turbo.csv
+          python whisper_wer.py --output results-whisper-large-v3-turbo.csv --loop-guards
 
       - name: Run Kaggle evaluation
         if: steps.check.outputs.kaggle_run == 'true'
@@ -312,7 +312,7 @@ jobs:
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
           cd openemr_whisper_wer
-          python whisper_wer.py --output results-whisper-large-v3.csv --use-large-v3
+          python whisper_wer.py --output results-whisper-large-v3.csv --use-large-v3 --loop-guards
 
       - name: Run Kaggle evaluation
         if: steps.check.outputs.kaggle_run == 'true'
@@ -1458,4 +1458,3 @@ jobs:
           done
           echo "::error::Push kept being rejected. Commit the result files by hand from this run's artifacts."
           exit 1
-          retention-days: 90

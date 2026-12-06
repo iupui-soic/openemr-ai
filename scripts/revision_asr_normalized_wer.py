@@ -15,8 +15,9 @@ For each model and file it computes:
 Fareez references have the "D:" and "P:" speaker labels removed, and the two references with
 text-encoding errors (RES0002, RES0054) are left out, as in revision_asr_fareez_wer.py.
 
-The institutional and Kaggle result files hold scores only, with no text, so they cannot be
-rescored here. Their normalized scores exist only for the three speech_llm_wer.py models.
+The institutional and Kaggle result files of the WER workflow hold scores only, with no text, so
+they cannot be rescored here (except kaggle-results-parakeet-tdt-06b-v2.csv and stored Whisper Edge
+transcripts). Their normalized scores in the README come from the three speech_llm_wer.py models.
 
 Models are compared with a paired bootstrap over the files that both models of a pair completed
 (10,000 resamples of files). A difference is marked significant when its 95% interval excludes zero.
@@ -60,7 +61,7 @@ NAMES = {
 DATASETS = {"primock57": "PriMock57", "fareez": "Fareez OSCE"}
 CORRUPT = {"RES0002", "RES0054"}
 PUNCT = {i: None for i in range(sys.maxunicode + 1) if unicodedata.category(chr(i)).startswith("P")}
-TAG = re.compile(r"(?:(?<=\s)|^)[DP]:(?=\s|$)")
+TAG = re.compile(r"(?:^|(?<=\n))[ \t]*[DPdp]:+\s*|(?:(?<=\s)|^)[DP]:(?=\s|$)")
 # A model that completed fewer than half of a dataset's files is left out of the common subset
 # that the ranks are computed on, and its own row is still reported on the files it completed.
 # That was Whisper Large v3 on Fareez (83 of 270 files) until its rerun of 2026-12-06.
@@ -209,6 +210,7 @@ def main():
             idx = rng.integers(0, len(d), size=(a.resamples, len(d)))
             boot = d[idx].mean(axis=1)
             lo, hi = np.percentile(boot, [2.5, 97.5])
+            bca_lo, bca_hi = bca_mean_ci(d, rng_bca, a.resamples)
             # Two-sided bootstrap P value from the same resamples: twice the smaller share of
             # resampled mean differences on either side of zero.
             p = min(1.0, 2 * min((np.sum(boot <= 0) + 1) / (len(boot) + 1),
@@ -216,7 +218,9 @@ def main():
             pairwise.append(dict(dataset=ds, model_a=NAMES[ka], model_b=NAMES[kb], n_common=len(d),
                                  delta_norm_a_minus_b=round(100 * d.mean(), 2),
                                  ci_lo=round(100 * lo, 2), ci_hi=round(100 * hi, 2),
-                                 significant=bool(lo > 0 or hi < 0), p_boot=p))
+                                 ci_bca_lo=round(100 * bca_lo, 2), ci_bca_hi=round(100 * bca_hi, 2),
+                                 significant=bool(lo > 0 or hi < 0),
+                                 significant_bca=bool(bca_lo > 0 or bca_hi < 0), p_boot=p))
 
         # Holm adjustment over the 55 pairs of this dataset.
         rows = [r for r in pairwise if r["dataset"] == ds]
@@ -239,20 +243,29 @@ def main():
         print(f"\nLowest normalized WER: {best}. Not separated from it by the paired bootstrap: "
               f"{', '.join(tied_names) or 'none'}.")
         n_sig = int(P.significant.sum())
-        print(f"Model pairs with a significant difference: {n_sig} of {len(P)}. "
+        n_sig_bca = int(P.significant_bca.sum())
+        print(f"Model pairs with a significant difference (percentile 95% CI): {n_sig} of {len(P)} "
+              f"(BCa 95% CI: {n_sig_bca} of {len(P)}). "
               f"After Holm adjustment over the {len(P)} pairs: {int(P.significant_holm.sum())}.")
         lost = P[P.significant & ~P.significant_holm]
         for r in lost.itertuples(index=False):
             print(f"  no longer significant after Holm: {r.model_a} vs {r.model_b} "
                   f"(P {r.p_boot:.4f}, adjusted {r.p_holm:.4f})")
+        bca_diff = P[P.significant != P.significant_bca]
+        for r in bca_diff.itertuples(index=False):
+            print(f"  percentile vs BCa differ (unadjusted): {r.model_a} vs {r.model_b} "
+                  f"(pct [{r.ci_lo:+.2f}, {r.ci_hi:+.2f}], BCa [{r.ci_bca_lo:+.2f}, {r.ci_bca_hi:+.2f}], P_holm {r.p_holm:.4f})")
         adjacent = [(order[i], order[i + 1]) for i in range(len(order) - 1)]
         print("\nAdjacent models in the normalized ranking (delta is first minus second, percentage points):")
         for m1, m2 in adjacent:
             row = P[((P.model_a == m1) & (P.model_b == m2)) | ((P.model_a == m2) & (P.model_b == m1))].iloc[0]
             sign = 1 if row.model_a == m1 else -1
             lo, hi = sorted((sign * row.ci_lo, sign * row.ci_hi))
+            blo, bhi = sorted((sign * row.ci_bca_lo, sign * row.ci_bca_hi))
+            verdict = ("significant (Holm)" if row.significant_holm
+                       else ("unadjusted only (fails Holm)" if row.significant else "not significant"))
             print(f"  {m1:26s} vs {m2:26s} n={row.n_common:3d}  delta {sign * row.delta_norm_a_minus_b:+6.2f} "
-                  f"[{lo:+6.2f}, {hi:+6.2f}]  {'significant' if row.significant else 'not significant'}")
+                  f"pct[{lo:+6.2f}, {hi:+6.2f}] BCa[{blo:+6.2f}, {bhi:+6.2f}]  {verdict}")
 
     PF = pd.concat(per_file, ignore_index=True).drop(columns=["wer_norm_stored"])
     PF.to_csv(f"{out}/asr_normalized_wer_per_file.csv", index=False, float_format="%.6f")

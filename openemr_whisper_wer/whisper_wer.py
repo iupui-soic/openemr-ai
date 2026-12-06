@@ -26,6 +26,7 @@ if not os.environ.get("MODAL_IS_REMOTE"):
         NotionFetcher,
         WERCalculator,
         calculate_and_save_results,
+        add_normalized_wer,
     )
 
 # ============================================================================
@@ -329,6 +330,7 @@ def run_pipeline(
         output_csv: str = "results.csv",
         use_large_v3: bool = False,
         error_report_path: str = "error_analysis.txt",
+        loop_guards: bool = False,
 ):
     """
     Run the complete Whisper WER pipeline.
@@ -363,7 +365,7 @@ def run_pipeline(
     print("\n[2/5] Starting Whisper transcription...")
 
     with app.run():
-        transcriber = WhisperTranscriber(model_id=model_id)
+        transcriber = WhisperTranscriber(model_id=model_id, loop_guards=loop_guards)
 
         for i, entry in enumerate(entries):
             name = entry["name"]
@@ -550,7 +552,7 @@ def run_kaggle_pipeline(
 
     # Save results
     output_csv = os.path.join(output_dir, f"kaggle-results-{model_name}.csv")
-    df = pd.DataFrame(results)
+    df = add_normalized_wer(pd.DataFrame(results))
     df.to_csv(output_csv, index=False)
 
     # Calculate summary
@@ -635,7 +637,7 @@ def main():
         "--loop-guards",
         action="store_true",
         help="Decode in sequence with Whisper's temperature fallback and thresholds "
-             "(Kaggle and local dataset modes). Without it the chunked pipeline is used, as in the first runs",
+             "(all modes: institutional Notion, Kaggle, and local datasets). Without it the chunked pipeline is used, as in the first runs",
     )
 
     parser.add_argument("--shard", default=None,
@@ -684,6 +686,7 @@ def main():
             output_csv=args.output,
             use_large_v3=args.use_large_v3,
             error_report_path=args.error_report,
+            loop_guards=args.loop_guards,
         )
 
 

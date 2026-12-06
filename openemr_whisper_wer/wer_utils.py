@@ -450,7 +450,37 @@ def generate_error_report(
 # ============================================================================
 
 # Columns of a result file that hold no text: the name and the scores.
-SCORE_COLUMNS = ["name", "wer", "mer", "wil", "insertions", "deletions", "substitutions", "hits"]
+SCORE_COLUMNS = ["name", "wer", "mer", "wil", "insertions", "deletions", "substitutions", "hits", "wer_norm"]
+
+_english_normalizer = None
+
+
+def normalized_wer(reference: str, hypothesis: str) -> float:
+    """WER after the Whisper English text normalizer is applied to both texts.
+
+    The normalizer writes numbers as digits, expands contractions, unifies British
+    and American spellings and drops fillers such as "um". This is the score of the
+    main results table.
+    """
+    global _english_normalizer
+    if _english_normalizer is None:
+        from whisper_normalizer.english import EnglishTextNormalizer
+        _english_normalizer = EnglishTextNormalizer()
+    ref = _english_normalizer(reference)
+    hyp = _english_normalizer(hypothesis)
+    if not ref:
+        return float("nan")
+    return jiwer.wer(ref, hyp)
+
+
+def add_normalized_wer(df):
+    """Add the wer_norm column to a result frame that holds ground_truth and transcript."""
+    if "wer_norm" in df.columns or not {"ground_truth", "transcript"} <= set(df.columns):
+        return df
+    failed = df["error"].notna() if "error" in df.columns else [False] * len(df)
+    df["wer_norm"] = [float("nan") if bad else normalized_wer(ref, hyp if isinstance(hyp, str) else "")
+                      for ref, hyp, bad in zip(df["ground_truth"], df["transcript"], failed)]
+    return df
 
 
 def on_github_actions() -> bool:
@@ -489,6 +519,11 @@ def calculate_and_save_results(
     # Calculate summary
     print("\n[3/5] Calculating statistics...")
     valid = [r for r in results if "error" not in r]
+    # The normalized score is computed here, while the text is at hand, because a
+    # workflow run keeps only the scores.
+    for r in valid:
+        if "wer_norm" not in r:
+            r["wer_norm"] = normalized_wer(r["ground_truth"], r["transcript"])
 
     if valid:
         avg_wer = sum(r["wer"] for r in valid) / len(valid)

@@ -27,6 +27,7 @@ if not os.environ.get("MODAL_IS_REMOTE"):
         NotionFetcher,
         WERCalculator,
         calculate_and_save_results,
+        add_normalized_wer,
     )
 
 # ============================================================================
@@ -41,7 +42,7 @@ MODEL_ID = "nvidia/canary-1b-v2"
 kaggle_volume = modal.Volume.from_name("medical-speech-dataset")
 
 canary_image = (
-    modal.Image.debian_slim(python_version="3.10")
+    modal.Image.debian_slim(python_version="3.11")
     .apt_install("git", "libsndfile1", "ffmpeg", "build-essential")
     .pip_install(
         "cython",
@@ -458,7 +459,7 @@ def run_kaggle_pipeline(
 
     # Save results
     output_csv = os.path.join(output_dir, f"kaggle-results-{model_name}.csv")
-    df = pd.DataFrame(results)
+    df = add_normalized_wer(pd.DataFrame(results))
     df.to_csv(output_csv, index=False)
 
     # Calculate summary

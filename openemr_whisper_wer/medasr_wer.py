@@ -28,6 +28,7 @@ if not os.environ.get("MODAL_IS_REMOTE"):
         NotionFetcher,
         WERCalculator,
         calculate_and_save_results,
+        add_normalized_wer,
     )
 
 # ============================================================================
@@ -287,7 +288,7 @@ class MedASRKaggleEvaluator:
         import sys
         import librosa
         sys.path.insert(0, "/root")
-        from wer_utils import load_kaggle_dataset
+        from wer_utils import load_kaggle_dataset, calculate_wer_metrics
 
         entries = load_kaggle_dataset(split)
         results = []
@@ -308,8 +309,8 @@ class MedASRKaggleEvaluator:
                 else:
                     result = self.pipe(audio, decoder_kwargs=dict(beam_width=8))
 
-                transcript = result['text'].strip()
-                metrics = _calculate_medasr_wer(entry["transcript"], transcript)
+                transcript = result['text'].replace("</s>", "").strip()
+                metrics = calculate_wer_metrics(entry["transcript"], transcript)
                 print(f"  WER: {metrics['wer']:.2%}")
 
                 results.append({
@@ -544,7 +545,7 @@ def run_kaggle_pipeline(
 
     # Save results
     output_csv = os.path.join(output_dir, f"kaggle-results-{model_name}.csv")
-    df = pd.DataFrame(results)
+    df = add_normalized_wer(pd.DataFrame(results))
     df.to_csv(output_csv, index=False)
 
     # Calculate summary

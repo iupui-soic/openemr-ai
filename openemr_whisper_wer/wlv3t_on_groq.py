@@ -28,6 +28,7 @@ from wer_utils import (
     NotionFetcher,
     WERCalculator,
     calculate_and_save_results,
+    add_normalized_wer,
 )
 
 # Modal imports for Kaggle evaluation
@@ -101,6 +102,7 @@ class GroqTranscriber:
                 transcription = self.client.audio.transcriptions.create(
                     file=(os.path.basename(upload_path), audio_file.read()),
                     model=MODEL_ID,
+                    language="en",
                     temperature=0,
                     response_format="verbose_json",
                 )
@@ -159,6 +161,7 @@ class GroqKaggleEvaluator:
             transcription = self.client.audio.transcriptions.create(
                 file=(os.path.basename(audio_path), audio_file.read()),
                 model="whisper-large-v3-turbo",
+                language="en",
                 temperature=0,
                 response_format="verbose_json",
             )
@@ -426,7 +429,7 @@ def run_kaggle_pipeline(
 
     # Save results
     output_csv = os.path.join(output_dir, f"kaggle-results-{model_name}.csv")
-    df = pd.DataFrame(results)
+    df = add_normalized_wer(pd.DataFrame(results))
     df.to_csv(output_csv, index=False)
 
     # Calculate summary
