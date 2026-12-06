@@ -36,7 +36,10 @@ GROQ_PER_M_TOKENS = {  # (input, output)
 # ----------------------------------------------------------------------------------------------
 # Part A assumptions
 # ----------------------------------------------------------------------------------------------
-ASR_LOG = "openemr_whisper_wer/results/fareez-voxtral-mini.csv"   # compute_s per file, local RTX 6000 Ada
+# compute_s per file on a local RTX 6000 Ada, one process per GPU, with the token limit scaled to the
+# recording (timing pass of 2026-12-06). The compute_s column of fareez-voxtral-mini.csv is not used:
+# those transcripts were made with two processes on each GPU.
+ASR_LOG = "openemr_whisper_wer/results/voxtral-mini-timing.csv"
 ASR_LOG_GPU = "L40S"                                              # Modal GPU whose price the logged seconds are charged at
 ASR_LOG_MODEL = "Voxtral Mini 3B"
 DURATION_LOG = "openemr_whisper_wer/results/fareez_der.csv"       # duration_s per file
@@ -78,7 +81,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--repo", default="."); a = ap.parse_args()
     repo = a.repo.rstrip("/"); R = f"{repo}/rag_models"
 
-    asr = pd.read_csv(f"{repo}/{ASR_LOG}"); dur = pd.read_csv(f"{repo}/{DURATION_LOG}")
+    asr = pd.read_csv(f"{repo}/{ASR_LOG}"); asr = asr[asr.dataset == "fareez"]; dur = pd.read_csv(f"{repo}/{DURATION_LOG}")
     gpu_s = asr.compute_s.mean(); audio_s = dur.duration_s.mean()
     tok = {}
     for m in GROQ_PER_M_TOKENS:
