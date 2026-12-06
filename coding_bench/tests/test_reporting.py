@@ -451,3 +451,22 @@ def test_rescore_check_is_clean_on_the_committed_records():
     from coding_bench.bench import rescore
 
     assert rescore.run(check=True) == 0
+
+
+def test_evidence_and_distractors_are_tabulated_when_the_record_has_them():
+    """The record carries them, so the board shows them; an old record is skipped, not zeroed."""
+    old = make_run("old", 0.6, candidates="full")
+    new = make_run("new", 0.7, candidates="full")
+    new["metrics"]["core"].update({"micro_precision": 0.75, "micro_recall": 0.66})
+    new["metrics"]["evidence"] = {"evidence_coverage": 0.9, "evidence_hit_rate": 0.8,
+                                  "evidence_mean_iou": 0.5, "n_scored": 40}
+    new["metrics"]["scaling"] = {"candidate_space_size": 673.0, "distractor_fp_rate": 0.004}
+    new["predictions"] = [
+        {"note_id": "a", "gold": ["X1"], "pred": ["X1", "X2", "X3"]},
+        {"note_id": "b", "gold": ["X1"], "pred": []},
+    ]
+    assert "## Precision, distractors and evidence" not in reporting.render([old])
+    section = reporting.render([old, new]).split("## Precision, distractors and evidence")[1].split("\n## ")[0]
+    assert "model-new" in section and "model-old" not in section
+    # Two wrong codes over two notes, and the rate as a percentage.
+    assert "| 0.750 | 0.660 | 1.00 | 0.40% | 40 | 90.0% | 80.0% | 0.500 |" in section

@@ -396,6 +396,64 @@ Two limits on that rule. The intervals are not adjusted for the 294 comparisons 
 | scispaCy + SapBERT (entity match) | BGE-small (embed match) | icd10 | full | 578 | macro_f1 | -0.0172 | [-0.0248, -0.0050] | **yes** |
 | scispaCy + SapBERT (entity match) | BGE-small (embed match) | icd10 | full | 578 | exact_match | +0.0035 | [-0.0052, +0.0121] | no |
 
+## Precision, distractors and evidence
+
+The precision and recall behind each F1, the wrong codes a row adds, and whether the text cited for a correct code is the text the annotators marked.
+
+- **Wrong per note** is the mean number of predicted codes that are not in the note's gold set.
+- **Distractor rate** is the share of the offered codes outside the note's gold set that were predicted. At `gold` candidates no such code is offered, so the column is empty there. At `full` candidates the list is long, so a small rate is still many codes, and wrong per note is the figure to read it with.
+- **Evidence** is scored only on correctly predicted codes that have a gold span, so each row is scored on its own set of codes (the Scored column). Cited is the share of those codes for which the row gave a span. Overlap is the share of cited spans that touch a gold span. IoU is the mean intersection over union with the closest gold span. The two BGE-small baselines cite a whole chunk of the note, which gives a high overlap and an IoU near zero, so overlap alone does not show that a citation is precise.
+
+### cpt, full candidates
+
+| Model | n | Micro P | Micro R | Wrong per note | Distractor rate | Scored | Cited | Overlap | IoU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.6 27B | 312 | 0.828 | 0.862 | 0.19 | 0.31% | 280 | 88.9% | 53.8% | 0.437 |
+| Claude Sonnet 5 | 312 | 0.810 | 0.840 | 0.21 | 0.34% | 273 | 98.2% | 60.4% | 0.427 |
+| Qwen3.8 27B | 312 | 0.814 | 0.834 | 0.20 | 0.33% | 271 | 78.2% | 57.5% | 0.438 |
+| GPT-OSS 120B | 312 | 0.815 | 0.757 | 0.18 | 0.30% | 246 | 90.2% | 54.1% | 0.449 |
+| Muse Glimmer 30B | 312 | 0.791 | 0.535 | 0.15 | 0.25% | 174 | 92.5% | 65.8% | 0.588 |
+| BGE-small (embed match) | 312 | 0.157 | 0.302 | 1.68 | 2.81% | 98 | 100.0% | 69.4% | 0.042 |
+| scispaCy + SapBERT (entity match) | 312 | 0.207 | 0.185 | 0.74 | 1.23% | 60 | 100.0% | 5.0% | 0.022 |
+| BGE-small (retrieval, top 10) | 312 | 0.098 | 0.938 | 9.02 | 15.05% | 305 | 100.0% | 77.0% | 0.047 |
+
+### icd10, full candidates
+
+| Model | n | Micro P | Micro R | Wrong per note | Distractor rate | Scored | Cited | Overlap | IoU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.6 27B | 578 | 0.526 | 0.531 | 3.01 | 0.45% | 1930 | 92.1% | 84.5% | 0.730 |
+| Qwen3.8 27B | 578 | 0.542 | 0.511 | 2.72 | 0.41% | 1858 | 86.1% | 85.7% | 0.648 |
+| Claude Sonnet 5 | 578 | 0.580 | 0.461 | 2.10 | 0.31% | 1676 | 92.0% | 83.2% | 0.588 |
+| Muse Glimmer 30B | 578 | 0.537 | 0.349 | 1.89 | 0.28% | 1271 | 82.7% | 83.1% | 0.510 |
+| GPT-OSS 120B | 578 | 0.549 | 0.325 | 1.68 | 0.25% | 1181 | 90.2% | 84.8% | 0.674 |
+| BGE-small (retrieval, top 10) | 578 | 0.108 | 0.172 | 8.92 | 1.34% | 627 | 100.0% | 67.3% | 0.041 |
+| scispaCy + SapBERT (entity match) | 578 | 0.247 | 0.074 | 1.41 | 0.21% | 268 | 100.0% | 79.9% | 0.726 |
+| BGE-small (embed match) | 578 | 0.191 | 0.061 | 1.62 | 0.24% | 221 | 100.0% | 75.1% | 0.048 |
+
+### cpt, gold candidates
+
+| Model | n | Micro P | Micro R | Wrong per note | Distractor rate | Scored | Cited | Overlap | IoU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| BGE-small (embed match) | 312 | 1.000 | 0.920 | 0.00 |  | 299 | 100.0% | 70.6% | 0.042 |
+| Claude Sonnet 5 | 312 | 1.000 | 0.898 | 0.00 |  | 292 | 97.9% | 57.3% | 0.401 |
+| Qwen3.6 27B | 312 | 1.000 | 0.874 | 0.00 |  | 284 | 87.3% | 63.7% | 0.513 |
+| GPT-OSS 120B | 312 | 1.000 | 0.868 | 0.00 |  | 282 | 92.2% | 56.5% | 0.454 |
+| Qwen3.8 27B | 312 | 1.000 | 0.846 | 0.00 |  | 275 | 77.5% | 57.7% | 0.430 |
+| Muse Glimmer 30B | 150 | 1.000 | 0.381 | 0.00 |  | 59 | 79.7% | 38.3% | 0.237 |
+| scispaCy + SapBERT (entity match) | 312 | 1.000 | 0.366 | 0.00 |  | 119 | 100.0% | 4.2% | 0.015 |
+
+### icd10, gold candidates
+
+| Model | n | Micro P | Micro R | Wrong per note | Distractor rate | Scored | Cited | Overlap | IoU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.6 27B | 578 | 0.999 | 0.688 | 0.00 |  | 2504 | 91.9% | 83.9% | 0.720 |
+| Claude Sonnet 5 | 578 | 1.000 | 0.685 | 0.00 |  | 2492 | 92.0% | 82.7% | 0.577 |
+| GPT-OSS 120B | 578 | 1.000 | 0.655 | 0.00 |  | 2383 | 85.8% | 83.0% | 0.614 |
+| Qwen3.8 27B | 578 | 1.000 | 0.653 | 0.00 |  | 2374 | 84.3% | 86.3% | 0.626 |
+| Muse Glimmer 30B | 150 | 1.000 | 0.546 | 0.00 |  | 679 | 82.6% | 76.5% | 0.536 |
+| BGE-small (embed match) | 578 | 1.000 | 0.282 | 0.00 |  | 1025 | 100.0% | 62.6% | 0.037 |
+| scispaCy + SapBERT (entity match) | 578 | 1.000 | 0.197 | 0.00 |  | 716 | 100.0% | 75.3% | 0.693 |
+
 ## Frequency bands
 
 ### BGE-small (embed match), cpt, candidates gold

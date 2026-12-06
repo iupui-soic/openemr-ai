@@ -295,6 +295,65 @@ def _paired_section(valid: list[dict]) -> list[str]:
     return lines
 
 
+def _evidence_section(valid: list[dict]) -> list[str]:
+    """Precision and recall behind each F1, wrong codes, and the evidence scores.
+
+    The run records have always carried these. A row is left out when its record
+    predates them, so an old record cannot print as a row of zeros.
+    """
+    scored = [run for run in valid if run["metrics"].get("evidence") and run["metrics"].get("scaling")]
+    if not scored:
+        return []
+
+    lines = [
+        "## Precision, distractors and evidence",
+        "",
+        "The precision and recall behind each F1, the wrong codes a row adds, and "
+        "whether the text cited for a correct code is the text the annotators marked.",
+        "",
+        "- **Wrong per note** is the mean number of predicted codes that are not in "
+        "the note's gold set.",
+        "- **Distractor rate** is the share of the offered codes outside the note's "
+        "gold set that were predicted. At `gold` candidates no such code is offered, "
+        "so the column is empty there. At `full` candidates the list is long, so a "
+        "small rate is still many codes, and wrong per note is the figure to read it with.",
+        "- **Evidence** is scored only on correctly predicted codes that have a gold "
+        "span, so each row is scored on its own set of codes (the Scored column). "
+        "Cited is the share of those codes for which the row gave a span. Overlap is "
+        "the share of cited spans that touch a gold span. IoU is the mean "
+        "intersection over union with the closest gold span. The two BGE-small "
+        "baselines cite a whole chunk of the note, which gives a high overlap and "
+        "an IoU near zero, so overlap alone does not show that a citation is precise.",
+        "",
+    ]
+    for (task, space), ranked in conditions(scored):
+        lines += [
+            f"### {task}, {space} candidates",
+            "",
+            "| Model | n | Micro P | Micro R | Wrong per note | Distractor rate | Scored | Cited | Overlap | IoU |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for run in ranked:
+            manifest, metrics = run["manifest"], run["metrics"]
+            core, evidence = metrics["core"], metrics["evidence"]
+            rows = run.get("predictions") or []
+            wrong = (
+                f"{sum(len(set(row['pred']) - set(row['gold'])) for row in rows) / len(rows):.2f}"
+                if rows
+                else ""
+            )
+            distractor = "" if space == "gold" else f"{metrics['scaling']['distractor_fp_rate']:.2%}"
+            lines.append(
+                f"| {run_label(manifest)} | {manifest['n_notes']} "
+                f"| {core.get('micro_precision', 0):.3f} | {core.get('micro_recall', 0):.3f} "
+                f"| {wrong} | {distractor} "
+                f"| {evidence['n_scored']} | {evidence['evidence_coverage']:.1%} "
+                f"| {evidence['evidence_hit_rate']:.1%} | {evidence['evidence_mean_iou']:.3f} |"
+            )
+        lines.append("")
+    return lines
+
+
 def deduplicate(runs: list[dict]) -> list[dict]:
     """Keep one run per approach, model, task and candidate space: the best covered one.
 
@@ -634,6 +693,7 @@ def render(runs: list[dict]) -> str:
         lines.append("")
 
     lines += _paired_section(valid)
+    lines += _evidence_section(valid)
 
     if valid:
         lines += ["## Frequency bands", ""]

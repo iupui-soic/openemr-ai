@@ -325,7 +325,20 @@ label cardinality ratio. On top of that, and mandatory in every report:
   interval excludes zero.
 - **Evidence overlap** against MDACE's gold spans, which is what a coder
   reviewing a suggestion actually depends on.
+- **Wrong codes and distractor rate**: the wrong codes a row adds per note, and
+  the share of the offered wrong codes it selects.
 - **Operational**: latency, truncation rate, error rate, token usage.
+
+The board prints evidence overlap, wrong codes and the distractor rate, with the precision and recall behind each F1,
+under "Precision, distractors and evidence". Three things to read from it at
+`full` candidates. The models add 0.15 to 0.21 wrong CPT codes per note and 1.7
+to 3.0 wrong ICD-10 codes per note, and the row with the highest ICD-10 F1
+(Qwen3.6 27B) is also the one with the most wrong codes (3.0 per note, against
+2.1 for Claude Sonnet 5, which has the highest precision). The span a model
+cites for a correct ICD-10 code touches the annotators' span in 83 to 86% of
+cases, and for a correct CPT code in 54 to 66%. And the models give no span for
+2 to 22% of their correct codes. Evidence is scored on correct codes only, so
+each row is scored on a different set of codes and the columns are not a ranking.
 
 **What the intervals leave out.** Three limits, none of which a rerun is needed
 to state:
