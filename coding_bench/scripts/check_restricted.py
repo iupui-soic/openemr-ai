@@ -3,6 +3,7 @@
 Three checks, run over files added or modified in a commit or a pull request:
 
   1. Nothing over a size ceiling, because gold sets are large and source is not.
+     The ASR result folder is exempt from this check only (SIZE_EXEMPT_DIRS).
   2. No parquet, pickle, feather, or arrow, whatever the file is named.
   3. No MIMIC de-identification markers, which look like [** ... **]. This is the
      backstop that catches note text pasted into a notebook, a fixture, a test,
@@ -41,6 +42,18 @@ ALLOWLIST = {
 }
 
 
+# Folders where the size ceiling does not apply. The ASR result files hold the
+# transcripts of public recordings (PriMock57, Fareez OSCE), and one file of 270
+# consultations is 3 to 4 MB. The suffix check and the marker check still run there.
+SIZE_EXEMPT_DIRS = ("openemr_whisper_wer/results/",)
+
+
+def is_size_exempt(name: str) -> bool:
+    """Match a repo relative path or an absolute one, like is_allowlisted."""
+    normalised = Path(name).as_posix()
+    return any(normalised.startswith(entry) or ("/" + entry) in normalised for entry in SIZE_EXEMPT_DIRS)
+
+
 def is_allowlisted(name: str) -> bool:
     """Match whether the caller passed a repo relative path or an absolute one."""
     normalised = Path(name).as_posix()
@@ -72,7 +85,7 @@ def check(paths: list[str]) -> list[str]:
             continue
 
         size = path.stat().st_size
-        if size > MAX_BYTES:
+        if size > MAX_BYTES and not is_size_exempt(name):
             problems.append(f"{name}: {size / 1e6:.1f} MB exceeds the {MAX_BYTES / 1e6:.0f} MB ceiling")
 
         try:

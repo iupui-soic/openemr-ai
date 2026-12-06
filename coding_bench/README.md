@@ -410,7 +410,9 @@ The scan rejects any added file over 1 MB, any parquet or pickle whatever its
 name, and any file carrying two or more MIMIC de-identification markers of the
 `[** ... **]` form. The marker scan is the one that matters, because it catches
 note text in any container, not just the shape of the mistake that happened
-before.
+before. `openemr_whisper_wer/results/` is exempt from the size rule only: the
+transcript files of the public ASR datasets run to 3 or 4 MB, and the other two
+checks still apply to them.
 
 `data/gold/` and every parquet are gitignored. Public CI touches Tier 0 and
 Tier 1 only.

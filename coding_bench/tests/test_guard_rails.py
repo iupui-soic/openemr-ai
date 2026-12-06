@@ -43,6 +43,25 @@ def test_oversized_file_is_rejected(tmp_path):
     assert check_restricted.check([str(path)])
 
 
+def test_asr_results_are_exempt_from_the_size_rule_only(tmp_path):
+    folder = tmp_path / "openemr_whisper_wer" / "results"
+    folder.mkdir(parents=True)
+    big = folder / "fareez-model.csv"
+    big.write_bytes(b"x" * (check_restricted.MAX_BYTES + 1))
+    assert not check_restricted.check([str(big)])
+    assert not check_restricted.check(["openemr_whisper_wer/results/fareez-voxtral-mini.csv"])
+    notes = folder / "notes.csv"
+    notes.write_bytes(b"x" * (check_restricted.MAX_BYTES + 1) + b" [**Known lastname 1**] [**2101-4-6**]")
+    assert check_restricted.check([str(notes)])
+    blocked = folder / "frame.parquet"
+    blocked.write_bytes(b"PAR1")
+    assert check_restricted.check([str(blocked)])
+    elsewhere = tmp_path / "results" / "big.csv"
+    elsewhere.parent.mkdir()
+    elsewhere.write_bytes(b"x" * (check_restricted.MAX_BYTES + 1))
+    assert check_restricted.check([str(elsewhere)])
+
+
 def test_deid_markers_are_caught_in_any_container(tmp_path):
     """This is the check that matters. Note text is note text in any file type."""
     for name in ("notes.json", "fixture.py", "analysis.md", "notebook.ipynb", "data.csv"):
