@@ -5,7 +5,8 @@ results/multi_trial/, results/ablation_multi_trial/ and results/prompts/ and
 writes to results/analysis/:
 
   parser_rescore_41.csv            rows the old parser read wrongly, per result set
-  elm_metrics_41.csv               per-model metrics, as stored and after the re-score
+  elm_metrics_41.csv               per-model metrics, as stored and after the re-score, and
+                                   for the first runs in results/multi_trial/superseded/
   elm_accuracy_wilson_ci_41.csv    Wilson 95% interval on the majority-vote accuracy
   elm_mcnemar_pairwise_41.csv      exact McNemar test for each pair of the eight larger models
   ablation_mcnemar_41.csv          exact McNemar test, full pipeline against each ablation
@@ -15,10 +16,14 @@ writes to results/analysis/:
 Parser re-score. The parser used for the stored runs scored "VALID: YES" as
 invalid when the ERRORS field was anything other than the literal "none", for
 example "**None**", "None." or "None<unused95>VALID: YES". The raw answers were
-not saved, so the re-score works from the stored error text: a row scored
+not saved for those runs, so the re-score works from the stored error text: a row scored
 invalid whose error text says there are no errors is read as valid. For a row
 with "<unused95>" the verdict after the token is used. Rows where a model put
 correct statements under ERRORS cannot be found this way and are left as stored.
+
+The eight models of 4B and below were run again on 2026-12-06 with the corrected
+parser and the raw answer saved. Those files need no re-score. Their first runs
+are in results/multi_trial/superseded/ and are reported beside the rerun.
 
 The case is the unit of analysis. A model's five trials on one case are reduced
 to a majority vote, and tests compare models on the same 41 cases. Model-by-case
@@ -96,9 +101,15 @@ def read(pattern, **extra):
             d[k] = fn(os.path.basename(f), d)
         frames.append(d)
     d = pd.concat(frames, ignore_index=True)
-    d["valid"] = d["valid"].astype(bool)
     d["expected_valid"] = d["expected_valid"].astype(bool)
-    d["valid_rescored"] = [rescore_row(v, e) for v, e in zip(d["valid"], d["errors"])]
+    # Files written since the parser was corrected hold the raw answer. An answer
+    # with no verdict line has an empty "valid" there. It is scored as wrong on
+    # every case, so it is given the verdict opposite to the label.
+    has_raw = d["raw_response"].notna() if "raw_response" in d else pd.Series(False, index=d.index)
+    d["unparsed"] = has_raw & d["valid"].isna()
+    d["valid"] = d["valid"].where(~d["unparsed"], ~d["expected_valid"]).astype(bool)
+    d["valid_rescored"] = [v if raw else rescore_row(v, e)
+                           for v, e, raw in zip(d["valid"], d["errors"], has_raw)]
     d["correct"] = d["valid"] == d["expected_valid"]
     d["correct_rescored"] = d["valid_rescored"] == d["expected_valid"]
     return d
@@ -145,6 +156,7 @@ def metrics(d, col):
         "parametric_detected": round(100 * correct[cat == "parametric"].mean()),
         "semantic_detected": round(100 * correct[cat == "semantic"].mean()),
         "tp": tp, "fn": fn, "tn": tn, "fp": fp,
+        "answers_with_no_verdict": int(d["unparsed"].sum()),
     }
 
 
@@ -166,10 +178,33 @@ def add_holm(rows):
     return rows
 
 
+def refresh_summary(multi):
+    """Rewrite the rows of multi_trial_summary.csv for the models that were run again.
+
+    The other rows are left as the runners wrote them. A rerun model is one whose
+    trial files hold the raw answer.
+    """
+    path = RESULTS / "multi_trial" / "multi_trial_summary.csv"
+    summary = pd.read_csv(path, dtype=str)
+    for model, g in multi[multi["raw_response"].notna()].groupby("model"):
+        per_trial = g.groupby("trial")["correct"].agg(["sum", "mean"])
+        acc = per_trial["mean"].round(4)
+        row = {"model": model, "n_trials": str(len(per_trial)), "temperature": "0.1",
+               "mean_accuracy": repr(round(float(acc.mean()), 5)), "std_accuracy": repr(float(acc.std(ddof=1))),
+               "min_accuracy": repr(float(acc.min())), "max_accuracy": repr(float(acc.max())),
+               "per_trial_correct": str([int(x) for x in per_trial["sum"]]),
+               "per_trial_accuracy": str([float(x) for x in acc])}
+        summary.loc[summary["model"] == model, list(row)] = list(row.values())
+    summary.to_csv(path, index=False, lineterminator="\r\n")  # as the runners write it
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
     multi = read("multi_trial/results-*-trial*.csv")
+    # First runs of the models of 4B and below, replaced on 2026-12-06 by runs that save the raw answer.
+    first = read("multi_trial/superseded/results-*-trial*.csv")
+    refresh_summary(multi)
     ablation = read("ablation_multi_trial/results-*-trial*.csv")
     prompts = read("prompts/results-*.csv",
                    prompt_mode=lambda name, d: next(
@@ -178,6 +213,7 @@ def main():
     # 1. Rows the old parser read wrongly.
     rescore = []
     for label, d, keys in [("multi_trial", multi, ["model"]),
+                           ("multi_trial/superseded", first, ["model"]),
                            ("ablation_multi_trial", ablation, ["model", "ablation"]),
                            ("prompts", prompts, ["model", "prompt_mode"])]:
         for key, g in d.groupby(keys):
@@ -198,6 +234,9 @@ def main():
     rows = []
     for model, g in multi.groupby("model"):
         for label, col in [("stored", "valid"), ("rescored", "valid_rescored")]:
+            rows.append({"model": model, "scoring": label, **metrics(g, col)})
+    for model, g in first.groupby("model"):
+        for label, col in [("first_run_stored", "valid"), ("first_run_rescored", "valid_rescored")]:
             rows.append({"model": model, "scoring": label, **metrics(g, col)})
     table = pd.DataFrame(rows).sort_values(["accuracy", "model"], ascending=[False, True])
     table.to_csv(OUT / "elm_metrics_41.csv", index=False)
@@ -275,6 +314,18 @@ def main():
     print(pd.DataFrame(rescore).to_string(index=False))
     print("\nPer-model metrics after the re-score:")
     print(table[table["scoring"] == "rescored"].drop(columns="scoring").to_string(index=False))
+    print("\nModels of 4B and below, first run against the rerun that saved the raw answer:")
+    both = table[table["scoring"].isin(["first_run_stored", "first_run_rescored"])
+                 | (table["model"].isin(first["model"].unique()) & (table["scoring"] == "rescored"))]
+    print(both.pivot(index="model", columns="scoring", values="accuracy")[
+        ["first_run_stored", "first_run_rescored", "rescored"]].rename(
+        columns={"rescored": "rerun"}).sort_values("rerun", ascending=False).to_string())
+    same = (multi[multi["model"].isin(first["model"].unique())]
+            .merge(first, on=["model", "trial", "file"], suffixes=("", "_first")))
+    majority = lambda d, col: d.groupby(["model", "file"])[col].sum() >= 3  # noqa: E731
+    agree = (majority(same, "valid") == majority(same, "valid_rescored_first")).groupby("model").sum()
+    print("Cases (of 41) where the majority verdict of the rerun matches the re-scored first run:")
+    print(agree.to_string())
     sig = sum(r["p_exact"] < 0.05 for r in pairs)
     print(f"\nLarger-model pairs with exact McNemar P < .05: {sig} of {len(pairs)} "
           f"(after Holm: {sum(r['p_holm'] < 0.05 for r in pairs)})")

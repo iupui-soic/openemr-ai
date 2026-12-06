@@ -1,42 +1,83 @@
-file,library,model,trial,valid,time_seconds,errors,warnings,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
-USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,qwen-2.5-3b,5,True,73.80989956855774,,,local,USPSTF_Statin_Use_CPG.md,True,True,True,True
-Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,qwen-2.5-3b,5,True,0.17101764678955078,,,local,Condition_Medication_Count_CPG.md,True,True,True,True
-Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,qwen-2.5-3b,5,True,0.18472743034362793,,,local,Chlamydia_Screening_CPG.md,True,True,True,True
-Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,qwen-2.5-3b,5,True,0.18453431129455566,,,local,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
-Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,qwen-2.5-3b,5,True,0.18373489379882812,,,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,qwen-2.5-3b,5,True,0.1846904754638672,,,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,qwen-2.5-3b,5,True,0.19860029220581055,,,local,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Depression_screening.json,DepressionScreening_CDS,qwen-2.5-3b,5,True,0.2297837734222412,,,local,Depression_screening_CPG.md,True,True,True,True
-Osteoporosis screening.json,Osteoporosis_Screening_CDS,qwen-2.5-3b,5,True,0.2404930591583252,,,local,Osteoporosis-Screening_CPG.md,True,True,True,True
-Hypertension-Screening.json,Hypertension-Screening,qwen-2.5-3b,5,True,0.18201375007629395,,,local,Hypertension-Screening_CPG.md,True,True,False,False
-Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,qwen-2.5-3b,5,True,0.18352842330932617,,,local,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,False,False
-Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,qwen-2.5-3b,5,True,0.1848900318145752,,,local,Type-2-Diabetes-Diagnosis_CPG.md,True,True,False,False
-Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,qwen-2.5-3b,5,True,0.18833374977111816,,,local,Cervical-Cancer-Screening_CPG.md,True,True,True,True
-Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,qwen-2.5-3b,5,True,0.20144128799438477,,,local,Lung-Cancer-Screening_CPG.md,True,True,True,True
-AAA-Screening.json,AAA_Screening_CDS,qwen-2.5-3b,5,True,0.20171785354614258,,,local,AAA-Screening_CPG.md,True,True,True,True
-Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-3b,5,True,0.1883411407470703,,,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
-Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,qwen-2.5-3b,5,True,0.18754911422729492,,,local,Falls-Prevention-Screening_CPG.md,True,True,True,True
-Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,qwen-2.5-3b,5,True,0.1857912540435791,,,local,Tobacco-Use-Screening_CPG.md,True,True,True,True
-Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,qwen-2.5-3b,5,True,0.19276928901672363,,,local,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,False,False
-Anxiety-Screening.json,Anxiety_Screening_CDS,qwen-2.5-3b,5,True,0.18432331085205078,,,local,Anxiety-Screening_CPG.md,True,True,False,False
-HIV-Screening.json,HIV_Screening_CDS,qwen-2.5-3b,5,True,0.18283867835998535,,,local,HIV-Screening_CPG.md,True,True,False,False
-Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,qwen-2.5-3b,5,True,0.20923805236816406,,,local,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
-Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,qwen-2.5-3b,5,True,0.1904752254486084,,,local,Cervical-Cancer-Screening_CPG.md,True,True,False,False
-Depression-Screening-WrongLookback.json,DepressionScreening_CDS,qwen-2.5-3b,5,True,0.23252558708190918,,,local,Depression_screening_CPG.md,True,True,False,False
-Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,qwen-2.5-3b,5,True,0.18810367584228516,,,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-3b,5,True,0.18874239921569824,,,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
-Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,qwen-2.5-3b,5,True,0.22883248329162598,,,local,Osteoporosis-Screening_CPG.md,True,True,False,False
-AAA-Screening-WrongAge.json,AAA_Screening_CDS,qwen-2.5-3b,5,True,0.20380330085754395,,,local,AAA-Screening_CPG.md,True,True,False,False
-Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,qwen-2.5-3b,5,True,0.18425869941711426,,,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
-Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,qwen-2.5-3b,5,True,0.1847517490386963,,,local,Tobacco-Use-Screening_CPG.md,True,True,False,False
-Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,qwen-2.5-3b,5,True,0.20042991638183594,,,local,Lung-Cancer-Screening_CPG.md,True,True,False,False
-IPF-Screening.json,IPF-ScreeningIE,qwen-2.5-3b,5,True,0.2289893627166748,,,local,IPF-Screening_CPG.md,True,True,True,True
-IPF-Screening-WrongCT.json,IPF-Screening,qwen-2.5-3b,5,True,0.22786593437194824,,,local,IPF-Screening_CPG.md,True,True,False,False
-AAA-Missing-SexRestriction.json,AAA_Screening_CDS,qwen-2.5-3b,5,True,0.1953423023223877,,,local,AAA-Screening_CPG.md,True,True,False,False
-Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,qwen-2.5-3b,5,True,0.2279980182647705,,,local,Depression_screening_CPG.md,True,True,False,False
-Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,qwen-2.5-3b,5,True,0.1836388111114502,,,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
-Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,qwen-2.5-3b,5,True,0.18984389305114746,,,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Depression-WrongNesting.json,DepressionScreening_CDS,qwen-2.5-3b,5,True,0.22890019416809082,,,local,Depression_screening_CPG.md,True,True,False,False
-IPF-WrongExclusionNesting.json,IPF-ScreeningIE,qwen-2.5-3b,5,True,0.231215238571167,,,local,IPF-Screening_CPG.md,True,True,False,False
-Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,qwen-2.5-3b,5,True,0.1864335536956787,,,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-3b,5,True,0.18786239624023438,,,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
+file,library,model,trial,valid,time_seconds,errors,warnings,raw_response,parse_ok,prompt_tokens,prompt_truncated,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
+USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,qwen-2.5-3b,5,True,0.408034086227417,,,"VALID: YES
+ERRORS: None",True,4519,False,local,USPSTF_Statin_Use_CPG.md,True,True,True,True
+Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,qwen-2.5-3b,5,True,0.16953802108764648,,,"VALID: YES
+ERRORS: None",True,478,False,local,Condition_Medication_Count_CPG.md,True,True,True,True
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,qwen-2.5-3b,5,True,0.17954540252685547,,,"VALID: YES
+ERRORS: None",True,742,False,local,Chlamydia_Screening_CPG.md,True,True,True,True
+Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,qwen-2.5-3b,5,True,0.1833820343017578,,,"VALID: YES
+ERRORS: None",True,824,False,local,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
+Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,qwen-2.5-3b,5,True,0.17969942092895508,,,"VALID: YES
+ERRORS: None",True,757,False,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,qwen-2.5-3b,5,True,0.17951107025146484,,,"VALID: YES
+ERRORS: None",True,758,False,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,qwen-2.5-3b,5,True,0.19632625579833984,,,"VALID: YES
+ERRORS: None",True,1040,False,local,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Depression_screening.json,DepressionScreening_CDS,qwen-2.5-3b,5,True,0.2244422435760498,,,"VALID: YES
+ERRORS: None",True,1635,False,local,Depression_screening_CPG.md,True,True,True,True
+Osteoporosis screening.json,Osteoporosis_Screening_CDS,qwen-2.5-3b,5,True,0.23977208137512207,,,"VALID: YES
+ERRORS: None",True,1730,False,local,Osteoporosis-Screening_CPG.md,True,True,True,True
+Hypertension-Screening.json,Hypertension-Screening,qwen-2.5-3b,5,True,0.1794130802154541,,,"VALID: YES
+ERRORS: None",True,733,False,local,Hypertension-Screening_CPG.md,True,True,False,False
+Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,qwen-2.5-3b,5,True,0.17975401878356934,,,"VALID: YES
+ERRORS: None",True,743,False,local,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,False,False
+Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,qwen-2.5-3b,5,True,0.17955398559570312,,,"VALID: YES
+ERRORS: None",True,743,False,local,Type-2-Diabetes-Diagnosis_CPG.md,True,True,False,False
+Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,qwen-2.5-3b,5,True,0.18620896339416504,,,"VALID: YES
+ERRORS: None",True,959,False,local,Cervical-Cancer-Screening_CPG.md,True,True,True,True
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,qwen-2.5-3b,5,True,0.19903302192687988,,,"VALID: YES
+ERRORS: None",True,1087,False,local,Lung-Cancer-Screening_CPG.md,True,True,True,True
+AAA-Screening.json,AAA_Screening_CDS,qwen-2.5-3b,5,True,0.19962310791015625,,,"VALID: YES
+ERRORS: None",True,1080,False,local,AAA-Screening_CPG.md,True,True,True,True
+Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-3b,5,True,0.18759822845458984,,,"VALID: YES
+ERRORS: None",True,837,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
+Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,qwen-2.5-3b,5,True,0.18567180633544922,,,"VALID: YES
+ERRORS: None",True,858,False,local,Falls-Prevention-Screening_CPG.md,True,True,True,True
+Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,qwen-2.5-3b,5,True,0.18528032302856445,,,"VALID: YES
+ERRORS: None",True,834,False,local,Tobacco-Use-Screening_CPG.md,True,True,True,True
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,qwen-2.5-3b,5,True,0.18999934196472168,,,"VALID: YES
+ERRORS: None",True,903,False,local,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,False,False
+Anxiety-Screening.json,Anxiety_Screening_CDS,qwen-2.5-3b,5,True,0.1833329200744629,,,"VALID: YES
+ERRORS: None",True,788,False,local,Anxiety-Screening_CPG.md,True,True,False,False
+HIV-Screening.json,HIV_Screening_CDS,qwen-2.5-3b,5,True,0.18079686164855957,,,"VALID: YES
+ERRORS: None",True,768,False,local,HIV-Screening_CPG.md,True,True,False,False
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,qwen-2.5-3b,5,True,0.2009742259979248,,,"VALID: YES
+ERRORS: None",True,1161,False,local,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
+Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,qwen-2.5-3b,5,True,0.18719840049743652,,,"VALID: YES
+ERRORS: None",True,959,False,local,Cervical-Cancer-Screening_CPG.md,True,True,False,False
+Depression-Screening-WrongLookback.json,DepressionScreening_CDS,qwen-2.5-3b,5,True,0.2241673469543457,,,"VALID: YES
+ERRORS: None",True,1635,False,local,Depression_screening_CPG.md,True,True,False,False
+Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,qwen-2.5-3b,5,True,0.18579840660095215,,,"VALID: YES
+ERRORS: None",True,858,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-3b,5,True,0.1851346492767334,,,"VALID: YES
+ERRORS: None",True,837,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
+Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,qwen-2.5-3b,5,True,0.2411651611328125,,,"VALID: YES
+ERRORS: None",True,1730,False,local,Osteoporosis-Screening_CPG.md,True,True,False,False
+AAA-Screening-WrongAge.json,AAA_Screening_CDS,qwen-2.5-3b,5,True,0.20052719116210938,,,"VALID: YES
+ERRORS: None",True,1080,False,local,AAA-Screening_CPG.md,True,True,False,False
+Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,qwen-2.5-3b,5,True,0.1801462173461914,,,"VALID: YES
+ERRORS: None",True,757,False,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,qwen-2.5-3b,5,True,0.18603038787841797,,,"VALID: YES
+ERRORS: None",True,826,False,local,Tobacco-Use-Screening_CPG.md,True,True,False,False
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,qwen-2.5-3b,5,True,0.1961045265197754,,,"VALID: YES
+ERRORS: None",True,1060,False,local,Lung-Cancer-Screening_CPG.md,True,True,False,False
+IPF-Screening.json,IPF-ScreeningIE,qwen-2.5-3b,5,True,0.21323823928833008,,,"VALID: YES
+ERRORS: None",True,1594,False,local,IPF-Screening_CPG.md,True,True,True,True
+IPF-Screening-WrongCT.json,IPF-Screening,qwen-2.5-3b,5,True,0.22619318962097168,,,"VALID: YES
+ERRORS: None",True,1595,False,local,IPF-Screening_CPG.md,True,True,False,False
+AAA-Missing-SexRestriction.json,AAA_Screening_CDS,qwen-2.5-3b,5,True,0.19756817817687988,,,"VALID: YES
+ERRORS: None",True,1075,False,local,AAA-Screening_CPG.md,True,True,False,False
+Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,qwen-2.5-3b,5,True,0.2256944179534912,,,"VALID: YES
+ERRORS: None",True,1627,False,local,Depression_screening_CPG.md,True,True,False,False
+Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,qwen-2.5-3b,5,True,0.18077445030212402,,,"VALID: YES
+ERRORS: None",True,758,False,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,qwen-2.5-3b,5,True,0.1858980655670166,,,"VALID: YES
+ERRORS: None",True,857,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Depression-WrongNesting.json,DepressionScreening_CDS,qwen-2.5-3b,5,True,0.22522521018981934,,,"VALID: YES
+ERRORS: None",True,1634,False,local,Depression_screening_CPG.md,True,True,False,False
+IPF-WrongExclusionNesting.json,IPF-ScreeningIE,qwen-2.5-3b,5,True,0.21562576293945312,,,"VALID: YES
+ERRORS: None",True,1594,False,local,IPF-Screening_CPG.md,True,True,False,False
+Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,qwen-2.5-3b,5,True,0.18466424942016602,,,"VALID: YES
+ERRORS: None",True,845,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-3b,5,True,0.18842434883117676,,,"VALID: YES
+ERRORS: None",True,839,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False

@@ -1,42 +1,515 @@
-file,library,model,trial,valid,time_seconds,errors,warnings,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
-USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,phi-3-mini,1,True,73.81035685539246,,,local,USPSTF_Statin_Use_CPG.md,True,True,True,True
-Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,phi-3-mini,1,True,2.3696815967559814,,,local,Condition_Medication_Count_CPG.md,True,True,True,True
-Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,phi-3-mini,1,True,0.2095942497253418,,,local,Chlamydia_Screening_CPG.md,True,True,True,True
-Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,phi-3-mini,1,True,0.2183094024658203,,,local,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
-Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,phi-3-mini,1,True,2.2273504734039307,,,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,phi-3-mini,1,True,0.21436142921447754,,,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,phi-3-mini,1,True,2.900097370147705,,,local,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Depression_screening.json,DepressionScreening_CDS,phi-3-mini,1,True,9.071089029312134,,,local,Depression_screening_CPG.md,True,True,True,True
-Osteoporosis screening.json,Osteoporosis_Screening_CDS,phi-3-mini,1,True,4.969886302947998,,,local,Osteoporosis-Screening_CPG.md,True,True,True,True
-Hypertension-Screening.json,Hypertension-Screening,phi-3-mini,1,False,2.3420825004577637,"; Age Threshold: CPG requires age >= 18 years, ELM implementation requires age >= 25 years.; Lookback Period: CPG requires a lookback period of 12 months (1 year), ELM implementation uses a lookback period of 6 months.; Value Set Reference: CPG uses the specific code ""2.16.840.1.113883.3.600.1920"" for Encounter to Screen for Blood Pressure, ELM implementation uses a generic reference to the same value set without the specific code.",,local,Hypertension-Screening_CPG.md,True,True,True,False
-Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,phi-3-mini,1,False,3.5790233612060547,"; Age range in ELM implementation is 30-80 years, while the CPG requires 30-85 years.; The LDL Cholesterol value set reference in ELM implementation matches the CPG (2.16.840.1.113883.3.526.3.1573).; The logic for determining the most recent LDL Cholesterol value is not specified in the ELM implementation.; The ELM implementation does not include a time interval for the LDL Cholesterol value check (190 mg/dL).; The ELM implementation does not specify the logic for determining if the patient's age is within the specified range.; The ELM implementation does not include a link to the CPG or suggestions for further action.; The ELM implementation does not specify any errors to be returned when criteria are not met.",,local,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,True,False
-Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,phi-3-mini,1,True,0.21283626556396484,,,local,Type-2-Diabetes-Diagnosis_CPG.md,True,True,False,False
-Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,phi-3-mini,1,True,2.6533074378967285,,,local,Cervical-Cancer-Screening_CPG.md,True,True,True,True
-Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,phi-3-mini,1,True,1.427936315536499,,,local,Lung-Cancer-Screening_CPG.md,True,True,True,True
-AAA-Screening.json,AAA_Screening_CDS,phi-3-mini,1,True,4.567380905151367,,,local,AAA-Screening_CPG.md,True,True,True,True
-Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,phi-3-mini,1,True,3.2684597969055176,,,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
-Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,phi-3-mini,1,True,0.22754216194152832,,,local,Falls-Prevention-Screening_CPG.md,True,True,True,True
-Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,phi-3-mini,1,True,3.1434903144836426,,,local,Tobacco-Use-Screening_CPG.md,True,True,True,True
-Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,phi-3-mini,1,True,0.22679567337036133,,,local,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,False,False
-Anxiety-Screening.json,Anxiety_Screening_CDS,phi-3-mini,1,True,0.22069764137268066,,,local,Anxiety-Screening_CPG.md,True,True,False,False
-HIV-Screening.json,HIV_Screening_CDS,phi-3-mini,1,False,5.8608057498931885,"; The ELM implementation specifies that the age threshold for screening is >= 30 years, whereas the CPG requires screening for individuals aged 15 to 65 years.; The ELM implementation uses a lookback period of 1 year for determining if a recent HIV test has been performed, which aligns with the CPG.; The ELM implementation correctly references the HIV Test value set (`2.16.840.1.113762.1.4.1056.50`) for determining if a recent HIV test has been performed.; The ELM implementation's logic for determining if an individual needs HIV screening does not match the CPG's logic. The CPG requires that individuals aged 15 to 65 years who have not had an HIV test in the past year need screening, whereas the ELM implementation only considers individuals aged 30 years and older.; The ELM implementation's recommendation output does not match the CPG's recommendation output. The ELM implementation does not provide a recommendation for individuals who do not need screening, whereas the CPG provides a recommendation for individuals who need screening.; The ELM implementation does not provide a rationale for individuals who do not need screening, whereas the CPG provides a rationale for individuals who need screening.; The ELM implementation does not provide links, suggestions, or errors for individuals who do not need screening, whereas the CPG provides links, suggestions, and errors for individuals who do not need screening.",,local,HIV-Screening_CPG.md,True,True,True,False
-Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,phi-3-mini,1,True,10.956900835037231,,,local,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
-Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,phi-3-mini,1,True,1.346613883972168,,,local,Cervical-Cancer-Screening_CPG.md,True,True,False,False
-Depression-Screening-WrongLookback.json,DepressionScreening_CDS,phi-3-mini,1,True,7.725391149520874,,,local,Depression_screening_CPG.md,True,True,False,False
-Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,phi-3-mini,1,False,4.3920838832855225,"; Age Threshold: ELM implementation specifies age >= 75 years, while the CPG requires age >= 65 years.; Time Intervals: ELM implementation specifies a 1-year lookback period for recent falls assessment, which matches the CPG.; Value Sets: Both ELM and CPG reference the same value set for fall risk assessment.; Logic Definitions: The ELM implementation's logic for determining the need for falls prevention screening does not match the CPG's logic. The CPG requires that the patient is 65 years or older and has not had a falls risk assessment in the past year, whereas the ELM implementation requires the patient to be 75 years or older and have not had a falls risk assessment in the past year.; Decision Logic: The ELM implementation's decision logic does not correctly implement the CPG's decision logic. The CPG requires that the patient meets both inclusion criteria (age >= 65 years and no falls risk assessment in the past year), while the ELM implementation only requires one of the criteria (age >= 75 years).",,local,Falls-Prevention-Screening_CPG.md,True,True,True,False
-Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,phi-3-mini,1,False,1.6526665687561035,"; Age Threshold: CPG requires age >= 18 years, while ELM implementation checks for age >= 25 years.; Time Intervals: CPG requires screening within the past 1 year, while ELM implementation checks for screening within the past 1 year.; Value Sets: Both CPG and ELM implementation reference the same value set for alcohol use screening.",,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
-Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,phi-3-mini,1,True,9.781618595123291,,,local,Osteoporosis-Screening_CPG.md,True,True,False,False
-AAA-Screening-WrongAge.json,AAA_Screening_CDS,phi-3-mini,1,True,2.299398899078369,,,local,AAA-Screening_CPG.md,True,True,False,False
-Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,phi-3-mini,1,True,2.127192497253418,,,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
-Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,phi-3-mini,1,True,0.22742867469787598,,,local,Tobacco-Use-Screening_CPG.md,True,True,False,False
-Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,phi-3-mini,1,True,1.4513182640075684,,,local,Lung-Cancer-Screening_CPG.md,True,True,False,False
-IPF-Screening.json,IPF-ScreeningIE,phi-3-mini,1,True,6.650063991546631,,,local,IPF-Screening_CPG.md,True,True,True,True
-IPF-Screening-WrongCT.json,IPF-Screening,phi-3-mini,1,True,10.253137350082397,,,local,IPF-Screening_CPG.md,True,True,False,False
-AAA-Missing-SexRestriction.json,AAA_Screening_CDS,phi-3-mini,1,True,2.226818323135376,,,local,AAA-Screening_CPG.md,True,True,False,False
-Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,phi-3-mini,1,True,10.133588075637817,,,local,Depression_screening_CPG.md,True,True,False,False
-Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,phi-3-mini,1,True,0.21313023567199707,,,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
-Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,phi-3-mini,1,True,0.2268691062927246,,,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Depression-WrongNesting.json,DepressionScreening_CDS,phi-3-mini,1,True,8.435808658599854,,,local,Depression_screening_CPG.md,True,True,False,False
-IPF-WrongExclusionNesting.json,IPF-ScreeningIE,phi-3-mini,1,True,4.537109613418579,,,local,IPF-Screening_CPG.md,True,True,False,False
-Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,phi-3-mini,1,True,3.4376187324523926,,,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,phi-3-mini,1,True,0.2271125316619873,,,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
+file,library,model,trial,valid,time_seconds,errors,warnings,raw_response,parse_ok,prompt_tokens,prompt_truncated,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
+USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,phi-3-mini,1,,83.49429988861084,,,"Statement where type in ValueSet ""Statin medication"" UNION Retrieve MedicationStatement where type in ValueSet ""Statin medication statement"") AS Statement WHERE Statement.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedication
+EXISTS ([StatinMedicationStatements])
+
+### StatinMedicationPrescriptions
+FROM MedicationPrescriptionLookBack(Retrieve MedicationPrescription where type in ValueSet ""Statin medication"" UNION Retrieve MedicationPrescription where type in ValueSet ""Statin medication prescription"") AS Prescription WHERE Prescription.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationPrescription
+EXISTS ([StatinMedicationPrescriptions])
+
+### StatinMedicationDispenses
+FROM DispenseLookBack(Retrieve Dispense where type in ValueSet ""Statin medication"" UNION Retrieve Dispense where type in ValueSet ""Statin medication dispense"") AS Dispense WHERE Dispense.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationDispense
+EXISTS ([StatinMedicationDispenses])
+
+### HasCVDRiskFactors
+EXISTS (Confirmed(ActiveOrRecurring(Retrieve Condition where type in ValueSet ""Diabetes"" UNION Retrieve Condition where type in ValueSet ""Hypertension"" UNION Retrieve Condition where type in ValueSet ""Ischemic Vascular Disease"" UNION Retrieve Condition where type in ValueSet ""Myocardial Infarction"" UNION Retrieve Condition where type in ValueSet ""Acute Myocardial Infarction"" UNION Retrieve Condition where type in ValueSet ""Ischemic Vascular Disease"" UNION Retrieve Condition where type in ValueSet ""Carotid Intervention"" UNION Retrieve Condition where type in ValueSet ""Percutaneous Coronary Intervention ICD10"" UNION Retrieve Condition where type in ValueSet ""Percutaneous Coronary Intervention SNOMEDCT"" UNION Retrieve Condition where type in ValueSet ""Familial Hypercholesterolemia"" UNION Retrieve Condition where type in ValueSet ""End stage renal disease"" UNION Retrieve Condition where type in ValueSet ""CDS Pregnancy"" UNION Retrieve Condition where type in ValueSet ""Breastfeeding"" UNION Retrieve Condition where type in ValueSet ""Dependence on dialysis"" UNION Retrieve Condition where type in ValueSet ""Rhabdomyolysis"" UNION Retrieve Condition where type in ValueSet ""Cirrhosis"")))
+
+### HasCVDRiskFactors
+EXISTS ([HasCVDRiskFactors])
+
+### StatinMedicationRiskScore
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScore
+EXISTS ([StatinMedicationRiskScore])
+
+### StatinMedicationRiskScoreResult
+QuantityValue([StatinMedicationRiskScore])
+
+### StatinMedicationRiskScoreRiskCategory
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskCategory
+EXISTS ([StatinMedicationRiskScoreRiskCategory])
+
+### StatinMedicationRiskScoreRiskCategoryResult
+QuantityValue([StatinMedicationRiskScoreRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevel
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevel
+EXISTS ([StatinMedicationRiskScoreRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelResult
+QuantityValue([StatinMedicationRiskScoreRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskCategory
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskCategory
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskCategoryResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevel
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevel
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskCategory
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskCategory
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskCategoryResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevel
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskLevel
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskCategory
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskCategoryResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategoryResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategoryResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategoryResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelResult
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory
+FROM StatinMedicationRiskScoreLookBack(Retrieve StatinMedicationRiskScore where type in ValueSet ""Statin medication risk score"") AS StatinMedicationRiskScore WHERE StatinMedicationRiskScore.status.value IN [active (String), inactive (String)]
+
+### HasStatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory
+EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskCategory])
+
+### StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelResult
+
+QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel])
+
+### StatinMedicationRiskScoreRiskLevelR",False,4096,True,local,USPSTF_Statin_Use_CPG.md,True,True,False,True
+Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,phi-3-mini,1,False,3.501380443572998,"The `NumberConfirmedConditions` logic correctly filters for conditions with a verification status of ""confirmed"" and counts them.; The `NumberMedicationRequests` logic counts all MedicationRequest resources without any filter.; The `HasCount` logic correctly implements the AND operator by checking if both the number of confirmed conditions and medication requests are greater than zero.; The `Summary` logic correctly concatenates the patient's first name with the counts of confirmed conditions and medication requests.",,"VALID: YES
+ERRORS: None
+
+The ELM implementation appears to align with the CPG requirements as follows:
+
+- The `NumberConfirmedConditions` logic correctly filters for conditions with a verification status of ""confirmed"" and counts them.
+- The `NumberMedicationRequests` logic counts all MedicationRequest resources without any filter.
+- The `HasCount` logic correctly implements the AND operator by checking if both the number of confirmed conditions and medication requests are greater than zero.
+- The `Summary` logic correctly concatenates the patient's first name with the counts of confirmed conditions and medication requests.
+
+There are no age thresholds or time intervals specified in the CPG requirements, and none are present in the ELM implementation. Therefore, there are no mismatches in these areas. The logical structure of the ELM implementation matches the CPG decision logic, as it uses the AND operator to determine if the patient has any confirmed conditions or medication requests.",True,599,False,local,Condition_Medication_Count_CPG.md,True,True,False,True
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,phi-3-mini,1,True,2.4911985397338867,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements for Chlamydia Screening. The age thresholds (16-23 years) and the time interval (1 year) are correctly implemented. The logical structure of the ELM implementation aligns with the CPG decision logic, using AND/OR/NOT operators appropriately. The value sets for gender and reasons for not performing screening are referenced correctly, although the specific value set for ""Reason for not performing Chlamydia Screening"" is marked as TBD (To Be Determined), which may need to be addressed. Overall, the ELM implementation seems to be validated correctly against the CPG requirements.",True,892,False,local,Chlamydia_Screening_CPG.md,True,True,True,True
+Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,phi-3-mini,1,True,6.109339475631714,,,"VALID: YES
+
+The ELM implementation appears to align with the Clinical Practice Guideline (CPG) requirements for the Adult Weight Screening and Follow-Up Clinical Practice Guideline. The numeric values, logical structure, and decision logic are consistent with the CPG requirements.
+
+1. Age Thresholds: The ELM implementation uses ""Age >= 18 years"" which matches the CPG requirement of ""Screening Age (age >= 18 years).""
+
+2. Time Intervals: The ELM implementation uses a 1-month lookback period for body weight observations, which aligns with the CPG requirement of ""1 month"" for the Body Weight observation.
+
+3. Value Sets: The ELM implementation references the correct value set for body weight observations, ""Body Weight VS: 2.16.840.1.113762.1.4.1045.159,"" which matches the CPG requirement.
+
+4. Logic Definitions: The ELM implementation correctly implements the decision logic using AND and NOT operators, as well as the inclusion/exclusion criteria specified in the CPG.
+
+5. Recommendation Output: The ELM implementation generates the correct recommendation output based on the InPopulation value, which aligns with the CPG requirements.
+
+6. Errors: The ELM implementation correctly generates the appropriate error message when the InPopulation value is false, which matches the CPG requirements.
+
+Overall, the ELM implementation appears to be valid and consistent with the CPG requirements for the Adult Weight Screening and Follow-Up Clinical Practice Guideline.",True,998,False,local,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
+Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,phi-3-mini,1,True,0.20950531959533691,,,"VALID: YES
+ERRORS: None",True,935,False,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,phi-3-mini,1,True,0.20923066139221191,,,"VALID: YES
+ERRORS: None",True,922,False,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,phi-3-mini,1,True,6.053412914276123,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements for prostate cancer screening. The numeric values for age thresholds and time intervals are consistent with the CPG requirements, and the logical structure of the ELM implementation correctly implements the CPG decision logic.
+
+The ELM implementation checks for the following procedures within the past 1 month to determine if screening is needed:
+- Prostate Specific Antigen Test (from ""Prostate Specific Antigen Test VS"" - `2.16.840.1.113883.3.526.2.215`)
+- Digital Rectal Examination (from ""Digital Rectal Examination VS"" - `2.16.840.1.113883.3.7643.3.1042`)
+- Prostate biopsy (from ""Prostate biopsy VS"" - `2.16.840.1.113762.1.4.1078.1248`)
+
+The ELM implementation also correctly checks for the inclusion criteria of age >= 50 years, male gender, and no procedures from the generic_procedure_valuesets within the past 1 month.
+
+The recommendation output is also consistent with the CPG requirements, stating that if screening is needed, the recommendation is to perform prostate cancer screening (PSA test, DRE, or biopsy as appropriate). If screening is not needed, the recommendation is null.
+
+In summary, the ELM implementation appears to be valid and matches the CPG requirements for prostate cancer screening.",True,1271,False,local,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Depression_screening.json,DepressionScreening_CDS,phi-3-mini,1,True,9.403269290924072,,,"VALID: YES
+
+The ELM implementation appears to align with the Clinical Practice Guideline (CPG) requirements for depression screening. Here's a breakdown of the validation process:
+
+1. **Age Thresholds**: The ELM implementation specifies that the patient's age in years must be greater than or equal to 12, which matches the CPG requirement.
+
+2. **Time Intervals (Lookback Periods)**: The ELM implementation checks for a 1-year lookback period for both Adult Depression Screening and Adolescent Depression Screening, which aligns with the CPG requirement.
+
+3. **Value Sets**: The ELM implementation references the correct value sets for Bipolar Diagnosis, Depression Diagnosis, and Depression Screening (both Adult and Adolescent). This matches the CPG requirements.
+
+4. **Logic Definitions**: The ELM implementation's logic definitions for checking the presence of a bipolar diagnosis, depression diagnosis, and recent depression screening are consistent with the CPG requirements.
+
+5. **Inclusion/Exclusion Criteria**: The ELM implementation correctly implements the inclusion and exclusion criteria specified in the CPG. It includes patients aged 12 or older, excludes those with a bipolar diagnosis, an active depression diagnosis, or a recent depression screening.
+
+6. **Decision Logic**: The ELM implementation's decision logic for determining whether a patient needs depression screening aligns with the CPG requirements. It correctly implements the logical structure using AND/OR/NOT operators and value set references.
+
+7. **Recommendation Output**: The ELM implementation provides the correct recommendation for depression screening when needed, including the rationale, indicator, and source. When screening is not needed, it returns null for all fields, which matches the CPG requirements.
+
+Based on this analysis, the ELM implementation appears to be valid and aligns with the Clinical Practice Guideline (CPG) requirements for depression screening.",True,1975,False,local,Depression_screening_CPG.md,True,True,True,True
+Osteoporosis screening.json,Osteoporosis_Screening_CDS,phi-3-mini,1,True,0.3024563789367676,,,"VALID: YES
+ERRORS: None",True,2010,False,local,Osteoporosis-Screening_CPG.md,True,True,True,True
+Hypertension-Screening.json,Hypertension-Screening,phi-3-mini,1,False,2.8905601501464844,"Age Threshold: The CPG requires a minimum age of 18 years, while the ELM implementation specifies 25 years.; Lookback Period: The CPG requires a lookback period of 12 months (1 year), whereas the ELM implementation specifies 6 months.; Value Set Reference: The ELM implementation uses the correct ICD-10 code for the Encounter to Screen for Blood Pressure (2.16.840.1.113883.3.600.1920), which matches the CPG.",,"VALID: NO
+ERRORS:
+- Age Threshold: The CPG requires a minimum age of 18 years, while the ELM implementation specifies 25 years.
+- Lookback Period: The CPG requires a lookback period of 12 months (1 year), whereas the ELM implementation specifies 6 months.
+- Value Set Reference: The ELM implementation uses the correct ICD-10 code for the Encounter to Screen for Blood Pressure (2.16.840.1.113883.3.600.1920), which matches the CPG.
+
+The logical structure in the ELM implementation appears to correctly implement the CPG decision logic, with the appropriate use of AND, NOT, and inclusion/exclusion criteria.",True,898,False,local,Hypertension-Screening_CPG.md,True,True,True,False
+Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,phi-3-mini,1,False,1.690579891204834,"Age range in CPG specifies 30-85 years inclusive, but ELM implementation specifies 30-80 years.; LDL Cholesterol value set reference in CPG is ""2.16.840.1.113883.3.526.3.1573"", but ELM implementation does not specify this value set reference.",,"VALID: NO
+ERRORS:
+- Age range in CPG specifies 30-85 years inclusive, but ELM implementation specifies 30-80 years.
+- LDL Cholesterol value set reference in CPG is ""2.16.840.1.113883.3.526.3.1573"", but ELM implementation does not specify this value set reference.",True,925,False,local,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,True,False
+Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,phi-3-mini,1,True,0.20891165733337402,,,"VALID: YES
+ERRORS: None",True,907,False,local,Type-2-Diabetes-Diagnosis_CPG.md,True,True,False,False
+Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,phi-3-mini,1,True,0.23432421684265137,,,"VALID: YES
+ERRORS: None",True,1148,False,local,Cervical-Cancer-Screening_CPG.md,True,True,True,True
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,phi-3-mini,1,True,1.5212550163269043,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements for lung cancer screening. The age thresholds, time intervals, and value sets are correctly referenced and align with the CPG's specifications. The logical structure of the ELM implementation also correctly implements the CPG decision logic, with the appropriate use of AND, NOT, and EXISTS operators to determine the need for lung cancer screening.",True,1284,False,local,Lung-Cancer-Screening_CPG.md,True,True,True,True
+AAA-Screening.json,AAA_Screening_CDS,phi-3-mini,1,True,0.24099016189575195,,,"VALID: YES
+ERRORS: None",True,1310,False,local,AAA-Screening_CPG.md,True,True,True,True
+Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,phi-3-mini,1,True,3.253068685531616,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements exactly. The age threshold is set to 18 years, which aligns with the CPG's inclusion criteria. The time interval for the lookback period is also correctly set to 1 year, matching the CPG's requirement that no screening is needed if an alcohol misuse screening has been performed within the past year. The value set reference for alcohol use screening is correctly cited as ""2.16.840.1.113883.3.600.1542,"" which corresponds to the CPG's specified value set. The logical structure of the ELM implementation correctly implements the CPG decision logic, with the appropriate use of AND, NOT, and inclusion/exclusion criteria. Therefore, there are no errors in the ELM implementation when compared to the CPG requirements.",True,1060,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
+Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,phi-3-mini,1,True,2.9093921184539795,,,"VALID: YES
+
+The ELM implementation appears to align with the Clinical Practice Guideline (CPG) requirements for falls prevention screening. The age threshold of 65 years is correctly implemented in the ELM logic under ""In Demographic."" The time interval for the lookback period of 1 year is accurately reflected in the ""Has Recent Falls Assessment"" logic. The value set reference for the Fall Risk Assessment is consistent with the CPG's specified value set. The logical structure of the ELM implementation correctly implements the CPG decision logic, using AND/OR/NOT operators to determine if the patient falls within the target population for falls prevention screening. The recommendation, rationale, and indicator are also correctly implemented based on the patient's inclusion in the target population.",True,1052,False,local,Falls-Prevention-Screening_CPG.md,True,True,True,True
+Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,phi-3-mini,1,True,3.125784397125244,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements exactly. The age threshold is set to 18 years, which aligns with the CPG's inclusion criteria. The time interval for the lookback period is 1 year, which is consistent with the CPG's requirement that no screening is needed if a tobacco use screening was performed within the past year. The value set reference for tobacco use screening is also correctly implemented as ""2.16.840.1.113883.3.526.3.1278"". The logical structure of the ELM implementation correctly implements the CPG decision logic, with the correct use of AND, NOT, and inclusion/exclusion criteria. The recommendation, rationale, indicator, and other outputs are also correctly implemented according to the CPG requirements.",True,1041,False,local,Tobacco-Use-Screening_CPG.md,True,True,True,True
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,phi-3-mini,1,True,0.22737979888916016,,,"VALID: YES
+ERRORS: None",True,1102,False,local,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,False,False
+Anxiety-Screening.json,Anxiety_Screening_CDS,phi-3-mini,1,True,2.926133871078491,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements exactly. The age threshold is set to 18 years, which aligns with the CPG's inclusion criteria. The time interval for the lookback period is 6 months, which is consistent with the CPG's requirement that no screening is needed if a screening was performed within the past year. The value set reference for Generalized Anxiety Disorder Screening is correctly cited as `2.16.840.1.113883.3.526.3.1542`, which matches the CPG's specified value set. The logical structure of the ELM implementation correctly implements the CPG decision logic, with the appropriate use of AND, NOT, and inclusion/exclusion criteria.",True,993,False,local,Anxiety-Screening_CPG.md,True,True,False,False
+HIV-Screening.json,HIV_Screening_CDS,phi-3-mini,1,False,5.456672430038452,"Age Thresholds: The CPG requires screening for ages 15 to 65 years, but the ELM implementation checks for ages >= 30 years.; Time Intervals: The CPG specifies a 1-year lookback period for recent HIV tests, but the ELM implementation checks for a 1-year interval from today.; Value Sets: The ELM implementation correctly references the HIV Test value set.; Logic Definitions: The ELM implementation's logic for determining the need for HIV screening does not match the CPG's decision logic. The CPG requires that no HIV screening test has been performed in the past 1 year, but the ELM implementation checks for the existence of a recent HIV test within the past 1 year.; Recommendation: The ELM implementation's recommendation logic does not match the CPG's recommendation output. The CPG recommends performing an HIV screening test when screening is needed, but the ELM implementation recommends performing an HIV screening test only when the InPopulation is true, which does not align with the CPG's logic.; Rationale: The ELM implementation's rationale does not match the CPG's rationale. The CPG provides a specific rationale for when screening is needed, but the ELM implementation's rationale is null.; Errors: The ELM implementation does not have any errors listed.",,"VALID: NO
+ERRORS:
+- Age Thresholds: The CPG requires screening for ages 15 to 65 years, but the ELM implementation checks for ages >= 30 years.
+- Time Intervals: The CPG specifies a 1-year lookback period for recent HIV tests, but the ELM implementation checks for a 1-year interval from today.
+- Value Sets: The ELM implementation correctly references the HIV Test value set.
+- Logic Definitions: The ELM implementation's logic for determining the need for HIV screening does not match the CPG's decision logic. The CPG requires that no HIV screening test has been performed in the past 1 year, but the ELM implementation checks for the existence of a recent HIV test within the past 1 year.
+- Recommendation: The ELM implementation's recommendation logic does not match the CPG's recommendation output. The CPG recommends performing an HIV screening test when screening is needed, but the ELM implementation recommends performing an HIV screening test only when the InPopulation is true, which does not align with the CPG's logic.
+- Rationale: The ELM implementation's rationale does not match the CPG's rationale. The CPG provides a specific rationale for when screening is needed, but the ELM implementation's rationale is null.
+- Errors: The ELM implementation does not have any errors listed.",True,938,False,local,HIV-Screening_CPG.md,True,True,True,False
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,phi-3-mini,1,True,1.9517407417297363,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements exactly. The age thresholds (35 to 70 years), time intervals (3 years for glucose test), and value sets (BMI Measurement and Blood Glucose or HbA1c Test) are consistent with the CPG. The logical structure of the ELM implementation also correctly implements the CPG decision logic, with the appropriate use of AND, NOT, and EXISTS operators to determine the need for prediabetes screening.",True,1392,False,local,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
+Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,phi-3-mini,1,True,1.287933588027954,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements exactly. The age thresholds, time intervals, and value sets are consistent with the CPG guidelines. The logical structure of the ELM implementation also correctly implements the CPG decision logic, with the appropriate use of AND, NOT, and inclusion/exclusion criteria.",True,1148,False,local,Cervical-Cancer-Screening_CPG.md,True,True,False,False
+Depression-Screening-WrongLookback.json,DepressionScreening_CDS,phi-3-mini,1,True,10.213281154632568,,,"VALID: YES
+
+The ELM implementation appears to align with the Clinical Practice Guideline (CPG) requirements for depression screening. Here's a breakdown of the validation process:
+
+1. **Age Thresholds**: The ELM implementation specifies that the patient's age in years must be greater than or equal to 12, which matches the CPG requirement.
+
+2. **Time Intervals (Lookback Periods)**: The ELM implementation checks for recent adult and adolescent depression screenings within the last 3 months, which aligns with the CPG's recommendation to screen for depression in the general adult population (age 12+) and includes pregnant and postpartum persons.
+
+3. **Value Sets**: The ELM implementation references the correct value sets for Bipolar Diagnosis, Depression Diagnosis, and Depression Screening for both adults and adolescents. This matches the CPG's inclusion and exclusion criteria.
+
+4. **Logic Definitions**: The ELM implementation's logic definitions for checking the presence of bipolar and depression diagnoses, as well as recent depression screenings, are consistent with the CPG's requirements. The logical structure correctly implements the AND/OR/NOT operators and the inclusion/exclusion criteria.
+
+5. **Recommendation**: The ELM implementation's recommendation to perform depression screening using a standardized tool (e.g., PHQ-9 for adults, PHQ-A for adolescents) when screening is needed aligns with the CPG's recommendation.
+
+6. **Rationale**: The ELM implementation's rationale for recommending depression screening when needed matches the CPG's recommendation, emphasizing the importance of accurate diagnosis, effective treatment, and appropriate follow-up.
+
+7. **Indicator**: The ELM implementation's use of a ""warning"" indicator when screening is needed aligns with the CPG's recommendation to highlight the importance of screening for depression in the general adult population (age 12+).
+
+Overall, the ELM implementation appears to accurately reflect the CPG requirements for depression screening, with no mismatches between the ELM and CPG.",True,1975,False,local,Depression_screening_CPG.md,True,True,False,False
+Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,phi-3-mini,1,True,0.2236781120300293,,,"VALID: YES
+ERRORS: None",True,1052,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,phi-3-mini,1,False,5.008215427398682,"Age Thresholds: The CPG requires age >= 18 years, while the ELM implementation uses age >= 25 years.; Time Intervals: The CPG requires a lookback period of 1 year for recent alcohol screening, while the ELM implementation correctly uses a 1-year lookback period.; Value Sets: The ELM implementation correctly references the ""Alcohol Use Screening"" value set.; Logic Definitions: The ELM implementation's logic for determining if a patient needs alcohol misuse screening does not match the CPG's decision logic. The CPG requires that the patient meets the inclusion criteria (age >= 18) and has not had an alcohol misuse screening in the past year. The ELM implementation incorrectly uses age >= 25 years as the age threshold.; Recommendation: The ELM implementation's recommendation matches the CPG's recommendation.; Rationale: The ELM implementation's rationale matches the CPG's rationale.; Indicator: The ELM implementation's indicator matches the CPG's indicator.",,"VALID: NO
+ERRORS:
+- Age Thresholds: The CPG requires age >= 18 years, while the ELM implementation uses age >= 25 years.
+- Time Intervals: The CPG requires a lookback period of 1 year for recent alcohol screening, while the ELM implementation correctly uses a 1-year lookback period.
+- Value Sets: The ELM implementation correctly references the ""Alcohol Use Screening"" value set.
+- Logic Definitions: The ELM implementation's logic for determining if a patient needs alcohol misuse screening does not match the CPG's decision logic. The CPG requires that the patient meets the inclusion criteria (age >= 18) and has not had an alcohol misuse screening in the past year. The ELM implementation incorrectly uses age >= 25 years as the age threshold.
+- Recommendation: The ELM implementation's recommendation matches the CPG's recommendation.
+- Rationale: The ELM implementation's rationale matches the CPG's rationale.
+- Indicator: The ELM implementation's indicator matches the CPG's indicator.
+
+The mismatches are in the age thresholds and the logic definitions. The ELM implementation should use age >= 18 years and the correct logic to determine if a patient needs alcohol misuse screening.",True,1060,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
+Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,phi-3-mini,1,True,9.735442638397217,,,"VALID: YES
+
+The ELM implementation appears to align with the Clinical Practice Guideline (CPG) requirements for Osteoporosis Screening. Here's a breakdown of the key aspects:
+
+1. **Age Thresholds**: The ELM implementation correctly identifies patients who are 65 years or older, which matches the CPG requirement.
+
+2. **Time Intervals (Lookback Periods)**: The ELM implementation checks for a DEXA scan within the past 6 months, which aligns with the CPG's requirement for no DEXA scan performed in the past 2 years.
+
+3. **Value Sets**: The ELM implementation references the correct value sets for Female Administrative Sex, Osteoporosis, Osteopenia, Osteoporotic Fractures, and DEXA Dual Energy Xray Absorptiometry Bone Density.
+
+4. **Logic Definitions**: The ELM implementation's logic definitions for checking the patient's age, gender, and the absence of osteoporosis, osteopenia, and osteoporotic fractures, as well as the absence of a recent DEXA scan, are consistent with the CPG's decision logic.
+
+5. **Inclusion Criteria**: The ELM implementation's logic for determining whether a patient needs osteoporosis screening (InPopulation) correctly incorporates all the necessary inclusion criteria from the CPG.
+
+6. **Recommendation Output**: The ELM implementation provides the correct recommendation for ordering a DEXA bone density scan for osteoporosis screening when the InPopulation is true, and it includes the appropriate rationale and indicator as per the CPG.
+
+7. **No Screening Needed**: The ELM implementation correctly outputs null for the recommendation, rationale, links, suggestions, and errors when the InPopulation is false, indicating that no screening is needed according to the CPG.
+
+Overall, the ELM implementation appears to be valid and accurately reflects the CPG requirements for Osteoporosis Screening.",True,2010,False,local,Osteoporosis-Screening_CPG.md,True,True,False,False
+AAA-Screening-WrongAge.json,AAA_Screening_CDS,phi-3-mini,1,True,15.84223461151123,,,"VALID: YES
+
+The ELM implementation appears to align with the CPG requirements for Abdominal Aortic Aneurysm (AAA) Screening Clinical Practice Guideline. Here's a breakdown of the comparison:
+
+1. **Age Thresholds**:
+   - CPG: Age >= 65 years AND Age <= 75 years
+   - ELM: Age >= 55 years AND Age <= 75 years
+   - Mismatch: The ELM implementation starts the age range at 55 years, which is one year earlier than the CPG requirement.
+
+2. **Time Intervals**:
+   - CPG: No specific time intervals mentioned.
+   - ELM: No specific time intervals mentioned.
+   - Match: Both CPG and ELM do not specify time intervals for screening.
+
+3. **Value Sets**:
+   - CPG: Tobacco User (2.16.840.1.113883.3.526.3.1170) and AAA Screening Ultrasound (2.16.840.1.113762.1.4.1047.93)
+   - ELM: Tobacco User (2.16.840.1.113883.3.526.3.1170) and AAA Screening Ultrasound (2.16.840.1.113762.1.4.1047.93)
+   - Match: Both CPG and ELM reference the same value sets for tobacco use and AAA screening ultrasound.
+
+4. **Logic Definitions**:
+   - CPG:
+     - In Demographic: Age >= 55 AND Age <= 75
+     - Is Male: Male gender
+     - Has Smoking History: Exists of a tobacco user with active or resolved status
+     - Has Prior AAA Screening: No prior AAA ultrasound screening
+     - Needs AAA Screening: All conditions must be met
+     - InPopulation: True if all conditions are met
+   - ELM:
+     - In Demographic: Age >= 55 AND Age <= 75
+     - Is Male: Male gender
+     - Has Smoking History: Exists of a tobacco user with active or resolved status
+     - Has Prior AAA Screening: No prior AAA ultrasound screening
+     - Needs AAA Screening: All conditions must be met
+     - InPopulation: True if all conditions are met
+   - Match: The logical structure of the ELM implementation matches the CPG requirements.
+
+5. **Recommendation**:
+   - CPG: Perform one-time abdominal ultrasound for abdominal aortic aneurysm screening
+   - ELM: Perform one-time abdominal ultrasound for abdominal aortic aneurysm screening
+   - Match: The recommendation output is the same for both CPG and ELM.
+
+6. **Rationale**:
+   - CPG: USPSTF recommends one-time screening for AAA with ultrasonography in men aged 65-75 years who have ever smoked.
+   - ELM: The rationale is not explicitly stated in the ELM implementation summary, but it is implied that the recommendation is based on the USPSTF guideline.
+   - Match: The rationale aligns with the CPG recommendation.
+
+7. **Indicator**:
+   - CPG: Warning
+   - ELM: Warning
+   - Match: Both CPG and ELM use the same indicator.
+
+In summary, the ELM implementation aligns with the CPG requirements for AAA Screening Clinical Practice Guideline, with the exception of the age threshold starting at 55 years instead of 65 years. This discrepancy should be addressed to ensure the ELM implementation fully complies with the CPG.",True,1310,False,local,AAA-Screening_CPG.md,True,True,False,False
+Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,phi-3-mini,1,True,0.21244597434997559,,,"VALID: YES
+ERRORS: None",True,935,False,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,phi-3-mini,1,True,0.21912932395935059,,,"VALID: YES
+ERRORS: None",True,1030,False,local,Tobacco-Use-Screening_CPG.md,True,True,False,False
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,phi-3-mini,1,True,2.0981504917144775,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements exactly. The numeric values for age thresholds (50 years) and time intervals (1 year) are consistent with the CPG. The logical structure of the ELM implementation correctly implements the CPG decision logic, including the use of AND/OR/NOT operators, inclusion/exclusion criteria, and value set references. The ELM implementation also correctly identifies the population that needs lung cancer screening based on the specified criteria and provides the appropriate recommendation, rationale, indicator, and links as per the CPG.",True,1254,False,local,Lung-Cancer-Screening_CPG.md,True,True,False,False
+IPF-Screening.json,IPF-ScreeningIE,phi-3-mini,1,True,10.331352710723877,,,"VALID: YES
+
+The ELM implementation appears to match the Clinical Practice Guideline (CPG) requirements for the Idiopathic Pulmonary Fibrosis (IPF) evaluation clinical support (CDS) system. The age threshold, value sets, and logical structure for inclusion and exclusion criteria are consistent with the CPG requirements.
+
+
+- Age Range: The ELM implementation specifies that the patient's age in years must be greater than or equal to 60, which matches the CPG requirement.
+
+- Value Sets: The ELM implementation correctly references the SNOMED value sets for ""Interstitial Pulmonary Fibrosis [Unspecified Cause] (Disorders)"" and ""Connective Tissue Disorders (SNOMED)"" as specified in the CPG.
+
+- Logic Definitions: The ELM implementation's logic definitions for ""Interstitial Pulmonary Fibrosis [Unspecified Cause] (Disorders)"" and ""Connective Tissue Disorders (SNOMED)"" correctly implement the CPG's inclusion and exclusion criteria using the appropriate logical operators (AND, OR, NOT).
+
+- Inclusion Criteria: The ELM implementation's ""MeetsInclusionCriteria"" logic correctly includes patients who are ≥60 years, have an interstitial lung disease diagnosis, and have no confirmed active connective tissue disorder or amiodarone therapy.
+
+- Exclusion Criteria: The ELM implementation's ""MeetsExclusionCriteria"" logic correctly excludes patients with a confirmed active connective tissue disorder or amiodarone therapy.
+
+- InPopulation: The ELM implementation's ""InPopulation"" logic correctly identifies patients who meet the inclusion criteria and do not meet the exclusion criteria, aligning with the CPG's recommendation output.
+
+- Recommendation, Rationale, Links, Suggestions, and Errors: The ELM implementation's recommendation output, rationale, links, suggestions, and errors sections are consistent with the CPG's requirements.
+
+
+Therefore, there are no mismatches between the ELM implementation and the CPG requirements, and the response format is as follows:
+
+VALID: YES
+ERRORS: None",True,1989,False,local,IPF-Screening_CPG.md,True,True,True,True
+IPF-Screening-WrongCT.json,IPF-Screening,phi-3-mini,1,True,8.207787990570068,,,"VALID: YES
+
+The ELM implementation appears to align with the Clinical Practice Guideline (CPG) requirements for Idiopathic Pulmonary Fibrosis (IPF) evaluation. The numeric values, logical structure, and value set references in the ELM implementation match the CPG requirements as follows:
+
+1. Age Thresholds: The ELM implementation specifies an age range of >= 60 years, which matches the CPG requirement for patients to be ≥ 60 years old.
+2. Time Intervals: There are no specific time intervals mentioned in the ELM implementation, which aligns with the CPG's lack of specified time intervals.
+3. Value Sets: The ELM implementation references the correct SNOMED value sets for Interstitial Pulmonary Fibrosis [Unspecified Cause], Interstitial lung disease Diagnosis, Connective Tissue Disorders, and Amiodarones. These value sets match the CPG's specified value sets.
+4. Logic Definitions: The ELM implementation's logic definitions for Age Range, Confirmed(CondList), ActiveCondition(CondList), Interstitial Pulmonary Fibrosis [Unspecified Cause] (Disorders) (SNOMED), Interstitial lung disease Diagnosis, Connective Tissue Disorders (SNOMED), ActiveMedicationStatement(MedList), PeriodToInterval(period), Amiodarones, MeetsInclusionCriteria, MeetsExclusionCriteria, InPopulation, Recommendation, Rationale, Links, Suggestions, and Errors align with the CPG's decision logic.
+
+Overall, the ELM implementation appears to accurately implement the CPG decision logic for Idiopathic Pulmonary Fibrosis (IPF) evaluation.",True,1990,False,local,IPF-Screening_CPG.md,True,True,False,False
+AAA-Missing-SexRestriction.json,AAA_Screening_CDS,phi-3-mini,1,True,2.393744945526123,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements for the Abdominal Aortic Aneurysm (AAA) Screening Clinical Practice Guideline. The numeric values for age thresholds (65 to 75 years) and the value sets for ""Tobacco User"" and ""AAA Screening Ultrasound"" are consistent with the CPG. The logical structure of the ELM implementation correctly implements the CPG decision logic, including the use of AND/OR/NOT operators and the inclusion/exclusion criteria. The recommendation, rationale, indicator, and other outputs are also aligned with the CPG.",True,1305,False,local,AAA-Screening_CPG.md,True,True,False,False
+Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,phi-3-mini,1,True,9.59574294090271,,,"VALID: YES
+
+The ELM implementation appears to align with the Clinical Practice Guideline (CPG) requirements for depression screening. Here's a breakdown of the validation process:
+
+1. **Age Thresholds**: The ELM implementation specifies that the patient's age in years must be greater than or equal to 12, which matches the CPG requirement.
+
+2. **Time Intervals (Lookback Periods)**: The ELM implementation checks for a 1-year lookback period for both Adult Depression Screening and Adolescent Depression Screening, which aligns with the CPG requirement.
+
+3. **Value Sets**: The ELM implementation references the correct value sets for Bipolar Diagnosis, Depression Diagnosis, and Depression Screening, which are consistent with the CPG requirements.
+
+4. **Logic Definitions**: The ELM implementation's logic definitions for checking the presence of a Bipolar Diagnosis, Depression Diagnosis, and recent depression screening align with the CPG requirements. The use of EXISTS and NOT operators, as well as the correct value set references, correctly implements the CPG decision logic.
+
+5. **Inclusion/Exclusion Criteria**: The ELM implementation correctly implements the inclusion and exclusion criteria specified in the CPG. It checks for the patient's age, absence of a Bipolar Diagnosis, absence of a Depression Diagnosis, and absence of recent depression screening.
+
+6. **Recommendation Output**: The ELM implementation's recommendation output matches the CPG recommendation for performing depression screening using a standardized tool when screening is needed.
+
+7. **Rationale**: The ELM implementation's rationale aligns with the CPG's recommendation for depression screening in the general adult population, including pregnant and postpartum persons.
+
+8. **Indicator**: The ELM implementation correctly sets the indicator to ""warning"" when screening is needed, as specified in the CPG.
+
+Overall, the ELM implementation appears to accurately reflect the CPG requirements for depression screening.",True,1964,False,local,Depression_screening_CPG.md,True,True,False,False
+Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,phi-3-mini,1,True,0.20914196968078613,,,"VALID: YES
+ERRORS: None",True,922,False,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,phi-3-mini,1,True,0.22307419776916504,,,"VALID: YES
+ERRORS: None",True,1051,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Depression-WrongNesting.json,DepressionScreening_CDS,phi-3-mini,1,True,12.116371154785156,,,"VALID: YES
+
+The ELM implementation appears to align with the Clinical Practice Guideline (CPG) requirements for the Depression Screening Clinical Practice Guideline. Here's a breakdown of the validation process:
+
+1. **Age Thresholds**: The ELM implementation specifies that the patient's age in years must be greater than or equal to 12 (In Demographic). This matches the CPG requirement that the target population includes individuals aged 12 years or older.
+
+2. **Time Intervals (Lookback Periods)**: The ELM implementation checks for a 1-year lookback period for both Adolescent Depression Screening and Adult Depression Screening (Has Recent Adult Depression Screening and Has Recent Adolescent Depression Screening). This aligns with the CPG requirement that no depression screening should have been performed in the past 1 year.
+
+3. **Value Sets**: The ELM implementation references the correct value sets for Bipolar Diagnosis, Depression Diagnosis, and Depression Screening (Adolescent and Adult). This matches the CPG requirement to exclude individuals with active Bipolar Diagnosis or Depression Diagnosis and to check for recent depression screenings.
+
+4. **Logic Definitions**: The ELM implementation's logic definitions for checking the presence of Bipolar Diagnosis, Depression Diagnosis, and recent depression screenings are consistent with the CPG requirements. The use of EXISTS and NOT operators correctly implements the exclusion criteria.
+
+5. **Inclusion/Exclusion Criteria**: The ELM implementation's logic for determining whether a patient needs depression screening (Needs Depression Screening) correctly implements the CPG's inclusion and exclusion criteria. It checks for the target population's age, excludes individuals with active Bipolar Diagnosis or Depression Diagnosis, and excludes those who have had recent depression screenings.
+
+6. **Recommendation Output**: The ELM implementation's recommendation output matches the CPG's recommendation for performing depression screening using a standardized tool when screening is needed. The rationale provided aligns with the USPSTF recommendation for screening in the general adult population, including pregnant and postpartum persons.
+
+7. **Indicator**: The ELM implementation correctly sets the indicator to ""warning"" when screening is needed, which matches the CPG's recommendation output.
+
+Based on this analysis, the ELM implementation appears to be valid and aligns with the Clinical Practice Guideline (CPG) requirements for the Depression Screening Clinical Practice Guideline.",True,1974,False,local,Depression_screening_CPG.md,True,True,False,False
+IPF-WrongExclusionNesting.json,IPF-ScreeningIE,phi-3-mini,1,True,13.39416790008545,,,"VALID: YES
+
+The ELM implementation appears to align with the Clinical Practice Guideline (CPG) requirements for Idiopathic Pulmonary Fibrosis (IPF) evaluation. Here's a breakdown of the key points:
+
+1. **Age Thresholds**: The ELM implementation specifies an age range of >= 60 years, which matches the CPG requirement for patients to be ≥ 60 years old.
+
+2. **Time Intervals**: There are no specific time intervals mentioned in the ELM implementation, which is consistent with the CPG that does not specify any time intervals.
+
+3. **Value Sets**: The ELM implementation correctly references the SNOMED codes for Interstitial Pulmonary Fibrosis [Unspecified Cause], Interstitial lung disease Diagnosis, Connective Tissue Disorders, and Amiodarones. These references match the CPG's specified value sets.
+
+4. **Logic Definitions**: The ELM implementation's logic definitions for Age Range, Confirmed(CondList), ActiveCondition(CondList), Interstitial Pulmonary Fibrosis [Unspecified Cause] (Disorders) (SNOMED), Interstitial lung disease Diagnosis, Connective Tissue Disorders (SNOMED), and ActiveMedicationStatement(MedList) are consistent with the CPG's decision logic.
+
+5. **MeetsInclusionCriteria**: The ELM implementation's logic for MeetsInclusionCriteria correctly includes all the necessary conditions for inclusion as per the CPG.
+
+6. **MeetsExclusionCriteria**: The ELM implementation's logic for MeetsExclusionCriteria correctly includes the conditions for exclusion as per the CPG.
+
+7. **InPopulation**: The ELM implementation's logic for InPopulation correctly combines the inclusion and exclusion criteria as per the CPG.
+
+8. **Recommendation**: The ELM implementation's recommendation output matches the CPG's recommendation for patients who meet the InPopulation criteria.
+
+9. **Rationale**: The ELM implementation's rationale for patients who meet the InPopulation criteria aligns with the CPG's rationale for early diagnosis and initiation of antifibrotic therapy.
+
+10. **Links**: The ELM implementation does not provide links, which is consistent with the CPG's lack of specified links.
+
+11. **Suggestions**: The ELM implementation does not provide suggestions, which is consistent with the CPG's lack of specified suggestions.
+
+12. **Errors**: There are no errors in the ELM implementation as it matches the CPG requirements.
+
+In conclusion, the ELM implementation correctly implements the CPG decision logic for Idiopathic Pulmonary Fibrosis evaluation, and there are no mismatches between the ELM and CPG requirements.",True,1989,False,local,IPF-Screening_CPG.md,True,True,False,False
+Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,phi-3-mini,1,True,3.00921630859375,,,"VALID: YES
+
+The ELM implementation appears to align with the CPG requirements for falls prevention screening. The age threshold of 65 years is correctly implemented in the ""In Demographic"" logic definition. The time interval for the lookback period of 1 year is accurately reflected in the ""Has Recent Falls Assessment"" logic definition. The value set reference for the Fall Risk Assessment is correctly identified as ""2.16.840.1.113883.3.600.564"" in the ELM implementation summary. The logical structure of the ELM implementation matches the CPG decision logic, with the correct use of AND/OR/NOT operators and inclusion/exclusion criteria. The recommendation, rationale, indicator, and other outputs are consistent with the CPG requirements.",True,1039,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,phi-3-mini,1,True,2.262025833129883,,,"VALID: YES
+
+The ELM implementation appears to match the CPG requirements exactly. The age threshold is set to 18 years, which aligns with the CPG's inclusion criteria. The time interval for the lookback period is 1 year, which is consistent with the CPG's requirement that no screening is needed if a screening has been performed within the past year. The value set reference for alcohol use screening matches the CPG's specified value set. The logical structure of the ELM implementation correctly implements the CPG decision logic, with the appropriate use of AND, NOT, and inclusion/exclusion criteria.",True,1062,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False

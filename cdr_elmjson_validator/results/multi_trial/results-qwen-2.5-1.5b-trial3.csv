@@ -1,42 +1,133 @@
-file,library,model,trial,valid,time_seconds,errors,warnings,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
-USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,qwen-2.5-1.5b,3,True,58.857094526290894,,,local,USPSTF_Statin_Use_CPG.md,True,True,True,True
-Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,qwen-2.5-1.5b,3,False,1.3427462577819824,; The ELM implementation does not include any age thresholds or time intervals as required by the CPG.; The ELM implementation incorrectly calculates the number of confirmed conditions using an incorrect filter condition.; The ELM implementation uses a simple addition operation instead of the correct AND operator in the HasCount logic.; The ELM implementation does not provide a summary message according to the CPG's specifications.,,local,Condition_Medication_Count_CPG.md,True,True,False,True
-Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,qwen-2.5-1.5b,3,False,2.0139124393463135,"; The age threshold for the target population should be exactly 16 years and less than 24 years, but it includes an inclusive condition (""<="") instead of an exclusive one (""<"").; The lookback period for no screening needs to be exactly 1 year, but it uses ""<="" which means it will include the current date.; The value sets reference for reasons not performing chlamydia screening should be provided, but it is currently missing.; The logical structure does not explicitly check for the presence of conditions indicating sexual activity or laboratory tests indicating sexual activity; these need to be included in the evaluation process.",,local,Chlamydia_Screening_CPG.md,True,True,False,True
-Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,qwen-2.5-1.5b,3,True,0.06722903251647949,,,local,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
-Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,qwen-2.5-1.5b,3,True,0.06517720222473145,,,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,qwen-2.5-1.5b,3,True,0.13720440864562988,,,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,qwen-2.5-1.5b,3,True,1.024406909942627,,,local,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Depression_screening.json,DepressionScreening_CDS,qwen-2.5-1.5b,3,True,0.6916916370391846,,,local,Depression_screening_CPG.md,True,True,True,True
-Osteoporosis screening.json,Osteoporosis_Screening_CDS,qwen-2.5-1.5b,3,True,0.8637661933898926,,,local,Osteoporosis-Screening_CPG.md,True,True,True,True
-Hypertension-Screening.json,Hypertension-Screening,qwen-2.5-1.5b,3,True,0.21030211448669434,,,local,Hypertension-Screening_CPG.md,True,True,False,False
-Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,qwen-2.5-1.5b,3,True,0.13733577728271484,,,local,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,False,False
-Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,qwen-2.5-1.5b,3,True,0.20848798751831055,,,local,Type-2-Diabetes-Diagnosis_CPG.md,True,True,False,False
-Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,qwen-2.5-1.5b,3,True,0.6762237548828125,,,local,Cervical-Cancer-Screening_CPG.md,True,True,True,True
-Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,qwen-2.5-1.5b,3,True,0.7088661193847656,,,local,Lung-Cancer-Screening_CPG.md,True,True,True,True
-AAA-Screening.json,AAA_Screening_CDS,qwen-2.5-1.5b,3,True,0.14581561088562012,,,local,AAA-Screening_CPG.md,True,True,True,True
-Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-1.5b,3,True,0.6708807945251465,,,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
-Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,qwen-2.5-1.5b,3,True,0.6843645572662354,,,local,Falls-Prevention-Screening_CPG.md,True,True,True,True
-Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,qwen-2.5-1.5b,3,True,0.6986870765686035,,,local,Tobacco-Use-Screening_CPG.md,True,True,True,True
-Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,qwen-2.5-1.5b,3,True,0.14037871360778809,,,local,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,False,False
-Anxiety-Screening.json,Anxiety_Screening_CDS,qwen-2.5-1.5b,3,True,0.7006652355194092,,,local,Anxiety-Screening_CPG.md,True,True,False,False
-HIV-Screening.json,HIV_Screening_CDS,qwen-2.5-1.5b,3,True,0.9437923431396484,,,local,HIV-Screening_CPG.md,True,True,False,False
-Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,qwen-2.5-1.5b,3,True,0.14487147331237793,,,local,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
-Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,qwen-2.5-1.5b,3,True,0.7029881477355957,,,local,Cervical-Cancer-Screening_CPG.md,True,True,False,False
-Depression-Screening-WrongLookback.json,DepressionScreening_CDS,qwen-2.5-1.5b,3,True,0.7483584880828857,,,local,Depression_screening_CPG.md,True,True,False,False
-Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,qwen-2.5-1.5b,3,True,0.684607744216919,,,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-1.5b,3,True,0.8583846092224121,,,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
-Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,qwen-2.5-1.5b,3,True,0.8613889217376709,,,local,Osteoporosis-Screening_CPG.md,True,True,False,False
-AAA-Screening-WrongAge.json,AAA_Screening_CDS,qwen-2.5-1.5b,3,True,0.14593029022216797,,,local,AAA-Screening_CPG.md,True,True,False,False
-Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,qwen-2.5-1.5b,3,True,0.13687777519226074,,,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
-Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,qwen-2.5-1.5b,3,True,0.6815028190612793,,,local,Tobacco-Use-Screening_CPG.md,True,True,False,False
-Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,qwen-2.5-1.5b,3,True,0.7803502082824707,,,local,Lung-Cancer-Screening_CPG.md,True,True,False,False
-IPF-Screening.json,IPF-ScreeningIE,qwen-2.5-1.5b,3,True,0.15964770317077637,,,local,IPF-Screening_CPG.md,True,True,True,True
-IPF-Screening-WrongCT.json,IPF-Screening,qwen-2.5-1.5b,3,True,0.15978670120239258,,,local,IPF-Screening_CPG.md,True,True,False,False
-AAA-Missing-SexRestriction.json,AAA_Screening_CDS,qwen-2.5-1.5b,3,True,0.14588594436645508,,,local,AAA-Screening_CPG.md,True,True,False,False
-Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,qwen-2.5-1.5b,3,True,0.7076518535614014,,,local,Depression_screening_CPG.md,True,True,False,False
-Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,qwen-2.5-1.5b,3,True,0.1373460292816162,,,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
-Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,qwen-2.5-1.5b,3,True,0.7009239196777344,,,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Depression-WrongNesting.json,DepressionScreening_CDS,qwen-2.5-1.5b,3,True,0.7221338748931885,,,local,Depression_screening_CPG.md,True,True,False,False
-IPF-WrongExclusionNesting.json,IPF-ScreeningIE,qwen-2.5-1.5b,3,True,0.1584615707397461,,,local,IPF-Screening_CPG.md,True,True,False,False
-Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,qwen-2.5-1.5b,3,True,0.7022862434387207,,,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-1.5b,3,True,0.803412675857544,,,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
+file,library,model,trial,valid,time_seconds,errors,warnings,raw_response,parse_ok,prompt_tokens,prompt_truncated,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
+USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,qwen-2.5-1.5b,3,False,8.561516284942627,,,"VALID: NO
+ERRORS: 
+1. The `age` threshold is not exactly matching the requirement specified in the CPG. The CPG specifies `40-75 years`, but the ELM implementation uses `>= 40 years` and `<= 75 years`. This mismatch could lead to incorrect recommendations being made based on the patient's age range.
+2. The `time interval lookbacks` do not match the exact thresholds specified in the CPG. For example, the CPG requires a 6-year lookback period for certain tests, while the ELM implementation only looks back 6 years for some tests like `MostRecentValidLDLTest` and `MostRecentValidHDLTest`. Additionally, the ELM implementation does not use the same lookback periods consistently across different tests.
+3. The `risk assessment` calculation does not match the CPG's requirement for using a validated risk calculator. The ELM implementation does not reference any specific risk assessment tool or formula as required by the CPG.
+4. The `exclusion criteria` list includes additional exclusions beyond those specified in the CPG. Specifically, the ELM implementation excludes pregnant and breastfeeding women, which is not mentioned in the CPG.
+5. The `statin medication statements` check does not align with the CPG's requirement to include statin therapy when applicable. The ELM implementation checks for statin statements but does not explicitly state whether statins should be considered based on other conditions.
+6. The `missing or outdated data` check does not accurately reflect the CPG's intent. The ELM implementation does not specifically address missing or outdated data related to the risk factors or test results, which might affect the recommendation process.
+7. The `criterion for high-density lipoprotein (HDL)` check does not match the CPG's requirement for comparing HDL levels. The ELM implementation compares HDL levels directly without considering the context provided by the CPG.
+8. The `criterion for low-density lipoprotein (LDL)` check does not align with the CPG's requirement for comparing LDL levels. The ELM implementation compares LDL levels directly without considering the context provided by the CPG.
+9. The `criterion for myocardial infarction` check does not match the CPG's requirement for identifying relevant medical events. The ELM implementation does not specifically identify myocardial infarctions or acute coronary syndromes, which are key indicators in the CPG.
+10. The `criterion for cirrhosis` check does not align with the CPG's requirement for recognizing liver diseases. The ELM implementation does not specifically identify cirrhosis or other liver-related conditions, which are important considerations in the CPG.
+
+These discrepancies highlight significant differences between the ELM implementation and the intended CPG requirements. These mismatches can lead to potential errors in recommending statin therapy based on the patient's characteristics and health status.",True,4519,False,local,USPSTF_Statin_Use_CPG.md,True,True,False,True
+Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,qwen-2.5-1.5b,3,False,1.3641958236694336,"The ELM implementation does not include any age thresholds or time intervals as required by the CPG.; The ELM implementation incorrectly calculates the number of confirmed conditions using an incorrect filter condition.; The ELM implementation uses the COUNT function without specifying the source data, which is necessary for accurate counting.; The ELM implementation does not properly handle the aggregation of confirmed conditions and medication requests into a single summary output.",,"```plaintext
+VALID: NO
+ERRORS: 
+- The ELM implementation does not include any age thresholds or time intervals as required by the CPG.
+- The ELM implementation incorrectly calculates the number of confirmed conditions using an incorrect filter condition.
+- The ELM implementation uses the COUNT function without specifying the source data, which is necessary for accurate counting.
+- The ELM implementation does not properly handle the aggregation of confirmed conditions and medication requests into a single summary output.
+```",True,478,False,local,Condition_Medication_Count_CPG.md,True,True,False,True
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,qwen-2.5-1.5b,3,False,1.563141107559204,,,"```plaintext
+VALID: NO
+ERRORS: 
+1. The age threshold for the target population should be exactly 16 years and 23 years inclusive, but it is given as 16 years and 24 years exclusive.
+2. The lookback period for no screening needs to be exactly 1 year, but it is given as 1 years (inclusive).
+3. The value sets for reasons for not performing chlamydia screening need to be explicitly defined, but they are left undefined in the current implementation.
+```",True,742,False,local,Chlamydia_Screening_CPG.md,True,True,False,True
+Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,qwen-2.5-1.5b,3,True,0.6523051261901855,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements regarding numeric values, logical structures, and value set references. All conditions and recommendations align perfectly with the specified clinical practice guideline.",True,824,False,local,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
+Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,qwen-2.5-1.5b,3,True,0.7781369686126709,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the Breast Cancer Screening Clinical Practice Guideline (CPG). All numeric values (ages, time intervals) match exactly, and the logical structure correctly implements the CPG decision logic as specified.",True,757,False,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,qwen-2.5-1.5b,3,True,0.13424348831176758,,,"VALID: YES
+ERRORS: None",True,758,False,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,qwen-2.5-1.5b,3,True,0.14241385459899902,,,"VALID: YES
+ERRORS: None",True,1040,False,local,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Depression_screening.json,DepressionScreening_CDS,qwen-2.5-1.5b,3,True,0.7032103538513184,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match EXACTLY, and the logical structure correctly implements the CPG decision logic.",True,1635,False,local,Depression_screening_CPG.md,True,True,True,True
+Osteoporosis screening.json,Osteoporosis_Screening_CDS,qwen-2.5-1.5b,3,True,0.8564498424530029,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals), logical structures (AND/OR/NOT operators, inclusion/exclusion criteria, value set references) accurately implement the CPG decision logic as specified.",True,1730,False,local,Osteoporosis-Screening_CPG.md,True,True,True,True
+Hypertension-Screening.json,Hypertension-Screening,qwen-2.5-1.5b,3,True,0.7926557064056396,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the Hypertension Screening Clinical Practice Guideline (CPG). All numeric values (ages, time intervals) match exactly, and the logical structure correctly implements the CPG decision logic as specified.",True,733,False,local,Hypertension-Screening_CPG.md,True,True,False,False
+Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,qwen-2.5-1.5b,3,True,0.1346137523651123,,,"VALID: YES
+ERRORS: None",True,743,False,local,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,False,False
+Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,qwen-2.5-1.5b,3,True,0.203965425491333,,,"```plaintext
+VALID: YES
+ERRORS: None
+```",True,743,False,local,Type-2-Diabetes-Diagnosis_CPG.md,True,True,False,False
+Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,qwen-2.5-1.5b,3,True,0.7277398109436035,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match exactly, and the logical structure correctly implements the CPG decision logic as described in the guidelines.",True,959,False,local,Cervical-Cancer-Screening_CPG.md,True,True,True,True
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,qwen-2.5-1.5b,3,True,0.7171165943145752,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match EXACTLY, and the logical structure correctly implements the CPG decision logic as specified.",True,1087,False,local,Lung-Cancer-Screening_CPG.md,True,True,True,True
+AAA-Screening.json,AAA_Screening_CDS,qwen-2.5-1.5b,3,True,0.14307165145874023,,,"VALID: YES
+ERRORS: None",True,1080,False,local,AAA-Screening_CPG.md,True,True,True,True
+Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-1.5b,3,True,0.6553080081939697,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match exactly, and the logical structure correctly implements the CPG decision logic.",True,837,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
+Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,qwen-2.5-1.5b,3,True,0.6128489971160889,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements regarding numeric values, logical structures, or value set references. All aspects align perfectly as per the specified guidelines.",True,858,False,local,Falls-Prevention-Screening_CPG.md,True,True,True,True
+Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,qwen-2.5-1.5b,3,True,0.6541571617126465,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match exactly, and the logical structure correctly implements the CPG decision logic.",True,834,False,local,Tobacco-Use-Screening_CPG.md,True,True,True,True
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,qwen-2.5-1.5b,3,True,0.13778328895568848,,,"VALID: YES
+ERRORS: None",True,903,False,local,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,False,False
+Anxiety-Screening.json,Anxiety_Screening_CDS,qwen-2.5-1.5b,3,True,0.6818749904632568,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match exactly, and the logical structure correctly implements the CPG decision logic as specified.",True,788,False,local,Anxiety-Screening_CPG.md,True,True,False,False
+HIV-Screening.json,HIV_Screening_CDS,qwen-2.5-1.5b,3,True,0.9613852500915527,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the HIV Screening Clinical Practice Guideline (CPG). All numeric values (ages, time intervals), as well as the logical structure including AND/OR/NOT operators, inclusion/exclusion criteria, and value set references, accurately implement the CPG decision logic.",True,768,False,local,HIV-Screening_CPG.md,True,True,False,False
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,qwen-2.5-1.5b,3,True,0.14231538772583008,,,"VALID: YES
+ERRORS: None",True,1161,False,local,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
+Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,qwen-2.5-1.5b,3,True,0.7979519367218018,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match exactly, and the logical structure correctly implements the CPG decision logic as described in the clinical practice guideline (CPG).",True,959,False,local,Cervical-Cancer-Screening_CPG.md,True,True,False,False
+Depression-Screening-WrongLookback.json,DepressionScreening_CDS,qwen-2.5-1.5b,3,True,0.7007205486297607,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match EXACTLY, and the logical structure correctly implements the CPG decision logic.",True,1635,False,local,Depression_screening_CPG.md,True,True,False,False
+Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,qwen-2.5-1.5b,3,True,0.7804000377655029,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match EXACTLY, and the logical structure correctly implements the CPG decision logic as described in the clinical practice guideline.",True,858,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-1.5b,3,True,0.8084049224853516,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals), logical structures (AND/OR/NOT operators, inclusion/exclusion criteria, value set references) accurately reflect the CPG decision logic.",True,837,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
+Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,qwen-2.5-1.5b,3,True,0.8558290004730225,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals), logical structures (AND/OR/NOT operators, inclusion/exclusion criteria, value set references) accurately implement the CPG decision logic as specified.",True,1730,False,local,Osteoporosis-Screening_CPG.md,True,True,False,False
+AAA-Screening-WrongAge.json,AAA_Screening_CDS,qwen-2.5-1.5b,3,True,0.14264416694641113,,,"VALID: YES
+ERRORS: None",True,1080,False,local,AAA-Screening_CPG.md,True,True,False,False
+Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,qwen-2.5-1.5b,3,True,0.9757132530212402,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the Breast Cancer Screening Clinical Practice Guideline (CPG). All numeric values (ages, time intervals), logical structures (AND/OR/NOT operators, inclusion/exclusion criteria, value set references), and overall decision logic align perfectly with the provided CPG requirements.",True,757,False,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,qwen-2.5-1.5b,3,True,0.6803464889526367,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match exactly, and the logical structure correctly implements the CPG decision logic as specified.",True,826,False,local,Tobacco-Use-Screening_CPG.md,True,True,False,False
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,qwen-2.5-1.5b,3,True,0.8431351184844971,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals), logical structures (AND/OR/NOT operators, inclusion/exclusion criteria, value set references) accurately implement the CPG decision logic as specified.",True,1060,False,local,Lung-Cancer-Screening_CPG.md,True,True,False,False
+IPF-Screening.json,IPF-ScreeningIE,qwen-2.5-1.5b,3,True,0.15574002265930176,,,"VALID: YES
+ERRORS: None",True,1594,False,local,IPF-Screening_CPG.md,True,True,True,True
+IPF-Screening-WrongCT.json,IPF-Screening,qwen-2.5-1.5b,3,True,0.1553506851196289,,,"VALID: YES
+ERRORS: None",True,1595,False,local,IPF-Screening_CPG.md,True,True,False,False
+AAA-Missing-SexRestriction.json,AAA_Screening_CDS,qwen-2.5-1.5b,3,True,0.14291691780090332,,,"VALID: YES
+ERRORS: None",True,1075,False,local,AAA-Screening_CPG.md,True,True,False,False
+Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,qwen-2.5-1.5b,3,True,0.7275104522705078,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements regarding numeric values, logical structures, and value set references. All aspects of the implementation align perfectly with the specified clinical practice guideline (CPG).",True,1627,False,local,Depression_screening_CPG.md,True,True,False,False
+Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,qwen-2.5-1.5b,3,True,0.13471579551696777,,,"VALID: YES
+ERRORS: None",True,758,False,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,qwen-2.5-1.5b,3,True,0.6691501140594482,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements regarding numeric values, logical structures, or value set references. All aspects of the implementation align perfectly with the specified clinical practice guideline.",True,857,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Depression-WrongNesting.json,DepressionScreening_CDS,qwen-2.5-1.5b,3,True,0.7016861438751221,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match EXACTLY, and the logical structure correctly implements the CPG decision logic.",True,1634,False,local,Depression_screening_CPG.md,True,True,False,False
+IPF-WrongExclusionNesting.json,IPF-ScreeningIE,qwen-2.5-1.5b,3,True,0.15460848808288574,,,"VALID: YES
+ERRORS: None",True,1594,False,local,IPF-Screening_CPG.md,True,True,False,False
+Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,qwen-2.5-1.5b,3,True,0.7805094718933105,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match EXACTLY, and the logical structure correctly implements the CPG decision logic as described in the clinical practice guideline.",True,845,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-1.5b,3,True,0.8090972900390625,,,"VALID: YES
+
+There are no mismatches found between the ELM implementation and the CPG requirements. All numeric values (ages, time intervals) match exactly, and the logical structure correctly implements the CPG decision logic as specified in the Clinical Practice Guideline (CPG).",True,839,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False

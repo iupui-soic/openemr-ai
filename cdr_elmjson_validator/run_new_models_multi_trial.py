@@ -52,6 +52,8 @@ TEMPERATURE = 0.1
 
 # Use the same prompt size as existing Groq multi-trial experiments for fairness
 MAX_PROMPT_CHARS = MAX_PROMPT_CHARS_GROQ
+# Longest prompt, in tokens, sent to a local model whose context allows it
+LOCAL_PROMPT_TOKEN_LIMIT = 32768
 
 MODELS = {
     # Google AI Studio API
@@ -99,6 +101,7 @@ MODELS = {
         "provider": "openrouter",
         "api_model": "google/gemma-3-4b-it",
         "env_key": "OPENROUTER_API_KEY",
+        "hf_name": "google/gemma-3-4b-it",  # for --local-weights
     },
     "medgemma-4b": {
         "provider": "local",
@@ -234,8 +237,16 @@ def infer_local(model, tokenizer, prompt):
     except TypeError:
         input_text = tokenizer.apply_chat_template(
             messages, tokenize=False, add_generation_prompt=True)
+    # The stored runs cut every prompt at 4,096 tokens, from the end. One of the
+    # 41 prompts is longer (4,110 to 5,428 tokens by tokenizer), so its response
+    # format and the turn marker were cut off. The limit is now the context of
+    # the model: 4,096 only for a tokenizer that states it (Phi-3-mini-4k).
+    limit = 4096 if tokenizer.model_max_length <= 4096 else LOCAL_PROMPT_TOKEN_LIMIT
+    full_length = len(tokenizer(input_text).input_ids)
+    infer_local.last = {"prompt_tokens": min(full_length, limit),
+                        "prompt_truncated": full_length > limit}
     inputs = tokenizer(input_text, return_tensors="pt", truncation=True,
-                       max_length=4096).to(model.device)
+                       max_length=limit).to(model.device)
     with torch.no_grad():
         outputs = model.generate(
             **inputs, max_new_tokens=4096,
@@ -275,6 +286,8 @@ def run_single_trial(infer_fn, items, model_id, trial_num):
                      "raw_response": answer, "parse_ok": parsed["parse_ok"],
                      "source": MODELS[model_id]["provider"],
                      "time_seconds": time.time() - start}
+                if MODELS[model_id]["provider"] == "local":
+                    r.update(getattr(infer_local, "last", {}))
             except Exception as e:
                 print(f"  ERROR: {e}")
                 r = {"file": item["file_name"], "library": item["library_name"],
@@ -305,7 +318,8 @@ def run_single_trial(infer_fn, items, model_id, trial_num):
 def save_trial_results(results, output_path):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = ["file", "library", "model", "trial", "valid", "time_seconds",
-                  "errors", "warnings", "raw_response", "parse_ok", "source", "cpg_file", "has_cpg",
+                  "errors", "warnings", "raw_response", "parse_ok", "prompt_tokens", "prompt_truncated",
+                  "source", "cpg_file", "has_cpg",
                   "has_ground_truth", "correct", "expected_valid"]
     with open(output_path, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction='ignore')
@@ -485,6 +499,12 @@ def main():
                         help="Run local models only (gemma-4-26b-a4b, gemma-4-31b)")
     parser.add_argument("--trials", type=int, default=N_TRIALS,
                         help=f"Number of trials (default: {N_TRIALS})")
+    parser.add_argument("--local-weights", action="store_true",
+                        help="Run --model from its Hugging Face weights on this machine's GPU "
+                             "instead of through its API provider (needs an hf_name entry)")
+    parser.add_argument("--first-trial", type=int, default=1,
+                        help="Number of the first trial (default: 1). With --trials it "
+                             "lets two processes share the trials of one model.")
     args = parser.parse_args()
 
     # Determine which models to run
@@ -501,6 +521,13 @@ def main():
     else:
         models_to_run = list(MODELS.keys())
 
+    if args.local_weights:
+        for model_id in models_to_run:
+            if "hf_name" not in MODELS[model_id]:
+                print(f"ERROR: --local-weights needs an hf_name for '{model_id}'")
+                sys.exit(1)
+            MODELS[model_id] = {**MODELS[model_id], "provider": "local", "env_key": "HF_TOKEN"}
+
     items = load_test_data()
     print(f"Loaded {len(items)} test cases")
     print(f"Running {args.trials} trials per model at temperature={TEMPERATURE}")
@@ -516,15 +543,16 @@ def main():
 
         infer_fn = create_infer_fn(model_id)
 
-        for trial in range(1, args.trials + 1):
-            print(f"\n  --- Trial {trial}/{args.trials} ---")
+        last_trial = args.first_trial + args.trials - 1
+        for trial in range(args.first_trial, last_trial + 1):
+            print(f"\n  --- Trial {trial} (of {args.first_trial} to {last_trial}) ---")
             results = run_single_trial(infer_fn, items, model_id, trial)
 
             trial_path = RESULTS_DIR / f"results-{model_id}-trial{trial}.csv"
             save_trial_results(results, trial_path)
             all_results.extend(results)
 
-            if trial < args.trials:
+            if trial < last_trial:
                 time.sleep(2)
 
     analyze_results(all_results, models_to_run)

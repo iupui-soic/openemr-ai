@@ -1,42 +1,93 @@
-file,library,model,trial,valid,time_seconds,errors,warnings,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
-USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,gemma-3-4b,2,True,0.563995361328125,,,openrouter,USPSTF_Statin_Use_CPG.md,True,True,True,True
-Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,gemma-3-4b,2,True,0.40932512283325195,,,openrouter,Condition_Medication_Count_CPG.md,True,True,True,True
-Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,gemma-3-4b,2,True,0.38902878761291504,,,openrouter,Chlamydia_Screening_CPG.md,True,True,True,True
-Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,gemma-3-4b,2,True,0.321491003036499,,,openrouter,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
-Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,gemma-3-4b,2,True,0.3159768581390381,,,openrouter,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,gemma-3-4b,2,True,0.3229837417602539,,,openrouter,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,gemma-3-4b,2,True,0.39137816429138184,,,openrouter,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Depression_screening.json,DepressionScreening_CDS,gemma-3-4b,2,True,0.3395352363586426,,,openrouter,Depression_screening_CPG.md,True,True,True,True
-Osteoporosis screening.json,Osteoporosis_Screening_CDS,gemma-3-4b,2,True,0.33569884300231934,,,openrouter,Osteoporosis-Screening_CPG.md,True,True,True,True
-Hypertension-Screening.json,Hypertension-Screening,gemma-3-4b,2,False,6.245649337768555,The ELM implementation has several discrepancies with the CPG requirements.,,openrouter,Hypertension-Screening_CPG.md,True,True,True,False
-Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,gemma-3-4b,2,True,0.293851375579834,,,openrouter,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,False,False
-Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,gemma-3-4b,2,True,0.3848567008972168,,,openrouter,Type-2-Diabetes-Diagnosis_CPG.md,True,True,False,False
-Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,gemma-3-4b,2,True,0.326979398727417,,,openrouter,Cervical-Cancer-Screening_CPG.md,True,True,True,True
-Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,gemma-3-4b,2,True,0.3110842704772949,,,openrouter,Lung-Cancer-Screening_CPG.md,True,True,True,True
-AAA-Screening.json,AAA_Screening_CDS,gemma-3-4b,2,True,0.3257782459259033,,,openrouter,AAA-Screening_CPG.md,True,True,True,True
-Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,gemma-3-4b,2,True,0.3906548023223877,,,openrouter,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
-Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,gemma-3-4b,2,True,0.35072803497314453,,,openrouter,Falls-Prevention-Screening_CPG.md,True,True,True,True
-Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,gemma-3-4b,2,True,0.36919188499450684,,,openrouter,Tobacco-Use-Screening_CPG.md,True,True,True,True
-Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,gemma-3-4b,2,False,5.856024503707886,The ELM implementation has several mismatches with the CPG requirements.,,openrouter,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,True,False
-Anxiety-Screening.json,Anxiety_Screening_CDS,gemma-3-4b,2,True,0.36785244941711426,,,openrouter,Anxiety-Screening_CPG.md,True,True,False,False
-HIV-Screening.json,HIV_Screening_CDS,gemma-3-4b,2,False,1.519111156463623,"The ELM implementation has a mismatch in the age threshold. The CPG requires Age >= 15 years AND Age <= 65 years, while the ELM implementation uses Age >= 30 years. This significantly alters the screening recommendation.  The time interval is correct (1 year), but the age threshold is incorrect.",,openrouter,HIV-Screening_CPG.md,True,True,True,False
-Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,gemma-3-4b,2,True,0.3455634117126465,,,openrouter,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
-Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,gemma-3-4b,2,True,0.3127715587615967,,,openrouter,Cervical-Cancer-Screening_CPG.md,True,True,False,False
-Depression-Screening-WrongLookback.json,DepressionScreening_CDS,gemma-3-4b,2,True,0.3656153678894043,,,openrouter,Depression_screening_CPG.md,True,True,False,False
-Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,gemma-3-4b,2,True,0.6877915859222412,,,openrouter,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,gemma-3-4b,2,False,1.5208516120910645,"The ELM implementation has a mismatch in the age threshold. The CPG states “Age >= 18 years”, while the ELM implementation specifies “Age >= 25 years”. This violates the inclusion criteria. Additionally, the time interval for “Has Recent Alcohol Screening” is set to “1 years”, while the CPG does not specify a time interval, only stating “within the past 1 year”.",,openrouter,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
-Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,gemma-3-4b,2,True,0.317340612411499,,,openrouter,Osteoporosis-Screening_CPG.md,True,True,False,False
-AAA-Screening-WrongAge.json,AAA_Screening_CDS,gemma-3-4b,2,True,0.4214823246002197,,,openrouter,AAA-Screening_CPG.md,True,True,False,False
-Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,gemma-3-4b,2,True,0.3789358139038086,,,openrouter,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
-Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,gemma-3-4b,2,True,0.3293590545654297,,,openrouter,Tobacco-Use-Screening_CPG.md,True,True,False,False
-Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,gemma-3-4b,2,True,0.37073636054992676,,,openrouter,Lung-Cancer-Screening_CPG.md,True,True,False,False
-IPF-Screening.json,IPF-ScreeningIE,gemma-3-4b,2,True,0.36509013175964355,,,openrouter,IPF-Screening_CPG.md,True,True,True,True
-IPF-Screening-WrongCT.json,IPF-Screening,gemma-3-4b,2,True,0.34345531463623047,,,openrouter,IPF-Screening_CPG.md,True,True,False,False
-AAA-Missing-SexRestriction.json,AAA_Screening_CDS,gemma-3-4b,2,True,0.3675804138183594,,,openrouter,AAA-Screening_CPG.md,True,True,False,False
-Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,gemma-3-4b,2,True,0.3683760166168213,,,openrouter,Depression_screening_CPG.md,True,True,False,False
-Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,gemma-3-4b,2,True,0.4086432456970215,,,openrouter,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
-Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,gemma-3-4b,2,True,0.37926530838012695,,,openrouter,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Depression-WrongNesting.json,DepressionScreening_CDS,gemma-3-4b,2,True,0.35401082038879395,,,openrouter,Depression_screening_CPG.md,True,True,False,False
-IPF-WrongExclusionNesting.json,IPF-ScreeningIE,gemma-3-4b,2,True,0.3131897449493408,,,openrouter,IPF-Screening_CPG.md,True,True,False,False
-Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,gemma-3-4b,2,True,0.3185393810272217,,,openrouter,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,gemma-3-4b,2,True,0.351452112197876,,,openrouter,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
+file,library,model,trial,valid,time_seconds,errors,warnings,raw_response,parse_ok,prompt_tokens,prompt_truncated,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
+USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,gemma-3-4b,2,True,0.7678747177124023,,,"VALID: YES
+ERRORS: None",True,4324,False,local,USPSTF_Statin_Use_CPG.md,True,True,True,True
+Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,gemma-3-4b,2,True,0.4813401699066162,,,"VALID: YES
+ERRORS: None",True,476,False,local,Condition_Medication_Count_CPG.md,True,True,True,True
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,gemma-3-4b,2,True,0.49768543243408203,,,"VALID: YES
+ERRORS: None",True,717,False,local,Chlamydia_Screening_CPG.md,True,True,True,True
+Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,gemma-3-4b,2,True,0.47902894020080566,,,"VALID: YES
+ERRORS: None",True,839,False,local,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
+Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,gemma-3-4b,2,True,0.4807748794555664,,,"VALID: YES
+ERRORS: None",True,761,False,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,gemma-3-4b,2,True,0.48160505294799805,,,"VALID: YES
+ERRORS: None",True,755,False,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,gemma-3-4b,2,True,0.5598220825195312,,,"VALID: YES
+ERRORS: None",True,1049,False,local,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Depression_screening.json,DepressionScreening_CDS,gemma-3-4b,2,True,0.5847892761230469,,,"VALID: YES
+ERRORS: None",True,1630,False,local,Depression_screening_CPG.md,True,True,True,True
+Osteoporosis screening.json,Osteoporosis_Screening_CDS,gemma-3-4b,2,True,0.5829393863677979,,,"VALID: YES
+ERRORS: None",True,1637,False,local,Osteoporosis-Screening_CPG.md,True,True,True,True
+Hypertension-Screening.json,Hypertension-Screening,gemma-3-4b,2,False,5.034613847732544,"The ELM implementation has a critical error in the age threshold. The CPG requires “Age >= 18 years”, while the ELM implementation uses “Age >= 25 years”.  The time interval for the lookback period is correct (6 months), but the age threshold is incorrect. The logic for `Encounter to Screen for Blood Pressure` is also flawed; it should be checking for the *absence* of an encounter within the specified time period, not the existence.",,"VALID: NO
+ERRORS: The ELM implementation has a critical error in the age threshold. The CPG requires “Age >= 18 years”, while the ELM implementation uses “Age >= 25 years”.  The time interval for the lookback period is correct (6 months), but the age threshold is incorrect. The logic for `Encounter to Screen for Blood Pressure` is also flawed; it should be checking for the *absence* of an encounter within the specified time period, not the existence.",True,737,False,local,Hypertension-Screening_CPG.md,True,True,True,False
+Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,gemma-3-4b,2,True,0.4804353713989258,,,"VALID: YES
+ERRORS: None",True,735,False,local,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,False,False
+Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,gemma-3-4b,2,True,0.4749486446380615,,,"VALID: YES
+ERRORS: None",True,734,False,local,Type-2-Diabetes-Diagnosis_CPG.md,True,True,False,False
+Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,gemma-3-4b,2,True,0.4758319854736328,,,"VALID: YES
+ERRORS: None",True,932,False,local,Cervical-Cancer-Screening_CPG.md,True,True,True,True
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,gemma-3-4b,2,True,0.5546820163726807,,,"VALID: YES
+ERRORS: None",True,1069,False,local,Lung-Cancer-Screening_CPG.md,True,True,True,True
+AAA-Screening.json,AAA_Screening_CDS,gemma-3-4b,2,True,0.5497217178344727,,,"VALID: YES
+ERRORS: None",True,1045,False,local,AAA-Screening_CPG.md,True,True,True,True
+Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,gemma-3-4b,2,True,0.493499755859375,,,"VALID: YES
+ERRORS: None",True,830,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
+Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,gemma-3-4b,2,True,0.46998047828674316,,,"VALID: YES
+ERRORS: None",True,846,False,local,Falls-Prevention-Screening_CPG.md,True,True,True,True
+Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,gemma-3-4b,2,True,0.4658362865447998,,,"VALID: YES
+ERRORS: None",True,816,False,local,Tobacco-Use-Screening_CPG.md,True,True,True,True
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,gemma-3-4b,2,False,19.07350993156433,The ELM implementation has several mismatches with the CPG requirements.,,"VALID: NO
+ERRORS: The ELM implementation has several mismatches with the CPG requirements.
+
+1.  **Age Thresholds:** The ELM specifies Age >= 60 years and Age <= 75 years, while the CPG requires Age >= 45 years and Age <= 75 years. This is a significant discrepancy in the minimum age threshold.
+
+2.  **Time Intervals (Lookback Periods):** The ELM uses a lookback period of 2 years, while the CPG specifies ""within the past 1 year"". This is a critical difference in the screening history check.
+
+3.  **Value Set:** While the value set reference is correct, the CPG specifies ""Colorectal Cancer Screening"" value set `2.16.840.1.113883.3.464.1003.198.12.1011`, which is not explicitly used in the ELM's `Retrieve Observation` logic. The ELM's logic only checks for the *existence* of an observation of that type within the specified time window, not whether it's actually a colorectal cancer screening.
+
+4.  **Logic for ""MeetsInclusionCriteria"":** The ELM's logic for `MeetsInclusionCriteria` is `[Minimum Age] AND NOT ([Has Recent Colorectal Screening])`. This correctly implements the exclusion criteria based on the CPG. However, the age range is incorrect.
+
+5. **Overall Logic:** The overall flow is correct in that it checks for inclusion criteria and then provides a recommendation based on the result. However, the incorrect age thresholds and lookback period will lead to incorrect recommendations.",True,891,False,local,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,True,False
+Anxiety-Screening.json,Anxiety_Screening_CDS,gemma-3-4b,2,True,0.47878551483154297,,,"VALID: YES
+ERRORS: None",True,775,False,local,Anxiety-Screening_CPG.md,True,True,False,False
+HIV-Screening.json,HIV_Screening_CDS,gemma-3-4b,2,False,4.909658193588257,"The ELM implementation has a mismatch in the age threshold. The CPG states ""Age >= 15 years AND Age <= 65 years"", while the ELM implementation uses ""Age >= 30 years"" for the age threshold. This significantly alters the screening criteria and would lead to incorrect recommendations.  The time interval of ""1 year"" is correct and matches the CPG. The value set reference for ""HIV Test"" is also correct.",,"VALID: NO
+ERRORS: The ELM implementation has a mismatch in the age threshold. The CPG states ""Age >= 15 years AND Age <= 65 years"", while the ELM implementation uses ""Age >= 30 years"" for the age threshold. This significantly alters the screening criteria and would lead to incorrect recommendations.  The time interval of ""1 year"" is correct and matches the CPG. The value set reference for ""HIV Test"" is also correct.",True,753,False,local,HIV-Screening_CPG.md,True,True,True,False
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,gemma-3-4b,2,True,0.616363525390625,,,"VALID: YES
+ERRORS: None",True,1143,False,local,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
+Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,gemma-3-4b,2,True,0.4888906478881836,,,"VALID: YES
+ERRORS: None",True,932,False,local,Cervical-Cancer-Screening_CPG.md,True,True,False,False
+Depression-Screening-WrongLookback.json,DepressionScreening_CDS,gemma-3-4b,2,True,0.5950961112976074,,,"VALID: YES
+ERRORS: None",True,1630,False,local,Depression_screening_CPG.md,True,True,False,False
+Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,gemma-3-4b,2,True,0.496748685836792,,,"VALID: YES
+ERRORS: None",True,846,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,gemma-3-4b,2,False,7.873368740081787,"The ELM implementation has a mismatch in the age threshold. The CPG states “Age >= 18 years”, while the ELM implementation uses “Age >= 25 years”. This violates the inclusion criteria specified in the CPG.  Additionally, the “Has Recent Alcohol Screening” logic is overly restrictive. The CPG states “No Screening Needed If: An alcohol misuse screening (from ""Alcohol Use Screening"" value set) has been performed within the past 1 year with a result present”. The ELM logic only checks if *any* observation exists in the specified value set within the past year, regardless of the result. It doesn’t account for a ‘present’ result, which is a key part of the exclusion criteria.",,"VALID: NO
+ERRORS: The ELM implementation has a mismatch in the age threshold. The CPG states “Age >= 18 years”, while the ELM implementation uses “Age >= 25 years”. This violates the inclusion criteria specified in the CPG.  Additionally, the “Has Recent Alcohol Screening” logic is overly restrictive. The CPG states “No Screening Needed If: An alcohol misuse screening (from ""Alcohol Use Screening"" value set) has been performed within the past 1 year with a result present”. The ELM logic only checks if *any* observation exists in the specified value set within the past year, regardless of the result. It doesn’t account for a ‘present’ result, which is a key part of the exclusion criteria.",True,830,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
+Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,gemma-3-4b,2,True,0.6559157371520996,,,"VALID: YES
+ERRORS: None",True,1637,False,local,Osteoporosis-Screening_CPG.md,True,True,False,False
+AAA-Screening-WrongAge.json,AAA_Screening_CDS,gemma-3-4b,2,True,0.5668673515319824,,,"VALID: YES
+ERRORS: None",True,1045,False,local,AAA-Screening_CPG.md,True,True,False,False
+Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,gemma-3-4b,2,True,0.5094382762908936,,,"VALID: YES
+ERRORS: None",True,761,False,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,gemma-3-4b,2,True,0.49331068992614746,,,"VALID: YES
+ERRORS: None",True,808,False,local,Tobacco-Use-Screening_CPG.md,True,True,False,False
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,gemma-3-4b,2,True,0.5977063179016113,,,"VALID: YES
+ERRORS: None",True,1041,False,local,Lung-Cancer-Screening_CPG.md,True,True,False,False
+IPF-Screening.json,IPF-ScreeningIE,gemma-3-4b,2,True,0.6006379127502441,,,"VALID: YES
+ERRORS: None",True,1571,False,local,IPF-Screening_CPG.md,True,True,True,True
+IPF-Screening-WrongCT.json,IPF-Screening,gemma-3-4b,2,True,0.6051747798919678,,,"VALID: YES
+ERRORS: None",True,1573,False,local,IPF-Screening_CPG.md,True,True,False,False
+AAA-Missing-SexRestriction.json,AAA_Screening_CDS,gemma-3-4b,2,True,0.5852580070495605,,,"VALID: YES
+ERRORS: None",True,1040,False,local,AAA-Screening_CPG.md,True,True,False,False
+Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,gemma-3-4b,2,True,0.6154015064239502,,,"VALID: YES
+ERRORS: None",True,1622,False,local,Depression_screening_CPG.md,True,True,False,False
+Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,gemma-3-4b,2,True,0.516383171081543,,,"VALID: YES
+ERRORS: None",True,755,False,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,gemma-3-4b,2,True,0.4965968132019043,,,"VALID: YES
+ERRORS: None",True,845,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Depression-WrongNesting.json,DepressionScreening_CDS,gemma-3-4b,2,True,0.612828254699707,,,"VALID: YES
+ERRORS: None",True,1629,False,local,Depression_screening_CPG.md,True,True,False,False
+IPF-WrongExclusionNesting.json,IPF-ScreeningIE,gemma-3-4b,2,True,0.6200246810913086,,,"VALID: YES
+ERRORS: None",True,1571,False,local,IPF-Screening_CPG.md,True,True,False,False
+Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,gemma-3-4b,2,True,0.5018594264984131,,,"VALID: YES
+ERRORS: None",True,833,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,gemma-3-4b,2,True,0.5216071605682373,,,"VALID: YES
+ERRORS: None",True,832,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False

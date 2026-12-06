@@ -241,7 +241,7 @@ no longer used.
 |---|---|
 | MedGemma 1.5 4B | Local RTX 6000 Ada (bfloat16) |
 | Phi-3 Mini | Local RTX 6000 Ada |
-| Gemma 3 4B | OpenRouter API |
+| Gemma 3 4B | Modal L40S (bfloat16, from the weights). First run: OpenRouter API |
 | MedGemma 4B | Local RTX 6000 Ada (bfloat16) |
 
 ### Small (4 models, 1–3B)
@@ -295,18 +295,27 @@ cells of these two conditions would not be reproduced by the current code.
    extraction is comprehensive for standard HL7 ELM constructs but may
    miss clinical logic expressed through unusual or custom ELM extensions.
 
-5. **Response parser**: the parser used for the stored runs scored a
+5. **Response parser**: the parser used for the first runs scored a
    "VALID: YES" answer as invalid when the ERRORS field was anything other
    than the literal "none" (for example "**None**" or "None<unused95>VALID:
    YES"), and read an answer with no "VALID:" line as valid. It affected 54 of
    the 205 MedGemma 1.5 4B rows and nine chain-of-thought rows of the prompt
    study, and no row of the eight larger models in the main table or the
    ablation. `parse_response` is corrected and `analyze_elm_41.py` re-scores
-   the stored rows. Raw answers were not saved for the stored runs, so a cell
-   where every answer was scored valid with no error text (MedGemma 4B,
-   Qwen-2.5-3B, and GPT-OSS under the minimal and structured prompts) cannot
-   be told apart from answers that the parser could not read. The runners now
-   save the raw answer.
+   the stored rows. The runners now save the raw answer.
+   The eight models of 4B and below were run again on 2026-12-06 with the
+   corrected parser and the raw answer saved, so their rows no longer depend
+   on the re-score. MedGemma 4B and Qwen-2.5-3B answer "VALID: YES, ERRORS:
+   None" to all 205 prompts, so their 39.0% is the always-valid baseline.
+   Llama-3.2-1B gives a free-text report with no "VALID:" line in 67 of 205
+   answers. Those are scored as wrong on every case, where the first run
+   scored them as valid (41.5% then, 34.6% now). MedGemma 1.5 4B was 70.2% as
+   first scored, 66.3% after the re-score and is 64.9% in the rerun. The
+   first runs are in `results/multi_trial/superseded/`.
+   Raw answers are still missing for the Groq, OpenRouter and OpenAI runs. One
+   cell there cannot be checked: GPT-OSS under the minimal and structured
+   prompts, where every answer was scored valid with no error text, which the
+   old parser also gave to an answer it could not read.
 6. **Simplifier omissions**: the simplifier does not carry over `With`
    relationship clauses, `sort` clauses or `Concatenate` expressions, and it
    lists every quantity, including laboratory thresholds such as 190 mg/dL,
@@ -331,8 +340,22 @@ cells of these two conditions would not be reproduced by the current code.
    describes what the ELM checks, and it is sent to the model with the
    guideline.
 9. **Decoding**: the Groq, OpenRouter and local models ran at temperature
-   0.1. The two Gemma 4 GGUF models ran at temperature 0.1 and top-p 0.95
-   with no fixed seed. GPT-5.4 mini was called with no temperature setting.
+   0.1. The local models of 4B and below also ran with top-p 0.95 and no
+   fixed seed. The two Gemma 4 GGUF models ran at temperature 0.1 and top-p
+   0.95 with no fixed seed. GPT-5.4 mini was called with no temperature
+   setting.
+10. **Prompt length for the local models**: the first runs of the models of
+   4B and below cut every prompt at 4,096 tokens, from the end. One prompt is
+   longer (the USPSTF statin shared-logic library, 4,110 to 5,428 tokens by
+   tokenizer), so those models did not see its answer format, and continued
+   the rule text in place of answering. The old parser read that as "valid",
+   which is the label. The rerun of 2026-12-06 sends the whole prompt, and
+   Llama-3.2-3B, both MedGemma models, Qwen-2.5-3B and Gemma 3 4B call the
+   rule valid in all five trials, Qwen-2.5-1.5B calls it invalid in all five,
+   and Llama-3.2-1B gives no verdict in four. Phi-3 Mini has a context of
+   4,096 tokens, so its prompt is still cut, and its five answers to this
+   case have no verdict and are scored as wrong. Each row of the rerun
+   records the prompt length and whether it was cut.
 
 ## Reproducibility
 
@@ -376,6 +399,11 @@ GROQ_API_KEY=xxx python run_ablation_multi_trial.py
 HF_TOKEN=xxx OPENROUTER_API_KEY=xxx OPENAI_API_KEY=xxx \
     python run_new_models_multi_trial.py --model gemma-4-26b-a4b
 #   ...repeat --model for each model, or omit --model to run all
+
+# The models of 4B and below, from their weights on a local GPU
+HF_TOKEN=xxx python run_new_models_multi_trial.py --model medgemma-1.5-4b
+# Gemma 3 4B from its weights on a Modal GPU, with the same runner
+modal run modal_small_models.py --model gemma-3-4b --out-dir results/multi_trial
 
 # Ablation for new frontier models
 HF_TOKEN=xxx OPENROUTER_API_KEY=xxx OPENAI_API_KEY=xxx \
