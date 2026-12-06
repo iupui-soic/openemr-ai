@@ -53,15 +53,82 @@ whisper_image = (
 )
 
 
+# Whisper's own safeguards against repetition loops. The first runs used the
+# chunked pipeline (chunk_length_s=30), which decodes each window greedily and
+# cannot use them: one 12-word Kaggle utterance came back with 432 inserted
+# words. With --loop-guards the recording is decoded in sequence, a window whose
+# text compresses too well or has a low average log-probability is decoded
+# again at a higher temperature, and no window is conditioned on the text
+# before it. The values are the ones on the openai/whisper-large-v3-turbo model card.
+LOOP_GUARD_KWARGS = {
+    "condition_on_prev_tokens": False,
+    "compression_ratio_threshold": 1.35,
+    "temperature": (0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+    "logprob_threshold": -1.0,
+    "no_speech_threshold": 0.6,
+    "return_timestamps": True,
+}
+
+
+def load_whisper(model_id: str):
+    """Model and processor without the pipeline, for decoding with the loop guards."""
+    import torch
+    import transformers
+    from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    dtype = torch.float16 if torch.cuda.is_available() else torch.float32
+    model = AutoModelForSpeechSeq2Seq.from_pretrained(
+        model_id, torch_dtype=dtype, low_cpu_mem_usage=True, use_safetensors=True).to(device)
+    processor = AutoProcessor.from_pretrained(model_id)
+    print(f"Loaded {model_id} with loop guards (transformers {transformers.__version__}, torch {torch.__version__})")
+    return model, processor
+
+
+def transcribe_with_loop_guards(model, processor, wav_path: str) -> str:
+    """Sequential decoding of one 16 kHz mono WAV file with LOOP_GUARD_KWARGS."""
+    import soundfile as sf
+    import torch
+
+    audio, rate = sf.read(wav_path, dtype="float32")
+    if audio.ndim > 1:
+        audio = audio.mean(axis=1)
+    if len(audio) > 30 * rate:
+        # Longer than one window: keep the whole recording and let generate() walk through it.
+        inputs = processor(audio, sampling_rate=rate, return_tensors="pt", truncation=False,
+                           padding="longest", return_attention_mask=True)
+    else:
+        inputs = processor(audio, sampling_rate=rate, return_tensors="pt", return_attention_mask=True)
+    inputs = inputs.to(model.device, dtype=model.dtype)
+    torch.manual_seed(0)  # the fallback temperatures sample, so fix the seed per recording
+    ids = model.generate(**inputs, **LOOP_GUARD_KWARGS)
+    return processor.batch_decode(ids, skip_special_tokens=True)[0].strip()
+
+
+def to_wav_16k(input_path: str) -> str:
+    """Convert any audio file to 16 kHz mono WAV next to it and return the new path."""
+    import subprocess
+
+    output_path = input_path.rsplit('.', 1)[0] + "_16k_mono.wav"
+    subprocess.run(["ffmpeg", "-y", "-i", input_path, "-ar", "16000", "-ac", "1",
+                    "-c:a", "pcm_s16le", output_path], check=True, capture_output=True)
+    return output_path
+
+
 @app.cls(image=whisper_image, gpu="A100", timeout=1800)
 class WhisperTranscriber:
     # Use modal.parameter() instead of __init__ (Modal deprecation fix)
     model_id: str = modal.parameter(default="openai/whisper-large-v3-turbo")
+    loop_guards: bool = modal.parameter(default=False)
 
     @modal.enter()
     def load_model(self):
         import torch
         from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor, pipeline
+
+        if self.loop_guards:
+            self.model, self.processor = load_whisper(self.model_id)
+            return
 
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.torch_dtype = torch.float16 if torch.cuda.is_available() else torch.float32
@@ -132,6 +199,8 @@ class WhisperTranscriber:
                 "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", output_path
             ], check=True, capture_output=True)
 
+            if self.loop_guards:
+                return transcribe_with_loop_guards(self.model, self.processor, output_path)
             result = self.pipe(output_path, return_timestamps=True)
             return result["text"].strip()
 
@@ -165,11 +234,16 @@ class WhisperKaggleEvaluator:
 
     # Use modal.parameter() instead of __init__ (Modal deprecation fix)
     model_id: str = modal.parameter(default="openai/whisper-large-v3-turbo")
+    loop_guards: bool = modal.parameter(default=False)
 
     @modal.enter()
     def load_model(self):
         import torch
         from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor, pipeline
+
+        if self.loop_guards:
+            self.model, self.processor = load_whisper(self.model_id)
+            return
 
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.torch_dtype = torch.float16 if torch.cuda.is_available() else torch.float32
@@ -209,8 +283,15 @@ class WhisperKaggleEvaluator:
         for i, entry in enumerate(entries):
             print(f"[{i+1}/{len(entries)}] {entry['file_name']}")
             try:
-                result = self.pipe(entry["path"], return_timestamps=True)
-                transcript = result["text"].strip()
+                if self.loop_guards:
+                    import shutil
+                    import tempfile
+                    with tempfile.TemporaryDirectory() as tmp:
+                        copy = shutil.copy(entry["path"], tmp)
+                        transcript = transcribe_with_loop_guards(self.model, self.processor, to_wav_16k(copy))
+                else:
+                    result = self.pipe(entry["path"], return_timestamps=True)
+                    transcript = result["text"].strip()
 
                 metrics = calculate_wer_metrics(entry["transcript"], transcript)
                 print(f"  WER: {metrics['wer']:.2%}")
@@ -332,6 +413,7 @@ def run_local_pipeline(
         dataset_name: str,
         output_csv: str = "results.csv",
         use_large_v3: bool = False,
+        loop_guards: bool = False,
 ):
     """
     Run Whisper WER evaluation on a local dataset (PriMock57 or Fareez OSCE).
@@ -366,7 +448,7 @@ def run_local_pipeline(
     results = []
 
     with app.run():
-        transcriber = WhisperTranscriber(model_id=model_id)
+        transcriber = WhisperTranscriber(model_id=model_id, loop_guards=loop_guards)
 
         for i, entry in enumerate(entries):
             print(f"\n  [{i+1}/{len(entries)}] {entry['file_name']}")
@@ -429,6 +511,7 @@ def run_kaggle_pipeline(
         split: str = "validate",
         output_dir: str = ".",
         use_large_v3: bool = False,
+        loop_guards: bool = False,
 ):
     """
     Run Whisper WER evaluation on Kaggle medical speech dataset.
@@ -451,7 +534,7 @@ def run_kaggle_pipeline(
     print()
 
     with app.run():
-        evaluator = WhisperKaggleEvaluator(model_id=model_id)
+        evaluator = WhisperKaggleEvaluator(model_id=model_id, loop_guards=loop_guards)
         results = evaluator.evaluate_dataset.remote(split)
 
     # Save results
@@ -537,6 +620,13 @@ def main():
         help="Use a local dataset (PriMock57 or Fareez OSCE)",
     )
 
+    parser.add_argument(
+        "--loop-guards",
+        action="store_true",
+        help="Decode in sequence with Whisper's temperature fallback and thresholds "
+             "(Kaggle and local dataset modes). Without it the chunked pipeline is used, as in the first runs",
+    )
+
     args = parser.parse_args()
 
     if args.local_dataset:
@@ -544,12 +634,14 @@ def main():
             dataset_name=args.local_dataset,
             output_csv=args.output,
             use_large_v3=args.use_large_v3,
+            loop_guards=args.loop_guards,
         )
     elif args.kaggle:
         run_kaggle_pipeline(
             split=args.split,
             output_dir=args.output_dir,
             use_large_v3=args.use_large_v3,
+            loop_guards=args.loop_guards,
         )
     else:
         run_pipeline(
