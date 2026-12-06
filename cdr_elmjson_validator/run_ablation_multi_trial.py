@@ -29,14 +29,8 @@ TEST_DATA_DIR = BASE_DIR / "test_data"
 GROUND_TRUTH_FILE = TEST_DATA_DIR / "ground_truth.json"
 RESULTS_DIR = BASE_DIR / "results" / "ablation_multi_trial"
 
-TEMPERATURE = 0.1
-
-GROQ_MODELS = {
-    "gpt-oss-20b": "openai/gpt-oss-20b",
-    "gpt-oss-120b": "openai/gpt-oss-120b",
-    "qwen3-32b": "qwen/qwen3-32b",
-    "llama-3.3-70b": "llama-3.3-70b-versatile",
-}
+# Model ids and request settings are shared by the three runners (elm_llm.py).
+from elm_llm import MODELS as GROQ_MODELS, TEMPERATURE, chat, make_client  # noqa: E402
 
 ABLATION_CONDITIONS = ["full", "no_cpg", "no_simplify", "no_cpg_no_simplify"]
 
@@ -91,11 +85,8 @@ def run_single_trial(client, model_id, groq_model, items, ablation_mode, trial_n
                                   ablation_mode=ablation_mode)
             start = time.time()
             try:
-                resp = client.chat.completions.create(
-                    model=groq_model,
-                    messages=[{"role": "user", "content": prompt}],
-                    temperature=TEMPERATURE, max_tokens=4096)
-                answer = resp.choices[0].message.content.strip()
+                out = chat(client, model_id, prompt)
+                answer = out["answer"]
                 parsed = parse_response(answer)
                 r = {"file": item["file_name"], "library": item["library_name"],
                      "model": model_id, "trial": trial_num,
@@ -103,7 +94,9 @@ def run_single_trial(client, model_id, groq_model, items, ablation_mode, trial_n
                      "valid": parsed["valid"],
                      "errors": parsed["errors"], "warnings": parsed["warnings"],
                      "raw_response": answer, "parse_ok": parsed["parse_ok"],
-                     "source": "groq", "time_seconds": time.time() - start}
+                     "finish_reason": out["finish_reason"], "reasoning_chars": out["reasoning_chars"],
+                     "completion_tokens": out["completion_tokens"], "prompt_tokens": out["prompt_tokens"],
+                     "source": out["source"], "time_seconds": time.time() - start}
             except Exception as e:
                 print(f"  ERROR: {e}")
                 r = {"file": item["file_name"], "library": item["library_name"],
@@ -129,7 +122,8 @@ def run_single_trial(client, model_id, groq_model, items, ablation_mode, trial_n
 def save_trial_csv(results, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     fields = ["file", "library", "model", "trial", "ablation", "valid",
-              "time_seconds", "errors", "warnings", "raw_response", "parse_ok", "source", "cpg_file",
+              "time_seconds", "errors", "warnings", "raw_response", "parse_ok", "finish_reason", "reasoning_chars",
+              "completion_tokens", "prompt_tokens", "source", "cpg_file",
               "has_cpg", "has_ground_truth", "correct", "expected_valid"]
     with open(path, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')
@@ -233,9 +227,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--trials", type=int, default=5)
     parser.add_argument("--model", help="Run specific model only")
+    parser.add_argument("--output-dir", help="write the trial files and the summary here "
+                                             "instead of results/ablation_multi_trial/")
     parser.add_argument("--condition", help="Run specific condition only",
                         choices=ABLATION_CONDITIONS)
     args = parser.parse_args()
+    if args.output_dir:
+        global RESULTS_DIR
+        RESULTS_DIR = Path(args.output_dir)
     n_trials = args.trials
 
     items = load_test_data()
@@ -243,13 +242,6 @@ def main():
     print(f"Running {n_trials} trials × 4 conditions × "
           f"{len(GROQ_MODELS) if not args.model else 1} models")
 
-    api_key = os.environ.get("GROQ_API_KEY")
-    if not api_key:
-        print("ERROR: GROQ_API_KEY not set")
-        sys.exit(1)
-
-    from groq import Groq
-    client = Groq(api_key=api_key)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     all_results = []
@@ -257,6 +249,7 @@ def main():
     conditions = [args.condition] if args.condition else ABLATION_CONDITIONS
 
     for model_id, groq_model in models.items():
+        client = make_client(model_id)
         for cond in conditions:
             print(f"\n{'='*60}")
             print(f"  {model_id} | {CONDITION_LABELS[cond]} | {n_trials} trials")

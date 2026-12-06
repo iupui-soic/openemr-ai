@@ -426,7 +426,9 @@ def build_prompt(elm_json, library_name, cpg_content=None, max_chars=None,
 # between its draft and its final answer.
 _SPECIAL_TOKEN = re.compile(
     r'<unused\d+>|<\|[^|>]*\|>|</?s>|<(?:start|end)_of_turn>|<eos>|<pad>')
-_THINK_BLOCK = re.compile(r'<think>.*?</think>', re.S | re.I)
+# A closed reasoning block, or one the token limit cut off before it closed.
+# Reasoning text can contain "VALID:" lines that are not the answer.
+_THINK_BLOCK = re.compile(r'<think>.*?(?:</think>|$)', re.S | re.I)
 _VERDICT = re.compile(r'^VALID\s*:\s*(YES|NO|TRUE|FALSE)\b', re.I)
 _LIST_MARKER = re.compile(r'^(?:[-*+\u2022]\s+|\d+[.)]\s+)+')
 _NONE_LIKE = re.compile(
@@ -447,7 +449,8 @@ def parse_response(response):
     tokens are removed first, and a list marker in front of the verdict is
     ignored, so "**VALID:** NO", "- **VALID:** **NO**" and
     "None<unused95>VALID: YES" are read correctly. A "YES" with a listed error is still scored invalid, as
-    before, and is marked with conflict=True. An answer with no verdict line
+    before, and is marked with conflict=True. An "ERRORS: None" line ends the
+    error list, so bullets of a later explanation are not read as errors. An answer with no verdict line
     gives valid=None and parse_ok=False. It is never read as valid.
     """
     text = _THINK_BLOCK.sub('\n', response or '')
@@ -473,13 +476,17 @@ def parse_response(response):
             verdict = m.group(1).upper() in ('YES', 'TRUE')
             section = None
         elif upper.startswith('ERRORS:'):
-            section = 'errors'
             content = plain.split(':', 1)[1].strip()
+            # "ERRORS: None" closes the field. Bullets further down belong to an
+            # explanation the model added, not to the error list. Before
+            # 2026-12-06 they were read as errors, which turned "VALID: YES,
+            # ERRORS: None" plus an explanation into an invalid verdict.
+            section = 'errors' if content == '' or not is_none_like(content) else None
             if not is_none_like(content):
                 errors.append(content)
         elif upper.startswith('WARNINGS:'):
-            section = 'warnings'
             content = plain.split(':', 1)[1].strip()
+            section = 'warnings' if content == '' or not is_none_like(content) else None
             if not is_none_like(content):
                 warnings.append(content)
         elif upper.startswith('REASONING:'):

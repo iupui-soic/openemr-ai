@@ -217,7 +217,7 @@ no longer used.
 
 ## Models Evaluated
 
-### Open-Weight Frontier (7 models)
+### Open-Weight Frontier (8 models)
 
 | Model | Params / Active | Infrastructure |
 |---|---|---|
@@ -228,12 +228,15 @@ no longer used.
 | Qwen3.5 35B A3B | 35B / 3B active MoE | OpenRouter API |
 | Llama 3.3 70B | 70B dense | Groq API |
 | GPT-OSS 20B | 20B / 3.6B active MoE | Groq API |
+| Qwen3.8 27B | 27B | Groq API, reasoning effort medium (added 2026-12-06) |
 
-### Proprietary Reference (1 model)
+### Hosted Reference Models (3 models)
 
 | Model | Infrastructure |
 |---|---|
 | GPT-5.4 mini | OpenAI API (reasoning_effort=low) |
+| Kimi K3.1 Pro | Amazon Bedrock, no temperature setting, always reasons, 32,768-token output limit (added 2026-12-06) |
+| Amazon Ergo 1.0 | Amazon Bedrock, same settings (added 2026-12-06) |
 
 ### Mid-Range (4 models, 3.8–4B)
 
@@ -279,8 +282,8 @@ cells of these two conditions would not be reproduced by the current code.
 
 ## Limitations
 
-1. **Sample size and clustering**: 41 cases do not rank the eight larger
-   models. Exact McNemar tests on the majority vote separate none of the 28
+1. **Sample size and clustering**: 41 cases do not rank the eleven larger
+   models. Exact McNemar tests on the majority vote separate none of the 55
    pairs (smallest P = .22). The cases are also not independent: they come
    from 23 guidelines, and 18 of the 25 invalid cases are edited copies of 11
    valid cases. No interval or test here corrects for that.
@@ -309,13 +312,13 @@ cells of these two conditions would not be reproduced by the current code.
    None" to all 205 prompts, so their 39.0% is the always-valid baseline.
    Llama-3.2-1B gives a free-text report with no "VALID:" line in 58 of 205
    answers. Those are scored as wrong on every case, where the first run
-   scored them as valid (41.5% then, 38.0% now). MedGemma 1.5 4B was 70.2% as
+   scored them as valid (41.5% then, 36.1% now). MedGemma 1.5 4B was 70.2% as
    first scored, 66.3% after the re-score and is 64.9% in the rerun. The
    first runs are in the git history (commit `d2583b2`), not in the tree.
    The two GPT-OSS models of the prompt study were also run again on
    2026-12-06 (`modal_groq_prompts.py`). Their first runs scored 39.0% under
    the minimal and structured prompts, with every answer read as valid. In the
-   rerun those cells are 75.6% to 80.5%: under these prompts the models write
+   rerun those cells are 75.6% to 82.9%: under these prompts the models write
    "**VALID:** NO" or a list item "- **VALID:** **NO**", which the first
    parser could not read and scored as valid. The list-item form was added to
    `parse_response` on 2026-12-06, and `rescore_from_raw.py` applied it to
@@ -326,14 +329,28 @@ cells of these two conditions would not be reproduced by the current code.
    are not empty start the verdict line with a plain "VALID:", the form the
    first parser could read, so the artifact does not reach the GPT-OSS rows of
    the main table.
+   A third fault was found on 2026-12-06 in the saved answers: after
+   "VALID: YES, ERRORS: None" a model often adds an explanation in bullets,
+   and the parser read those bullets as a list of errors and scored the
+   answer invalid. "ERRORS: None" now ends the error list. `rescore_from_raw.py`
+   applied this to every stored raw answer and changed 67 verdicts: 17 in the
+   Qwen3-32B prompt files, 37 for Qwen3.8 27B (26 in its ablation files and 11
+   in its prompt files, none in its main-table files), 10 for Llama-3.2-1B, 2
+   in the GPT-OSS 120B minimal cell and 1 for Phi-3 Mini.
+   The Qwen3-32B column of the prompt study was run again on 2026-12-06 from
+   the open weights (bfloat16, two RTX 6000 Ada, `--local-weights`), because
+   Groq no longer serves the model. Its first run scored 43.9% under the
+   structured prompt, 70.7% under minimal and 75.6% under chain-of-thought.
+   With the answers saved and read correctly all five prompts score 87.8% or
+   90.2%. The Llama 3.3 70B column was removed from the prompt study: Groq no
+   longer serves the model, it does not fit the local GPUs at full precision,
+   and its low cells showed the same pattern.
    Raw answers are still missing for the main-table and ablation runs of the
-   eight larger models and for the Qwen3-32B column of the prompt study. The
-   Llama 3.3 70B column was removed from the prompt study: Groq no longer
-   serves the model, so it could not be run again. Under the structured
-   prompt the Qwen3-32B and Llama 3.3 70B columns stored "valid"
-   with no error text for 37 and 33 of 41 answers, which is what the first
-   parser gave to an answer it could not read, so their low cells cannot be
-   told from the same artifact.
+   eight larger models that were run before 2026-12-06. Of the 615 main-table
+   answers of the three models added on that date (Qwen3.8 27B, Kimi K3.1 Pro,
+   Amazon Ergo 1.0), which are all saved, the three parser faults change none.
+   A call that fails at the provider is stored with source "error", and
+   `repair_error_rows.py` asks again for those rows only (one Qwen3.8 27B row).
 6. **Simplifier omissions**: the simplifier does not carry over `With`
    relationship clauses, `sort` clauses or `Concatenate` expressions, and it
    lists every quantity, including laboratory thresholds such as 190 mg/dL,
@@ -341,15 +358,15 @@ cells of these two conditions would not be reproduced by the current code.
    of valid rules under the full pipeline. `Condition_and_Medication_Count`
    is rejected in 18 of 40 larger-model trials with the simplifier and 5 of
    40 without it.
-7. **Three valid labels are contested by the models**: the eight larger
-   models reject `Lung-Cancer-Screening.json` in 40 of 40 trials, the USPSTF
-   statin shared-logic library in 37 of 40 and `Depression_screening.json`
-   in 20 of 40. In each, the guideline's inclusion text states a criterion
+7. **Three valid labels are contested by the models**: the eleven larger
+   models reject `Lung-Cancer-Screening.json` in 52 of 55 trials, the USPSTF
+   statin shared-logic library in 52 of 55 and `Depression_screening.json`
+   in 27 of 55. In each, the guideline's inclusion text states a criterion
    that the ELM does not implement (pack-years and years since quitting, a
    10-year risk threshold, a qualifying encounter). For the lung cancer and
    depression cases the guideline file's own decision-logic block omits the
-   same criterion and matches the ELM. These three files account for 97 of
-   the 200 false negatives of the eight larger models. The labels are
+   same criterion and matches the ELM. These three files account for 131 of
+   the 276 false negatives of the eleven larger models. The labels are
    unchanged.
 8. **Prompt exemplars and guideline text**: the two few-shot exemplars are
    test cases (`Falls-Prevention-Screening` and `Hypertension-Screening`).
@@ -361,7 +378,12 @@ cells of these two conditions would not be reproduced by the current code.
    0.1. The local models of 4B and below also ran with top-p 0.95 and no
    fixed seed. The two Gemma 4 GGUF models ran at temperature 0.1 and top-p
    0.95 with no fixed seed. GPT-5.4 mini was called with no temperature
-   setting.
+   setting. Qwen3.8 27B ran at Groq at temperature 0.1 with reasoning effort
+   "medium" (it does not reason there unless asked to), and 19 of its 1,230
+   answers were cut at the limit of 4,096 tokens. Kimi K3.1 Pro and Amazon
+   Ergo 1.0 ran through Amazon Bedrock with no temperature (the field is
+   refused), always reason, and had a limit of 32,768 output tokens, so their
+   five trials differ only by the provider's own sampling.
 10. **Prompt length for the local models**: the first runs of the models of
    4B and below cut every prompt at 4,096 tokens, from the end. One prompt is
    longer (the USPSTF statin shared-logic library, 4,110 to 5,428 tokens by
@@ -380,29 +402,32 @@ cells of these two conditions would not be reproduced by the current code.
 All frontier, proprietary, and mid-range model results are means over
 **5 independent trials** to quantify stochastic variance (temperature 0.1, except GPT-5.4 mini, see limitation 9).
 Multi-trial protocol (see `run_multi_trial.py` and `run_new_models_multi_trial.py`)
-was applied uniformly across all 16 open-weight models and the GPT-5.4 mini
-proprietary reference.
+was applied uniformly across all 16 open-weight models and the three hosted
+reference models (GPT-5.4 mini, Kimi K3.1 Pro and Amazon Ergo 1.0, see limitation 9 for
+the ones that take no temperature).
 
 Scripts:
 
-- `run_multi_trial.py` — 5-trial multi-trial for the 4 Groq-hosted frontier
-  models (GPT-OSS 20B/120B, Llama 3.3 70B, Qwen3-32B)
-- `run_ablation_multi_trial.py` — 4-condition × 5-trial ablation for the
-  same 4 Groq models
-- `run_new_models_multi_trial.py` — 5-trial multi-trial for Gemma 4 models,
+- `run_multi_trial.py`: 5-trial multi-trial for the Groq-hosted frontier
+  models (GPT-OSS 20B/120B, Llama 3.3 70B, Qwen3-32B, Qwen3.8 27B) and the two
+  Bedrock models (Kimi K3.1 Pro, Amazon Ergo 1.0). `elm_llm.py` holds the model
+  ids and request settings that the three runners share
+- `run_ablation_multi_trial.py`: 4-condition × 5-trial ablation for the
+  same models
+- `run_new_models_multi_trial.py`: 5-trial multi-trial for Gemma 4 models,
   Qwen3.5, GPT-5.4 mini, MedGemma, and local small models
-- `run_new_ablation_multi_trial.py` — 4-condition × 5-trial ablation for
+- `run_new_ablation_multi_trial.py`: 4-condition × 5-trial ablation for
   Gemma 4, Qwen3.5, and GPT-5.4 mini
-- `create_expanded_cases.py` — regenerate parametric error cases
-- `create_semantic_cases.py` — regenerate semantic error cases (categories
+- `create_expanded_cases.py`: regenerate parametric error cases
+- `create_semantic_cases.py`: regenerate semantic error cases (categories
   1-4 excluding the original 3 and IPF-WrongCT)
 
 Raw per-trial CSVs and summaries:
 
-- `results/multi_trial/` — multi-trial results for all models
-- `results/ablation_multi_trial/` — ablation results for 8 models
-- `results/multi_trial/multi_trial_summary.csv` — aggregate statistics
-- `results/multi_trial/per_case_stability.csv` — per-case stability across trials
+- `results/multi_trial/`: multi-trial results for all models
+- `results/ablation_multi_trial/`: ablation results for 8 models
+- `results/multi_trial/multi_trial_summary.csv`: aggregate statistics
+- `results/multi_trial/per_case_stability.csv`: per-case stability across trials
 
 ## Reproducing Results
 

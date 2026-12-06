@@ -2697,7 +2697,7 @@ Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,llama-3.2-1b,4,False,2
 
 VALID: NO
 ERRORS: 3",True,799,False,local,Falls-Prevention-Screening_CPG.md,True,True,True,False
-Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,llama-3.2-1b,4,False,3.543630838394165,"1 years (in: Has Recent Alcohol Screening); Alcohol Use Screening: 2.16.840.1.113883.3.526.3.1278; **In Demographic**: Patient's age in years >= 18 (Integer); **Has Recent Alcohol Screening**: EXISTS (FROM Retrieve Observation where type in ValueSet ""Alcohol Use Screening"" AS S WHERE S.issued IN [Today - 1 years to Today] AND NOT (IsNull(S.value)); **Needs Alcohol Misuse Screening**: [In Demographic] AND NOT ([Has Recent Alcohol Screening]); **InPopulation**: [Needs Alcohol Misuse Screening]; IF [InPopulation] THEN Perform alcohol misuse screening using a validated tool (e.g., AUDIT-C) (String) ELSE null; IF [InPopulation] THEN USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older. (String) ELSE null; IF [InPopulation] THEN warning (String) ELSE null",,"## Validation of Clinical Decision Support (CDS) Implementation Against Clinical Practice Guideline (CPG) Requirements
+Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,llama-3.2-1b,4,True,3.543630838394165,,,"## Validation of Clinical Decision Support (CDS) Implementation Against Clinical Practice Guideline (CPG) Requirements
 
 ### Age Thresholds
 - **In Demographic**: Age >= 18 years (in: In Demographic)
@@ -2744,4 +2744,4 @@ Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,llama-3.2-1b,4,False,3
   Errors: None
 
 ## Task Summary:
-The ELM implementation of the Alcohol Misuse Screening Clinical Practice Guideline (CPG) matches the CPG requirements exactly.",True,803,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
+The ELM implementation of the Alcohol Misuse Screening Clinical Practice Guideline (CPG) matches the CPG requirements exactly.",True,803,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False

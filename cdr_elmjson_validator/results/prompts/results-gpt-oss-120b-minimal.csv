@@ -34,7 +34,7 @@ Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIR
    - The CPG states the first given name should be taken from `Patient.name[0].given[0]`. The ELM snippet does not show any retrieval of the Patient resource or extraction of that specific element, so the required name may not be correctly obtained.
 
 Because of these mismatches, the ELM implementation does **not** fully satisfy the Clinical Practice Guideline.",True,stop,1482,649,groq,Condition_Medication_Count_CPG.md,True,True,False,True
-Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,gpt-oss-120b,False,1.7482552528381348,Explanation**,,"**VALID:** YES  
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,gpt-oss-120b,True,1.7482552528381348,,,"**VALID:** YES  
 
 **ERRORS:** None.  
 
@@ -53,8 +53,8 @@ Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,gpt-oss-1
 | **Logical combination** – Need Screening = In Demographic **AND** Sexually Active **AND** No Screening | `Need Screening = [In Demographic] AND [Sexually Active] AND [No Screening]` | ✅ |
 | **Output** – propose SNOMED 442487003, status “proposed” | `{type=[Code], status=proposed}` (code set to SNOMED 442487003) | ✅ |
 
-All numeric thresholds, time windows, logical operators, and value‑set references align exactly with the clinical practice guideline. No discrepancies were found.",True,stop,1803,790,groq,Chlamydia_Screening_CPG.md,True,True,False,True
-Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,gpt-oss-120b,False,1.7551677227020264,"Explanation:**; **Numeric values** – Age threshold is exactly ≥ 18 years and the look‑back period is exactly 1 month, matching the CPG.; **Value set** – The Body Weight observation uses the exact value set identifier `2.16.840.1.113762.1.4.1045.159`.; **Logical structure** –; `Screening Age` implements “age ≥ 18”.; `Body Weight` counts observations of the specified value set in the past month and requires the count to be 0 (i.e., no weight recorded).; `MeetsInclusionCriteria` combines the two with **AND**, exactly as the CPG specifies.; `InPopulation` mirrors `MeetsInclusionCriteria`.; The `Recommendation` fires only when `InPopulation` is true, delivering “Measure and record patient's body weight”.; The `Errors` clause triggers when `MeetsInclusionCriteria` is false, delivering the required error message.",,"**VALID:** YES  
+All numeric thresholds, time windows, logical operators, and value‑set references align exactly with the clinical practice guideline. No discrepancies were found.",True,stop,1803,790,groq,Chlamydia_Screening_CPG.md,True,True,True,True
+Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,gpt-oss-120b,True,1.7551677227020264,,,"**VALID:** YES  
 
 **ERRORS:** None.  
 
@@ -70,7 +70,7 @@ Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Fol
   - The `Recommendation` fires only when `InPopulation` is true, delivering “Measure and record patient's body weight”.  
   - The `Errors` clause triggers when `MeetsInclusionCriteria` is false, delivering the required error message.  
 
-All required thresholds, intervals, and logical operators are present and correctly applied, so the ELM implementation conforms to the guideline.",True,stop,2409,788,groq,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,False,True
+All required thresholds, intervals, and logical operators are present and correctly applied, so the ELM implementation conforms to the guideline.",True,stop,2409,788,groq,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
 Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,gpt-oss-120b,True,1.1201283931732178,,,"**VALID:** YES  
 
 **ERRORS:** None.  

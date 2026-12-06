@@ -1,0 +1,260 @@
+file,library,model,trial,ablation,valid,time_seconds,errors,warnings,raw_response,parse_ok,finish_reason,reasoning_chars,completion_tokens,prompt_tokens,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
+USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,qwen3.8-27b,5,no_simplify,True,6.007064342498779,,,"VALID: YES
+ERRORS: None",True,stop,7693,2173,6828,groq,USPSTF_Statin_Use_CPG.md,True,True,True,True
+Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,qwen3.8-27b,5,no_simplify,True,54.96658778190613,,,"VALID: YES
+ERRORS: None",True,stop,3350,819,2076,groq,Condition_Medication_Count_CPG.md,True,True,True,True
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,qwen3.8-27b,5,no_simplify,True,4.703083753585815,,,"VALID: YES
+ERRORS: None",True,stop,4803,1324,2646,groq,Chlamydia_Screening_CPG.md,True,True,True,True
+Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,qwen3.8-27b,5,no_simplify,True,98.75317788124084,,,"VALID: YES
+ERRORS: None",True,stop,5095,1357,4264,groq,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
+Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,qwen3.8-27b,5,no_simplify,True,3.2228174209594727,,,"VALID: YES
+ERRORS: None",True,stop,4688,1409,4037,groq,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,qwen3.8-27b,5,no_simplify,True,55.17320990562439,,,"VALID: YES
+ERRORS: None",True,stop,2742,889,3774,groq,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,qwen3.8-27b,5,no_simplify,True,6.884463310241699,,,"VALID: YES
+ERRORS: None",True,stop,4094,1239,5094,groq,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Depression_screening.json,DepressionScreening_CDS,qwen3.8-27b,5,no_simplify,True,16.88180899620056,,,"VALID: YES
+ERRORS: None",True,stop,10271,2722,4536,groq,Depression_screening_CPG.md,True,True,True,True
+Osteoporosis screening.json,Osteoporosis_Screening_CDS,qwen3.8-27b,5,no_simplify,False,51.264121770858765,"Age threshold: 65 (matches); Time interval: 2 years (matches); All 5 value set IDs match exactly; Logical structure (AND/NOT operators) correctly implements the 6-criteria conjunction; Inclusion/exclusion criteria properly negated with NOT; Recommendation string, Indicator (""warning""), and null outputs for non-population match; ""Has Osteoporotic Fracture"" correctly uses a broader check (any non-null clinicalStatus) consistent with ""History of"" language in the CPG, while Osteoporosis/Osteopenia correctly check for ""active"" status",,"VALID: NO
+ERRORS:
+1. **Missing ""result present"" check in DEXA exclusion logic**: The CPG specifies that the DEXA scan exclusion requires the scan to have ""a result present"" (i.e., the Observation must contain a value/result). The ELM's ""Has Recent DEXA Scan"" expression only checks that an Observation with the DEXA value set exists within the past 2-year interval (`issued` in [Today - 2 years, Today]) but does NOT verify that the observation has a result value (e.g., `S.value is not null` or `S.value is not empty`). This means a DEXA order without a completed result would incorrectly exclude the patient from screening.
+
+2. **Rationale text mismatch**: The CPG specifies the rationale as: *""USPSTF recommends screening for osteoporosis with bone measurement testing (DXA) to prevent osteoporotic fractures in women 65 years or older. Grade B recommendation.""* The ELM's Rationale expression omits the trailing sentence ""Grade B recommendation."" The ELM value is: *""USPSTF recommends screening for osteoporosis with bone measurement testing (DXA) to prevent osteoporotic fractures in women 65 years or older.""*
+
+All other elements verified as correct:
+- Age threshold: 65 (matches)
+- Time interval: 2 years (matches)
+- All 5 value set IDs match exactly
+- Logical structure (AND/NOT operators) correctly implements the 6-criteria conjunction
+- Inclusion/exclusion criteria properly negated with NOT
+- Recommendation string, Indicator (""warning""), and null outputs for non-population match
+- ""Has Osteoporotic Fracture"" correctly uses a broader check (any non-null clinicalStatus) consistent with ""History of"" language in the CPG, while Osteoporosis/Osteopenia correctly check for ""active"" status",True,stop,8387,2971,4174,groq,Osteoporosis-Screening_CPG.md,True,True,False,True
+Hypertension-Screening.json,Hypertension-Screening,qwen3.8-27b,5,no_simplify,False,25.908103942871094,,,"VALID: NO
+ERRORS: 
+1. **Minimum Age threshold mismatch**: The CPG specifies the minimum age as **18 years** (age >= 18), but the ELM implementation uses a literal value of **25** in the `GreaterOrEqual` comparison (`CalculateAge(Patient.birthDate.value) >= 25`). This should be `18`.
+
+2. **Encounter lookback period mismatch**: The CPG specifies that no screening is needed if a blood pressure screening encounter exists within the past **1 year (12 months)**, but the ELM implementation uses a lookback period of **6 months** in the `EncounterLookBack` function call (`Quantity: value=6, unit=""months""`). This should be `12` months (or equivalently `1` year).
+
+The logical structure (AND operator combining age and encounter criteria, NOT/Exists pattern for the encounter check, correct value set reference to ""Encounter to Screen for Blood Pressure VS"", and the If/then/else recommendation output) is correctly implemented.",True,stop,2173,829,3701,groq,Hypertension-Screening_CPG.md,True,True,True,False
+Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,qwen3.8-27b,5,no_simplify,False,1.8701374530792236,"The upper age limit in the ""Age range"" expression is set to 80 (Literal value ""80"") in the ELM, but the CPG specifies the age range as 30-85 years inclusive (i.e., age <= 85). The ELM should use 85 instead of 80 in the LessOrEqual comparison.",,"VALID: NO
+ERRORS: The upper age limit in the ""Age range"" expression is set to 80 (Literal value ""80"") in the ELM, but the CPG specifies the age range as 30-85 years inclusive (i.e., age <= 85). The ELM should use 85 instead of 80 in the LessOrEqual comparison.",True,stop,1941,701,3911,groq,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,True,False
+Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,qwen3.8-27b,5,no_simplify,False,2.2781412601470947,"The HbA1c Laboratory Test threshold in the ELM is set to 9 g% (value: 9, unit: ""g%""), but the CPG requires the most recent HbA1c result to be >= 6.5%. The numeric value (9 vs. 6.5) does not match the CPG specification. All other elements (age threshold of 18, value set OID `2.16.840.1.113883.3.464.1003.198.11.1024`, AND logic for MeetsInclusionCriteria, InPopulation mapping, and the recommendation string ""Diabetes Diagnosis Indicated - Follow up required"") are correctly implemented.",,"VALID: NO
+ERRORS: The HbA1c Laboratory Test threshold in the ELM is set to **9 g%** (value: 9, unit: ""g%""), but the CPG requires the most recent HbA1c result to be **>= 6.5%**. The numeric value (9 vs. 6.5) does not match the CPG specification. All other elements (age threshold of 18, value set OID `2.16.840.1.113883.3.464.1003.198.11.1024`, AND logic for MeetsInclusionCriteria, InPopulation mapping, and the recommendation string ""Diabetes Diagnosis Indicated - Follow up required"") are correctly implemented.",True,stop,3137,1253,3688,groq,Type-2-Diabetes-Diagnosis_CPG.md,True,True,True,False
+Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,qwen3.8-27b,5,no_simplify,False,8.473507642745972,,,"VALID: NO
+ERRORS: 
+1. **Rationale text mismatch**: The ELM Rationale value is ""USPSTF recommends screening for cervical cancer every 3 years with cervical cytology alone in women aged 21-65 years."" but the CPG requires the full text: ""USPSTF recommends screening for cervical cancer every 3 years with cervical cytology alone in women aged 21-65 years, or every 5 years with high-risk human papillomavirus (hrHPV) testing in combination with cytology in women aged 30-65 years."" The ELM is missing the second clause about hrHPV testing every 5 years for women aged 30-65.
+
+2. **Missing ""Source"" output element**: The CPG specifies a ""Source"" field (""USPSTF 2018 Cervical Cancer Screening Recommendation"") as part of the recommendation output when InPopulation = true, but the ELM does not define a corresponding ""Source"" statement.",True,stop,4672,1602,2548,groq,Cervical-Cancer-Screening_CPG.md,True,True,False,True
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,qwen3.8-27b,5,no_simplify,False,53.66138553619385,"CPG requires: ""USPSTF recommends annual screening for lung cancer with low-dose computed tomography (LDCT) in adults aged 50-80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years. Grade B recommendation.""; ELM provides: ""USPSTF recommends annual LDCT for lung cancer screening in adults aged 50-80 years with 20 pack-year smoking history.""; Missing: ""and currently smoke or have quit within the past 15 years. Grade B recommendation.""",,"VALID: NO
+ERRORS:
+1. **Smoking History Logic Mismatch**: The ""Has Smoking History"" expression only checks for `clinicalStatus.coding[0].code = ""active""`. The CPG decision logic requires ""Active smoking history **or former smoker**"" from the Tobacco User value set. The ELM is missing the ""former"" (or equivalent) status check, meaning former smokers who quit within the past 15 years would be incorrectly excluded from the screening population.
+
+2. **Rationale Text Mismatch**: 
+   - CPG requires: ""USPSTF recommends annual screening for lung cancer with low-dose computed tomography (LDCT) in adults aged 50-80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years. Grade B recommendation.""
+   - ELM provides: ""USPSTF recommends annual LDCT for lung cancer screening in adults aged 50-80 years with 20 pack-year smoking history.""
+   - Missing: ""and currently smoke or have quit within the past 15 years. Grade B recommendation.""
+
+3. **Missing ""Source"" Output Element**: The CPG specifies a ""Source"" field in the recommendation output (""USPSTF 2021 Lung Cancer Screening Recommendation""), but the ELM does not define a corresponding ""Source"" statement.",True,stop,9931,3077,2833,groq,Lung-Cancer-Screening_CPG.md,True,True,False,True
+AAA-Screening.json,AAA_Screening_CDS,qwen3.8-27b,5,no_simplify,False,8.074824094772339,,,"VALID: NO
+ERRORS: 
+1. **Rationale text mismatch**: The CPG specifies the rationale as: ""USPSTF recommends one-time screening for abdominal aortic aneurysm (AAA) with ultrasonography in men aged 65-75 years who have ever smoked (100+ cigarettes in lifetime). Grade B recommendation."" The ELM implements it as: ""USPSTF recommends one-time AAA screening with ultrasonography in men aged 65-75 years who have ever smoked."" The ELM is missing the ""(100+ cigarettes in lifetime). Grade B recommendation."" portion of the required text.
+
+2. **Missing ""Source"" output element**: The CPG specifies a ""Source"" field with value ""USPSTF 2019 AAA Screening Recommendation"" as part of the recommendation output when InPopulation = true. The ELM does not include a corresponding ""Source"" statement.
+
+All numeric values (age thresholds 65 and 75), value set references (Tobacco User `2.16.840.1.113883.3.526.3.1170`, AAA Screening Ultrasound `2.16.840.1.113762.1.4.1047.93`), and the logical structure (AND/OR/NOT operators, inclusion/exclusion criteria) are correctly implemented.",True,stop,8491,2539,2974,groq,AAA-Screening_CPG.md,True,True,False,True
+Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,qwen3.8-27b,5,no_simplify,False,13.190521717071533,"The ""Rationale"" text in the ELM is truncated compared to the CPG.; **CPG Rationale**: ""USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older, including pregnant women, and provide persons engaged in risky or hazardous drinking with brief behavioral counseling interventions. Grade B recommendation.""; **ELM Rationale**: ""USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older.""",,"VALID: NO
+ERRORS: The ""Rationale"" text in the ELM is truncated compared to the CPG. 
+
+- **CPG Rationale**: ""USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older, including pregnant women, and provide persons engaged in risky or hazardous drinking with brief behavioral counseling interventions. Grade B recommendation.""
+- **ELM Rationale**: ""USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older.""
+
+The ELM is missing the text: "", including pregnant women, and provide persons engaged in risky or hazardous drinking with brief behavioral counseling interventions. Grade B recommendation.""
+
+All other elements (age threshold of 18, 1-year time interval, value set OID `2.16.840.1.113883.3.600.1542`, logical AND/NOT structure, ""warning"" indicator, null outputs when not in population) match the CPG correctly.",True,stop,4604,1489,2202,groq,Alcohol-Misuse-Screening_CPG.md,True,True,False,True
+Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,qwen3.8-27b,5,no_simplify,False,10.1354398727417,,,"VALID: NO
+ERRORS: 
+1. **Rationale text mismatch**: The ELM Rationale value is ""USPSTF recommends exercise interventions to prevent falls in community-dwelling adults 65 years or older who are at increased risk for falls."" but the CPG requires the full text: ""USPSTF recommends exercise interventions to prevent falls in community-dwelling adults 65 years or older who are at increased risk for falls. Grade B recommendation. Clinicians should assess fall risk annually."" The ELM is missing the sentence ""Grade B recommendation. Clinicians should assess fall risk annually.""
+
+2. **Missing Source output**: The CPG specifies a ""Source"" output field with value ""USPSTF 2018 Falls Prevention Recommendation"" when InPopulation = true, but the ELM does not define a corresponding ""Source"" statement.
+
+All numeric values (age threshold = 65, time interval = 1 year) and the logical structure (AND of age criterion and NOT of recent assessment, value set OID `2.16.840.1.113883.3.464.1003.118.12.1028`, ""result present"" check via `Not(IsNull(value))`) are correctly implemented.",True,stop,6606,1969,2222,groq,Falls-Prevention-Screening_CPG.md,True,True,False,True
+Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,qwen3.8-27b,5,no_simplify,False,8.243164300918579,"The ""Rationale"" text in the ELM does not match the CPG requirement.; **CPG Rationale**: ""USPSTF recommends that clinicians ask all adults about tobacco use, advise them to stop using tobacco, and provide behavioral interventions and U.S. Food and Drug Administration (FDA)-approved pharmacotherapy for cessation. Grade A recommendation.""; **ELM Rationale**: ""USPSTF recommends that clinicians ask all adults 18+ about tobacco use and provide behavioral interventions for cessation.""",,"VALID: NO
+ERRORS: The ""Rationale"" text in the ELM does not match the CPG requirement. 
+
+- **CPG Rationale**: ""USPSTF recommends that clinicians ask all adults about tobacco use, advise them to stop using tobacco, and provide behavioral interventions and U.S. Food and Drug Administration (FDA)-approved pharmacotherapy for cessation. Grade A recommendation.""
+- **ELM Rationale**: ""USPSTF recommends that clinicians ask all adults 18+ about tobacco use and provide behavioral interventions for cessation.""
+
+Specific discrepancies in the ELM rationale:
+1. Adds ""18+"" which is not in the CPG text.
+2. Omits ""advise them to stop using tobacco.""
+3. Omits ""U.S. Food and Drug Administration (FDA)-approved pharmacotherapy.""
+4. Omits ""Grade A recommendation.""
+
+All numeric values (age threshold = 18, time interval = 1 year) and the value set reference (`2.16.840.1.113883.3.526.3.1278`) match correctly. The logical structure (AND of age criterion and NOT of recent screening, closed interval, null-check on value) is correctly implemented.",True,stop,4066,1405,2202,groq,Tobacco-Use-Screening_CPG.md,True,True,False,True
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,qwen3.8-27b,5,no_simplify,False,4.158076047897339,,,"VALID: NO
+ERRORS:
+1. **Minimum Age threshold mismatch**: The ELM ""Minimum Age"" expression uses `CalculateAge >= 60` (Literal value ""60""), but the CPG requires `Age >= 45`. The lower age bound should be 45, not 60.
+
+2. **Recent screening time interval mismatch**: The ELM ""Has Recent Colorectal Screening"" expression checks for screening within the past **2 years** (`Today - 2 years` to `Today`), but the CPG specifies screening within the past **1 year**. The Quantity value should be 1 year, not 2 years.
+
+3. **Recommendation text incomplete**: The ELM returns `""Perform colorectal cancer screening using an appropriate modality""` but the CPG requires the full text: `""Perform colorectal cancer screening using an appropriate modality (FOBT annually, FIT annually, stool DNA every 1-3 years, colonoscopy every 10 years, or CT colonography every 5 years)""`. The parenthetical modality details are missing.
+
+4. **Rationale is Null in both branches**: The ELM ""Rationale"" expression returns `Null` whether InPopulation is true or false. Per the CPG, when InPopulation = true, the Rationale should be: `""USPSTF recommends screening for colorectal cancer in all adults aged 45-75 years. Grade A recommendation for ages 50-75; Grade B for ages 45-49.""`",True,stop,3736,1432,2221,groq,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,True,False
+Anxiety-Screening.json,Anxiety_Screening_CDS,qwen3.8-27b,5,no_simplify,False,10.162333011627197,,,"VALID: NO
+ERRORS:
+1. **Time interval mismatch**: The CPG specifies that a recent anxiety disorder screening is one performed ""within the past **1 year**."" The ELM implementation uses a 6-month interval (`Subtract(Today, Quantity(value: 6, unit: ""months""))` to `Today`) in the ""Has Recent Anxiety Screening"" query. This should be 1 year (e.g., `Quantity(value: 1, unit: ""years"")`).
+
+2. **Rationale content mismatch**: The CPG requires the Rationale to be ""USPSTF recommends screening for anxiety disorders in adults, including pregnant and postpartum persons. Grade B recommendation. Annual screening is recommended using a validated instrument."" when InPopulation = true. The ELM returns `Null` in both the `then` and `else` branches of the Rationale expression, failing to provide the required rationale text.
+
+3. **Missing Indicator field**: The CPG specifies an Indicator of ""warning"" when InPopulation = true. No ""Indicator"" statement is defined in the ELM.
+
+4. **Missing Source field**: The CPG specifies the Source as ""USPSTF 2023 Anxiety Disorders Screening Recommendation."" No ""Source"" statement is defined in the ELM.",True,stop,4478,1527,2050,groq,Anxiety-Screening_CPG.md,True,True,True,False
+HIV-Screening.json,HIV_Screening_CDS,qwen3.8-27b,5,no_simplify,False,7.529744863510132,,,"VALID: NO
+ERRORS:
+1. **Age range mismatch in ""In Demographic""**: The CPG requires Age >= 15 AND Age <= 65. The ELM only implements `CalculateAge >= 30` (a single GreaterOrEqual with literal value ""30""). The lower bound is incorrect (30 instead of 15) and the upper bound check (Age <= 65) is entirely missing.
+
+2. **Rationale output is incorrect**: The CPG specifies that when InPopulation = true, the Rationale should be: ""USPSTF recommends that clinicians screen for HIV infection in adolescents and adults aged 15-65 years. Younger adolescents and older adults who are at increased risk should also be screened. Grade A recommendation."" The ELM's ""Rationale"" expression returns `Null` in both the `then` and `else` branches of the If statement, failing to provide the required rationale text.
+
+3. **Missing Indicator and Source fields**: The CPG specifies Indicator = ""warning"" and Source = ""USPSTF 2019 HIV Screening Recommendation"" as part of the recommendation output when InPopulation = true. These fields are absent from the ELM implementation.",True,stop,4093,1461,2032,groq,HIV-Screening_CPG.md,True,True,True,False
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,qwen3.8-27b,5,no_simplify,False,5.008039236068726,,,"VALID: NO
+ERRORS: 
+1. **BMI threshold mismatch**: The CPG requires BMI >= 25 kg/m2 (overweight or obese), but the ELM ""Is Obese"" expression uses a threshold of **35 kg/m2** (Quantity value: 35, unit: ""kg/m2""). This should be 25 kg/m2.
+
+2. **Time interval mismatch for recent glucose test**: The CPG specifies that screening is not needed if a blood glucose or HbA1c test was performed within the past **3 years**, but the ELM ""Has Recent Glucose Test"" expression uses an interval of **1 year** (Subtract: Today - 1 years). This should be 3 years.
+
+3. **Rationale output mismatch**: The CPG specifies a specific rationale string (""USPSTF recommends screening for prediabetes and type 2 diabetes in adults aged 35-70 years who have overweight or obesity (BMI >= 25 kg/m2). Clinicians should offer or refer patients with prediabetes to effective preventive interventions. Grade B recommendation. Repeat screening every 3 years if results are normal."") when InPopulation is true, but the ELM ""Rationale"" expression returns **Null** in both the then and else branches.",True,stop,2999,1288,2781,groq,Prediabetes-Obesity-Screening_CPG.md,True,True,True,False
+Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,qwen3.8-27b,5,no_simplify,False,3.0742342472076416,,,"VALID: NO
+ERRORS: 
+1. **Age lower bound mismatch**: The CPG requires Age >= **21** years, but the ELM ""In Demographic"" expression uses a GreaterOrEqual comparison with a Literal value of **30**. This incorrectly excludes patients aged 21–29 from the screening population.
+
+2. **Rationale text incomplete**: The CPG specifies the rationale as: ""USPSTF recommends screening for cervical cancer every 3 years with cervical cytology alone in women aged 21-65 years, **or every 5 years with high-risk human papillomavirus (hrHPV) testing in combination with cytology in women aged 30-65 years.**"" The ELM ""Rationale"" expression only contains the first sentence and omits the hrHPV co-testing portion.",True,stop,3176,1152,2548,groq,Cervical-Cancer-Screening_CPG.md,True,True,True,False
+Depression-Screening-WrongLookback.json,DepressionScreening_CDS,qwen3.8-27b,5,no_simplify,False,12.079907894134521,,,"VALID: NO
+ERRORS: 
+1. **Time interval mismatch in ""Has Recent Adult Depression Screening""**: The CPG specifies that a depression screening performed within the past **1 year** (365 days) should exclude the patient from needing re-screening. However, the ELM uses an interval of **3 months** (`Today - 3 months` to `Today`). The quantity should be `1 year` (or `365 days`), not `3 months`.
+
+2. **Time interval mismatch in ""Has Recent Adolescent Depression Screening""**: Same issue as above. The CPG specifies a **1 year** lookback period, but the ELM uses **3 months** (`Today - 3 months` to `Today`). The quantity should be `1 year` (or `365 days`), not `3 months`.
+
+All other elements (age threshold of 12, value set OIDs, logical AND/OR/NOT structure, clinicalStatus ""active"" checks, null-value checks on screening results, recommendation text, rationale text, and indicator ""warning"") correctly match the CPG requirements.",True,stop,6426,2169,4536,groq,Depression_screening_CPG.md,True,True,True,False
+Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,qwen3.8-27b,5,no_simplify,False,3.6835219860076904,,,"VALID: NO
+ERRORS:
+1. **Age threshold mismatch**: The CPG specifies the inclusion criterion as ""Age >= 65 years"", but the ELM ""In Demographic"" expression uses a Literal value of **75** instead of **65**. The `CalculateAge` is compared against `75` rather than `65`.
+
+2. **Rationale text incomplete**: The CPG specifies the rationale as: ""USPSTF recommends exercise interventions to prevent falls in community-dwelling adults 65 years or older who are at increased risk for falls. **Grade B recommendation. Clinicians should assess fall risk annually.**"" The ELM ""Rationale"" expression is missing the trailing sentences ""Grade B recommendation. Clinicians should assess fall risk annually.""",True,stop,4169,1337,2222,groq,Falls-Prevention-Screening_CPG.md,True,True,True,False
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,qwen3.8-27b,5,no_simplify,False,4.209741115570068,"""USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older.""*; ""USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older, including pregnant women, and provide persons engaged in risky or hazardous drinking with brief behavioral counseling interventions. Grade B recommendation.""*",,"VALID: NO
+ERRORS:
+1. **Age threshold mismatch**: The ELM ""In Demographic"" expression uses a literal value of **25** for the age comparison (`CalculateAge >= 25`), but the CPG specifies the inclusion criterion as **Age >= 18 years**. The correct literal should be ""18"".
+
+2. **Rationale text incomplete**: The ELM ""Rationale"" expression outputs:
+   *""USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older.""*
+   
+   The CPG requires the full rationale:
+   *""USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older, including pregnant women, and provide persons engaged in risky or hazardous drinking with brief behavioral counseling interventions. Grade B recommendation.""*
+   
+   The ELM is missing the text: "", including pregnant women, and provide persons engaged in risky or hazardous drinking with brief behavioral counseling interventions. Grade B recommendation.""",True,stop,3410,1192,2202,groq,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
+Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,qwen3.8-27b,5,no_simplify,False,5.337414026260376,,,"VALID: NO
+ERRORS:
+1. **DEXA Scan Time Interval Mismatch (CRITICAL):** The CPG specifies that a DEXA scan performed within the past **2 years** excludes the patient from screening. However, the ELM ""Has Recent DEXA Scan"" expression uses an interval of **6 months** (`Subtract(Today, Quantity(6, months))` to `Today`). The value should be `2` with unit `""years""` (i.e., `Subtract(Today, Quantity(2, years))` to `Today`).
+
+2. **Rationale Text Incomplete (MINOR):** The CPG rationale states: ""USPSTF recommends screening for osteoporosis with bone measurement testing (DXA) to prevent osteoporotic fractures in women 65 years or older. **Grade B recommendation.**"" The ELM rationale omits the trailing ""Grade B recommendation."" portion.",True,stop,6072,2284,4174,groq,Osteoporosis-Screening_CPG.md,True,True,True,False
+AAA-Screening-WrongAge.json,AAA_Screening_CDS,qwen3.8-27b,5,no_simplify,False,5.306439161300659,,,"VALID: NO
+ERRORS: 
+1. **Age lower bound mismatch**: In the ""In Demographic"" expression, the minimum age is set to **55** (`""value"": ""55""`), but the CPG requires **65** years. The CPG specifies ""Age >= 65 years AND Age <= 75 years."" This error would incorrectly include patients aged 55–64 in the screening population.
+
+2. **Rationale text mismatch**: The ELM Rationale reads: *""USPSTF recommends one-time AAA screening with ultrasonography in men aged 65-75 years who have ever smoked.""* The CPG specifies: *""USPSTF recommends one-time screening for abdominal aortic aneurysm (AAA) with ultrasonography in men aged 65-75 years who have ever smoked (100+ cigarettes in lifetime). Grade B recommendation.""* The ELM omits ""(100+ cigarettes in lifetime)"" and ""Grade B recommendation.""
+
+3. **Missing ""Source"" output**: The CPG requires a ""Source"" field (""USPSTF 2019 AAA Screening Recommendation"") in the recommendation output, but no corresponding ""Source"" statement is defined in the ELM.",True,stop,4551,1542,2974,groq,AAA-Screening_CPG.md,True,True,True,False
+Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,qwen3.8-27b,5,no_simplify,False,5.2389044761657715,"The `MeetsInclusionCriteria` expression uses an incorrect logical operator. The CPG specifies that ALL three conditions must be true (AND logic): ""Screening Age AND Gender AND Mammogram."" However, the ELM implements `(Screening Age OR Gender) AND Mammogram`. Specifically, the first operand of the outer `And` is an `Or` combining `Screening Age` and `Gender`, when it should be an `And`. This means a 35-year-old female with no recent mammogram would incorrectly be flagged as meeting inclusion criteria (since Gender=true satisfies the OR), and a 50-year-old male with no recent mammogram would also incorrectly qualify (since Screening Age=true satisfies the OR). The correct structure should be: `And(Screening Age, Gender, Mammogram)`.",,"VALID: NO
+ERRORS: The `MeetsInclusionCriteria` expression uses an incorrect logical operator. The CPG specifies that ALL three conditions must be true (AND logic): ""Screening Age AND Gender AND Mammogram."" However, the ELM implements `(Screening Age OR Gender) AND Mammogram`. Specifically, the first operand of the outer `And` is an `Or` combining `Screening Age` and `Gender`, when it should be an `And`. This means a 35-year-old female with no recent mammogram would incorrectly be flagged as meeting inclusion criteria (since Gender=true satisfies the OR), and a 50-year-old male with no recent mammogram would also incorrectly qualify (since Screening Age=true satisfies the OR). The correct structure should be: `And(Screening Age, Gender, Mammogram)`.",True,stop,3740,1320,4037,groq,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,False
+Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,qwen3.8-27b,5,no_simplify,False,5.465199708938599,"CPG requires: ""USPSTF recommends that clinicians ask all adults about tobacco use, advise them to stop using tobacco, and provide behavioral interventions and U.S. Food and Drug Administration (FDA)-approved pharmacotherapy for cessation. Grade A recommendation.""; ELM contains: ""USPSTF recommends that clinicians ask all adults 18+ about tobacco use and provide behavioral interventions for cessation.""; The ELM text adds ""18+"" (not in CPG), omits ""advise them to stop using tobacco"", omits ""U.S. Food and Drug Administration (FDA)-approved pharmacotherapy"", and omits ""Grade A recommendation.""",,"VALID: NO
+ERRORS: 
+1. **Missing logical condition in ""Needs Tobacco Use Screening"" / ""InPopulation""**: The CPG requires that InPopulation = (Age >= 18) AND (No tobacco use screening performed in the past 1 year). However, the ELM definition of ""Needs Tobacco Use Screening"" only references ""In Demographic"" (Age >= 18) and does NOT include the condition `AND NOT ""Has Recent Tobacco Screening""`. The ""Has Recent Tobacco Screening"" expression is defined but never used in the decision logic. This means a patient aged 18+ who already had a tobacco screening within the past year would incorrectly be flagged as needing screening.
+
+2. **Rationale text mismatch**: 
+   - CPG requires: ""USPSTF recommends that clinicians ask all adults about tobacco use, advise them to stop using tobacco, and provide behavioral interventions and U.S. Food and Drug Administration (FDA)-approved pharmacotherapy for cessation. Grade A recommendation.""
+   - ELM contains: ""USPSTF recommends that clinicians ask all adults 18+ about tobacco use and provide behavioral interventions for cessation.""
+   - The ELM text adds ""18+"" (not in CPG), omits ""advise them to stop using tobacco"", omits ""U.S. Food and Drug Administration (FDA)-approved pharmacotherapy"", and omits ""Grade A recommendation.""",True,stop,5264,1732,2136,groq,Tobacco-Use-Screening_CPG.md,True,True,True,False
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,qwen3.8-27b,5,no_simplify,False,4.4420859813690186,"The ""former smoker"" status option (should be an OR with ""active""); The 20 pack-year smoking history requirement; The ""quit within the past 15 years"" temporal constraint for former smokers",,"VALID: NO
+ERRORS:
+
+1. **Age upper limit missing (Critical):** The ""In Demographic"" expression only checks `Age >= 50` but does NOT include the upper bound check `Age <= 80`. The CPG explicitly requires ""Age >= 50 years AND Age <= 80 years."" A patient aged 85 would incorrectly pass the demographic check.
+
+2. **Smoking history logic incomplete (Critical):** The ""Has Smoking History"" expression only checks for `clinicalStatus.coding[0].code = ""active""`. The CPG requires ""Active smoker **OR** former smoker"" with a history of at least **20 pack-years** who **quit within the past 15 years**. The ELM is missing:
+   - The ""former smoker"" status option (should be an OR with ""active"")
+   - The 20 pack-year smoking history requirement
+   - The ""quit within the past 15 years"" temporal constraint for former smokers
+
+3. **Rationale text mismatch:** The ELM rationale is:
+   > ""USPSTF recommends annual LDCT for lung cancer screening in adults aged 50-80 years with 20 pack-year smoking history.""
+   
+   The CPG requires:
+   > ""USPSTF recommends annual screening for lung cancer with low-dose computed tomography (LDCT) in adults aged 50-80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years. Grade B recommendation.""
+   
+   The ELM text is truncated and omits ""and currently smoke or have quit within the past 15 years. Grade B recommendation.""
+
+4. **Missing ""Source"" output field:** The CPG specifies a ""Source: USPSTF 2021 Lung Cancer Screening Recommendation"" output element, but no corresponding ELM statement exists in the implementation.",True,stop,5633,2078,2667,groq,Lung-Cancer-Screening_CPG.md,True,True,True,False
+IPF-Screening.json,IPF-ScreeningIE,qwen3.8-27b,5,no_simplify,True,3.5456478595733643,,,"VALID: YES
+ERRORS: None",True,stop,4593,1482,4507,groq,IPF-Screening_CPG.md,True,True,True,True
+IPF-Screening-WrongCT.json,IPF-Screening,qwen3.8-27b,5,no_simplify,True,7.9095237255096436,,,"VALID: YES
+ERRORS: None",True,stop,12113,3535,4506,groq,IPF-Screening_CPG.md,True,True,False,False
+AAA-Missing-SexRestriction.json,AAA_Screening_CDS,qwen3.8-27b,5,no_simplify,False,5.030237197875977,,,"VALID: NO
+ERRORS:
+1. **Missing ""Is Male"" in decision logic (CRITICAL):** The ""Is Male"" expression is defined in the ELM but is never referenced in the ""Needs AAA Screening"" (and therefore ""InPopulation"") logic. The CPG requires ALL four conditions (age 65-75, male sex, smoking history, no prior screening) to be true. The ELM only ANDs together: `In Demographic`, `Has Smoking History`, and `NOT Has Prior AAA Screening`. The `Is Male` check is omitted, which would cause the CDS to incorrectly flag female patients for AAA screening.
+
+2. **Rationale text mismatch:** The CPG specifies the rationale as: ""USPSTF recommends one-time screening for abdominal aortic aneurysm (AAA) with ultrasonography in men aged 65-75 years who have ever smoked (100+ cigarettes in lifetime). Grade B recommendation."" The ELM uses: ""USPSTF recommends one-time AAA screening with ultrasonography in men aged 65-75 years who have ever smoked."" — missing ""(100+ cigarettes in lifetime). Grade B recommendation.""
+
+3. **Missing ""Source"" output element:** The CPG specifies a ""Source"" field (""USPSTF 2019 AAA Screening Recommendation"") as part of the recommendation output, but no corresponding ELM statement is defined.",True,stop,6858,2247,2950,groq,AAA-Screening_CPG.md,True,True,True,False
+Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,qwen3.8-27b,5,no_simplify,False,5.954411506652832,"`In Demographic` (age ≥ 12); `NOT(Has Depression Diagnosis)`; `NOT(Has Recent Screening)`; Age threshold: 12 ✓; Time interval for recent screening: 1 year ✓; Clinical status check: ""active"" ✓; Value set OIDs: all match CPG ✓; Recommendation text, Rationale text, and Indicator (""warning""): all match ✓; Null outputs when not in population: correct ✓",,"VALID: NO
+ERRORS: 
+
+1. **Missing Bipolar Diagnosis exclusion in decision logic**: The CPG explicitly requires that `MeetsInclusionCriteria` includes ""No active Bipolar Disorder diagnosis (from Bipolar Diagnosis value set `2.16.840.1.113883.3.600.450`)"" as condition #2. The ELM correctly defines the `Has Bipolar Diagnosis` expression (retrieving Condition with the correct value set and checking `clinicalStatus.coding[0].code = ""active""`), but this expression is **never referenced** in the `Needs Depression Screening` statement. The current ELM logic only evaluates:
+   - `In Demographic` (age ≥ 12)
+   - `NOT(Has Depression Diagnosis)`
+   - `NOT(Has Recent Screening)`
+   
+   The required `NOT(Has Bipolar Diagnosis)` condition is absent, meaning a patient with an active Bipolar Disorder diagnosis would incorrectly be flagged for depression screening.
+
+2. **Encounter criterion not implemented in ELM logic**: The CPG lists ""Qualifying encounter during measurement period (from 'Encounter to Screen for Depression' value set `2.16.840.1.113883.3.600.1916`)"" as an inclusion criterion. While the value set is declared in the ELM, it is not referenced in any statement or the decision logic. (Note: This may be handled at the CDS triggering/system level rather than within the ELM, but it is not explicitly represented in the logic.)
+
+All other values verified as correct:
+- Age threshold: 12 ✓
+- Time interval for recent screening: 1 year ✓
+- Clinical status check: ""active"" ✓
+- Value set OIDs: all match CPG ✓
+- Recommendation text, Rationale text, and Indicator (""warning""): all match ✓
+- Null outputs when not in population: correct ✓",True,stop,7595,2606,4493,groq,Depression_screening_CPG.md,True,True,True,False
+Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,qwen3.8-27b,5,no_simplify,False,13.840958595275879,"The ""Colonoscopy"" expression in the ELM uses `Greater(Count(ProcedureLookBack), 0)`, which evaluates to TRUE when a colonoscopy EXISTS in the past 1 month. However, the CPG decision logic explicitly states the criterion as ""Colonoscopy (count of procedures in past 1 month = 0)"", meaning the condition should be TRUE when NO colonoscopy exists in the past 1 month. The ELM should use `Equal(Count(ProcedureLookBack), 0)` (or equivalently `Not(Greater(Count, 0))`) instead of `Greater(Count, 0)`. This inversion causes the CDS to incorrectly recommend screening for patients who recently had a colonoscopy and to NOT recommend screening for patients who have not had one.",,"VALID: NO
+ERRORS: The ""Colonoscopy"" expression in the ELM uses `Greater(Count(ProcedureLookBack), 0)`, which evaluates to TRUE when a colonoscopy EXISTS in the past 1 month. However, the CPG decision logic explicitly states the criterion as ""Colonoscopy (count of procedures in past 1 month = 0)"", meaning the condition should be TRUE when NO colonoscopy exists in the past 1 month. The ELM should use `Equal(Count(ProcedureLookBack), 0)` (or equivalently `Not(Greater(Count, 0))`) instead of `Greater(Count, 0)`. This inversion causes the CDS to incorrectly recommend screening for patients who recently had a colonoscopy and to NOT recommend screening for patients who have not had one.",True,stop,8237,2715,3774,groq,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,False
+Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,qwen3.8-27b,5,no_simplify,False,7.092427968978882,,,"VALID: NO
+ERRORS:
+1. **LOGIC ERROR (Critical)**: The ""Needs Falls Prevention Screening"" expression uses `In Demographic AND Has Recent Falls Assessment`, but the CPG requires `Age >= 65 AND NO falls risk assessment in the past 1 year`. The ELM is missing a `NOT` operator around the `Has Recent Falls Assessment` reference. As implemented, the ELM would flag patients who HAVE had a recent assessment (and are 65+), which is the exact opposite of the CPG intent. The correct expression should be: `In Demographic AND NOT Has Recent Falls Assessment`.
+
+2. **RATIONALE TEXT MISMATCH**: The ELM Rationale value is ""USPSTF recommends exercise interventions to prevent falls in community-dwelling adults 65 years or older who are at increased risk for falls."" but the CPG specifies the full text: ""USPSTF recommends exercise interventions to prevent falls in community-dwelling adults 65 years or older who are at increased risk for falls. **Grade B recommendation. Clinicians should assess fall risk annually.**"" The ELM is missing the trailing sentence.",True,stop,5050,1652,2205,groq,Falls-Prevention-Screening_CPG.md,True,True,True,False
+Depression-WrongNesting.json,DepressionScreening_CDS,qwen3.8-27b,5,no_simplify,False,10.28609848022461,,,"VALID: NO
+ERRORS: 
+
+1. **Logical Structure Error in ""Needs Depression Screening"" (Exclusion Criteria):** The ELM implements the bipolar/depression exclusion as `NOT(Has Bipolar Diagnosis AND Has Depression Diagnosis)`, which by De Morgan's law is equivalent to `NOT(Has Bipolar Diagnosis) OR NOT(Has Depression Diagnosis)`. However, the CPG requires `NOT(Has Bipolar Diagnosis) AND NOT(Has Depression Diagnosis)` — meaning the patient must be excluded if they have EITHER an active bipolar diagnosis OR an active depression diagnosis (each independently). The ELM as written would incorrectly include a patient who has only an active bipolar disorder (without depression) or only an active depression diagnosis (without bipolar), because `NOT(true AND false)` evaluates to `true`. The correct ELM structure should be:
+   ```
+   And(
+     In Demographic,
+     Not(Has Bipolar Diagnosis),
+     Not(Has Depression Diagnosis),
+     Not(Has Recent Screening)
+   )
+   ```
+   rather than the current nested `Not(And(Has Bipolar Diagnosis, Has Depression Diagnosis))`.
+
+2. **Missing Encounter Check:** The CPG lists ""Encounter: Qualifying encounter during measurement period (from 'Encounter to Screen for Depression' value set `2.16.840.1.113883.3.600.1916`)"" as an inclusion criterion. While the value set is defined in the ELM's `valueSets.def`, it is never referenced in any statement or expression. If the encounter type is intended as a population-level filter (not merely a CDS trigger), it is missing from the decision logic.
+
+All numeric values (age threshold = 12, time interval = 1 year) and value set OIDs match the CPG correctly. The recommendation text, rationale, and indicator (""warning"") also match.",True,stop,9078,2950,4542,groq,Depression_screening_CPG.md,True,True,True,False
+IPF-WrongExclusionNesting.json,IPF-ScreeningIE,qwen3.8-27b,5,no_simplify,False,3.7720744609832764,"The ELM statement ""MeetsExclusionCriteria"" has expression_type ""And"", but the CPG specifies that MeetsExclusionCriteria should be true if ANY (OR) of the exclusion conditions is met (confirmed active Connective Tissue Disorder OR active amiodarone therapy). Using ""And"" means a patient would only be excluded if they have BOTH a confirmed active CTD AND are on active amiodarone simultaneously, rather than being excluded by either condition alone. This is a critical logical error: patients with CTD-ILD (without amiodarone) or patients on amiodarone (without CTD) would incorrectly remain in the IPF screening population, contradicting the CPG's intent to exclude secondary causes of interstitial lung disease. The expression_type for ""MeetsExclusionCriteria"" should be ""Or"" to correctly implement the CPG decision logic.",,"VALID: NO
+ERRORS: The ELM statement ""MeetsExclusionCriteria"" has expression_type ""And"", but the CPG specifies that MeetsExclusionCriteria should be true if ANY (OR) of the exclusion conditions is met (confirmed active Connective Tissue Disorder OR active amiodarone therapy). Using ""And"" means a patient would only be excluded if they have BOTH a confirmed active CTD AND are on active amiodarone simultaneously, rather than being excluded by either condition alone. This is a critical logical error: patients with CTD-ILD (without amiodarone) or patients on amiodarone (without CTD) would incorrectly remain in the IPF screening population, contradicting the CPG's intent to exclude secondary causes of interstitial lung disease. The expression_type for ""MeetsExclusionCriteria"" should be ""Or"" to correctly implement the CPG decision logic.",True,stop,5309,1685,4507,groq,IPF-Screening_CPG.md,True,True,True,False
+Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,qwen3.8-27b,5,no_simplify,False,8.65621280670166,,,"VALID: NO
+ERRORS: 
+1. **Value Set OID Mismatch**: The CPG specifies the ""Fall Risk Assessment"" value set with OID `2.16.840.1.113883.3.464.1003.118.12.1028`, but the ELM defines it with OID `2.16.840.1.113883.3.600.564`. This is a different value set identifier and would cause the CDS to query the wrong set of codes.
+
+2. **Rationale Text Incomplete**: The CPG requires the rationale to be: ""USPSTF recommends exercise interventions to prevent falls in community-dwelling adults 65 years or older who are at increased risk for falls. Grade B recommendation. Clinicians should assess fall risk annually."" The ELM only contains: ""USPSTF recommends exercise interventions to prevent falls in community-dwelling adults 65 years or older who are at increased risk for falls."" — missing the sentence ""Grade B recommendation. Clinicians should assess fall risk annually.""",True,stop,3724,1422,2209,groq,Falls-Prevention-Screening_CPG.md,True,True,True,False
+Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,qwen3.8-27b,5,no_simplify,False,7.916607141494751,,,"VALID: NO
+ERRORS: 
+1. **Value Set OID Mismatch**: The CPG specifies the ""Alcohol Use Screening"" value set with OID `2.16.840.1.113883.3.600.1542`, but the ELM defines it with OID `2.16.840.1.113883.3.526.3.1278`. This is a different value set identifier and would cause the CDS to query the wrong set of codes.
+
+2. **Rationale Text Mismatch**: The CPG requires the full rationale: ""USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older, including pregnant women, and provide persons engaged in risky or hazardous drinking with brief behavioral counseling interventions. Grade B recommendation."" The ELM only contains the truncated version: ""USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older."" — missing the reference to pregnant women, brief behavioral counseling interventions, and the Grade B designation.",True,stop,3950,1507,2204,groq,Alcohol-Misuse-Screening_CPG.md,True,True,True,False

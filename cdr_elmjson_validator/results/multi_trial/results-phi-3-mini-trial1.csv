@@ -168,7 +168,7 @@ EXISTS ([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelR
 QuantityValue([StatinMedicationRiskScoreRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevelRiskLevel])
 
 ### StatinMedicationRiskScoreRiskLevelR",False,4096,True,local,USPSTF_Statin_Use_CPG.md,True,True,False,True
-Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,phi-3-mini,1,False,3.501380443572998,"The `NumberConfirmedConditions` logic correctly filters for conditions with a verification status of ""confirmed"" and counts them.; The `NumberMedicationRequests` logic counts all MedicationRequest resources without any filter.; The `HasCount` logic correctly implements the AND operator by checking if both the number of confirmed conditions and medication requests are greater than zero.; The `Summary` logic correctly concatenates the patient's first name with the counts of confirmed conditions and medication requests.",,"VALID: YES
+Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,phi-3-mini,1,True,3.501380443572998,,,"VALID: YES
 ERRORS: None
 
 The ELM implementation appears to align with the CPG requirements as follows:
@@ -178,7 +178,7 @@ The ELM implementation appears to align with the CPG requirements as follows:
 - The `HasCount` logic correctly implements the AND operator by checking if both the number of confirmed conditions and medication requests are greater than zero.
 - The `Summary` logic correctly concatenates the patient's first name with the counts of confirmed conditions and medication requests.
 
-There are no age thresholds or time intervals specified in the CPG requirements, and none are present in the ELM implementation. Therefore, there are no mismatches in these areas. The logical structure of the ELM implementation matches the CPG decision logic, as it uses the AND operator to determine if the patient has any confirmed conditions or medication requests.",True,599,False,local,Condition_Medication_Count_CPG.md,True,True,False,True
+There are no age thresholds or time intervals specified in the CPG requirements, and none are present in the ELM implementation. Therefore, there are no mismatches in these areas. The logical structure of the ELM implementation matches the CPG decision logic, as it uses the AND operator to determine if the patient has any confirmed conditions or medication requests.",True,599,False,local,Condition_Medication_Count_CPG.md,True,True,True,True
 Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,phi-3-mini,1,True,2.4911985397338867,,,"VALID: YES
 
 The ELM implementation appears to match the CPG requirements for Chlamydia Screening. The age thresholds (16-23 years) and the time interval (1 year) are correctly implemented. The logical structure of the ELM implementation aligns with the CPG decision logic, using AND/OR/NOT operators appropriately. The value sets for gender and reasons for not performing screening are referenced correctly, although the specific value set for ""Reason for not performing Chlamydia Screening"" is marked as TBD (To Be Determined), which may need to be addressed. Overall, the ELM implementation seems to be validated correctly against the CPG requirements.",True,892,False,local,Chlamydia_Screening_CPG.md,True,True,True,True

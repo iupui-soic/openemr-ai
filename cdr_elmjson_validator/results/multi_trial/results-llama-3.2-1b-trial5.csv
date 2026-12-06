@@ -3329,7 +3329,7 @@ The ELM implementation of the DepressionScreening_CDS CDS matches the CPG requir
 ## Response Format (use EXACTLY this format):
 VALID: YES
 ERRORS: [list specific mismatches between ELM and CPG]",True,1437,False,local,Depression_screening_CPG.md,True,True,True,False
-IPF-WrongExclusionNesting.json,IPF-ScreeningIE,llama-3.2-1b,5,False,6.325509786605835,A more specific definition of the age range; A clear definition of the time intervals; Correct references to the value sets; Accurate references to the inclusion/exclusion criteria; Correct logical structure (AND/OR/NOT operators); Correct references to the decision logic (InPopulation and MeetsInclusionCriteria AND NOT MeetsExclusionCriteria); Correct references to the value sets; Accurate references to the observation type and medication statement type.,,"VALID: YES
+IPF-WrongExclusionNesting.json,IPF-ScreeningIE,llama-3.2-1b,5,True,6.325509786605835,,,"VALID: YES
 
 ### Numeric Value Mismatches
 
@@ -3369,7 +3369,7 @@ The corrected implementation should match the CPG requirements exactly. The corr
 - Correct logical structure (AND/OR/NOT operators)
 - Correct references to the decision logic (InPopulation and MeetsInclusionCriteria AND NOT MeetsExclusionCriteria)
 - Correct references to the value sets
-- Accurate references to the observation type and medication statement type.",True,1522,False,local,IPF-Screening_CPG.md,True,True,True,False
+- Accurate references to the observation type and medication statement type.",True,1522,False,local,IPF-Screening_CPG.md,True,True,False,False
 Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,llama-3.2-1b,5,False,3.1046302318573,[The following mismatches were found:; Age: mismatched value; Time Interval: mismatched value; Value Set Reference: mismatched value; Logical Structure: mismatched operator; Inclusion Criteria: mismatched condition],,"## Validation Report
 
 ### Numeric Value Mismatches

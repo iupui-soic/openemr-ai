@@ -24,14 +24,8 @@ GROUND_TRUTH_FILE = TEST_DATA_DIR / "ground_truth.json"
 RESULTS_DIR = BASE_DIR / "results" / "multi_trial"
 
 N_TRIALS = 5
-TEMPERATURE = 0.1
-
-GROQ_MODELS = {
-    "gpt-oss-20b": "openai/gpt-oss-20b",
-    "gpt-oss-120b": "openai/gpt-oss-120b",
-    "qwen3-32b": "qwen/qwen3-32b",
-    "llama-3.3-70b": "llama-3.3-70b-versatile",
-}
+# Model ids and request settings are shared by the three runners (elm_llm.py).
+from elm_llm import MODELS as GROQ_MODELS, TEMPERATURE, chat, make_client  # noqa: E402
 
 
 def load_test_data():
@@ -79,18 +73,17 @@ def run_single_trial(client, model_id, groq_model, items, trial_num,
                                   prompt_mode=prompt_mode)
             start = time.time()
             try:
-                resp = client.chat.completions.create(
-                    model=groq_model,
-                    messages=[{"role": "user", "content": prompt}],
-                    temperature=TEMPERATURE, max_tokens=4096)
-                answer = resp.choices[0].message.content.strip()
+                out = chat(client, model_id, prompt)
+                answer = out["answer"]
                 parsed = parse_response(answer)
                 r = {"file": item["file_name"], "library": item["library_name"],
                      "model": model_id, "trial": trial_num,
                      "valid": parsed["valid"],
                      "errors": parsed["errors"], "warnings": parsed["warnings"],
                      "raw_response": answer, "parse_ok": parsed["parse_ok"],
-                     "source": "groq", "time_seconds": time.time() - start}
+                     "finish_reason": out["finish_reason"], "reasoning_chars": out["reasoning_chars"],
+                     "completion_tokens": out["completion_tokens"], "prompt_tokens": out["prompt_tokens"],
+                     "source": out["source"], "time_seconds": time.time() - start}
             except Exception as e:
                 print(f"  ERROR: {e}")
                 r = {"file": item["file_name"], "library": item["library_name"],
@@ -116,7 +109,8 @@ def run_single_trial(client, model_id, groq_model, items, trial_num,
 def save_trial_results(results, output_path):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = ["file", "library", "model", "trial", "valid", "time_seconds",
-                  "errors", "warnings", "raw_response", "parse_ok", "source", "cpg_file", "has_cpg",
+                  "errors", "warnings", "raw_response", "parse_ok", "finish_reason", "reasoning_chars",
+                  "completion_tokens", "prompt_tokens", "source", "cpg_file", "has_cpg",
                   "has_ground_truth", "correct", "expected_valid"]
     with open(output_path, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction='ignore')
@@ -247,10 +241,15 @@ def main():
     parser.add_argument("--trials", type=int, default=N_TRIALS,
                         help=f"Number of trials (default: {N_TRIALS})")
     parser.add_argument("--model", help="Run specific model only")
+    parser.add_argument("--output-dir", help="write the trial files and the two summaries here "
+                                             "instead of results/multi_trial/")
     parser.add_argument("--prompt-mode", default="standard",
                         choices=["standard", "few-shot", "cot", "structured", "minimal"],
                         help="Prompt strategy (default: standard)")
     args = parser.parse_args()
+    if args.output_dir:
+        global RESULTS_DIR
+        RESULTS_DIR = Path(args.output_dir)
 
     num_trials = args.trials
 
@@ -258,13 +257,6 @@ def main():
     print(f"Loaded {len(items)} test cases")
     print(f"Running {num_trials} trials per model at temperature={TEMPERATURE}")
 
-    api_key = os.environ.get("GROQ_API_KEY")
-    if not api_key:
-        print("ERROR: GROQ_API_KEY not set")
-        sys.exit(1)
-
-    from groq import Groq
-    client = Groq(api_key=api_key)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     all_results = []
@@ -277,6 +269,7 @@ def main():
         models_to_run = {args.model: GROQ_MODELS[args.model]}
 
     for model_id, groq_model in models_to_run.items():
+        client = make_client(model_id)
         print(f"\n{'='*60}")
         print(f"  {model_id} — {num_trials} trials")
         print(f"{'='*60}")

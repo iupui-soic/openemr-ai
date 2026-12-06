@@ -7,7 +7,7 @@ writes to results/analysis/:
   parser_rescore_41.csv            rows the old parser read wrongly, per result set
   elm_metrics_41.csv               per-model metrics, as stored and after the re-score
   elm_accuracy_wilson_ci_41.csv    Wilson 95% interval on the majority-vote accuracy
-  elm_mcnemar_pairwise_41.csv      exact McNemar test for each pair of the eight larger models
+  elm_mcnemar_pairwise_41.csv      exact McNemar test for each pair of the models above 4B
   ablation_mcnemar_41.csv          exact McNemar test, full pipeline against each ablation
   prompt_mcnemar_41.csv            exact McNemar test, standard prompt against each strategy
   prompt_accuracy_rescored_41.csv  prompt accuracy as stored and after the re-score
@@ -53,11 +53,14 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
 OUT = RESULTS / "analysis"
 
+# The models above 4B. The last three were added on 2026-12-06 (Qwen3.8 27B at Groq, Kimi K3.1 Pro
+# and Amazon Ergo 1.0 at Amazon Bedrock), with the raw answer saved.
 LARGER = ["qwen3-32b", "gpt-oss-120b", "qwen3.5-35b-a3b", "llama-3.3-70b",
-          "gemma-4-31b", "gpt-5.4-mini", "gemma-4-26b-a4b", "gpt-oss-20b"]
+          "gemma-4-31b", "gpt-5.4-mini", "gemma-4-26b-a4b", "gpt-oss-20b",
+          "qwen3.8-27b", "kimi-k3.1-pro", "amazon-ergo"]
 # Llama 3.3 70B was in the first prompt study. Groq no longer serves it, so its cells could not be run
 # again with the raw answer saved, and its column was removed (git history, commit d2583b2).
-PROMPT_MODELS = ["qwen3-32b", "gpt-oss-120b", "gpt-oss-20b"]
+PROMPT_MODELS = ["qwen3-32b", "gpt-oss-120b", "gpt-oss-20b", "qwen3.8-27b", "kimi-k3.1-pro", "amazon-ergo"]
 PROMPT_MODES = ["few-shot", "standard", "cot", "minimal", "structured"]
 ABLATIONS = ["no_cpg", "no_simplify", "no_cpg_no_simplify"]
 
@@ -186,7 +189,7 @@ def refresh_summary(multi):
     """Rewrite the rows of multi_trial_summary.csv for the models that were run again.
 
     The other rows are left as the runners wrote them. A rerun model is one whose
-    trial files hold the raw answer.
+    trial files hold the raw answer. A model with no row yet gets one.
     """
     path = RESULTS / "multi_trial" / "multi_trial_summary.csv"
     summary = pd.read_csv(path, dtype=str)
@@ -198,7 +201,10 @@ def refresh_summary(multi):
                "min_accuracy": repr(float(acc.min())), "max_accuracy": repr(float(acc.max())),
                "per_trial_correct": str([int(x) for x in per_trial["sum"]]),
                "per_trial_accuracy": str([float(x) for x in acc])}
-        summary.loc[summary["model"] == model, list(row)] = list(row.values())
+        if (summary["model"] == model).any():
+            summary.loc[summary["model"] == model, list(row)] = list(row.values())
+        else:  # a model added after the runners wrote the file
+            summary = pd.concat([summary, pd.DataFrame([row])], ignore_index=True)
     summary.to_csv(path, index=False, lineterminator="\r\n")  # as the runners write it
 
 
@@ -250,7 +256,7 @@ def main():
     pd.DataFrame(wilson).sort_values("accuracy", ascending=False).to_csv(
         OUT / "elm_accuracy_wilson_ci_41.csv", index=False)
 
-    # 4. Pairs of the eight larger models.
+    # 4. Pairs of the models above 4B.
     pairs = []
     for a, b in itertools.combinations(LARGER, 2):
         only_a, only_b, p = mcnemar(votes[a], votes[b])
@@ -274,7 +280,7 @@ def main():
                         "only_full_correct": only_full,
                         "only_condition_correct": only_cond, "p_exact": p})
     by_cond = []
-    for cond in ABLATIONS:  # Holm within each condition, across the eight models
+    for cond in ABLATIONS:  # Holm within each condition, across the models
         by_cond += add_holm([r for r in abl if r["condition"] == cond])
     pd.DataFrame(by_cond).to_csv(OUT / "ablation_mcnemar_41.csv", index=False)
 
@@ -318,7 +324,7 @@ def main():
           f"(after Holm: {sum(r['p_holm'] < 0.05 for r in pairs)})")
     for cond in ABLATIONS:
         rs = [r for r in by_cond if r["condition"] == cond]
-        print(f"Full against {cond}: P < .05 in {sum(r['p_exact'] < 0.05 for r in rs)} of 8 models "
+        print(f"Full against {cond}: P < .05 in {sum(r['p_exact'] < 0.05 for r in rs)} of {len(LARGER)} models "
               f"(after Holm: {sum(r['p_holm'] < 0.05 for r in rs)})")
     print(f"Cases: {len(GROUND_TRUTH)}; guidelines: "
           f"{len({c['cpg_file'] for c in GROUND_TRUTH.values()})}")

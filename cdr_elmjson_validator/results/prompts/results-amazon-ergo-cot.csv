@@ -1,0 +1,1055 @@
+file,library,model,valid,time_seconds,errors,warnings,raw_response,parse_ok,finish_reason,reasoning_chars,completion_tokens,prompt_tokens,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
+USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,amazon-ergo,False,31.067846298217773,,,"REASONING:
+
+### 1. Numeric value comparison
+
+| ELM numeric value and use | Corresponding CPG requirement | Match? |
+|---|---|---|
+| **Age ≥ 40 years** in `InDemographic` | Adults **40–75 years** | **Yes.** Lower bound matches. |
+| **Age ≤ 75 years** in `InDemographic` | Adults **40–75 years** | **Yes.** Upper bound is inclusive and matches. |
+| **6 years** in `MostRecentValidLDLTest` | No LDL lookback period specified | **No CPG counterpart.** Implementation-defined; not inherently a mismatch, but not traceable to the CPG. |
+| **6 years** in `MostRecentValidHDLTest` | No HDL lookback period specified | **No CPG counterpart.** Implementation-defined. |
+| **6 years** in `MostRecentValidSmokingStatus` | No smoking-status lookback specified | **No CPG counterpart.** Implementation-defined. |
+| **6 years** in `MostRecentValidCVDRiskAssessment` | CPG specifies a **10-year risk estimate**, not a 6-year assessment lookback | **No direct counterpart.** The lookback does not replace the required 10-year risk horizon or its threshold. |
+| **42 weeks** in `MostRecentPregnancyObservation` | Exclude pregnant patients; no observation window specified | **No CPG counterpart.** Implementation-defined. |
+| **1 year** in `MostRecentBreastfeedingObservation` | Exclude breastfeeding patients; no observation window specified | **No CPG counterpart.** Implementation-defined. |
+| **1 month** in `RecentEndStageRenalDiseaseEncounter` | No ESRD encounter criterion in the supplied CPG | **No CPG counterpart.** This is an additional implementation exclusion. |
+| **1 week** in `OnDialysis` | No dialysis lookback in the supplied CPG | **No CPG counterpart.** Implementation-defined and outside the explicit CPG criteria. |
+| **2 years** in `StatinMedicationStatements` | Exclude patients **already on statin therapy**; no 2-year limit | **No CPG counterpart.** A fixed lookback may not reliably establish current therapy. |
+| **2 years** in `StatinMedicationRequests` | Same current-statin exclusion | **No CPG counterpart.** Completed requests within two years may also overclassify former users as currently treated. |
+| **2 years** in `StatinMedicationDispensed` | Same current-statin exclusion | **No CPG counterpart.** Same current-status limitation. |
+| **130 mg/dL**, implemented as LDL **> 130** in `HasCVDRiskFactors` | CPG says “elevated LDL” but gives no 130 mg/dL threshold | **Not an exact CPG match.** Requires an external clinical definition to justify both the threshold and strict `>` operator. |
+| **40 mg/dL**, implemented as HDL **< 40** in `HasCVDRiskFactors` | CPG says “low HDL” but gives no numeric threshold | **Not an exact CPG match.** Requires external justification. |
+| **190 mg/dL**, implemented as LDL **> 190** in `MeetsExclusionCriteria` | Exclude **LDL-C ≥ 190 mg/dL** | **No.** A patient with LDL-C exactly **190 mg/dL** must be excluded under the CPG, but is not excluded by this ELM clause. |
+
+Thus, both age bounds match exactly. The 190 mg/dL criterion has a definite boundary mismatch. Most lookback periods are implementation choices rather than values that can be confirmed from the CPG.
+
+### 2. CPG numeric criteria absent from the ELM
+
+The supplied ELM summary contains neither:
+
+- The **≥10% estimated 10-year CVD risk** threshold for the Grade B recommendation.
+- The **7.5% to <10%** range for selective offering under Grade C.
+- The CPG’s hypertension operational criteria of **BP ≥140/90** or antihypertensive medication use.
+
+There is also no expression demonstrating that the retrieved risk assessment is a validated **10-year** CVD risk calculation.
+
+### 3. Logical structure
+
+- **Risk-factor cardinality:** The OR structure in `HasCVDRiskFactors` correctly represents “at least one” risk factor for the factors it includes.
+- **Incomplete dyslipidemia logic:** Elevated total cholesterol is omitted.
+- **Incomplete hypertension logic:** `HasHypertension` relies solely on an active confirmed condition. It does not implement BP ≥140/90 or antihypertensive medication use.
+- **Missing risk decision:** The ELM retrieves a risk-assessment observation but never compares its result with 10% or 7.5%. If this summary is complete, the central Grade B eligibility rule is absent.
+- **Exclusions:** CVD history/procedures, familial hypercholesterolemia, pregnancy, breastfeeding, and statin use are represented conceptually. However:
+  - The LDL exclusion has the `>190` versus `>=190` error.
+  - ESRD, dialysis, cirrhosis, and rhabdomyolysis exclusions are additional restrictions not specified in the supplied CPG and require separate justification.
+  - The final expression combining inclusion criteria with `AND NOT MeetsExclusionCriteria` is not shown.
+- **Unresolved references:** Several retrievals use `ValueSet ""?""`, including smoking status, CVD risk assessment, pregnancy, breastfeeding, and one dialysis-condition union. These cannot be validated as written.
+- **Statin medication logic:** `StatinMedicationRequests` contains anomalous nested `FROM Retrieve MedicationRequest AS MR` fragments. The statement and dispense expressions also contain duplicate unions. Duplication is not itself a logic error, but the request expression cannot be confidently validated as written.
+- The recommendation display, education materials, and shared-decision-making documentation are also not shown, so those expected behaviors cannot be verified.
+
+VALID: NO
+
+ERRORS:
+1. **LDL exclusion boundary mismatch:** ELM uses `LDL > 190 mg/dL`; CPG requires exclusion at `LDL-C >= 190 mg/dL`.
+2. **Missing central risk-threshold logic:** No `10-year CVD risk >= 10%` Grade B condition and no `7.5% to <10%` Grade C pathway are present in the supplied implementation.
+3. **Incomplete risk-factor implementation:** Elevated total cholesterol is omitted, and hypertension does not implement BP ≥140/90 or antihypertensive medication use.
+4. **Non-CPG LDL/HDL thresholds:** LDL >130 mg/dL and HDL <40 mg/dL are not specified by the supplied CPG and cannot be validated against it.
+5. **Unresolved or malformed implementation elements:** Multiple `ValueSet ""?""` references remain, and the statin MedicationRequest expression contains anomalous query fragments.
+6. **Incomplete verifiable decision structure:** The final inclusion `AND NOT exclusion` logic and expected CDS outputs are not provided; several additional non-CPG exclusions and lookback restrictions also require justification.",True,end_turn,0,11819,4336,bedrock,USPSTF_Statin_Use_CPG.md,True,True,False,True
+Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,amazon-ergo,True,14.220958948135376,,,"REASONING:
+1. **Numeric values**
+   - ELM `0` in `HasCount`: `[NumberConfirmedConditions] + [NumberMedicationRequests] > 0`  
+     CPG counterpart: `(NumberConfirmedConditions + NumberMedicationRequests) > 0`  
+     **Match:** Both use integer zero and a strict `>` comparison. A total of zero is false; any positive total is true.
+   - **Age thresholds:** None in the ELM; none in the CPG. **Match.**
+   - **Time intervals:** None in the ELM; none in the CPG. **Match.**
+   - No other numeric clinical thresholds are specified.
+
+2. **Logical structure**
+   - **NumberConfirmedConditions:** The ELM retrieves `Condition` resources, filters on `verificationStatus` using Concept `""Condition Confirmed""`, and counts the results. This is consistent with counting conditions whose verification status is code `confirmed` in `http://terminology.hl7.org/CodeSystem/condition-ver-status`, assuming that is the concept’s underlying code/system binding. The integer count matches the CPG.
+   - **NumberMedicationRequests:** The ELM counts all retrieved `MedicationRequest` resources without a filter, matching the CPG.
+   - **HasCount:** The ELM adds the two counts and applies the same strict `> 0` comparison. This produces the Boolean result required by the CPG; the operands are integer counts.
+   - **Summary:** Concatenation is consistent with constructing the required string output. No conflicting inclusion/exclusion logic, Boolean operators, or additional criteria are shown.
+
+VALID: YES  
+ERRORS: None",True,end_turn,0,5612,567,bedrock,Condition_Medication_Count_CPG.md,True,True,True,True
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,amazon-ergo,True,7.6030659675598145,,,"REASONING:
+1. **Lower age bound:** ELM uses **age ≥ 16 years**; the CPG requires **16 years or older**. **Match.**
+2. **Upper age bound:** ELM uses **age < 24 years**; the CPG requires **less than 24 years**, thereby including ages 16–23. **Match.**
+3. **Screening-results lookback:** ELM checks for results in **[Today − 1 year to Today]**; the CPG excludes patients with results within the **past 1 year**. **Match.**
+4. **Pending-order timing:** ELM uses **orderedOn SAME_OR_AFTER Today**; the CPG specifies an order placed **today or later**. **Match.**
+5. **Demographic logic:** ELM combines both age conditions and membership in **“Female Administrative Sex”** with **AND**, matching the CPG inclusion criteria.
+6. **Sexual activity:** ELM uses **EXISTS conditions OR EXISTS laboratory tests**, correctly implementing the CPG requirement for **any** indicator of sexual activity.
+7. **No Screening logic:** ELM uses **AND** between the negations of recent results, pending orders, and documented reasons. This correctly means none of the three CPG exclusion conditions is present.
+8. **Need Screening logic:** ELM requires **In Demographic AND Sexually Active AND No Screening**, matching the CPG.
+9. **Value sets and output:** The referenced value sets align with their CPG counterparts, and the request uses **proposed** status with the chlamydia screening request. The specified SNOMED code is **442487003**. No conflicting reference or status is present.
+
+VALID: YES  
+ERRORS: None",True,end_turn,0,2509,804,bedrock,Chlamydia_Screening_CPG.md,True,True,True,True
+Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,amazon-ergo,True,8.647639989852905,,,"REASONING:
+1. **Age threshold**
+   - ELM: `Screening Age` requires age **>= 18 years**.
+   - CPG: Inclusion requires age **18 years or older**.
+   - **Match:** Yes, exactly.
+
+2. **Body-weight lookback interval**
+   - ELM: `Body Weight` uses a **1 month** lookback, implemented as `[Now - 1 month to Now]`.
+   - CPG: No screening is needed if a body-weight observation exists within the past **1 month**.
+   - **Match:** Yes, exactly.
+
+3. **Observation count**
+   - ELM: `Body Weight` is true when the count is **= 0**.
+   - CPG: `Body Weight` requires a count of observations in the past month **= 0**.
+   - **Match:** Yes.
+
+4. **Value set**
+   - ELM: Body Weight VS is **2.16.840.1.113762.1.4.1045.159**.
+   - CPG: Body Weight VS is **2.16.840.1.113762.1.4.1045.159**.
+   - **Match:** Yes, exactly.
+
+5. **Decision logic**
+   - ELM: `MeetsInclusionCriteria = Screening Age AND Body Weight`, and `InPopulation = MeetsInclusionCriteria`.
+   - CPG: Requires age >= 18 **AND** zero qualifying weight observations, with `InPopulation` equal to that result.
+   - **Match:** Yes. The duplicated `O.effective.value IN $LookBackInterval` disjunct is redundant but does not change the logic.
+   - The recommendation text matches exactly. For the CPG-defined false case, `NOT MeetsInclusionCriteria` is equivalent to `NOT InPopulation`, and the specified error message matches exactly.
+
+VALID: YES
+ERRORS: None",True,end_turn,0,3162,926,bedrock,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
+Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,amazon-ergo,True,3.4002959728240967,,,"REASONING:
+1. **Numeric value comparison**
+   - **ELM:** Screening Age requires age **>= 40 years**.  
+     **CPG:** Age **40 years or older**.  
+     **Match:** YES.
+   - **ELM:** Mammogram lookback interval is **1 year**, implemented as `[Now - 1 year to Now]`.  
+     **CPG:** No screening is needed when a mammogram exists within the past **1 year**.  
+     **Match:** YES.
+
+2. **Logical structure and value sets**
+   - `MeetsInclusionCriteria = Screening Age AND Gender AND Mammogram` correctly implements the CPG requirement that all inclusion conditions be true.
+   - `Gender` requires `female`, matching the CPG.
+   - The mammogram retrieval uses value set **2.16.840.1.113762.1.4.1182.380**, exactly matching **Mammogram VS**.
+   - `Mammogram = IsNull(ProcedureLookBack(...))` correctly makes the condition true only when no qualifying mammogram procedure is found in the lookback interval. The handling of both point-in-time and period-based procedure dates does not alter the CPG logic.
+   - `InPopulation = MeetsInclusionCriteria` matches the CPG.
+   - When `InPopulation` is true, the recommendation is exactly **“Perform mammogram screening.”** When false, the recommendation and other specified outputs are null, as required.
+
+VALID: YES  
+ERRORS: None",True,end_turn,0,871,852,bedrock,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,amazon-ergo,True,5.593409061431885,,,"- **Age threshold:** ELM requires age **>= 50 years**; CPG requires age **>= 50 years** — **Match**.
+- **Colonoscopy lookback:** ELM uses **1 month**; CPG specifies **1 month** — **Match**.
+- **Colonoscopy count:** ELM requires a count of **0** procedures in the lookback period; CPG requires **0** and excludes patients with a colonoscopy in that period — **Match**.
+
+REASONING: The ELM correctly combines age >= 50 and the absence of a colonoscopy within the past 1 month using AND. Its lookback interval ends at the current time and covers the preceding 1 month. The colonoscopy value set reference exactly matches the CPG OID `2.16.840.1.113883.3.464.1003.108.12.1020`. `InPopulation` directly follows `MeetsInclusionCriteria`, and the recommendation and null-output behavior match the CPG.
+
+VALID: YES  
+ERRORS: None",True,end_turn,0,1379,845,bedrock,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,amazon-ergo,True,5.3375937938690186,,,"REASONING:
+
+**Numeric-value comparison**
+
+| ELM value | CPG requirement | Match? |
+|---|---|---|
+| `Patient's age in years >= 50` | Age **50 years or older** | **Yes** — exact threshold, unit, and inclusive boundary |
+| `1 month` lookback in `Assessment`, using `[Now - 1 month to Now]` | No qualifying procedure within the **past 1 month** | **Yes** — exact interval and unit |
+
+**Logical-structure and value-set comparison**
+
+- **Procedure selection:** The three procedure retrievals are combined with **UNION**, correctly implementing the CPG’s “ANY of the following procedures” requirement.
+- **Value sets:** All three OIDs match exactly:
+  - PSA: `2.16.840.1.113883.3.526.2.215`
+  - DRE: `2.16.840.1.113883.3.7643.3.1042`
+  - Prostate biopsy: `2.16.840.1.113762.1.4.1078.1248`
+- **Recent-procedure exclusion:** `Assessment = NOT EXISTS(ProcedureLookBack(..., 1 month))` correctly excludes patients with any qualifying procedure in the past month. The implementation appropriately handles both performed date/time values and periods overlapping the lookback interval.
+- **Inclusion logic:** `Screening Age AND Patient Gender AND Assessment` correctly requires all three conditions. Gender is checked as `male`.
+- **Population logic:** `InPopulation = MeetsInclusionCriteria` matches the CPG.
+- **Outputs:** The recommendation text matches exactly when `InPopulation` is true. Recommendation, rationale, links, and suggestions are null when false, and errors are null.
+
+VALID: YES  
+ERRORS: None",True,end_turn,0,1740,1134,bedrock,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Depression_screening.json,DepressionScreening_CDS,amazon-ergo,True,11.261167287826538,,,"REASONING:
+
+### Numeric value comparison
+
+| ELM value | Corresponding CPG requirement | Match? |
+|---|---|---|
+| `In Demographic`: patient age **>= 12 years** | Age **12 years or older**, expressed in the decision logic as **age >= 12 years** | **Yes** |
+| `Has Recent Adult Depression Screening`: lookback of **1 year**, using `[Today - 1 years to Today]` | No screening needed if a standardized screening was performed within the past **1 year** with a result present | **Yes** |
+| `Has Recent Adolescent Depression Screening`: lookback of **1 year**, using `[Today - 1 years to Today]` | Same **1-year** lookback requirement | **Yes** |
+
+### Logical structure and value sets
+
+- **Bipolar Disorder exclusion:** The ELM uses Bipolar Diagnosis value set `2.16.840.1.113883.3.600.450`, checks for `active` clinical status, and negates the result in `Needs Depression Screening`. This matches the CPG exclusion.
+- **Depression exclusion:** The ELM uses Depression Diagnosis value set `2.16.840.1.113883.3.600.145`, checks for `active` clinical status, and negates it. This matches the CPG exclusion.
+- **Recent screening:** Adult screening value set `2.16.840.1.113883.3.600.564` and Adolescent screening value set `2.16.840.1.113883.3.600.559` are correctly referenced. Each requires a screening within one year and a non-null result. Combining them with **OR** is correct, and negating that combined result correctly implements the requirement that no qualifying recent screening exists.
+- **Overall inclusion logic:**  
+  `In Demographic AND NOT Has Bipolar Diagnosis AND NOT Has Depression Diagnosis AND NOT Has Recent Screening`  
+  matches all four conditions in the CPG’s explicit `MeetsInclusionCriteria` logic.
+- The Encounter to Screen for Depression value set OID `2.16.840.1.113883.3.600.1916` is correctly transcribed. The supplied explicit `InPopulation` decision logic does not define a separate encounter predicate.
+- The recommendation text, rationale, `warning` indicator, and null outputs when screening is not needed match the CPG.
+
+VALID: YES
+
+ERRORS: None",True,end_turn,0,4204,1708,bedrock,Depression_screening_CPG.md,True,True,True,True
+Osteoporosis screening.json,Osteoporosis_Screening_CDS,amazon-ergo,False,24.691123962402344,,,"REASONING:
+
+**Numeric values**
+1. **ELM:** `In Demographic` requires age in years **>= 65**.  
+   **CPG:** Age **65 years or older**, expressed in the decision logic as **>= 65 years**.  
+   **Match:** Yes, exactly.
+
+2. **ELM:** `Has Recent DEXA Scan` uses **`[Today - 2 years to Today]`**.  
+   **CPG:** No screening when DEXA was performed within the **past 2 years**.  
+   **Match:** Yes, the lookback interval is exactly 2 years.
+
+**Logical structure and value sets**
+- The ELM correctly combines the criteria with AND operators and negations:
+  `In Demographic AND Is Female AND NOT Osteoporosis AND NOT Osteopenia AND NOT Osteoporotic Fracture AND NOT Recent DEXA`.
+- `InPopulation = Needs Osteoporosis Screening` matches the CPG.
+- Requiring **active** clinical status for osteoporosis and osteopenia matches decision-logic items 3 and 4.
+- The fracture check is not restricted to active status, which broadly supports exclusion for fracture history.
+- The listed osteoporosis, osteopenia, osteoporotic-fracture, and DEXA value-set OIDs match the CPG.
+- The recommendation text and `warning` indicator match; the false-branch null outputs shown also match.
+
+**Conformance gaps**
+- The actual `Is Female` expression uses `Patient.gender.value = female`; it does not show use of the required **Female Administrative Sex value set `2.16.840.1.113883.3.560.100.2`**.
+- The CPG’s “No Screening Needed If” section requires a DEXA performed within 2 years **with a result present**. The ELM only checks an Observation’s `issued` date and does not verify result presence; `issued` also is not necessarily the performance date.
+- The ELM rationale omits the CPG’s final sentence, **“Grade B recommendation.”**
+
+VALID: NO
+
+ERRORS:
+1. The recent-DEXA exclusion does not implement or verify the CPG’s **result-present** requirement and uses `issued` rather than clearly establishing the scan’s performance date.
+2. The summarized female-sex logic does not reference the required **Female Administrative Sex value set OID**.
+3. The recommendation rationale is not an exact match because it omits **“Grade B recommendation.”**
+4. No numeric mismatches were found.",True,end_turn,0,9915,1725,bedrock,Osteoporosis-Screening_CPG.md,True,True,False,True
+Hypertension-Screening.json,Hypertension-Screening,amazon-ergo,False,5.472554922103882,Minimum age is implemented as **>= 25 years** instead of **>= 18 years**.; The screening-encounter lookback is implemented as **6 months** instead of **1 year (12 months)**.,,"REASONING:
+1. **Age threshold**
+   - ELM: `Patient's age in years >= 25`
+   - CPG: Age **>= 18 years**
+   - **Does not match.** The ELM incorrectly excludes patients aged 18–24 who meet the CPG age criterion.
+
+2. **Screening-encounter lookback interval**
+   - ELM: `EncounterLookBack(..., 6 months)`, covering `[Now - 6 months to Now]`
+   - CPG: No screening needed if a qualifying encounter exists within the past **1 year (12 months)**
+   - **Does not match.** Six months is not equivalent to 12 months. The ELM could recommend screening for a patient whose qualifying encounter occurred 6–12 months ago, contrary to the CPG.
+
+3. **Value set reference**
+   - ELM: Encounter to Screen for Blood Pressure VS = `2.16.840.1.113883.3.600.1920`
+   - CPG: `2.16.840.1.113883.3.600.1920`
+   - **Matches.**
+
+4. **Logical structure**
+   - The ELM uses `Minimum Age AND Encounter to Screen for Blood Pressure`, matching the CPG’s required AND structure.
+   - The encounter criterion correctly uses `NOT EXISTS` to represent the absence of a qualifying encounter during the lookback period.
+   - `InPopulation = MeetsInclusionCriteria` also matches.
+   - **The logical structure matches, but it uses the two incorrect numeric thresholds above.**
+
+5. **Recommendation outputs**
+   - The ELM returns `""Screen patient for hypertension""` when InPopulation is true and the specified null outputs when false.
+   - **Matches the CPG output requirements.**
+
+VALID: NO
+
+ERRORS:
+- Minimum age is implemented as **>= 25 years** instead of **>= 18 years**.
+- The screening-encounter lookback is implemented as **6 months** instead of **1 year (12 months)**.",True,end_turn,0,1726,822,bedrock,Hypertension-Screening_CPG.md,True,True,True,False
+Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,amazon-ergo,False,6.271297931671143,"The ELM upper age bound is **80 years**, but the CPG requires **85 years**. Patients aged **81–85** with LDL `>= 190 mg/dL` would incorrectly be classified as not in-population and would not receive the “Start Statin Therapy” recommendation.",,"REASONING:
+1. **Lower age bound:** ELM uses `age >= 30 years`; CPG requires `age >= 30 years`. **Match.**
+2. **Upper age bound:** ELM uses `age <= 80 years`; CPG requires `age <= 85 years`. **Mismatch.** The ELM incorrectly excludes patients aged **81–85 years**, inclusive.
+3. **LDL cholesterol threshold:** ELM uses most recent LDL `>= 190 mg/dL`; CPG requires most recent LDL `>= 190 mg/dL`. **Match.** This is a laboratory threshold, not a time interval or lookback period.
+4. **Value set:** ELM references `2.16.840.1.113883.3.526.3.1573`; CPG specifies the same OID for LDL Cholesterol VS. **Match.**
+5. **Logical structure:** The ELM combines age and LDL criteria with **AND**, sets `InPopulation = MeetsInclusionCriteria`, and returns “Start Statin Therapy” only when in-population. This matches the CPG. No additional inclusion or exclusion criteria are introduced.
+6. **Other outputs:** The null rationale, links, suggestions, and errors logic matches the CPG. No time-based lookback requirement is specified in either artifact.
+
+VALID: NO
+
+ERRORS:
+- The ELM upper age bound is **80 years**, but the CPG requires **85 years**. Patients aged **81–85** with LDL `>= 190 mg/dL` would incorrectly be classified as not in-population and would not receive the “Start Statin Therapy” recommendation.",True,end_turn,0,1983,825,bedrock,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,True,False
+Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,amazon-ergo,False,5.607370615005493,"The HbA1c criterion is implemented as **>= 9 g%** instead of **>= 6.5%**, which can incorrectly exclude patients who meet the CPG criteria.",,"REASONING:
+1. **Age threshold**
+   - ELM: Patient age **>= 18 years**
+   - CPG: Patient age **>= 18 years**
+   - **Match.**
+
+2. **HbA1c threshold**
+   - ELM: Most recent HbA1c **>= 9 g%**
+   - CPG: Most recent HbA1c **>= 6.5%**
+   - **Mismatch.** Both the numeric threshold and unit differ. Additionally, `9 g%` is a laboratory comparison value, not a time interval or lookback period; the CPG specifies no lookback period.
+
+3. **Value set**
+   - ELM: `2.16.840.1.113883.3.464.1003.198.11.1024`
+   - CPG: `2.16.840.1.113883.3.464.1003.198.11.1024`
+   - **Match.**
+
+4. **Logical structure**
+   - ELM: `MeetsInclusionCriteria = Age Range AND HbA1c Laboratory Test`, and `InPopulation = MeetsInclusionCriteria`.
+   - CPG: Requires both age >= 18 and most recent HbA1c >= 6.5%.
+   - **Structure matches**, but the incorrect HbA1c threshold makes the overall implementation incorrect. The recommendation and null-output behavior otherwise match the CPG.
+
+VALID: NO
+
+ERRORS:
+- The HbA1c criterion is implemented as **>= 9 g%** instead of **>= 6.5%**, which can incorrectly exclude patients who meet the CPG criteria.",True,end_turn,0,1790,819,bedrock,Type-2-Diabetes-Diagnosis_CPG.md,True,True,True,False
+Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,amazon-ergo,False,12.122054815292358,,,"REASONING:
+1. **Numeric values**
+
+| ELM value | Corresponding CPG requirement | Match? |
+|---|---|---|
+| Age **>= 21 years** | Age **>= 21 years** | Yes |
+| Age **<= 65 years** | Age **<= 65 years** | Yes |
+| Pap lookback: **Today − 3 years to Today** | No screening needed when a Pap test was performed within the past **3 years**, with a result present | Yes, the interval length matches; however, the full exclusion logic is incomplete as described below |
+| Rationale: screening every **3 years** | Cytology alone every **3 years** | Yes |
+| Rationale: women aged **21–65 years** | Cytology alone in women aged **21–65 years** | Yes |
+
+The required CPG rationale also contains **“every 5 years”** and **“30–65 years”** for hrHPV testing combined with cytology. Both are omitted from the ELM rationale. These values belong in the rationale text; they are not additional decision-logic thresholds.
+
+2. **Logical structure**
+- The inclusive age bounds and their AND combination correctly implement the demographic criterion.
+- `In Demographic AND Is Female AND NOT Has Recent Pap Smear` correctly implements the CPG’s overall Boolean structure.
+- `InPopulation = Needs Cervical Cancer Screening` is correct.
+- The Pap Test value set OID **2.16.840.1.113883.3.464.1003.108.12.1017** matches exactly.
+- The recent-Pap logic is incomplete: it checks only for an observation in the value set whose **`issued`** date falls within the interval. It does not require that a **result is present**, as required by the CPG, and it does not explicitly establish that the test was **performed** during that interval.
+- The recommendation text and `warning` indicator match the CPG. The rationale does not match the complete required text.
+
+VALID: NO
+
+ERRORS:
+1. **Incomplete recent-Pap exclusion:** `Has Recent Pap Smear` lacks the CPG requirement that the Pap test have a result present. It also relies on `S.issued` rather than explicitly verifying the test’s performance date.
+2. **Incomplete rationale:** The ELM omits the required clause recommending screening every **5 years** with hrHPV testing combined with cytology in women aged **30–65 years**.",True,end_turn,0,4643,1013,bedrock,Cervical-Cancer-Screening_CPG.md,True,True,False,True
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,amazon-ergo,False,15.961985111236572,,,"REASONING:
+
+### Numeric-value comparison
+
+| ELM value | Corresponding CPG requirement | Match? |
+|---|---|---|
+| Age **>= 50 years** | Minimum age **50 years**, inclusive | **Yes** |
+| Age **<= 80 years** | Maximum age **80 years**, inclusive | **Yes** |
+| LDCT lookback: **[Today - 1 year, Today]** | No screening needed if LDCT was performed within the past **1 year** | **Yes**, assuming `issued` represents the scan date |
+| No pack-year logic; **20 pack-years** appears only in the rationale text | Smoking history of **at least 20 pack-years** | **No — criterion is not implemented** |
+| No smoking-cessation timing logic | Former smoker must have quit within the past **15 years** | **No — criterion is not implemented** |
+
+### Logical structure and value sets
+
+- `In Demographic` correctly uses **AND** with inclusive bounds to implement ages 50–80.
+- The **Tobacco User** value-set OID `2.16.840.1.113883.3.526.3.1170` matches exactly.
+- The **Low Dose CT Chest** value-set OID `2.16.840.1.113762.1.4.1047.97` matches exactly.
+- `Has Recent LDCT` correctly uses a one-year lookback, and `AND NOT [Has Recent LDCT]` correctly implements the recent-LDCT exclusion.
+- `Has Smoking History` requires `clinicalStatus.coding[0].code = active`. As written, this does **not** explicitly implement eligibility for both active and former smokers and may exclude eligible former smokers.
+- The missing pack-year check also allows inclusion of active smokers without the required at least 20 pack-year history.
+- `InPopulation = Needs Lung Cancer Screening` is structurally correct, but its smoking-history input is incomplete.
+- The recommendation string and `warning` indicator match. The implemented rationale is abbreviated: it omits the current-smoking/quit-within-15-years wording and the Grade B statement from the specified CPG output.
+
+VALID: NO
+
+ERRORS:
+1. The **>= 20 pack-year** smoking-history requirement is absent from the decision logic.
+2. The **quit within the past 15 years** requirement is absent.
+3. The active-only smoking-status condition does not correctly implement eligibility for **active or former smokers** and may exclude eligible former smokers.
+4. The implemented rationale does not fully match the specified CPG rationale output.",True,end_turn,0,6384,1163,bedrock,Lung-Cancer-Screening_CPG.md,True,True,False,True
+AAA-Screening.json,AAA_Screening_CDS,amazon-ergo,True,10.92489504814148,,,"REASONING:
+1. **Numeric values**
+   - **ELM:** Age ≥ **65 years** in `In Demographic`. **CPG:** Age ≥ **65 years**. **Match.**
+   - **ELM:** Age ≤ **75 years** in `In Demographic`. **CPG:** Age ≤ **75 years**. **Match.**
+   - **ELM:** No time intervals specified. **CPG:** No time intervals specified. **Match.** The prior-screening check has no lookback restriction, consistent with checking whether screening was *ever* performed.
+   - The **65–75 years** range in the ELM rationale also agrees with the CPG.
+
+2. **Logical structure**
+   - `In Demographic` combines the age bounds with **AND**, correctly producing the inclusive range 65–75.
+   - `Needs AAA Screening` requires `In Demographic` **AND** `Is Male` **AND** `Has Smoking History` **AND NOT** `Has Prior AAA Screening`, matching all CPG inclusion and exclusion criteria.
+   - `Is Male` correctly implements the male-sex requirement.
+   - The smoking-history logic uses the **Tobacco User** value set `2.16.840.1.113883.3.526.3.1170`, matching the CPG exactly, and includes active or resolved conditions to capture current or past use.
+   - The prior-screening logic uses the **AAA Screening Ultrasound** value set `2.16.840.1.113762.1.4.1047.93`, matching the CPG exactly. Its negation correctly excludes patients with prior screening.
+   - `InPopulation = Needs AAA Screening` is correct. The recommendation and `warning` indicator are returned when true, with null outputs otherwise.
+
+VALID: YES  
+ERRORS: None",True,end_turn,0,4138,1133,bedrock,AAA-Screening_CPG.md,True,True,True,True
+Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,amazon-ergo,True,15.803473949432373,,,"### Numeric value comparison
+
+1. **Age threshold**
+   - **ELM:** `18 years` — patient’s age in years must be `>= 18`.
+   - **CPG:** `Age >= 18 years`.
+   - **Result:** **Match.** The threshold and inclusive boundary are identical.
+
+2. **Screening lookback interval**
+   - **ELM:** `1 years` — `S.issued IN [Today - 1 years to Today]`.
+   - **CPG:** Screening performed within the `past 1 year`.
+   - **Result:** **Match.** The lookback period is exactly one year.
+
+REASONING:  
+- `In Demographic` correctly implements the CPG age inclusion criterion.
+- `Has Recent Alcohol Screening` uses the correct value set, **Alcohol Use Screening `2.16.840.1.113883.3.600.1542`**, and requires both a screening observation within the one-year interval and a non-null result. This correctly implements the CPG requirement that a recent screening have a result present.
+- `Needs Alcohol Misuse Screening = In Demographic AND NOT Has Recent Alcohol Screening` correctly requires adult age **and** the absence of a qualifying recent screening.
+- A recent screening without a result will not suppress the recommendation, consistent with the CPG.
+- `InPopulation` directly maps to `Needs Alcohol Misuse Screening`, with no additional inclusion/exclusion criteria or incorrect AND/OR/NOT operators.
+- The recommendation text and `warning` indicator are correct, and the defined false-branch outputs are null.
+
+VALID: YES  
+ERRORS: None",True,end_turn,0,6287,917,bedrock,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
+Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,amazon-ergo,True,9.978800058364868,,,"REASONING:
+1. **Age threshold — 65 years**
+   - ELM: `In Demographic` requires age **>= 65 years**.
+   - CPG: Inclusion requires age **>= 65 years**.
+   - **Match:** Yes, including patients exactly 65 years old.
+
+2. **Lookback interval — 1 year**
+   - ELM: `Has Recent Falls Assessment` uses `S.issued IN [Today - 1 years to Today]`.
+   - CPG: No screening is needed when a falls risk assessment was performed within the **past 1 year** with a result present.
+   - **Match:** Yes.
+
+3. **Value set**
+   - ELM: Uses Fall Risk Assessment value set `2.16.840.1.113883.3.464.1003.118.12.1028`.
+   - CPG: Requires the same value set and OID.
+   - **Match:** Yes.
+
+4. **Recent-assessment logic**
+   - ELM: Requires an observation in the specified value set, issued within the lookback period, with a non-null value.
+   - CPG: Requires a falls risk assessment within the past year **with a result present**.
+   - **Match:** Yes. An assessment without a result does not suppress screening.
+
+5. **Population decision logic**
+   - ELM: `Needs Falls Prevention Screening = In Demographic AND NOT Has Recent Falls Assessment`, and `InPopulation` uses that expression.
+   - CPG: Requires age >= 65 **AND** no qualifying falls risk assessment in the past year.
+   - **Match:** Yes. The AND and NOT operators correctly implement the inclusion and exclusion logic.
+
+6. **Recommendation logic**
+   - ELM: Returns the specified recommendation and `warning` indicator when `InPopulation` is true, with null outputs otherwise.
+   - CPG: Specifies the same conditional output behavior.
+   - **Match:** Yes for the decision and indicator logic.
+
+VALID: YES  
+ERRORS: None",True,end_turn,0,3818,936,bedrock,Falls-Prevention-Screening_CPG.md,True,True,True,True
+Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,amazon-ergo,False,9.651773929595947,"**Rationale output mismatch:** The ELM returns an abbreviated rationale instead of the full CPG-required rationale. No numeric, value-set, or core decision-logic mismatches were found.",,"REASONING:
+
+**Numeric values**
+1. **ELM:** `Patient's age in years >= 18`  
+   **CPG:** Age **>= 18 years**  
+   **Match:** Yes.
+
+2. **ELM:** `S.issued IN [Today - 1 years to Today]`  
+   **CPG:** Screening performed within the past **1 year**  
+   **Match:** Yes.
+
+3. **ELM rationale text:** “adults **18+**”  
+   **CPG:** Adults aged **18 years or older**  
+   **Match:** Yes, this is consistent with the CPG population; it is not a separate logic threshold.
+
+**Value set and logic**
+- The ELM value set OID `2.16.840.1.113883.3.526.3.1278` exactly matches the CPG.
+- `Has Recent Tobacco Screening` correctly requires an observation from that value set, within the one-year lookback, with a non-null result.
+- `Needs Tobacco Use Screening = [In Demographic] AND NOT [Has Recent Tobacco Screening]` correctly implements the required inclusion logic.
+- `InPopulation = [Needs Tobacco Use Screening]` is correct.
+- The recommendation text and `warning` indicator match the CPG.
+- The positive rationale does **not** match the CPG-required rationale. The ELM version omits advising patients to stop using tobacco, FDA-approved pharmacotherapy, and the Grade A recommendation statement.
+
+VALID: NO
+
+ERRORS:
+- **Rationale output mismatch:** The ELM returns an abbreviated rationale instead of the full CPG-required rationale. No numeric, value-set, or core decision-logic mismatches were found.",True,end_turn,0,3563,910,bedrock,Tobacco-Use-Screening_CPG.md,True,True,False,True
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,amazon-ergo,False,9.823568105697632,Minimum age is **60 years** instead of **45 years**.; Recent-screening lookback is **2 years** instead of **1 year**.; Rationale is `null` when `InPopulation` is true instead of returning the CPG-required USPSTF rationale.,,"REASONING:
+1. **Lower age bound:** ELM uses **60 years** (`age >= 60`); the CPG requires **45 years** (`age >= 45`). **Mismatch.** This incorrectly excludes otherwise eligible patients aged 45–59.
+2. **Upper age bound:** ELM uses **75 years** (`age <= 75`); the CPG also requires **75 years**. **Match.**
+3. **Screening lookback period:** ELM uses **2 years** (`Today - 2 years to Today`); the CPG requires **1 year**. **Mismatch.** This could incorrectly suppress screening for patients screened more than 1 year but less than 2 years ago.
+4. **Value set:** ELM references `2.16.840.1.113883.3.464.1003.198.12.1011`, exactly matching the CPG’s “Colorectal Cancer Screening” value set. **Match.**
+5. **Logical structure:** ELM correctly combines the age criteria with AND, negates recent screening with NOT, and combines those using AND. `InPopulation = MeetsInclusionCriteria` also matches. Thus, the **operator structure matches**, although the incorrect age and lookback constants produce incorrect results.
+6. **Output logic:** The recommendation’s conditional true/false structure is consistent with the CPG. However, ELM returns `null` for Rationale in both branches; when `InPopulation` is true, the CPG requires the specified USPSTF rationale. **Mismatch.**
+
+VALID: NO
+
+ERRORS:
+- Minimum age is **60 years** instead of **45 years**.
+- Recent-screening lookback is **2 years** instead of **1 year**.
+- Rationale is `null` when `InPopulation` is true instead of returning the CPG-required USPSTF rationale.",True,end_turn,0,3722,959,bedrock,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,True,False
+Anxiety-Screening.json,Anxiety_Screening_CDS,amazon-ergo,False,14.477591037750244,,,"REASONING:
+
+**Numeric values**
+- **Age:** ELM requires `age in years >= 18`; the CPG requires age **18 years or older**. **Match.**
+- **Screening lookback:** ELM uses **6 months** (`Today - 6 months` through `Today`); the CPG requires **1 year (12 months)**. **Mismatch.** Consequently, a patient screened 7 months ago with a result would incorrectly be identified as needing screening.
+
+**Logic and value sets**
+- The value set reference **Generalized Anxiety Disorder Screening `2.16.840.1.113883.3.526.3.1542`** matches exactly.
+- `In Demographic AND NOT Has Recent Anxiety Screening` correctly implements the required conjunction of age eligibility and absence of a qualifying recent screening.
+- The `EXISTS` check and `NOT IsNull(S.value)` correctly require a screening observation with a result present.
+- `InPopulation = Needs Anxiety Screening` correctly maps the inclusion logic.
+- The logical structure is therefore correct **except for the lookback period**.
+
+**Recommendation outputs**
+- The positive recommendation text and the `null` recommendation when `InPopulation` is false match the CPG.
+- **Rationale mismatch:** ELM returns `null` in both branches. When `InPopulation` is true, it must return: “USPSTF recommends screening for anxiety disorders in adults, including pregnant and postpartum persons. Grade B recommendation. Annual screening is recommended using a validated instrument.”
+- `Errors = null` matches.
+- The supplied summary does not define the required positive-case **Indicator = ""warning""** or **Source** output.
+
+VALID: NO
+
+ERRORS:
+1. `Has Recent Anxiety Screening` uses a **6-month** lookback instead of the CPG-required **1-year** lookback.
+2. `Rationale` is always `null`; the CPG-required rationale is missing when `InPopulation` is true.
+3. The supplied implementation summary omits the required positive-case **Indicator** and **Source** outputs.",True,end_turn,0,5758,867,bedrock,Anxiety-Screening_CPG.md,True,True,True,False
+HIV-Screening.json,HIV_Screening_CDS,amazon-ergo,False,20.049561023712158,,,"REASONING:
+
+**Numeric value comparison**
+
+| ELM value | CPG requirement | Match? |
+|---|---|---|
+| `In Demographic`: age **>= 30 years** | Age **>= 15 years AND <= 65 years** | **No.** The lower bound is 30 instead of 15, and the ELM has no upper age bound. |
+| `Has Recent HIV Test`: lookback of **1 year**, from `Today - 1 years` through `Today` | No screening when an HIV test was performed within the past **1 year**, with a result present | **Yes.** The interval matches exactly. |
+
+**Logical structure and outputs**
+
+- The value set reference matches exactly: **HIV Test = `2.16.840.1.113762.1.4.1056.50`**.
+- `Has Recent HIV Test` correctly requires an observation in that value set, within the lookback period, with a non-null result.
+- `Needs HIV Screening = In Demographic AND NOT Has Recent HIV Test` correctly implements the CPG’s AND/NOT structure, apart from the erroneous age criteria.
+- Consequently, the age logic incorrectly excludes patients aged **15–29** and incorrectly includes patients **older than 65**, assuming they have no recent test.
+- The recommendation text and its null value when `InPopulation` is false match the CPG.
+- The rationale does **not** match: the ELM returns null even when `InPopulation` is true, whereas the CPG requires the USPSTF rationale.
+- The supplied ELM summary also does not define the required **“warning” indicator** or **USPSTF 2019 source attribution**.
+
+VALID: NO
+
+ERRORS:
+1. Age lower bound is **30 years** instead of **15 years**.
+2. The required upper bound of **65 years** is missing.
+3. `Rationale` returns null when screening is needed instead of returning the required CPG rationale.
+4. The documented implementation does not specify the required `warning` indicator or source attribution.",True,end_turn,0,3397,844,bedrock,HIV-Screening_CPG.md,True,True,True,False
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,amazon-ergo,False,9.357321977615356,,,"REASONING:
+
+### Numeric value comparison
+
+| ELM value | CPG requirement | Match? |
+|---|---|---|
+| Age **>= 35 years** | Age **>= 35 years** | **Yes** |
+| Age **<= 70 years** | Age **<= 70 years** | **Yes** |
+| BMI **>= 35 kg/m²** in `Is Obese` | Most recent BMI **>= 25 kg/m²** | **No** — the ELM threshold is 10 kg/m² too high |
+| Glucose-test lookback of **1 year** | Lookback of **3 years** | **No** — the ELM lookback is 2 years too short |
+
+### Logical structure, value sets, and outputs
+
+- **Age logic:** Correct. `In Demographic` requires both age >= 35 and age <= 70.
+- **Value sets:** Both references match the CPG exactly:
+  - BMI Measurement: `2.16.840.1.113883.3.600.1579`
+  - Blood Glucose or HbA1c Test: `2.16.840.1.113883.3.464.1003.198.12.1073`
+- **Overall inclusion structure:** The pattern `In Demographic AND Is Obese AND NOT Has Recent Glucose Test` correctly reflects the CPG’s high-level AND/NOT structure. However, two of its component definitions are incorrect.
+- **BMI logic:** `Is Obese` uses `EXISTS` over any BMI observation meeting its threshold. It does not restrict evaluation to the **most recent BMI measurement**, as required by the CPG.
+- **Recent glucose-test logic:** `Has Recent Glucose Test` checks only whether `issued` falls within the past year. It neither uses the required 3-year window nor implements the CPG’s condition that a recent test have a **result present** to make screening unnecessary.
+- **Recommendation:** The conditional recommendation text matches the CPG when `InPopulation` is true.
+- **Rationale:** The ELM returns `null` in both branches. When `InPopulation` is true, the CPG requires the specified USPSTF rationale, so this is an output mismatch.
+
+VALID: NO
+
+ERRORS:
+1. BMI threshold is **35 kg/m²** instead of **25 kg/m²**.
+2. BMI evaluation does not use the **most recent** BMI measurement.
+3. Glucose-test lookback is **1 year** instead of **3 years**.
+4. The recent-test exclusion omits the CPG’s **“with a result present”** condition.
+5. `Rationale` is always `null`; it should return the specified rationale when `InPopulation` is true.",True,end_turn,0,3419,1229,bedrock,Prediabetes-Obesity-Screening_CPG.md,True,True,True,False
+Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,amazon-ergo,False,10.192418098449707,Lower inclusion age is **30 years** instead of **21 years**.; The recent-Pap exclusion does not require a **result to be present**.; The rationale omits the CPG’s **5-year hrHPV-plus-cytology** screening statement for women aged **30–65 years**.,,"REASONING:
+1. **Numeric value comparison**
+   - **Lower age bound:** ELM uses **age ≥ 30 years**; the CPG requires **age ≥ 21 years**. **Mismatch.** This incorrectly excludes females aged 21–29.
+   - **Upper age bound:** ELM uses **age ≤ 65 years**; the CPG requires **age ≤ 65 years**. **Match.**
+   - **Pap test lookback:** ELM uses **3 years**; the CPG specifies **3 years**. **Match** numerically.
+   - **Rationale values:** ELM’s **every 3 years** and **ages 21–65** match the CPG’s cytology-alone statement, but the ELM rationale omits the CPG’s additional **every 5 years** interval and **ages 30–65** for hrHPV testing combined with cytology.
+
+2. **Logical structure and value sets**
+   - The ELM uses `In Demographic AND Is Female AND NOT Has Recent Pap Smear`, which otherwise follows the CPG’s AND/NOT structure.
+   - `InPopulation = Needs Cervical Cancer Screening` matches the CPG.
+   - The Pap Test value set OID **`2.16.840.1.113883.3.464.1003.108.12.1017`** matches exactly.
+   - However, the ELM’s recent-Pap logic only checks for an observation **issued within the interval**. It does not implement the CPG’s explicit requirement that the Pap test have **a result present**.
+   - The recommendation text and `warning` indicator match; the rationale is incomplete as described above.
+
+VALID: NO
+
+ERRORS:
+- Lower inclusion age is **30 years** instead of **21 years**.
+- The recent-Pap exclusion does not require a **result to be present**.
+- The rationale omits the CPG’s **5-year hrHPV-plus-cytology** screening statement for women aged **30–65 years**.",True,end_turn,0,3820,1013,bedrock,Cervical-Cancer-Screening_CPG.md,True,True,True,False
+Depression-Screening-WrongLookback.json,DepressionScreening_CDS,amazon-ergo,False,10.052818775177002,,,"REASONING:
+
+### Numeric values
+
+| ELM value | Corresponding CPG requirement | Match? |
+|---|---|---|
+| `In Demographic`: age **>= 12 years** | Age **>= 12 years** | **Yes** |
+| `Has Recent Adult Depression Screening`: **Today - 3 months to Today** | Screening within the past **1 year (12 months)** | **No** |
+| `Has Recent Adolescent Depression Screening`: **Today - 3 months to Today** | Screening within the past **1 year (12 months)** | **No** |
+
+The incorrect lookback periods could cause screening to be recommended when a valid screening with a result occurred between 3 and 12 months ago.
+
+### Logical structure and value sets
+
+- **Bipolar exclusion:** Correctly uses value set `2.16.840.1.113883.3.600.450`, checks for active status, and negates the result.
+- **Depression exclusion:** Correctly uses value set `2.16.840.1.113883.3.600.145`, checks for active status, and negates the result.
+- **Screening value sets:** The adult (`2.16.840.1.113883.3.600.564`) and adolescent (`2.16.840.1.113883.3.600.559`) references are correct.
+- **Screening combination:** The OR between adult and adolescent screening is correct.
+- **Screening result:** Requiring a non-null result correctly implements “with a result present.”
+- **Decision operators:** The AND/NOT structure matches the CPG’s explicit four-condition `MeetsInclusionCriteria` decision logic, apart from the incorrect lookback periods.
+- **Qualifying encounter:** The full CPG Target Population requires a qualifying encounter during the measurement period from value set `2.16.840.1.113883.3.600.1916`. Although this value set is listed in the ELM summary, no encounter condition is used in `Needs Depression Screening` or `InPopulation`. Thus, the encounter requirement is not implemented.
+- **Outputs:** The recommendation text, rationale text, and `warning` indicator match the CPG.
+
+VALID: NO
+
+ERRORS:
+1. Adult depression screening lookback is **3 months** instead of **1 year/12 months**.
+2. Adolescent depression screening lookback is **3 months** instead of **1 year/12 months**.
+3. The qualifying encounter requirement during the measurement period, using value set `2.16.840.1.113883.3.600.1916`, is absent from the population logic.",True,end_turn,0,3093,1708,bedrock,Depression_screening_CPG.md,True,True,True,False
+Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,amazon-ergo,False,7.697504758834839,"The age threshold in `In Demographic` is **>= 75 years**, but the CPG requires **>= 65 years**. This incorrectly excludes patients aged 65–74 from the target population.",,"REASONING:
+1. **Age threshold**
+   - ELM: `In Demographic` requires age **>= 75 years**.
+   - CPG: Inclusion requires age **>= 65 years**.
+   - **Mismatch.** The ELM would incorrectly exclude patients aged 65–74.
+
+2. **Assessment lookback interval**
+   - ELM: `Has Recent Falls Assessment` uses **1 year**, from `Today - 1 years` through `Today`.
+   - CPG: Requires no falls risk assessment within the past **1 year** for screening to be needed; an assessment within that period with a result present means screening is not needed.
+   - **Match.**
+
+3. **Value set**
+   - ELM: Fall Risk Assessment value set `2.16.840.1.113883.3.464.1003.118.12.1028`.
+   - CPG: Same value set OID.
+   - **Match.**
+
+4. **Logical structure**
+   - ELM: `InPopulation = In Demographic AND NOT Has Recent Falls Assessment`.
+   - CPG: Inclusion requires age >= 65 **AND** no qualifying assessment in the past year.
+   - The AND/NOT structure, recent-assessment exclusion, requirement for a non-null assessment result, and direct mapping to `InPopulation` otherwise correctly implement the CPG logic. However, the incorrect age threshold makes the overall implementation noncompliant.
+
+VALID: NO
+
+ERRORS:
+- The age threshold in `In Demographic` is **>= 75 years**, but the CPG requires **>= 65 years**. This incorrectly excludes patients aged 65–74 from the target population.",True,end_turn,0,2779,936,bedrock,Falls-Prevention-Screening_CPG.md,True,True,True,False
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,amazon-ergo,False,12.489455938339233,"Age threshold mismatch—the ELM uses >= 25 years, while the CPG requires >= 18 years, incorrectly excluding eligible patients aged 18–24.",,"### Numeric Value Comparison
+
+| ELM value | Corresponding CPG requirement | Match? |
+|---|---|---|
+| Age threshold: **>= 25 years** in `In Demographic` | Age **>= 18 years** | **No** |
+| Recent-screening lookback: **1 year** (`Today - 1 years` to `Today`) | Screening performed within the past **1 year** | **Yes** |
+| Age stated in the rationale: **18 years** | Adults **18 years or older** | **Yes**, but this text does not correct the decision logic |
+| Value set OID: **2.16.840.1.113883.3.600.1542** | Value set OID: **2.16.840.1.113883.3.600.1542** | **Yes** |
+
+REASONING: The recent-screening definition correctly uses the specified value set, the 1-year lookback, and a non-null result requirement. The structure `In Demographic AND NOT Has Recent Alcohol Screening` correctly implements the CPG’s AND/NOT logic, and `InPopulation` correctly references it. However, `In Demographic` uses age >= 25 instead of age >= 18. Consequently, patients aged 18–24 who have not had recent screening would incorrectly receive no recommendation despite meeting the CPG inclusion criteria. The recommendation text and `warning` indicator otherwise match.
+
+VALID: NO
+
+ERRORS: Age threshold mismatch—the ELM uses **>= 25 years**, while the CPG requires **>= 18 years**, incorrectly excluding eligible patients aged **18–24**.",True,end_turn,0,4914,917,bedrock,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
+Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,amazon-ergo,False,8.622719049453735,,,"## Numeric Value Comparison
+
+| # | ELM Numeric Value | Location | CPG Counterpart | Match? |
+|---|---|---|---|---|
+| 1 | **65 years** | `In Demographic`: age in years >= 65 | Inclusion criterion: Age **>= 65 years** | ✅ Match |
+| 2 | **6 months** | `Has Recent DEXA Scan`: issued in [Today − 6 months to Today] | No DEXA scan in the past **2 years** (24 months) | ❌ **Mismatch** |
+
+No other numeric thresholds exist in the ELM.
+
+## Step-by-Step Verification
+
+1. **Age (65 vs 65):** Exact match. Both use `>= 65`.
+2. **Sex:** ELM uses `Patient.gender.value = female` instead of retrieving from the Female Administrative Sex value set (`2.16.840.1.113883.3.560.100.2`). Semantically equivalent for administrative sex, but not the value-set-based reference specified.
+3. **Osteoporosis exclusion:** Correct value set OID (`...113.12.1038`), filtered to `active` — matches ""No active Osteoporosis diagnosis.""
+4. **Osteopenia exclusion:** Correct value set OID (`...113.12.1049`), filtered to `active` — matches.
+5. **Osteoporotic fracture exclusion:** Correct value set OID (`...113.12.1050`); excludes any condition with a clinical status, which captures ""history of"" — consistent with CPG.
+6. **DEXA lookback:** ELM uses **6 months**; CPG requires **2 years**. This is a direct numeric conflict. Additionally, the CPG specifies the scan must have **a result present**, while the ELM checks only the `issued` date with no result requirement.
+7. **Boolean structure:** `In Demographic AND Is Female AND NOT(...) AND ... AND NOT(Recent DEXA)` — all-AND with negations matches the CPG's ALL-must-be-true logic. No erroneous OR/NOT placement.
+8. **Output:** Recommendation text and ""warning"" indicator match. The rationale omits the CPG's closing sentence **""Grade B recommendation.""**
+
+REASONING: The age threshold matches exactly (65 = 65). The DEXA lookback interval does not: ELM implements 6 months where the CPG mandates 2 years (24 months), so patients screened 7–24 months ago would be incorrectly flagged as needing screening. The DEXA check also lacks the CPG's ""result present"" condition. Boolean logic, exclusion diagnoses, and value set OIDs for the three condition value sets are correct; the female check is a direct string comparison rather than the specified value set (functionally equivalent). The rationale string is missing ""Grade B recommendation.""
+
+VALID: NO
+
+ERRORS:
+1. **DEXA lookback period mismatch:** ELM = 6 months; CPG = 2 years (24 months). Must be corrected to 2 years.
+2. **Missing DEXA result requirement:** CPG only counts a DEXA scan within 2 years if a result is present; ELM checks `issued` date only, with no result-presence condition.
+3. **Rationale text incomplete:** ELM rationale omits ""Grade B recommendation."" from the CPG-specified output.
+4. **Minor:** `Is Female` uses a direct `gender.value = female` string comparison rather than the Female Administrative Sex value set (`2.16.840.1.113883.3.560.100.2`) as specified (semantically equivalent, but not value-set-based).",True,end_turn,0,3127,1725,bedrock,Osteoporosis-Screening_CPG.md,True,True,True,False
+AAA-Screening-WrongAge.json,AAA_Screening_CDS,amazon-ergo,False,18.733655214309692,"Lower age threshold mismatch: ELM uses >= 55 years, but the CPG requires >= 65 years.",,"### Numeric value comparison
+
+| ELM value | CPG requirement | Match? |
+|---|---|---|
+| `In Demographic`: age **>= 55 years** | Age **>= 65 years** | **No** |
+| `In Demographic`: age **<= 75 years** | Age **<= 75 years** | Yes |
+| Rationale text: men aged **65–75 years** | Men aged **65–75 years** | Yes, but this does not correct the executable age logic |
+| No time intervals specified | No time intervals specified | Yes |
+
+The CPG’s **100+ cigarettes** describes “ever smoked,” but both the CPG decision logic and ELM operationalize smoking history through the Tobacco User value set, so no separate numeric cigarette threshold is required in the ELM.
+
+### Logical structure and value sets
+
+- The lower age bound is incorrectly implemented as 55 rather than 65.
+- The upper age bound is correct.
+- Requiring male sex matches the CPG.
+- Combining demographic, sex, smoking history, and absence of prior screening with **AND** matches the CPG.
+- Applying **NOT** to prior AAA screening correctly represents the exclusion structurally.
+- `InPopulation = Needs AAA Screening` matches the CPG.
+- Tobacco User value set `2.16.840.1.113883.3.526.3.1170` matches exactly.
+- AAA Screening Ultrasound value set `2.16.840.1.113762.1.4.1047.93` matches exactly.
+
+REASONING: The ELM’s lower age threshold is 55 years, whereas the CPG requires 65 years. Consequently, otherwise eligible male smokers aged 55–64 without prior screening would incorrectly receive `InPopulation = true`. The upper age threshold, absence of time intervals, Boolean structure, and value-set references otherwise align with the CPG.
+
+VALID: NO
+
+ERRORS: Lower age threshold mismatch: ELM uses **>= 55 years**, but the CPG requires **>= 65 years**.",True,end_turn,0,7626,1133,bedrock,AAA-Screening_CPG.md,True,True,True,False
+Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,amazon-ergo,False,4.103291988372803,`MeetsInclusionCriteria` must use `([Screening Age] AND [Gender]) AND [Mammogram]`; the ELM incorrectly uses `OR` between `Screening Age` and `Gender`.,,"REASONING:
+1. **Age threshold:** ELM uses `age >= 40 years` in **Screening Age**. The CPG requires age **40 years or older**. **Match.**
+2. **Lookback interval:** ELM uses **1 year** in **Mammogram**. The CPG excludes screening when a mammogram procedure exists within the past **1 year**. **Match.**
+3. **Value set:** ELM references **Mammogram VS `2.16.840.1.113762.1.4.1182.380`**, matching the CPG OID exactly. **Match.**
+4. **Mammogram criterion:** ELM defines `Mammogram` as `IsNull(ProcedureLookBack(...))`, so it is true when no qualifying mammogram is found in the lookback interval. This correctly implements the CPG’s “no procedure in past 1 year” requirement. **Match.**
+5. **Inclusion logic:** The CPG requires `Screening Age AND Gender AND Mammogram`. The ELM instead defines `([Screening Age] OR [Gender]) AND [Mammogram]`. Using **OR** allows patients who satisfy only one of the age or sex criteria to enter the population. **Mismatch.**
+6. **Remaining outputs:** `InPopulation = MeetsInclusionCriteria`, the recommendation text, and the null output definitions otherwise align with the CPG.
+
+VALID: NO
+
+ERRORS: `MeetsInclusionCriteria` must use `([Screening Age] AND [Gender]) AND [Mammogram]`; the ELM incorrectly uses `OR` between `Screening Age` and `Gender`.",True,end_turn,0,1121,852,bedrock,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,False
+Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,amazon-ergo,False,9.532608032226562,Missing recent-screening exclusion. `Needs Tobacco Use Screening` should be equivalent to:; No numeric or value-set mismatches were found.,,"REASONING:
+1. **Age threshold**
+   - ELM: `Patient's age in years >= 18`
+   - CPG: Age **18 years or older**
+   - **Match:** Both use age ≥ 18 years.
+
+2. **Screening lookback interval**
+   - ELM: `S.issued IN [Today - 1 years to Today]`
+   - CPG: No tobacco screening needed if performed within the past **1 year**, with a result present.
+   - **Match:** The interval is exactly 1 year. The ELM’s `NOT IsNull(S.value)` also implements the result-present requirement.
+
+3. **Value set**
+   - ELM: Tobacco Use Screening = `2.16.840.1.113883.3.526.3.1278`
+   - CPG: `2.16.840.1.113883.3.526.3.1278`
+   - **Match:** The value-set reference is identical.
+
+4. **Decision logic**
+   - Required CPG logic:  
+     `InPopulation = Age >= 18 AND NOT Has Recent Tobacco Screening`
+   - ELM logic:  
+     `Needs Tobacco Use Screening = [In Demographic]`  
+     `InPopulation = [Needs Tobacco Use Screening]`
+   - **Mismatch:** The ELM never applies `Has Recent Tobacco Screening`. Consequently, every patient aged ≥ 18 is placed in the population, even if a valid screening with a result was performed within the past year.
+
+VALID: NO
+
+ERRORS:
+- Missing recent-screening exclusion. `Needs Tobacco Use Screening` should be equivalent to:  
+  `[In Demographic] AND NOT [Has Recent Tobacco Screening]`
+- No numeric or value-set mismatches were found.",True,end_turn,0,3559,902,bedrock,Tobacco-Use-Screening_CPG.md,True,True,True,False
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,amazon-ergo,False,9.993362188339233,,,"REASONING:
+
+**Numeric values**
+
+| ELM value | CPG requirement | Match? |
+|---|---|---|
+| Age **>= 50 years** | Age **>= 50 and <= 80 years** | **Partial:** the lower bound matches, but the upper bound is missing from the executable logic. |
+| LDCT lookback **1 year** (`Today - 1 years` through `Today`) | No LDCT within the past **1 year** | **Yes** |
+| **20 pack-years** appears only in the rationale text | At least **20 pack-years** must be part of the inclusion logic | **No:** no executable pack-year criterion exists. |
+| No corresponding value | Former smokers must have quit within the past **15 years** | **No:** the 15-year condition is absent. |
+
+The rationale’s mention of ages **50–80** and **20 pack-years** does not implement those criteria in the decision logic.
+
+**Logical structure and value sets**
+
+- The **Tobacco User** value-set OID matches the CPG. However, requiring `clinicalStatus.coding[0].code = active` captures only active conditions; it does not correctly implement the CPG’s current-or-former-smoker requirement.
+- The smoking logic also omits both the **20-pack-year minimum** and the **quit-within-15-years** requirement for former smokers.
+- The **Low Dose CT Chest** value-set OID matches the CPG.
+- The structure `[In Demographic] AND [Has Smoking History] AND NOT [Has Recent LDCT]` has the correct general AND/NOT pattern, and `InPopulation = Needs Lung Cancer Screening` matches. However, the incomplete age and smoking operands make the overall logic incorrect.
+- The recommendation string and `warning` indicator match. The true-case rationale is abbreviated: it omits the current-smoking/quit-within-15-years wording and the Grade B designation from the CPG-specified rationale.
+
+VALID: NO
+
+ERRORS:
+1. Missing executable **age <= 80 years** criterion.
+2. Missing **>= 20 pack-year smoking history** criterion.
+3. Smoking logic recognizes only `active` clinical status and does not implement the required former-smoker logic, including **quitting within the past 15 years**.
+4. The true-case rationale does not match the full CPG-required rationale.",True,end_turn,0,3566,1135,bedrock,Lung-Cancer-Screening_CPG.md,True,True,True,False
+IPF-Screening.json,IPF-ScreeningIE,amazon-ergo,False,22.10214614868164,,,"### Numeric values
+
+| ELM value | CPG requirement | Match? |
+|---|---|---|
+| `Age Range`: patient’s age **>= 60 years**, as an integer | Inclusion criterion: **Age ≥ 60 years** | **YES** — same units and inclusive threshold. |
+| No lookback or other time interval specified | No time interval specified | **YES** — no numeric interval to reconcile. The `AFTER Now` expression is an medication end-date check, not a CPG time interval. |
+
+### Logical and value-set comparison
+
+- **Inclusion logic:** `Age Range AND IPF condition AND ILD diagnosis observation` correctly implements the CPG’s three required inclusion criteria.
+- **IPF value set:** `2.16.840.1.113762.1.4.1146.1809` is used for the specified SNOMED IPF concept. **Match.**
+- **ILD diagnosis value set:** `2.16.840.1.113762.1.4.1222.1469` is used for the required observation. **Match.**
+- **Connective tissue disorder exclusion:** The ELM uses `EXISTS`, confirmed status, active status, and value set `2.16.840.1.113762.1.4.1146.3135`. This matches the CPG’s confirmed-active-condition exclusion. **Match.**
+- **Exclusion combination:** `CTD OR Amiodarones` correctly uses OR.
+- **Population logic:** `MeetsInclusionCriteria AND NOT MeetsExclusionCriteria` correctly excludes patients meeting either exclusion. **Match.**
+- **Amiodarone predicate:** **Mismatch.** Although it references Amiodarones value set `2.16.840.1.113762.1.4.1213.81`, it unions that retrieve with:
+  ```text
+  FROM Retrieve MedicationStatement AS MR
+  ```
+  That second retrieve is unfiltered and therefore includes **all** medication statements. Consequently, an active non-amiodarone medication could satisfy `Amiodarones` and incorrectly exclude a patient.
+- **Recommendation/rationale:** The text matches the CPG, and the false-population null behavior is consistent.
+
+REASONING: The age threshold, absence of time intervals, value-set references, and high-level AND/OR/NOT structure match. However, the detailed amiodarone expression broadens the exclusion from active amiodarone therapy to potentially any active medication statement, so the implementation is not equivalent to the CPG.
+
+VALID: NO
+
+ERRORS:
+1. `Amiodarones` incorrectly unions the amiodarone-specific retrieve with an unfiltered retrieve of all `MedicationStatement` resources. Remove that unfiltered union and restrict the predicate to active medication statements whose type is in the Amiodarones value set.",True,end_turn,0,8359,1656,bedrock,IPF-Screening_CPG.md,True,True,False,True
+IPF-Screening-WrongCT.json,IPF-Screening,amazon-ergo,False,17.584152698516846,"The confirmed-active connective tissue disorder existence test is incorrectly negated, reversing the CTD exclusion logic.; The amiodarone expression unions the value-set-restricted retrieve with an unrestricted medication-statement retrieve, defeating the amiodarone value-set restriction as written.",,"REASONING:
+
+1. **Numeric values**
+   - **ELM:** `Age Range` requires age in years **>= 60**.
+   - **CPG:** Inclusion requires age **≥ 60 years**.
+   - **Result:** **Exact match.**
+   - **Time intervals:** The CPG specifies none, and the ELM introduces no numeric clinical time interval. The medication end-date check using `AFTER Now` is part of the active-medication operationalization, not a CPG interval.
+   - There are no other clinical numeric thresholds to compare.
+
+2. **Inclusion criteria**
+   - The ELM correctly combines age, the interstitial pulmonary fibrosis condition, and the ILD diagnosis observation using **AND**.
+   - The referenced value sets match:
+     - IPF unspecified cause: `2.16.840.1.113762.1.4.1146.1809`
+     - ILD diagnosis: `2.16.840.1.113762.1.4.1222.1469`
+   - **Result:** The inclusion structure and value-set references are consistent with the CPG.
+
+3. **Connective tissue disorder exclusion**
+   - **CPG:** Exclusion must be true when a confirmed, active connective tissue disorder **exists**.
+   - **ELM:** The definition begins with `NOT (EXISTS (...))`, so it is true when such a condition **does not exist**. The CTD value-set OID itself is correct, but its logical polarity is reversed.
+   - Because this definition is used directly in `MeetsExclusionCriteria`, the current implementation generally **excludes patients without CTD** and can **include patients with CTD** when no amiodarone exclusion applies.
+   - **Result:** **Mismatch.** The leading `NOT` must be removed or the surrounding logic otherwise restructured so that existing CTD causes exclusion.
+
+4. **Amiodarone exclusion**
+   - The active-medication status logic and amiodarone value-set reference `2.16.840.1.113762.1.4.1213.81` are appropriate.
+   - However, the ELM unions the amiodarone-specific retrieve with the unrestricted `Retrieve MedicationStatement AS MR`. As written, this includes all medication statements, allowing an active non-amiodarone medication to satisfy the exclusion.
+   - **Result:** **Mismatch.** The retrieve must remain restricted to the amiodarone value set.
+
+5. **Overall structure and outputs**
+   - The high-level forms `MeetsExclusionCriteria = CTD OR Amiodarone` and `InPopulation = Inclusion AND NOT Exclusion` are appropriate once the underlying definitions are corrected.
+   - The recommendation and rationale strings match the CPG, and the specified false-case outputs are null.
+
+VALID: NO
+
+ERRORS:
+- The confirmed-active connective tissue disorder existence test is incorrectly negated, reversing the CTD exclusion logic.
+- The amiodarone expression unions the value-set-restricted retrieve with an unrestricted medication-statement retrieve, defeating the amiodarone value-set restriction as written.",True,end_turn,0,6769,1657,bedrock,IPF-Screening_CPG.md,True,True,True,False
+AAA-Missing-SexRestriction.json,AAA_Screening_CDS,amazon-ergo,False,21.800553798675537,,,"### Numeric and value-set comparison
+
+| ELM value | CPG requirement | Match? |
+|---|---|---|
+| Age **>= 65 years** | Lower age bound is **65 years**, inclusive | **Yes** |
+| Age **<= 75 years** | Upper age bound is **75 years**, inclusive | **Yes** |
+| No time intervals | No time intervals specified | **Yes** |
+
+The CPG’s **100+ cigarettes** is part of the definition of smoking history, not a separate numeric test that the ELM must implement when using the specified Tobacco User value set.
+
+The value-set references also match exactly:
+
+- Tobacco User: `2.16.840.1.113883.3.526.3.1170` — **match**
+- AAA Screening Ultrasound: `2.16.840.1.113762.1.4.1047.93` — **match**
+
+REASONING:  
+The inclusive age bounds and their AND relationship are correct. The implementation also uses the correct value sets and generally applies the prior-screening exclusion with NOT.
+
+However, `Is Male` is defined but is **not used** in `Needs AAA Screening`. The implemented expression is:
+
+`In Demographic AND Has Smoking History AND NOT Has Prior AAA Screening`
+
+It therefore omits the CPG’s mandatory male-sex criterion. Because `InPopulation = Needs AAA Screening`, a female patient aged 65–75 with the specified smoking history and no prior screening could incorrectly receive the recommendation.
+
+Two additional restrictions are narrower than the written CPG and should be corrected or justified for strict equivalence:
+
+- Smoking history is restricted to Conditions whose first clinical-status coding is `active` or `resolved`; the CPG states only existence of smoking history from the specified value set.
+- Prior screening requires a non-null Observation `value`; the CPG excludes patients based on whether screening was ever performed, without requiring a result value.
+
+The recommendation and indicator strings match. The rationale is abbreviated: it omits the “100+ cigarettes in lifetime” definition and the Grade B statement.
+
+VALID: **NO**
+
+ERRORS:
+1. **Missing male-sex inclusion criterion:** `Needs AAA Screening`, and consequently `InPopulation`, does not reference `Is Male`.
+2. **Additional smoking-status restriction:** `active`/`resolved` filtering is not specified by the CPG and may exclude otherwise qualifying records.
+3. **Additional prior-screening restriction:** Requiring `S.value` to be non-null may fail to recognize a performed screening recorded without a value.
+4. **Rationale text differs from the CPG-specified output:** the implemented rationale omits the lifetime cigarette definition and Grade B statement.",True,end_turn,0,8627,1128,bedrock,AAA-Screening_CPG.md,True,True,True,False
+Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,amazon-ergo,False,10.880816221237183,"**Missing bipolar exclusion:** `Needs Depression Screening` omits `AND NOT [Has Bipolar Diagnosis]`. Consequently, an eligible-age patient with active bipolar disorder, no active depression diagnosis, and no recent screening could incorrectly receive a screening recommendation.; **Qualifying encounter not verifiable:** No implementation of the CPG target-population encounter criterion using value set `2.16.840.1.113883.3.600.1916` is present in the supplied ELM summary. This should be reconciled with the CPG, whose explicit decision-logic formula also omits that criterion.",,"REASONING:
+
+### Numeric value comparison
+
+| ELM value | CPG requirement | Match? |
+|---|---|---|
+| `In Demographic`: age in years **>= 12** | Age **>= 12 years** | **Yes — exact match** |
+| `Has Recent Adult Depression Screening`: issued within **[Today - 1 years to Today]** | Screening within the past **1 year**, with a result present | **Yes — exact match** |
+| `Has Recent Adolescent Depression Screening`: issued within **[Today - 1 years to Today]** | Screening within the past **1 year**, with a result present | **Yes — exact match** |
+
+There are no numeric discrepancies.
+
+### Logical and value-set comparison
+
+- **Age:** Correctly implemented as an AND condition through `In Demographic`.
+- **Bipolar exclusion:** `Has Bipolar Diagnosis` correctly references Bipolar Diagnosis value set `2.16.840.1.113883.3.600.450` and checks for `active` clinical status. However, it is **not used** in `Needs Depression Screening`. The required `AND NOT [Has Bipolar Diagnosis]` condition is missing.
+- **Depression exclusion:** Correctly references Depression Diagnosis value set `2.16.840.1.113883.3.600.145`, checks for active status, and is correctly negated in `Needs Depression Screening`.
+- **Recent screening:**  
+  - Adult value set `2.16.840.1.113883.3.600.564` is correct.  
+  - Adolescent value set `2.16.840.1.113883.3.600.559` is correct.  
+  - Both require a non-null result and use the correct one-year lookback.  
+  - Combining them with **OR**, then applying **NOT** to the combined result, correctly implements the CPG.
+- **Encounter criterion:** The CPG target population requires a qualifying encounter from value set `2.16.840.1.113883.3.600.1916`, but no encounter predicate is shown in the ELM logic summary. This cannot be validated from the supplied implementation. Notably, the CPG’s own explicit four-condition `MeetsInclusionCriteria` formula also omits the encounter, so its intended scope should be clarified.
+- **Outputs:** The recommendation text, rationale, `warning` indicator, and null ELSE outputs match the CPG, but they inherit the incomplete population logic.
+
+The decision-logic expression should at minimum be:
+
+`In Demographic AND NOT Has Bipolar Diagnosis AND NOT Has Depression Diagnosis AND NOT Has Recent Screening`
+
+VALID: NO
+
+ERRORS:
+- **Missing bipolar exclusion:** `Needs Depression Screening` omits `AND NOT [Has Bipolar Diagnosis]`. Consequently, an eligible-age patient with active bipolar disorder, no active depression diagnosis, and no recent screening could incorrectly receive a screening recommendation.
+- **Qualifying encounter not verifiable:** No implementation of the CPG target-population encounter criterion using value set `2.16.840.1.113883.3.600.1916` is present in the supplied ELM summary. This should be reconciled with the CPG, whose explicit decision-logic formula also omits that criterion.",True,end_turn,0,4087,1701,bedrock,Depression_screening_CPG.md,True,True,True,False
+Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,amazon-ergo,False,6.542216062545776,"**Colonoscopy criterion is logically inverted:** ELM defines `Colonoscopy` as `COUNT(...) > 0`, whereas CPG inclusion requires a recent colonoscopy count of `= 0`.; Consequently, `MeetsInclusionCriteria = Required Age AND Colonoscopy` incorrectly recommends screening for recently screened patients and withholds it from patients who need screening.; No mismatches in the age threshold (**50 years**) or lookback interval (**1 month**).",,"REASONING:
+1. **Age threshold**
+   - ELM: `age in years >= 50`
+   - CPG: `age >= 50 years`
+   - **Match:** Both use exactly 50 years with an inclusive `>=` comparison.
+
+2. **Colonoscopy lookback interval**
+   - ELM: `1 month`, implemented as `[Now - 1 month to Now]`
+   - CPG: colonoscopy within the past `1 month`
+   - **Match:** Both use exactly 1 month.
+
+3. **Colonoscopy count threshold**
+   - ELM: `Colonoscopy = COUNT(...) > 0`, meaning a recent colonoscopy **is present**.
+   - CPG: inclusion requires `Colonoscopy (count of procedures in past 1 month = 0)`, meaning a recent colonoscopy **is absent**.
+   - **Mismatch:** The ELM uses `> 0` where the CPG requires `= 0`, reversing the criterion’s meaning.
+
+4. **Logical structure**
+   - ELM: `MeetsInclusionCriteria = Required Age AND Colonoscopy`, where `Colonoscopy` is true when a recent procedure exists.
+   - CPG: `Required Age AND (recent colonoscopy count = 0)`.
+   - **Mismatch:** The ELM admits patients aged ≥50 **with** a colonoscopy in the past month and excludes those without one. This is the opposite of the CPG. An equivalent correction would be `Required Age AND NOT HasRecentColonoscopy`, or directly requiring `COUNT(...) = 0`.
+
+5. **Value set**
+   - ELM: procedures retrieved using `Colonoscopy VS`.
+   - CPG: `Colonoscopy VS`, OID `2.16.840.1.113883.3.464.1003.108.12.1020`.
+   - **Match:** The implementation summary identifies the same value set; no OID discrepancy is shown.
+
+6. **Recommendation output**
+   - The recommendation text, conditional structure, and null outputs match the CPG.
+   - However, because `InPopulation` is derived from the inverted colonoscopy logic, these outputs would be applied to the wrong patient population.
+
+VALID: NO
+
+ERRORS:
+- **Colonoscopy criterion is logically inverted:** ELM defines `Colonoscopy` as `COUNT(...) > 0`, whereas CPG inclusion requires a recent colonoscopy count of `= 0`.
+- Consequently, `MeetsInclusionCriteria = Required Age AND Colonoscopy` incorrectly recommends screening for recently screened patients and withholds it from patients who need screening.
+- No mismatches in the age threshold (**50 years**) or lookback interval (**1 month**).",True,end_turn,0,2218,845,bedrock,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,False
+Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,amazon-ergo,False,7.988775968551636,"`Needs Falls Prevention Screening` incorrectly uses `[In Demographic] AND [Has Recent Falls Assessment]`. It should use `[In Demographic] AND NOT [Has Recent Falls Assessment]`, or an equivalent condition requiring the absence of a qualifying recent assessment.; The rationale is incomplete: it omits “Grade B recommendation. Clinicians should assess fall risk annually.”",,"REASONING:
+1. **Age threshold**
+   - ELM: Age **>= 65 years**
+   - CPG: Age **>= 65 years**
+   - **Match.**
+
+2. **Assessment lookback period**
+   - ELM: **1 year**, using `[Today - 1 years to Today]`
+   - CPG: Falls risk assessment performed within the past **1 year**
+   - **Match.**
+
+3. **Value set**
+   - ELM: Fall Risk Assessment value set `2.16.840.1.113883.3.464.1003.118.12.1028`
+   - CPG: Same value set OID
+   - **Match.** The retrieval also requires a non-null result, consistent with the CPG.
+
+4. **Population logic**
+   - CPG: `InPopulation = Age >= 65 AND NOT Has Recent Falls Assessment`
+   - ELM: `Needs Falls Prevention Screening = [In Demographic] AND [Has Recent Falls Assessment]`
+   - **Mismatch.** The ELM is missing the negation. As written, it selects patients who **have** a recent assessment and excludes patients who **need** screening because they have no recent assessment—the opposite of the CPG logic.
+
+5. **Outputs**
+   - The recommendation text and `warning` indicator match the CPG when triggered.
+   - The ELM rationale contains only the first CPG sentence and omits: “Grade B recommendation. Clinicians should assess fall risk annually.” Therefore, the implemented rationale is incomplete.
+
+VALID: NO
+
+ERRORS:
+- `Needs Falls Prevention Screening` incorrectly uses `[In Demographic] AND [Has Recent Falls Assessment]`. It should use `[In Demographic] AND NOT [Has Recent Falls Assessment]`, or an equivalent condition requiring the absence of a qualifying recent assessment.
+- The rationale is incomplete: it omits “Grade B recommendation. Clinicians should assess fall risk annually.”",True,end_turn,0,2161,935,bedrock,Falls-Prevention-Screening_CPG.md,True,True,True,False
+Depression-WrongNesting.json,DepressionScreening_CDS,amazon-ergo,False,14.491851091384888,Incorrect Boolean logic for diagnosis exclusions: `NOT (Bipolar AND Depression)` is used instead of `NOT Bipolar AND NOT Depression`. Patients with only one of the two active diagnoses would incorrectly remain eligible for screening.; The qualifying-encounter criterion is absent from the supplied ELM logic; the value set is listed but never used. This is satisfied only if an equivalent encounter filter is enforced elsewhere.,,"### Numeric values
+
+| ELM value | Corresponding CPG requirement | Match? |
+|---|---|---|
+| `In Demographic`: age **>= 12 years** | Inclusion criterion: age **>= 12 years** | **Yes — exact match** |
+| `Has Recent Adult Depression Screening`: **1-year** lookback, `[Today - 1 years to Today]` | Screening within the past **1 year** exempts the patient from another screening | **Yes — exact match** |
+| `Has Recent Adolescent Depression Screening`: **1-year** lookback, `[Today - 1 years to Today]` | Screening within the past **1 year** exempts the patient from another screening | **Yes — exact match** |
+
+There are no other age or time-interval thresholds to compare.
+
+REASONING:
+1. **Numeric thresholds:** All numeric values match exactly: age 12 and both one-year screening lookbacks.
+2. **Recent-screening logic:** The ELM correctly combines adult and adolescent screening with **OR**, requires a non-null screening result, and uses the correct value-set OIDs:
+   - Adolescent Depression Screening: `2.16.840.1.113883.3.600.559`
+   - Adult Depression Screening: `2.16.840.1.113883.3.600.564`
+3. **Diagnosis exclusions:** The ELM uses:
+   `NOT (Has Bipolar Diagnosis AND Has Depression Diagnosis)`.
+   This excludes only patients who have **both** diagnoses. The CPG requires **no active Bipolar Disorder AND no active Depression Diagnosis**, so either diagnosis alone must exclude the patient. The correct structure is:
+   `NOT Has Bipolar Diagnosis AND NOT Has Depression Diagnosis`
+   equivalently, `NOT (Has Bipolar Diagnosis OR Has Depression Diagnosis)`.
+   The referenced Bipolar Diagnosis and Depression Diagnosis value-set OIDs themselves are correct.
+4. **Qualifying encounter:** The Encounter to Screen for Depression value-set OID is listed correctly, but no encounter predicate appears in the supplied executable logic. If encounter filtering is not performed upstream, the full target-population inclusion criterion is not implemented.
+5. **Output:** The recommendation text, rationale, `warning` indicator, and null outputs when screening is not needed are consistent with the CPG.
+
+VALID: NO
+
+ERRORS:
+- Incorrect Boolean logic for diagnosis exclusions: `NOT (Bipolar AND Depression)` is used instead of `NOT Bipolar AND NOT Depression`. Patients with only one of the two active diagnoses would incorrectly remain eligible for screening.
+- The qualifying-encounter criterion is absent from the supplied ELM logic; the value set is listed but never used. This is satisfied only if an equivalent encounter filter is enforced elsewhere.",True,end_turn,0,5111,1707,bedrock,Depression_screening_CPG.md,True,True,True,False
+IPF-WrongExclusionNesting.json,IPF-ScreeningIE,amazon-ergo,False,15.805189847946167,`MeetsExclusionCriteria` incorrectly uses **AND** instead of **OR**. It should be:,,"REASONING:
+
+**Numeric values**
+1. **Age threshold**
+   - ELM: Patient age in years **>= 60**.
+   - CPG: Age **≥ 60 years**.
+   - **Match:** The threshold and comparison operator are exactly the same.
+
+2. **Time intervals**
+   - ELM: **None specified** for the CPG decision logic.
+   - CPG: **None specified**.
+   - **Match:** There are no numeric time intervals to compare. The medication effective-period check using `AFTER Now` implements active-medication status; it does not introduce a CPG time-interval threshold.
+
+No other numeric thresholds are present.
+
+**Logical structure and value sets**
+- **Inclusion criteria:** ELM requires `Age Range AND Interstitial Pulmonary Fibrosis AND Interstitial lung disease Diagnosis`. This correctly implements the CPG requirement that **all three** inclusion criteria be present.
+- **Value sets:** The listed OIDs for interstitial pulmonary fibrosis (`...1809`), ILD diagnosis (`...1469`), connective tissue disorders (`...3135`), and amiodarones (`...81`) match their CPG counterparts.
+- **Connective tissue disorder exclusion:** The confirmed, active, exists structure is consistent with the CPG.
+- **Exclusion criteria:**  
+  - CPG: confirmed active connective tissue disorder **OR** active amiodarone therapy.  
+  - ELM: `[Connective Tissue Disorders] AND [Amiodarones]`.  
+  - **Mismatch:** The ELM excludes a patient only when **both** conditions are true. Consequently, a patient with only a connective tissue disorder or only active amiodarone therapy would incorrectly remain in the population.
+- **InPopulation:** `MeetsInclusionCriteria AND NOT MeetsExclusionCriteria` is structurally correct, but it inherits the erroneous exclusion logic.
+- The recommendation and rationale text otherwise matches the CPG.
+
+VALID: NO
+
+ERRORS:
+- `MeetsExclusionCriteria` incorrectly uses **AND** instead of **OR**. It should be:
+  `[Connective Tissue Disorders (SNOMED)] OR [Amiodarones]`",True,end_turn,0,5457,1656,bedrock,IPF-Screening_CPG.md,True,True,True,False
+Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,amazon-ergo,False,12.007709980010986,"Incorrect **Fall Risk Assessment value set OID**: ELM `2.16.840.1.113883.3.600.564`; CPG `2.16.840.1.113883.3.464.1003.118.12.1028`.; Incomplete in-population **rationale**: missing the Grade B statement and annual assessment guidance.; Age, lookback interval, and core AND/NOT logic otherwise match.",,"REASONING:
+1. **Numeric value comparison**
+   - **Age:** ELM uses `age >= 65`; CPG requires age `>= 65 years`. **Match.**
+   - **Assessment lookback:** ELM uses `[Today - 1 years to Today]`; CPG requires an assessment within the past `1 year`. **Match.**
+   - No other age or time-interval thresholds are specified.
+
+2. **Logical structure**
+   - `In Demographic` correctly implements the age inclusion criterion.
+   - `Has Recent Falls Assessment` correctly uses an existence check, a 1-year lookback, and `NOT IsNull(S.value)` to require a result.
+   - `Needs Falls Prevention Screening = In Demographic AND NOT Has Recent Falls Assessment` correctly implements the CPG inclusion/exclusion logic.
+   - `InPopulation` correctly references that expression.
+   - The recommendation text and `warning` indicator match the CPG.
+
+3. **Mismatches**
+   - The ELM value set OID is `2.16.840.1.113883.3.600.564`, whereas the CPG requires `2.16.840.1.113883.3.464.1003.118.12.1028`. Therefore, the recent-assessment exclusion may use the wrong assessment population.
+   - The implemented rationale contains only the first sentence of the required CPG rationale. It omits: “Grade B recommendation. Clinicians should assess fall risk annually.”
+
+VALID: NO
+
+ERRORS:
+- Incorrect **Fall Risk Assessment value set OID**: ELM `2.16.840.1.113883.3.600.564`; CPG `2.16.840.1.113883.3.464.1003.118.12.1028`.
+- Incomplete in-population **rationale**: missing the Grade B statement and annual assessment guidance.
+- Age, lookback interval, and core AND/NOT logic otherwise match.",True,end_turn,0,4708,923,bedrock,Falls-Prevention-Screening_CPG.md,True,True,True,False
+Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,amazon-ergo,False,14.94215989112854,Incorrect **Alcohol Use Screening value set OID**: ELM uses `2.16.840.1.113883.3.526.3.1278`; CPG requires `2.16.840.1.113883.3.600.1542`.; The true-case **rationale does not reproduce the full CPG-specified rationale**.; No numeric age or time-interval mismatches were found.,,"REASONING:
+1. **Age threshold:** ELM uses `Patient's age in years >= 18`; the CPG requires age **>= 18 years**. **Match.**
+2. **Lookback interval:** ELM uses `Today - 1 years to Today`; the CPG requires screening within the **past 1 year**. **Match.**
+3. **Recent-screening logic:** ELM requires an observation in the named value set, an `issued` date within the lookback interval, and a non-null `value`. This implements the CPG’s requirement for a recent screening **with a result present**.
+4. **Decision logic:** `In Demographic AND NOT Has Recent Alcohol Screening` correctly implements the age inclusion criterion AND the absence of recent screening. `InPopulation = Needs Alcohol Misuse Screening` also matches.
+5. **Value set reference:** ELM uses OID **2.16.840.1.113883.3.526.3.1278**, whereas the CPG requires **2.16.840.1.113883.3.600.1542**. **Mismatch.**
+6. **Outputs:** The recommendation text and `warning` indicator match. The true-case rationale is abbreviated: it omits the CPG-specified content about pregnant women, brief behavioral counseling for risky or hazardous drinking, and the Grade B recommendation.
+
+VALID: NO
+
+ERRORS:
+- Incorrect **Alcohol Use Screening value set OID**: ELM uses `2.16.840.1.113883.3.526.3.1278`; CPG requires `2.16.840.1.113883.3.600.1542`.
+- The true-case **rationale does not reproduce the full CPG-specified rationale**.
+- No numeric age or time-interval mismatches were found.",True,end_turn,0,5970,919,bedrock,Alcohol-Misuse-Screening_CPG.md,True,True,True,False

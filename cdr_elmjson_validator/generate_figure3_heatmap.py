@@ -7,7 +7,7 @@ Layout (top to bottom):
   Parametric Invalid (13 cases)
   Semantic Invalid (12 cases)
 
-X-axis: models grouped by tier (Open-weight Frontier | Proprietary | Mid-range | Small)
+X-axis: models grouped by tier (Open-weight Frontier | Hosted reference | Mid-range | Small)
         with vertical separators between tiers.
 
 A cell is correct when the model was correct in at least 3 of its 5 trials, so
@@ -143,11 +143,12 @@ CASE_LABELS = {
 # ── Model tier ordering (matches Table I) ────────────────────────────────────
 # Frontier ordered by accuracy on 41-case benchmark (descending)
 TIER_FRONTIER = [
-    "qwen3-32b", "gpt-oss-120b", "qwen3.5-35b-a3b",
+    "qwen3-32b", "qwen3.8-27b", "gpt-oss-120b", "qwen3.5-35b-a3b",
     "llama-3.3-70b", "gemma-4-26b-a4b", "gemma-4-31b",
     "gpt-oss-20b",
 ]
-TIER_PROPRIETARY = ["gpt-5.4-mini"]
+# Models reached only through a hosted API (Amazon Bedrock, OpenAI).
+TIER_PROPRIETARY = ["kimi-k3.1-pro", "amazon-ergo", "gpt-5.4-mini"]
 TIER_MIDRANGE = ["medgemma-1.5-4b", "phi-3-mini", "gemma-3-4b", "medgemma-4b"]
 TIER_SMALL    = ["llama-3.2-1b", "qwen-2.5-3b", "llama-3.2-3b", "qwen-2.5-1.5b"]
 
@@ -155,6 +156,9 @@ MODEL_DISPLAY = {
     "gemma-4-26b-a4b":  "Gemma-4-26B-A4B",
     "gemma-4-31b":      "Gemma-4-31B",
     "qwen3-32b":        "Qwen3-32B",
+    "qwen3.8-27b":      "Qwen3.8-27B",
+    "kimi-k3.1-pro":    "Kimi-K3.1-Pro",
+    "amazon-ergo":      "Amazon-Ergo-1.0",
     "gpt-oss-120b":     "GPT-OSS-120B",
     "qwen3.5-35b-a3b":  "Qwen3.5-35B-A3B",
     "llama-3.3-70b":    "Llama-3.3-70B",
@@ -296,7 +300,7 @@ def generate_figure3():
     ax.text(vsep1 / 2, tier_label_y, "Open-weight Frontier",
             ha="center", va="bottom", fontsize=8, fontstyle="italic",
             clip_on=False)
-    ax.text(vsep1 + n_proprietary / 2, tier_label_y, "Prop.",
+    ax.text(vsep1 + n_proprietary / 2, tier_label_y, "Hosted",
             ha="center", va="bottom", fontsize=8, fontstyle="italic",
             clip_on=False)
     ax.text(vsep2 + n_midrange / 2, tier_label_y, "Mid-range",
@@ -404,13 +408,13 @@ def generate_figure3():
     # Suggested caption
     print("\n--- Suggested caption ---")
     print(
-        "Figure 3. Per-case validation heatmap across 16 LLMs (15 open-weight "
-        "and one proprietary reference). "
+        "Figure 3. Per-case validation heatmap across 19 LLMs (16 open-weight "
+        "and three hosted reference models). "
         f"Rows represent {n_valid + n_param + n_semantic} test cases grouped into valid cases "
         f"(n={n_valid}, top), parametric invalid cases (n={n_param}, middle), "
         f"and semantic logic invalid cases (n={n_semantic}, bottom). "
-        "Columns are grouped into open-weight models of 20B and above, the proprietary "
-        "reference, and two groups of open-weight models of 4B and below, separated by vertical lines. "
+        "Columns are grouped into open-weight models of 20B and above, the hosted "
+        "reference models, and two groups of open-weight models of 4B and below, separated by vertical lines. "
         "A cell is correct when the model was correct in at least 3 of 5 trials, "
         "and the percentage under each model is that majority-vote accuracy. "
         "Blue cells indicate correct verdicts; orange-red hatched cells "
