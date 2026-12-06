@@ -81,7 +81,7 @@ def run_single_trial(client, model_id, groq_model, items, ablation_mode, trial_n
                  "warnings": [], "source": "embedded", "time_seconds": 0}
         else:
             prompt = build_prompt(item["elm_json"], item["library_name"],
-                                  item["cpg_content"], max_chars=MAX_PROMPT_CHARS_GROQ,
+                                  item["cpg_content"], max_chars=None,
                                   ablation_mode=ablation_mode)
             start = time.time()
             try:
@@ -102,7 +102,7 @@ def run_single_trial(client, model_id, groq_model, items, ablation_mode, trial_n
                 r = {"file": item["file_name"], "library": item["library_name"],
                      "model": model_id, "trial": trial_num,
                      "ablation": ablation_mode,
-                     "valid": False,
+                     "valid": None,
                      "errors": [f"API error: {str(e)[:200]}"],
                      "warnings": [], "source": "error",
                      "time_seconds": time.time() - start}
@@ -162,7 +162,7 @@ def analyze(all_results, n_trials):
                 acc = sum(1 for r in trial_res if r["correct"]) / len(trial_res)
                 accs.append(acc)
             accs = np.array(accs)
-            counts = [int(round(a * 31)) for a in accs]
+            counts = [sum(1 for r in by_trial[t] if r["correct"]) for t in sorted(by_trial.keys())]
             label = CONDITION_LABELS[cond]
             print(f"    {label:25s}  {accs.mean()*100:5.1f} ± {accs.std()*100:4.1f}%  "
                   f"[{accs.min()*100:.1f}, {accs.max()*100:.1f}]  counts={counts}")
@@ -229,7 +229,7 @@ def main():
     parser.add_argument("--model", help="Run specific model only")
     parser.add_argument("--output-dir", help="write the trial files and the summary here "
                                              "instead of results/ablation_multi_trial/")
-    parser.add_argument("--condition", help="Run specific condition only",
+    parser.add_argument("--condition", nargs="+", help="Run specific condition(s) only",
                         choices=ABLATION_CONDITIONS)
     args = parser.parse_args()
     if args.output_dir:
@@ -246,7 +246,7 @@ def main():
 
     all_results = []
     models = {args.model: GROQ_MODELS[args.model]} if args.model else GROQ_MODELS
-    conditions = [args.condition] if args.condition else ABLATION_CONDITIONS
+    conditions = args.condition if args.condition else ABLATION_CONDITIONS
 
     for model_id, groq_model in models.items():
         client = make_client(model_id)
@@ -265,7 +265,8 @@ def main():
                 if trial < n_trials:
                     time.sleep(1)
 
-    analyze(all_results, n_trials)
+    if not args.model and not args.condition:
+        analyze(all_results, n_trials)
     print("\nDone.")
 
 

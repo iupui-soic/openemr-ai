@@ -118,7 +118,7 @@ def run_model(model_id, hf_name, items):
                 torch.cuda.empty_cache()
                 result = {
                     "file": item["file_name"], "library": item["library_name"],
-                    "model": model_id, "valid": False,
+                    "model": model_id, "valid": None,
                     "errors": [f"Inference error: {str(e)[:200]}"],
                     "warnings": [], "source": "error", "time_seconds": elapsed,
                 }

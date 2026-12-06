@@ -38,7 +38,7 @@ def main():
             item, model_id = items[d.at[i, "file"]], d.at[i, "model"]
             ablation = d.at[i, "ablation"] if "ablation" in d.columns else "full"
             prompt = build_prompt(item["elm_json"], item["library_name"], item["cpg_content"],
-                                  max_chars=MAX_PROMPT_CHARS_GROQ, ablation_mode=ablation, prompt_mode=mode)
+                                  max_chars=None, ablation_mode=ablation, prompt_mode=mode)
             start = time.time()
             out = chat(make_client(model_id), model_id, prompt)
             parsed = parse_response(out["answer"])

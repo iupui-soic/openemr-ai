@@ -228,7 +228,7 @@ ERRORS:
 - `Has Osteoporotic Fracture` can miss historical fracture Conditions with no `clinicalStatus`.
 - The rationale omits “Grade B recommendation.”
 - No numeric-threshold or value-set-OID mismatches were found.",True,end_turn,22591,5243,1557,bedrock,Osteoporosis-Screening_CPG.md,True,True,False,True
-Hypertension-Screening.json,Hypertension-Screening,kimi-k3.1-pro,False,16.199681043624878,,,"REASONING:
+Hypertension-Screening.json,Hypertension-Screening,kimi-k3.1-pro,False,16.199681043624878,"**Incorrect age threshold:** ELM uses `>= 25 years` instead of `>= 18 years`, incorrectly excluding patients aged 18–24.; **Incorrect encounter lookback:** ELM uses **6 months** instead of **12 months**. A patient with a qualifying encounter 7–12 months ago could incorrectly receive a screening recommendation instead of being excluded.",,"REASONING:
 
 | ELM value/reference | CPG requirement | Match? |
 |---|---|---|
@@ -446,7 +446,7 @@ ERRORS:
 - Minimum age is **60 years**; it must be **45 years**.
 - Screening lookback is **2 years**; it must be **1 year**.
 - `Rationale` is always null; it must contain the specified USPSTF rationale when `InPopulation = true`.",True,end_turn,13822,3368,943,bedrock,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,True,False
-Anxiety-Screening.json,Anxiety_Screening_CDS,kimi-k3.1-pro,False,8.977176904678345,,,"| ELM numeric value | Corresponding CPG requirement | Match? |
+Anxiety-Screening.json,Anxiety_Screening_CDS,kimi-k3.1-pro,False,8.977176904678345,"**Incorrect lookback interval:** `Has Recent Anxiety Screening` uses **6 months** instead of the CPG-required **1 year**. It should use an interval equivalent to `[Today - 1 year to Today]`.; **Missing rationale when screening is needed:** When `InPopulation = true`, `Rationale` should return: “USPSTF recommends screening for anxiety disorders in adults, including pregnant and postpartum persons. Grade B recommendation. Annual screening is recommended using a validated instrument.” It currently returns null.",,"| ELM numeric value | Corresponding CPG requirement | Match? |
 |---|---|---|
 | Age threshold: **>= 18 years** | Age **>= 18 years** | **YES** |
 | Screening lookback: **6 months** (`Today - 6 months` through `Today`) | Screening within the past **1 year (12 months)** | **NO** |
@@ -464,7 +464,7 @@ VALID: NO
 ERRORS:
 1. **Incorrect lookback interval:** `Has Recent Anxiety Screening` uses **6 months** instead of the CPG-required **1 year**. It should use an interval equivalent to `[Today - 1 year to Today]`.
 2. **Missing rationale when screening is needed:** When `InPopulation = true`, `Rationale` should return: “USPSTF recommends screening for anxiety disorders in adults, including pregnant and postpartum persons. Grade B recommendation. Annual screening is recommended using a validated instrument.” It currently returns null.",True,end_turn,9570,2375,835,bedrock,Anxiety-Screening_CPG.md,True,True,True,False
-HIV-Screening.json,HIV_Screening_CDS,kimi-k3.1-pro,False,10.381502866744995,,,"REASONING:
+HIV-Screening.json,HIV_Screening_CDS,kimi-k3.1-pro,False,10.381502866744995,The lower age threshold is **30 years** instead of **15 years**.; The required upper age bound of **65 years** is missing; `In Demographic` should implement `Age >= 15 AND Age <= 65`.; `Rationale` incorrectly returns `null` when screening is recommended instead of the required USPSTF rationale.; The positive-recommendation indicator and source are not represented in the supplied ELM summary and require verification or implementation.,,"REASONING:
 
 ### Numeric value comparison
 
@@ -497,7 +497,7 @@ ERRORS:
 2. The required upper age bound of **65 years** is missing; `In Demographic` should implement `Age >= 15 AND Age <= 65`.
 3. `Rationale` incorrectly returns `null` when screening is recommended instead of the required USPSTF rationale.
 4. The positive-recommendation indicator and source are not represented in the supplied ELM summary and require verification or implementation.",True,end_turn,11549,2988,816,bedrock,HIV-Screening_CPG.md,True,True,True,False
-Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,kimi-k3.1-pro,False,7.906320810317993,,,"REASONING:
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,kimi-k3.1-pro,False,7.906320810317993,BMI threshold is **>= 35 kg/m²** instead of **>= 25 kg/m²**.; BMI logic uses any qualifying observation rather than the **most recent BMI measurement**.; Glucose/HbA1c lookback is **1 year** instead of **3 years**.; Recent-test logic does not require a **result present** and relies on the observation’s `issued` date rather than explicitly establishing when the test was performed.; The required recommendation **rationale is missing** because `Rationale` always evaluates to `null`.,,"REASONING:
 
 ### Numeric value comparison
 
@@ -592,7 +592,7 @@ VALID: NO
 ERRORS:
 - **Age threshold mismatch:** ELM uses **≥75 years** instead of the CPG-required **≥65 years**, incorrectly excluding patients aged 65–74.
 - **Rationale output mismatch:** The ELM rationale omits the CPG’s Grade B statement and annual fall-risk assessment statement.",True,end_turn,13828,3347,888,bedrock,Falls-Prevention-Screening_CPG.md,True,True,True,False
-Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,kimi-k3.1-pro,False,10.176477909088135,,,"REASONING:
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,kimi-k3.1-pro,False,10.176477909088135,`In Demographic` uses **age ≥ 25 years** instead of the required **age ≥ 18 years**.; The ELM rationale is incomplete relative to the CPG-required rationale.,,"REASONING:
 
 | ELM numeric value | Corresponding CPG requirement | Match? |
 |---|---|---|
@@ -854,7 +854,7 @@ REASONING: The age threshold, one-month lookback, and value set all match. Howev
 VALID: NO
 
 ERRORS: `Colonoscopy` uses `COUNT(...) > 0` instead of the required `COUNT(...) = 0`. This reverses the inclusion/exclusion logic and produces incorrect recommendations. The ELM should use `= 0`, or equivalently negate the test for an existing recent colonoscopy.",True,end_turn,6215,1819,811,bedrock,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,False
-Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,kimi-k3.1-pro,False,9.136851072311401,`[In Demographic] AND NOT [Has Recent Falls Assessment]`**,,"REASONING:
+Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,kimi-k3.1-pro,False,9.136851072311401,**Screening logic is inverted:** `Needs Falls Prevention Screening` incorrectly requires a recent falls assessment. It should be:; **Rationale output is incomplete:** It omits the Grade B statement and the instruction to assess fall risk annually.,,"REASONING:
 
 ### Numeric value comparison
 
@@ -882,7 +882,7 @@ ERRORS:
 1. **Screening logic is inverted:** `Needs Falls Prevention Screening` incorrectly requires a recent falls assessment. It should be:  
    **`[In Demographic] AND NOT [Has Recent Falls Assessment]`**
 2. **Rationale output is incomplete:** It omits the Grade B statement and the instruction to assess fall risk annually.",True,end_turn,9273,2335,887,bedrock,Falls-Prevention-Screening_CPG.md,True,True,True,False
-Depression-WrongNesting.json,DepressionScreening_CDS,kimi-k3.1-pro,False,9.309062004089355,,,"### Numeric value comparison
+Depression-WrongNesting.json,DepressionScreening_CDS,kimi-k3.1-pro,False,9.309062004089355,"**Incorrect diagnosis exclusion operator:** `NOT (Bipolar AND Depression)` is used instead of `NOT Bipolar AND NOT Depression`—equivalently, `NOT (Bipolar OR Depression)`. Patients with either active diagnosis alone can incorrectly receive a screening recommendation.; **Missing qualifying-encounter requirement:** The encounter value set is listed, but the decision logic does not require a qualifying encounter during the measurement period.; **Numeric errors:** None.",,"### Numeric value comparison
 
 | ELM value | Corresponding CPG requirement | Match? |
 |---|---|---|

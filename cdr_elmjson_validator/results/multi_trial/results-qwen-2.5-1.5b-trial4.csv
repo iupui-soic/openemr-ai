@@ -17,7 +17,7 @@ ERRORS:
 - The AND operator is missing in the HasCount condition.
 - The summary string is incomplete and lacks necessary placeholders.
 ```",True,478,False,local,Condition_Medication_Count_CPG.md,True,True,False,True
-Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,qwen-2.5-1.5b,4,False,1.4664411544799805,,,"```plaintext
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,qwen-2.5-1.5b,4,False,1.4664411544799805,"The age threshold for the target population should be exactly 16 years and less than 24 years, but it appears to be inclusive at 23 years.; The lookback period for no screening needs to be exactly 1 year, but it seems to be up to today.; The value sets for reasons for not performing chlamydia screening need to be explicitly defined, but they are referenced without further details.",,"```plaintext
 VALID: NO
 ERRORS: 
 1. The age threshold for the target population should be exactly 16 years and less than 24 years, but it appears to be inclusive at 23 years.

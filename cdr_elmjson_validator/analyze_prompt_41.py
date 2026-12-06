@@ -22,12 +22,17 @@ def main():
                 continue
             df = pd.read_csv(path)
             n = len(df)
-            correct = int(df["correct"].sum())
+            exp = df["expected_valid"].astype(bool)
+            # Treat missing/unparsed valid (NaN) as wrong on every case so sens/spec
+            # denominators stay fixed at all 16 valid and 25 invalid cases.
+            unparsed = df["valid"].isna()
+            val = df["valid"].where(~unparsed, ~exp).astype(bool)
+            correct = int((val == exp).sum())
             acc = correct / n
-            TP = int(((df["valid"] == True) & (df["expected_valid"] == True)).sum())
-            FP = int(((df["valid"] == True) & (df["expected_valid"] == False)).sum())
-            FN = int(((df["valid"] == False) & (df["expected_valid"] == True)).sum())
-            TN = int(((df["valid"] == False) & (df["expected_valid"] == False)).sum())
+            TP = int((val & exp).sum())
+            FP = int((val & ~exp).sum())
+            FN = int((~val & exp).sum())
+            TN = int((~val & ~exp).sum())
             sens = TP / (TP + FN) if (TP + FN) else 0
             spec = TN / (TN + FP) if (TN + FP) else 0
             rows.append({

@@ -173,7 +173,7 @@ There are no mismatches found between the ELM implementation and the CPG require
 Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,qwen-2.5-1.5b,2,True,0.641505241394043,,,"VALID: YES
 
 There are no mismatches found between the ELM implementation and the CPG requirements regarding numeric values, logical structures, or value set references. All aspects of the implementation align perfectly with the guidelines provided.",True,858,False,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-1.5b,2,False,1.0908446311950684,,,"VALID: NO
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,qwen-2.5-1.5b,2,False,1.0908446311950684,"The ELM implementation specifies an age threshold of 25 years, which does not match the CPG requirement of being 18 years or older.; The lookback period specified as 1 year in the ELM implementation does not align with the CPG requirement of performing the screening within the past 1 year.",,"VALID: NO
 ERRORS: 
 1. The ELM implementation specifies an age threshold of 25 years, which does not match the CPG requirement of being 18 years or older.
 2. The lookback period specified as 1 year in the ELM implementation does not align with the CPG requirement of performing the screening within the past 1 year.",True,837,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,False

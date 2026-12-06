@@ -117,7 +117,7 @@ Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIR
 2. **Summary String** – The ELM does not demonstrate the required patient name extraction (`Patient.name[0].given[0]`) or the exact string format.  
 
 All other aspects (age thresholds, time intervals, medication request count, and the `HasCount` logic) match the CPG specifications.",True,stop,3535,1264,groq,Condition_Medication_Count_CPG.md,True,True,False,True
-Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,gpt-oss-20b,False,0.875654935836792,,,"**AGE THRESHOLDS**  
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,gpt-oss-20b,False,0.875654935836792,The ELM implementation references a value set for “Reason for not performing Chlamydia Screening” that is marked *TBD* and therefore not fully defined. This prevents the logic from being fully validated against the CPG.,,"**AGE THRESHOLDS**  
 - ≥ 16 years – **MATCH**  
 - < 24 years – **MATCH**  
 
@@ -403,7 +403,7 @@ AAA-Screening.json,AAA_Screening_CDS,gpt-oss-20b,True,0.7349913120269775,,,"**AG
 **VERDICT**  
 **VALID: YES**  
 **ERRORS: None**",True,stop,1631,509,groq,AAA-Screening_CPG.md,True,True,True,True
-Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,gpt-oss-20b,False,0.45562171936035156,"None – all numeric thresholds, intervals, and value‑set references match the CPG, and the logical structure (AND/NOT) correctly implements the inclusion/exclusion criteria.",,"**1. AGE THRESHOLDS**  
+Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,gpt-oss-20b,True,0.45562171936035156,,,"**1. AGE THRESHOLDS**  
 - CPG: Age ≥ 18 years  
 - ELM: Age ≥ 18 years  
 **Result:** MATCH  
@@ -422,8 +422,8 @@ Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,gpt-oss-20b,False,0.4
 
 ### Verdict  
 **VALID:** YES  
-**ERRORS:** None – all numeric thresholds, intervals, and value‑set references match the CPG, and the logical structure (AND/NOT) correctly implements the inclusion/exclusion criteria.",True,stop,588,367,groq,Alcohol-Misuse-Screening_CPG.md,True,True,False,True
-Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,False,1.004150390625,"None – the ELM implementation correctly reflects the CPG’s numeric thresholds, time‑interval logic, and value‑set reference, and the logical structure (AND/NOT) implements the inclusion/exclusion criteria as specified.",,"**1. AGE THRESHOLDS**  
+**ERRORS:** None – all numeric thresholds, intervals, and value‑set references match the CPG, and the logical structure (AND/NOT) correctly implements the inclusion/exclusion criteria.",True,stop,588,367,groq,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
+Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,True,1.004150390625,,,"**1. AGE THRESHOLDS**  
 - Age ≥ 65 years – **match**  
 
 **2. TIME INTERVALS**  
@@ -436,7 +436,7 @@ Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,False
 
 **Verdict**  
 **VALID:** YES  
-**ERRORS:** None – the ELM implementation correctly reflects the CPG’s numeric thresholds, time‑interval logic, and value‑set reference, and the logical structure (AND/NOT) implements the inclusion/exclusion criteria as specified.",True,stop,3091,938,groq,Falls-Prevention-Screening_CPG.md,True,True,False,True
+**ERRORS:** None – the ELM implementation correctly reflects the CPG’s numeric thresholds, time‑interval logic, and value‑set reference, and the logical structure (AND/NOT) implements the inclusion/exclusion criteria as specified.",True,stop,3091,938,groq,Falls-Prevention-Screening_CPG.md,True,True,True,True
 Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,gpt-oss-20b,True,0.7491295337677002,,,"**1. AGE THRESHOLDS**  
 - Age ≥ 18 years – **match**
 
@@ -451,7 +451,7 @@ Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,gpt-oss-20b,True,0.74912953
 **Verdict**  
 **VALID:** YES  
 **ERRORS:** None",True,stop,2004,600,groq,Tobacco-Use-Screening_CPG.md,True,True,True,True
-Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,gpt-oss-20b,False,0.6411914825439453,,,"**1. AGE THRESHOLDS**  
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,gpt-oss-20b,False,0.6411914825439453,Age threshold lower bound incorrect (60 vs 45).; Screening lookback interval incorrect (2 years vs 1 year).,,"**1. AGE THRESHOLDS**  
 - CPG: 45 ≤ Age ≤ 75  
 - ELM: 60 ≤ Age ≤ 75  
 **Result:** **Mismatch** – the lower bound is 60 instead of 45.
@@ -799,7 +799,7 @@ IPF-Screening.json,IPF-ScreeningIE,gpt-oss-20b,True,1.2411036491394043,,,"**1. A
 
 - **VALID:** **YES**  
 - **ERRORS:** None – all numeric thresholds, time intervals, value‑set references, and logical operators correctly implement the CPG decision logic.",True,stop,2476,1049,groq,IPF-Screening_CPG.md,True,True,True,True
-IPF-Screening-WrongCT.json,IPF-Screening,gpt-oss-20b,False,2.07385516166687,"CPG requires exclusion when a *confirmed active* CTD is present.; ELM defines `Connective Tissue Disorders (SNOMED)` as **NOT EXISTS** of a confirmed active CTD, and then uses this in the exclusion clause.; Consequently, patients with a CTD are *not* flagged as excluded, violating the CPG.; Because the CTD condition is inverted, `InPopulation` may incorrectly include patients with CTD, leading to inappropriate referrals.",,"**1. AGE THRESHOLDS**  
+IPF-Screening-WrongCT.json,IPF-Screening,gpt-oss-20b,False,2.07385516166687,"**Connective Tissue Disorder (CTD) logic inverted**; CPG requires exclusion when a *confirmed active* CTD is present.; ELM defines `Connective Tissue Disorders (SNOMED)` as **NOT EXISTS** of a confirmed active CTD, and then uses this in the exclusion clause.; Consequently, patients with a CTD are *not* flagged as excluded, violating the CPG.; **Resulting InPopulation logic**; Because the CTD condition is inverted, `InPopulation` may incorrectly include patients with CTD, leading to inappropriate referrals.",,"**1. AGE THRESHOLDS**  
 - CPG: Age ≥ 60 years  
 - ELM: `Age Range` defined as Patient’s age in years ≥ 60  
 **Result:** ✅ Match  

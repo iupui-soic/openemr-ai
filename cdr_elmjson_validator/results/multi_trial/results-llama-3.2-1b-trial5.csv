@@ -1559,7 +1559,7 @@ Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Scre
 - **Errors**
   - null -> null
   The values in the CPG are null and null, while the ELM implementation uses null. The values are not exactly the same.",True,843,False,local,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,False,False
-Anxiety-Screening.json,Anxiety_Screening_CDS,llama-3.2-1b,5,False,2.4601385593414307,"[describe specific mismatches between ELM and CPG]; Update the ELM implementation to use the correct numeric values and logical operators.; Update the ELM implementation to use the correct logical operators for the ""Has Recent Anxiety Screening"" and ""InPopulation"" conditions.",,"## Response:
+Anxiety-Screening.json,Anxiety_Screening_CDS,llama-3.2-1b,5,True,2.4601385593414307,,,"## Response:
 
 VALID: YES
 
@@ -1584,7 +1584,7 @@ Update the ELM implementation to correct the numeric value mismatches and logica
 
 ## Response Format (continued):
 VALID: YES
-ERRORS: None",True,754,False,local,Anxiety-Screening_CPG.md,True,True,True,False
+ERRORS: None",True,754,False,local,Anxiety-Screening_CPG.md,True,True,False,False
 HIV-Screening.json,HIV_Screening_CDS,llama-3.2-1b,5,True,35.032641887664795,,,"VALID: YES
 
 ### Numeric Value Mismatches:

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 Run Gemma 4 26B A4B and Gemma 4 31B experiments via Unsloth GGUF Q4_K_M
-on Modal L40S, replacing the earlier OpenRouter bf16 and vLLM MXFP4/NF4
+on Modal A100-80GB, replacing the earlier OpenRouter bf16 and vLLM MXFP4/NF4
 attempts (both of which had model-specific blockers for 26B A4B MoE).
 
 Precision: GGUF Q4_K_M (llama.cpp K-quant, 4-bit storage / fp16 compute).
 This is the community-standard 4-bit format for Gemma 4 deployment —
 what users actually run on consumer GPUs, Ollama, LM Studio, etc. Both
-Gemma 4 variants at the same quantization and same hardware (Modal L40S)
+Gemma 4 variants at the same quantization and same hardware (Modal A100-80GB)
 for clean internal consistency.
 
 Writes per-trial CSVs to:
@@ -159,7 +159,7 @@ def demux_results(items, answers_by_id, skipped_ids, model_id, n_trials, conditi
                     ans = answers_by_id.get(pid)
                     if ans is None:
                         base.update({
-                            "valid": False,
+                            "valid": None,
                             "errors": ["Modal batch result missing"],
                             "warnings": [],
                             "source": "error",
@@ -167,7 +167,7 @@ def demux_results(items, answers_by_id, skipped_ids, model_id, n_trials, conditi
                         })
                     elif ans.get("error"):
                         base.update({
-                            "valid": False,
+                            "valid": None,
                             "errors": [f"GGUF error: {ans['error']}"],
                             "warnings": [],
                             "source": "error",
@@ -195,7 +195,7 @@ def demux_results(items, answers_by_id, skipped_ids, model_id, n_trials, conditi
 
 def summarize(by_cond_trial, model_id):
     print("\n" + "=" * 70)
-    print(f"  {model_id} — Modal L40S GGUF Q4_K_M results")
+    print(f"  {model_id} — Modal A100-80GB GGUF Q4_K_M results")
     print("=" * 70)
     for condition in ABLATION_CONDITIONS:
         trial_accs = []

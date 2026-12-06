@@ -110,10 +110,12 @@ def read(pattern, **extra):
     d["expected_valid"] = d["expected_valid"].astype(bool)
     # Files written since the parser was corrected hold the raw answer. An answer
     # with no verdict line has an empty "valid" there, and so does an empty
-    # answer (a reasoning model that used its whole token limit). Both are
-    # scored as wrong on every case, so they get the verdict opposite to the label.
+    # answer (a reasoning model that used its whole token limit) or a provider
+    # error row. All are scored as wrong on every case, so they get the verdict
+    # opposite to the label.
     has_raw = d["has_raw"]
-    d["unparsed"] = has_raw & d["valid"].isna()
+    is_err = d["source"].eq("error") if "source" in d.columns else False
+    d["unparsed"] = (has_raw & d["valid"].isna()) | is_err
     d["valid"] = d["valid"].where(~d["unparsed"], ~d["expected_valid"]).astype(bool)
     d["valid_rescored"] = [v if raw else rescore_row(v, e)
                            for v, e, raw in zip(d["valid"], d["errors"], has_raw)]
@@ -185,39 +187,86 @@ def add_holm(rows):
     return rows
 
 
-def refresh_summary(multi):
-    """Rewrite the rows of multi_trial_summary.csv for the models that were run again.
+NO_TEMP_MODELS = {"gpt-5.4-mini", "kimi-k3.1-pro", "amazon-ergo"}
 
-    The other rows are left as the runners wrote them. A rerun model is one whose
-    trial files hold the raw answer. A model with no row yet gets one.
+
+def refresh_summary(multi, ablation):
+    """Rewrite summary CSVs from the stored trial files so they cannot drift.
+
+    Refreshes multi_trial_summary.csv (preserving accurate temperature metadata),
+    per_case_stability.csv (all models), and ablation_multi_trial_summary.csv
+    (all larger models x 4 conditions).
     """
     path = RESULTS / "multi_trial" / "multi_trial_summary.csv"
     summary = pd.read_csv(path, dtype=str)
-    for model, g in multi[multi["raw_response"].notna()].groupby("model"):
-        per_trial = g.groupby("trial")["correct"].agg(["sum", "mean"])
-        acc = per_trial["mean"].round(4)
-        row = {"model": model, "n_trials": str(len(per_trial)), "temperature": "0.1",
-               "mean_accuracy": repr(round(float(acc.mean()), 5)), "std_accuracy": repr(float(acc.std(ddof=1))),
-               "min_accuracy": repr(float(acc.min())), "max_accuracy": repr(float(acc.max())),
-               "per_trial_correct": str([int(x) for x in per_trial["sum"]]),
-               "per_trial_accuracy": str([float(x) for x in acc])}
-        if (summary["model"] == model).any():
-            summary.loc[summary["model"] == model, list(row)] = list(row.values())
-        else:  # a model added after the runners wrote the file
-            summary = pd.concat([summary, pd.DataFrame([row])], ignore_index=True)
-    summary.to_csv(path, index=False, lineterminator="\r\n")  # as the runners write it
+    for model, g in multi.groupby("model"):
+        temp = "default" if model in NO_TEMP_MODELS else "0.1"
+        if g["raw_response"].notna().any() or model in NO_TEMP_MODELS or not (summary["model"] == model).any():
+            per_trial = g.groupby("trial")["correct"].agg(["sum", "mean"])
+            acc = per_trial["mean"].round(4)
+            row = {"model": model, "n_trials": str(len(per_trial)), "temperature": temp,
+                   "mean_accuracy": repr(round(float(acc.mean()), 5)), "std_accuracy": repr(float(acc.std(ddof=1))),
+                   "min_accuracy": repr(float(acc.min())), "max_accuracy": repr(float(acc.max())),
+                   "per_trial_correct": str([int(x) for x in per_trial["sum"]]),
+                   "per_trial_accuracy": str([float(x) for x in acc])}
+            if (summary["model"] == model).any():
+                summary.loc[summary["model"] == model, list(row)] = list(row.values())
+            else:
+                summary = pd.concat([summary, pd.DataFrame([row])], ignore_index=True)
+    summary.to_csv(path, index=False, lineterminator="\r\n")
+
+    # Refresh per_case_stability.csv across all models
+    stab_rows = []
+    for (model, case), g in multi.groupby(["model", "file"]):
+        vals = g["correct"].astype(bool).tolist()
+        stab_rows.append({
+            "model": model,
+            "case": case,
+            "n_trials": len(vals),
+            "n_correct": sum(vals),
+            "agreement_rate": round(sum(vals) / len(vals), 4),
+            "stable": len(set(vals)) == 1,
+        })
+    pd.DataFrame(stab_rows).to_csv(
+        RESULTS / "multi_trial" / "per_case_stability.csv", index=False, lineterminator="\r\n")
+
+    # Refresh ablation_multi_trial_summary.csv across all ablation models
+    cond_order = ["full", "no_cpg", "no_simplify", "no_cpg_no_simplify"]
+    abl_rows = []
+    for model in sorted(ablation["model"].unique()):
+        mg = ablation[ablation["model"] == model]
+        for cond in cond_order:
+            cg = mg[mg["ablation"] == cond]
+            if cg.empty:
+                continue
+            per_trial = cg.groupby("trial")["correct"].agg(["sum", "mean"])
+            accs = per_trial["mean"]
+            abl_rows.append({
+                "model": model,
+                "condition": cond,
+                "mean_accuracy": round(float(accs.mean()), 4),
+                "std_accuracy": round(float(accs.std(ddof=1)), 4),
+                "min_accuracy": round(float(accs.min()), 4),
+                "max_accuracy": round(float(accs.max()), 4),
+                "per_trial_correct": str([int(x) for x in per_trial["sum"]]),
+            })
+    pd.DataFrame(abl_rows).to_csv(
+        RESULTS / "ablation_multi_trial" / "ablation_multi_trial_summary.csv",
+        index=False, lineterminator="\r\n")
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
     multi = read("multi_trial/results-*-trial*.csv")
-    refresh_summary(multi)
     ablation = read("ablation_multi_trial/results-*-trial*.csv")
+    refresh_summary(multi, ablation)
     mode_of = lambda name, d: next(m for m in PROMPT_MODES if name.endswith(f"-{m}.csv"))  # noqa: E731
     prompts = read("prompts/results-*.csv", prompt_mode=mode_of)
 
     # 1. Rows the old parser read wrongly.
+    rescore_cols = ["result_set", "model", "condition", "rows", "rows_changed",
+                    "accuracy_stored", "accuracy_rescored"]
     rescore = []
     for label, d, keys in [("multi_trial", multi, ["model"]),
                            ("ablation_multi_trial", ablation, ["model", "ablation"]),
@@ -234,7 +283,7 @@ def main():
                     "accuracy_stored": round(100 * g["correct"].mean(), 1),
                     "accuracy_rescored": round(100 * g["correct_rescored"].mean(), 1),
                 })
-    pd.DataFrame(rescore).to_csv(OUT / "parser_rescore_41.csv", index=False)
+    pd.DataFrame(rescore, columns=rescore_cols).to_csv(OUT / "parser_rescore_41.csv", index=False)
 
     # 2. Per-model metrics, stored and re-scored.
     rows = []

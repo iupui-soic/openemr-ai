@@ -89,7 +89,7 @@ def run_one(client, model_id, groq_model, items, prompt_mode):
         else:
             prompt = build_prompt(item["elm_json"], item["library_name"],
                                   item["cpg_content"],
-                                  max_chars=MAX_PROMPT_CHARS_GROQ,
+                                  max_chars=None,
                                   prompt_mode=prompt_mode)
             start = time.time()
             try:
@@ -106,7 +106,7 @@ def run_one(client, model_id, groq_model, items, prompt_mode):
             except Exception as e:
                 print(f"  ERROR: {e}")
                 r = {"file": item["file_name"], "library": item["library_name"],
-                     "model": model_id, "valid": False,
+                     "model": model_id, "valid": None,
                      "errors": [f"API error: {str(e)[:200]}"],
                      "warnings": [], "source": "error",
                      "time_seconds": time.time() - start}
@@ -168,7 +168,7 @@ def run_one_local(model, tokenizer, model_id, items, prompt_mode, batch_size):
     for start in range(0, len(items), batch_size):
         batch = items[start:start + batch_size]
         prompts = [build_prompt(it["elm_json"], it["library_name"], it["cpg_content"],
-                                max_chars=MAX_PROMPT_CHARS_GROQ, prompt_mode=prompt_mode) for it in batch]
+                                max_chars=None, prompt_mode=prompt_mode) for it in batch]
         t0 = time.time()
         outs = generate_local(model, tokenizer, prompts)
         seconds = (time.time() - t0) / len(batch)

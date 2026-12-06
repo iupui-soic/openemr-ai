@@ -1,5 +1,5 @@
 file,library,model,valid,time_seconds,errors,warnings,raw_response,parse_ok,finish_reason,reasoning_chars,completion_tokens,prompt_tokens,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
-USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,amazon-ergo,False,31.067846298217773,,,"REASONING:
+USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,amazon-ergo,False,31.067846298217773,"**LDL exclusion boundary mismatch:** ELM uses `LDL > 190 mg/dL`; CPG requires exclusion at `LDL-C >= 190 mg/dL`.; **Missing central risk-threshold logic:** No `10-year CVD risk >= 10%` Grade B condition and no `7.5% to <10%` Grade C pathway are present in the supplied implementation.; **Incomplete risk-factor implementation:** Elevated total cholesterol is omitted, and hypertension does not implement BP ≥140/90 or antihypertensive medication use.; **Non-CPG LDL/HDL thresholds:** LDL >130 mg/dL and HDL <40 mg/dL are not specified by the supplied CPG and cannot be validated against it.; **Unresolved or malformed implementation elements:** Multiple `ValueSet ""?""` references remain, and the statin MedicationRequest expression contains anomalous query fragments.; **Incomplete verifiable decision structure:** The final inclusion `AND NOT exclusion` logic and expected CDS outputs are not provided; several additional non-CPG exclusions and lookback restrictions also require justification.",,"REASONING:
 
 ### 1. Numeric value comparison
 
@@ -190,7 +190,7 @@ Depression_screening.json,DepressionScreening_CDS,amazon-ergo,True,11.2611672878
 VALID: YES
 
 ERRORS: None",True,end_turn,0,4204,1708,bedrock,Depression_screening_CPG.md,True,True,True,True
-Osteoporosis screening.json,Osteoporosis_Screening_CDS,amazon-ergo,False,24.691123962402344,,,"REASONING:
+Osteoporosis screening.json,Osteoporosis_Screening_CDS,amazon-ergo,False,24.691123962402344,The recent-DEXA exclusion does not implement or verify the CPG’s **result-present** requirement and uses `issued` rather than clearly establishing the scan’s performance date.; The summarized female-sex logic does not reference the required **Female Administrative Sex value set OID**.; The recommendation rationale is not an exact match because it omits **“Grade B recommendation.”**; No numeric mismatches were found.,,"REASONING:
 
 **Numeric values**
 1. **ELM:** `In Demographic` requires age in years **>= 65**.  
@@ -290,7 +290,7 @@ VALID: NO
 
 ERRORS:
 - The HbA1c criterion is implemented as **>= 9 g%** instead of **>= 6.5%**, which can incorrectly exclude patients who meet the CPG criteria.",True,end_turn,0,1790,819,bedrock,Type-2-Diabetes-Diagnosis_CPG.md,True,True,True,False
-Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,amazon-ergo,False,12.122054815292358,,,"REASONING:
+Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,amazon-ergo,False,12.122054815292358,**Incomplete recent-Pap exclusion:** `Has Recent Pap Smear` lacks the CPG requirement that the Pap test have a result present. It also relies on `S.issued` rather than explicitly verifying the test’s performance date.; **Incomplete rationale:** The ELM omits the required clause recommending screening every **5 years** with hrHPV testing combined with cytology in women aged **30–65 years**.,,"REASONING:
 1. **Numeric values**
 
 | ELM value | Corresponding CPG requirement | Match? |
@@ -316,7 +316,7 @@ VALID: NO
 ERRORS:
 1. **Incomplete recent-Pap exclusion:** `Has Recent Pap Smear` lacks the CPG requirement that the Pap test have a result present. It also relies on `S.issued` rather than explicitly verifying the test’s performance date.
 2. **Incomplete rationale:** The ELM omits the required clause recommending screening every **5 years** with hrHPV testing combined with cytology in women aged **30–65 years**.",True,end_turn,0,4643,1013,bedrock,Cervical-Cancer-Screening_CPG.md,True,True,False,True
-Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,amazon-ergo,False,15.961985111236572,,,"REASONING:
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,amazon-ergo,False,15.961985111236572,The **>= 20 pack-year** smoking-history requirement is absent from the decision logic.; The **quit within the past 15 years** requirement is absent.; The active-only smoking-status condition does not correctly implement eligibility for **active or former smokers** and may exclude eligible former smokers.; The implemented rationale does not fully match the specified CPG rationale output.,,"REASONING:
 
 ### Numeric-value comparison
 
@@ -459,7 +459,7 @@ ERRORS:
 - Minimum age is **60 years** instead of **45 years**.
 - Recent-screening lookback is **2 years** instead of **1 year**.
 - Rationale is `null` when `InPopulation` is true instead of returning the CPG-required USPSTF rationale.",True,end_turn,0,3722,959,bedrock,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,True,False
-Anxiety-Screening.json,Anxiety_Screening_CDS,amazon-ergo,False,14.477591037750244,,,"REASONING:
+Anxiety-Screening.json,Anxiety_Screening_CDS,amazon-ergo,False,14.477591037750244,`Has Recent Anxiety Screening` uses a **6-month** lookback instead of the CPG-required **1-year** lookback.; `Rationale` is always `null`; the CPG-required rationale is missing when `InPopulation` is true.; The supplied implementation summary omits the required positive-case **Indicator** and **Source** outputs.,,"REASONING:
 
 **Numeric values**
 - **Age:** ELM requires `age in years >= 18`; the CPG requires age **18 years or older**. **Match.**
@@ -484,7 +484,7 @@ ERRORS:
 1. `Has Recent Anxiety Screening` uses a **6-month** lookback instead of the CPG-required **1-year** lookback.
 2. `Rationale` is always `null`; the CPG-required rationale is missing when `InPopulation` is true.
 3. The supplied implementation summary omits the required positive-case **Indicator** and **Source** outputs.",True,end_turn,0,5758,867,bedrock,Anxiety-Screening_CPG.md,True,True,True,False
-HIV-Screening.json,HIV_Screening_CDS,amazon-ergo,False,20.049561023712158,,,"REASONING:
+HIV-Screening.json,HIV_Screening_CDS,amazon-ergo,False,20.049561023712158,Age lower bound is **30 years** instead of **15 years**.; The required upper bound of **65 years** is missing.; `Rationale` returns null when screening is needed instead of returning the required CPG rationale.; The documented implementation does not specify the required `warning` indicator or source attribution.,,"REASONING:
 
 **Numeric value comparison**
 
@@ -510,7 +510,7 @@ ERRORS:
 2. The required upper bound of **65 years** is missing.
 3. `Rationale` returns null when screening is needed instead of returning the required CPG rationale.
 4. The documented implementation does not specify the required `warning` indicator or source attribution.",True,end_turn,0,3397,844,bedrock,HIV-Screening_CPG.md,True,True,True,False
-Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,amazon-ergo,False,9.357321977615356,,,"REASONING:
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,amazon-ergo,False,9.357321977615356,BMI threshold is **35 kg/m²** instead of **25 kg/m²**.; BMI evaluation does not use the **most recent** BMI measurement.; Glucose-test lookback is **1 year** instead of **3 years**.; The recent-test exclusion omits the CPG’s **“with a result present”** condition.; `Rationale` is always `null`; it should return the specified rationale when `InPopulation` is true.,,"REASONING:
 
 ### Numeric value comparison
 
@@ -561,7 +561,7 @@ ERRORS:
 - Lower inclusion age is **30 years** instead of **21 years**.
 - The recent-Pap exclusion does not require a **result to be present**.
 - The rationale omits the CPG’s **5-year hrHPV-plus-cytology** screening statement for women aged **30–65 years**.",True,end_turn,0,3820,1013,bedrock,Cervical-Cancer-Screening_CPG.md,True,True,True,False
-Depression-Screening-WrongLookback.json,DepressionScreening_CDS,amazon-ergo,False,10.052818775177002,,,"REASONING:
+Depression-Screening-WrongLookback.json,DepressionScreening_CDS,amazon-ergo,False,10.052818775177002,"Adult depression screening lookback is **3 months** instead of **1 year/12 months**.; Adolescent depression screening lookback is **3 months** instead of **1 year/12 months**.; The qualifying encounter requirement during the measurement period, using value set `2.16.840.1.113883.3.600.1916`, is absent from the population logic.",,"REASONING:
 
 ### Numeric values
 
@@ -629,7 +629,7 @@ REASONING: The recent-screening definition correctly uses the specified value se
 VALID: NO
 
 ERRORS: Age threshold mismatch—the ELM uses **>= 25 years**, while the CPG requires **>= 18 years**, incorrectly excluding eligible patients aged **18–24**.",True,end_turn,0,4914,917,bedrock,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
-Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,amazon-ergo,False,8.622719049453735,,,"## Numeric Value Comparison
+Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,amazon-ergo,False,8.622719049453735,"**DEXA lookback period mismatch:** ELM = 6 months; CPG = 2 years (24 months). Must be corrected to 2 years.; **Missing DEXA result requirement:** CPG only counts a DEXA scan within 2 years if a result is present; ELM checks `issued` date only, with no result-presence condition.; **Rationale text incomplete:** ELM rationale omits ""Grade B recommendation."" from the CPG-specified output.; **Minor:** `Is Female` uses a direct `gender.value = female` string comparison rather than the Female Administrative Sex value set (`2.16.840.1.113883.3.560.100.2`) as specified (semantically equivalent, but not value-set-based).",,"## Numeric Value Comparison
 
 | # | ELM Numeric Value | Location | CPG Counterpart | Match? |
 |---|---|---|---|---|
@@ -726,7 +726,7 @@ ERRORS:
 - Missing recent-screening exclusion. `Needs Tobacco Use Screening` should be equivalent to:  
   `[In Demographic] AND NOT [Has Recent Tobacco Screening]`
 - No numeric or value-set mismatches were found.",True,end_turn,0,3559,902,bedrock,Tobacco-Use-Screening_CPG.md,True,True,True,False
-Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,amazon-ergo,False,9.993362188339233,,,"REASONING:
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,amazon-ergo,False,9.993362188339233,"Missing executable **age <= 80 years** criterion.; Missing **>= 20 pack-year smoking history** criterion.; Smoking logic recognizes only `active` clinical status and does not implement the required former-smoker logic, including **quitting within the past 15 years**.; The true-case rationale does not match the full CPG-required rationale.",,"REASONING:
 
 **Numeric values**
 
@@ -754,7 +754,7 @@ ERRORS:
 2. Missing **>= 20 pack-year smoking history** criterion.
 3. Smoking logic recognizes only `active` clinical status and does not implement the required former-smoker logic, including **quitting within the past 15 years**.
 4. The true-case rationale does not match the full CPG-required rationale.",True,end_turn,0,3566,1135,bedrock,Lung-Cancer-Screening_CPG.md,True,True,True,False
-IPF-Screening.json,IPF-ScreeningIE,amazon-ergo,False,22.10214614868164,,,"### Numeric values
+IPF-Screening.json,IPF-ScreeningIE,amazon-ergo,False,22.10214614868164,`Amiodarones` incorrectly unions the amiodarone-specific retrieve with an unfiltered retrieve of all `MedicationStatement` resources. Remove that unfiltered union and restrict the predicate to active medication statements whose type is in the Amiodarones value set.,,"### Numeric values
 
 | ELM value | CPG requirement | Match? |
 |---|---|---|
@@ -818,7 +818,7 @@ VALID: NO
 ERRORS:
 - The confirmed-active connective tissue disorder existence test is incorrectly negated, reversing the CTD exclusion logic.
 - The amiodarone expression unions the value-set-restricted retrieve with an unrestricted medication-statement retrieve, defeating the amiodarone value-set restriction as written.",True,end_turn,0,6769,1657,bedrock,IPF-Screening_CPG.md,True,True,True,False
-AAA-Missing-SexRestriction.json,AAA_Screening_CDS,amazon-ergo,False,21.800553798675537,,,"### Numeric and value-set comparison
+AAA-Missing-SexRestriction.json,AAA_Screening_CDS,amazon-ergo,False,21.800553798675537,"**Missing male-sex inclusion criterion:** `Needs AAA Screening`, and consequently `InPopulation`, does not reference `Is Male`.; **Additional smoking-status restriction:** `active`/`resolved` filtering is not specified by the CPG and may exclude otherwise qualifying records.; **Additional prior-screening restriction:** Requiring `S.value` to be non-null may fail to recognize a performed screening recorded without a value.; **Rationale text differs from the CPG-specified output:** the implemented rationale omits the lifetime cigarette definition and Grade B statement.",,"### Numeric and value-set comparison
 
 | ELM value | CPG requirement | Match? |
 |---|---|---|

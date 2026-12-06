@@ -69,7 +69,7 @@ def run_single_trial(client, model_id, groq_model, items, trial_num,
                  "warnings": [], "source": "embedded", "time_seconds": 0}
         else:
             prompt = build_prompt(item["elm_json"], item["library_name"],
-                                  item["cpg_content"], max_chars=MAX_PROMPT_CHARS_GROQ,
+                                  item["cpg_content"], max_chars=None,
                                   prompt_mode=prompt_mode)
             start = time.time()
             try:
@@ -88,7 +88,7 @@ def run_single_trial(client, model_id, groq_model, items, trial_num,
                 print(f"  ERROR: {e}")
                 r = {"file": item["file_name"], "library": item["library_name"],
                      "model": model_id, "trial": trial_num,
-                     "valid": False,
+                     "valid": None,
                      "errors": [f"API error: {str(e)[:200]}"],
                      "warnings": [], "source": "error",
                      "time_seconds": time.time() - start}
@@ -161,7 +161,7 @@ def analyze_results(all_results, n_trials=N_TRIALS):
         print(f"  Per-trial accuracy: {[f'{a*100:.1f}%' for a in accs]}")
         print(f"  Mean: {accs.mean()*100:.1f}%  Std: {accs.std()*100:.1f}%  "
               f"Min: {accs.min()*100:.1f}%  Max: {accs.max()*100:.1f}%")
-        n_correct_per_trial = [int(a * 31) for a in accs]
+        n_correct_per_trial = [sum(1 for r in by_trial[t] if r["correct"]) for t in sorted(by_trial.keys())]
         print(f"  Correct counts: {n_correct_per_trial}")
 
         summary_rows.append({
@@ -192,7 +192,7 @@ def analyze_results(all_results, n_trials=N_TRIALS):
             for case, nc, nt in unstable:
                 print(f"    {case}: {nc}/{nt} correct")
         else:
-            print(f"  All 31 cases stable across {n_trials} trials")
+            print(f"  All {len(by_case)} cases stable across {n_trials} trials")
 
     # Save summary CSV
     summary_path = RESULTS_DIR / "multi_trial_summary.csv"
@@ -289,8 +289,9 @@ def main():
             if trial < num_trials:
                 time.sleep(2)
 
-    # Analyze
-    analyze_results(all_results, num_trials)
+    # Analyze (only overwrite full summaries on an unfiltered run)
+    if not args.model:
+        analyze_results(all_results, num_trials)
     print("\nDone.")
 
 

@@ -136,6 +136,7 @@ def truncate_elm_json(elm_json, max_chars):
     statements = library.get("statements", {})
     if statements:
         truncated_statements = {"def": []}
+        truncated["library"]["statements"] = truncated_statements
 
         for defn in statements.get("def", []):
             # Create a summary of the definition
@@ -145,7 +146,7 @@ def truncate_elm_json(elm_json, max_chars):
                 "accessLevel": defn.get("accessLevel"),
             }
 
-            # Check if we can include the full expression
+            # Check if we can include the full expression within the cumulative budget
             current_json = json.dumps(truncated, indent=2)
             full_defn_json = json.dumps(defn, indent=2)
 
@@ -158,8 +159,6 @@ def truncate_elm_json(elm_json, max_chars):
                 summary["expression_type"] = expr.get("type", "unknown")
                 summary["_truncated"] = True
                 truncated_statements["def"].append(summary)
-
-        truncated["library"]["statements"] = truncated_statements
 
     return truncated
 
@@ -431,8 +430,14 @@ _SPECIAL_TOKEN = re.compile(
 _THINK_BLOCK = re.compile(r'<think>.*?(?:</think>|$)', re.S | re.I)
 _VERDICT = re.compile(r'^VALID\s*:\s*(YES|NO|TRUE|FALSE)\b', re.I)
 _LIST_MARKER = re.compile(r'^(?:[-*+\u2022]\s+|\d+[.)]\s+)+')
+_BULLET_ITEM = re.compile(r'^(?:[-*+\u2022]\s+|\d+[.)]\s+)')
 _NONE_LIKE = re.compile(
-    r'^(none|n/?a|no errors?(?: found)?|no warnings?(?: found)?)\s*(?:[.;:,(\-]|$)',
+    r'^(?:none(?!\s+of\b)(?:\s+(?:found|detected|identified|demonstrated|observed|present)'
+    r'|\s+(?:affecting|in)\b[^.;]*)?'
+    r'|n/?a'
+    r'|no\s+errors?(?:\s+(?:found|detected|identified|demonstrated))?'
+    r'|no\s+warnings?(?:\s+(?:found|detected|identified|demonstrated))?)'
+    r'\s*(?:[.;:,(\-\u2013\u2014]|$)',
     re.I)
 
 
@@ -477,12 +482,15 @@ def parse_response(response):
             section = None
         elif upper.startswith('ERRORS:'):
             content = plain.split(':', 1)[1].strip()
-            # "ERRORS: None" closes the field. Bullets further down belong to an
-            # explanation the model added, not to the error list. Before
-            # 2026-12-06 they were read as errors, which turned "VALID: YES,
-            # ERRORS: None" plus an explanation into an invalid verdict.
-            section = 'errors' if content == '' or not is_none_like(content) else None
-            if not is_none_like(content):
+            # "ERRORS: None" closes the field and clears any draft errors captured
+            # earlier in the response. Bullets further down belong to an explanation
+            # the model added, not to the error list.
+            if is_none_like(content):
+                section = 'errors' if content == '' else None
+                if content != '':
+                    errors = []
+            else:
+                section = 'errors'
                 errors.append(content)
         elif upper.startswith('WARNINGS:'):
             content = plain.split(':', 1)[1].strip()
@@ -494,8 +502,8 @@ def parse_response(response):
             content = plain.split(':', 1)[1].strip()
             if content:
                 reasoning.append(content)
-        elif line.startswith('-') or line.startswith('*'):
-            item = line.lstrip('-*').strip()
+        elif _BULLET_ITEM.match(line):
+            item = _BULLET_ITEM.sub('', line).strip()
             if not is_none_like(item):
                 if section == 'warnings':
                     warnings.append(item)
@@ -609,7 +617,7 @@ def run_single_inference(elm_json, library_name, cpg_content, model, tokenizer, 
             except Exception as retry_error:
                 print(f"  Retry failed: {retry_error}")
                 return {
-                    "valid": False,
+                    "valid": None,
                     "errors": [f"GPU memory error (file too large for model): {str(e)[:100]}"],
                     "warnings": ["Consider using a smaller ELM file or API-based model"],
                     "source": "error",
@@ -796,7 +804,7 @@ def run_batch_groq_validation(items: list, model_name: str, model_id: str) -> li
                 except Exception as retry_error:
                     print(f"  Retry failed: {retry_error}")
                     result = {
-                        "valid": False,
+                        "valid": None,
                         "errors": [f"ELM file too large for {model_name} API limits"],
                         "warnings": ["Consider using a local model for large ELM files"],
                         "source": "error",
@@ -812,7 +820,7 @@ def run_batch_groq_validation(items: list, model_name: str, model_id: str) -> li
             else:
                 print(f"  Groq API error: {e}")
                 result = {
-                    "valid": False,
+                    "valid": None,
                     "errors": [f"Groq API error: {error_str[:200]}"],
                     "warnings": [],
                     "source": "error",

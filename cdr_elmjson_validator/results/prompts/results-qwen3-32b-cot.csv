@@ -1258,7 +1258,7 @@ VALID: NO
 ERRORS:  
 - **Age Threshold Mismatch**: ELM uses 75 years instead of the CPG's 65 years.  
 - **Incorrect Inclusion Criteria**: Patients aged 65–74 would be incorrectly excluded from the population in the ELM.",True,stop,2069,866,874,local,Falls-Prevention-Screening_CPG.md,True,True,True,False
-Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,qwen3-32b,False,40.72572600841522,,,"<think>
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,qwen3-32b,False,40.72572600841522,**Age Threshold Mismatch**: ELM uses 25 years instead of 18 years for inclusion criteria.; **Inclusion Criteria Error**: Incorrect age threshold affects the population logic.,,"<think>
 Okay, let's tackle this problem step by step. The task is to compare the ELM implementation against the CPG requirements for the Alcohol Misuse Screening Clinical Practice Guideline. I need to check if all numeric values like ages and time intervals match exactly and verify the logical structure.
 
 First, I'll start by looking at the numeric values in the ELM and their corresponding CPG requirements. 
@@ -1472,7 +1472,7 @@ VALID: NO
 ERRORS:  
 - Logical structure error: `InPopulation` in ELM does not include the exclusion of recent tobacco screening (i.e., `NOT Has Recent Tobacco Screening`).  
 - The ELM incorrectly defines `InPopulation` as only `[In Demographic]` (age >= 18), omitting the critical exclusion criterion.",True,stop,2066,889,842,local,Tobacco-Use-Screening_CPG.md,True,True,True,False
-Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,qwen3-32b,False,47.20447067419688,,,"<think>
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,qwen3-32b,False,47.20447067419688,Missing upper age limit of 80 in ELM logic.; Missing pack-years (20) and quit time (15 years) criteria in smoking history.; Incomplete implementation of inclusion criteria in logical structure.,,"<think>
 Okay, let's tackle this problem step by step. The user wants me to compare the ELM implementation against the CPG requirements for the Lung Cancer Screening Clinical Practice Guideline. I need to check numeric values and logical structure.
 
 First, I'll start with the numeric values. The CPG mentions age 50 to 80 years. In the ELM, the In Demographic is age >=50. Wait, the CPG says up to 80, but the ELM only checks if age is >=50. Oh, right, the CPG's inclusion criteria is age 50-80, so the ELM should have age between 50 and 80. But in the ELM, it's only checking age >=50. That's a problem. The upper limit of 80 isn't present in the ELM. So that's a mismatch.
@@ -1710,7 +1710,7 @@ REASONING:
 
 VALID: YES  
 ERRORS: None",True,stop,2110,1071,1091,local,AAA-Screening_CPG.md,True,True,False,False
-Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,qwen3-32b,False,47.20447067419688,,,"<think>
+Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,qwen3-32b,False,47.20447067419688,"**Missing Exclusion for Bipolar Disorder**: The ELM implementation does not include the check for an active bipolar disorder diagnosis in the final logic (`Needs Depression Screening`), which is explicitly required by the CPG.; **Incomplete Logical Structure**: The ELM's `Needs Depression Screening` logic is missing the `NOT Has Bipolar Diagnosis` condition, leading to incorrect eligibility determination.",,"<think>
 Okay, let's start by comparing the ELM implementation with the CPG requirements. First, I need to check all the numeric values like ages and time intervals to make sure they match exactly.
 
 Looking at the age threshold in the ELM: ""In Demographic"" is defined as age >= 12 years. The CPG's inclusion criteria also specify age 12 or older. That matches perfectly.

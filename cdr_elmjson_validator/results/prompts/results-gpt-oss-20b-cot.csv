@@ -1,5 +1,5 @@
 file,library,model,valid,time_seconds,errors,warnings,raw_response,parse_ok,finish_reason,reasoning_chars,completion_tokens,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
-USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,gpt-oss-20b,False,2.3119919300079346,,,"**Numeric values extracted from the ELM implementation**
+USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,gpt-oss-20b,False,2.3119919300079346,"10‑year CVD risk threshold (≥ 10 %) is not applied in the ELM logic.; 7.5 %‑< 10 % selective‑offer pathway is missing.; ASCVD risk calculation is not referenced or implemented.; Potential omission of some secondary‑prevention CVD conditions (e.g., prior stroke, PAD) in the exclusion logic, though not a numeric mismatch.",,"**Numeric values extracted from the ELM implementation**
 
 | ELM numeric value | CPG counterpart | Match? |
 |-------------------|-----------------|--------|
@@ -328,7 +328,7 @@ No numeric mismatches or logical inconsistencies are found.
 
 **VALID:** YES  
 **ERRORS:** None",True,stop,2028,1058,groq,Osteoporosis-Screening_CPG.md,True,True,True,True
-Hypertension-Screening.json,Hypertension-Screening,gpt-oss-20b,False,0.7871036529541016,,,"**Numeric Values Comparison**
+Hypertension-Screening.json,Hypertension-Screening,gpt-oss-20b,False,0.7871036529541016,Minimum Age threshold mismatch (25 vs 18).; Encounter look‑back period mismatch (6 months vs 12 months).,,"**Numeric Values Comparison**
 
 | ELM Value | CPG Counterpart | Match? |
 |-----------|-----------------|--------|
@@ -437,7 +437,7 @@ Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,gpt-oss-20b,False,1
 
 - **ERRORS**:  
   1. Missing check for the presence of a Pap test result (e.g., normal/abnormal) in the `Has Recent Pap Smear` definition.",True,stop,4348,1463,groq,Cervical-Cancer-Screening_CPG.md,True,True,False,True
-Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,gpt-oss-20b,False,1.2032463550567627,,,"**Numeric values in the ELM vs. CPG**
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,gpt-oss-20b,False,1.2032463550567627,"Smoking history logic does not include former smokers.; Smoking history logic does not check for ≥ 20 pack‑years.; Smoking history logic does not check for quit within the past 15 years.; Therefore, the ELM does not fully implement the CPG decision logic.",,"**Numeric values in the ELM vs. CPG**
 
 | ELM numeric value | CPG counterpart | Match? |
 |-------------------|-----------------|--------|
@@ -610,7 +610,7 @@ All numeric thresholds (age ≥ 18, 1‑year lookback) and the value set ide
 
 **VALID**: YES  
 **ERRORS**: None",True,stop,611,655,groq,Tobacco-Use-Screening_CPG.md,True,True,True,True
-Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,gpt-oss-20b,False,0.753593921661377,,,"**Numeric values in the ELM implementation vs. CPG requirements**
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,gpt-oss-20b,False,0.753593921661377,"Minimum age threshold mismatch (60 vs 45).; Lookback period mismatch (2 years vs 1 year).; Consequently, the inclusion logic does not match the CPG.",,"**Numeric values in the ELM implementation vs. CPG requirements**
 
 | ELM Value | CPG Counterpart | Match? |
 |-----------|-----------------|--------|
@@ -638,7 +638,7 @@ ERRORS:
 1. Minimum age threshold mismatch (60 vs 45).  
 2. Lookback period mismatch (2 years vs 1 year).  
 3. Consequently, the inclusion logic does not match the CPG.",True,stop,517,594,groq,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,True,False
-Anxiety-Screening.json,Anxiety_Screening_CDS,gpt-oss-20b,False,2.150768756866455,,,"**Numeric values in the ELM implementation**
+Anxiety-Screening.json,Anxiety_Screening_CDS,gpt-oss-20b,False,2.150768756866455,Time‑interval mismatch – ELM uses 6 months instead of 1 year.; Missing/incorrect rationale text for the recommended case.,,"**Numeric values in the ELM implementation**
 
 | ELM numeric value | CPG counterpart | Match? |
 |-------------------|-----------------|--------|
@@ -665,7 +665,7 @@ VALID: **NO**
 ERRORS:  
 1. Time‑interval mismatch – ELM uses 6 months instead of 1 year.  
 2. Missing/incorrect rationale text for the recommended case.",True,stop,6665,2016,groq,Anxiety-Screening_CPG.md,True,True,True,False
-HIV-Screening.json,HIV_Screening_CDS,gpt-oss-20b,False,0.926377534866333,,,"**Numeric Value Comparison**
+HIV-Screening.json,HIV_Screening_CDS,gpt-oss-20b,False,0.926377534866333,Age threshold mismatch (30 vs 15–65).; Logical structure for inclusion criteria incorrect.; Rationale output not implemented.,,"**Numeric Value Comparison**
 
 | ELM Value | CPG Counterpart | Match? |
 |-----------|-----------------|--------|
@@ -920,7 +920,7 @@ Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,gpt-oss-20b,Fal
 
 VALID: **NO**  
 ERRORS: Logical mismatch – `MeetsInclusionCriteria` uses `OR` instead of `AND` between Screening Age and Gender, violating the CPG requirement that all three conditions must be true.",True,stop,884,840,groq,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,False
-Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,gpt-oss-20b,False,0.887408971786499,,,"**Numeric Values**
+Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,gpt-oss-20b,False,0.887408971786499,`Needs Tobacco Use Screening` should be defined as `In Demographic AND NOT Has Recent Tobacco Screening`.; `InPopulation` should reflect the same combined condition.; The current implementation will incorrectly recommend screening for patients who have already been screened within the past year.,,"**Numeric Values**
 
 | ELM Value | CPG Counterpart | Match? |
 |-----------|-----------------|--------|
@@ -950,7 +950,7 @@ ERRORS:
 1. `Needs Tobacco Use Screening` should be defined as `In Demographic AND NOT Has Recent Tobacco Screening`.  
 2. `InPopulation` should reflect the same combined condition.  
 3. The current implementation will incorrectly recommend screening for patients who have already been screened within the past year.",True,stop,1084,783,groq,Tobacco-Use-Screening_CPG.md,True,True,True,False
-Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,gpt-oss-20b,False,1.138554573059082,,,"**Numeric Value Comparison**
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,gpt-oss-20b,False,1.138554573059082,Missing age ≤ 80 years check.; No enforcement of ≥ 20 pack‑years.; No enforcement of quit within 15 years.; No enforcement of active smoker status (or proper distinction between active and former smoker).,,"**Numeric Value Comparison**
 
 | ELM Numeric Value | CPG Counterpart | Match? |
 |-------------------|-----------------|--------|
@@ -1176,7 +1176,7 @@ REASONING:
 **ERRORS:**  
 - `Needs Falls Prevention Screening` uses `AND` instead of `AND NOT` for `Has Recent Falls Assessment`.  
 - `InPopulation` is defined incorrectly, leading to reversed recommendation logic.",True,stop,1782,919,groq,Falls-Prevention-Screening_CPG.md,True,True,True,False
-Depression-WrongNesting.json,DepressionScreening_CDS,gpt-oss-20b,False,4.005944013595581,,,"**Numeric values comparison**
+Depression-WrongNesting.json,DepressionScreening_CDS,gpt-oss-20b,False,4.005944013595581,Incorrect logical operator for exclusion criteria (`NOT (A AND B)` instead of `NOT A AND NOT B`).; Missing encounter qualification check.,,"**Numeric values comparison**
 
 | ELM value | CPG counterpart | Match? |
 |-----------|-----------------|--------|

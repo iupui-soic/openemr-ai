@@ -587,7 +587,7 @@ The user wants me to compare the provided ELM implementation for the Osteoporosi
 
 **Final Response:** VALID: YES, ERRORS: None.<unused95>VALID: YES
 ERRORS: None",True,1637,False,local,Osteoporosis-Screening_CPG.md,True,True,True,True
-Hypertension-Screening.json,Hypertension-Screening,medgemma-1.5-4b,2,False,39.92553925514221,,,"<unused94>thought
+Hypertension-Screening.json,Hypertension-Screening,medgemma-1.5-4b,2,False,39.92553925514221,"**Minimum Age:** The ELM implementation uses `Minimum Age >= 25 years`, while the CPG requirement is `Minimum Age >= 18 years`.; **Encounter Lookback Period:** The ELM implementation uses a lookback period of `6 months`, while the CPG requirement is `1 year (12 months)`.",,"<unused94>thought
 The user wants me to compare the provided ELM implementation against the Hypertension Screening CPG requirements.
 
 **CPG Requirements:**
@@ -1235,7 +1235,7 @@ All numeric values (Age >= 18, 1 year) and logical structures (AND/NOT, inclusio
 **Final Answer:** VALID: YES
 ERRORS: None<unused95>VALID: YES
 ERRORS: None",True,816,False,local,Tobacco-Use-Screening_CPG.md,True,True,True,True
-Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,medgemma-1.5-4b,2,False,55.333932876586914,,,"<unused94>thought
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,medgemma-1.5-4b,2,False,55.333932876586914,"**Age Thresholds:** The ELM uses `Minimum Age` = 60 years AND `Minimum Age` = 75 years, while the CPG specifies the age range as 45 to 75 years.; **Time Intervals:** The ELM uses `Has Recent Colorectal Screening` = 2 years, while the CPG specifies ""within the past 1 year"".; **Decision Logic:** The ELM's `MeetsInclusionCriteria` logic is incorrect. It combines the age range (`Minimum Age`) with the *negation* of the recent screening check, but it misses the age range check entirely. The CPG requires *both* the age range *and* the negative screening check.; **Recommendation Output:** The ELM's recommendation logic is incomplete. It only recommends screening when `InPopulation` is true, but it doesn't provide a null recommendation when `InPopulation` is false, as required by the CPG.",,"<unused94>thought
 The user wants me to compare the provided ELM implementation against the CPG requirements for colorectal cancer average-risk screening.
 
 **CPG Requirements Breakdown:**
@@ -1545,7 +1545,7 @@ The user wants me to compare the provided ELM implementation against the CPG req
 
 **Final Response:** VALID: YES, ERRORS: None.<unused95>VALID: YES
 ERRORS: None",True,1143,False,local,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
-Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,medgemma-1.5-4b,2,False,42.93190932273865,,,"<unused94>thought
+Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,medgemma-1.5-4b,2,False,42.93190932273865,"**Age Thresholds:** The ELM implementation uses `Age >= 30 years` and `Age <= 65 years` in `In Demographic`, while the CPG requires `Age >= 21 years` and `Age <= 65 years`. The ELM incorrectly includes the age threshold of 30.; **Decision Logic:** The ELM definition `Needs Cervical Cancer Screening` uses `[In Demographic]` which includes `Age >= 30 years`, while the CPG requires `Age >= 21 years` as part of the inclusion criteria. The ELM incorrectly includes the age threshold of 30 in the decision logic.",,"<unused94>thought
 The user wants me to compare the provided ELM implementation against the CPG requirements for cervical cancer screening.
 
 **CPG Requirements Breakdown:**
@@ -1618,7 +1618,7 @@ The ELM implementation does not correctly implement the CPG requirements due to 
 ERRORS:
 1.  **Age Thresholds:** The ELM implementation uses `Age >= 30 years` and `Age <= 65 years` in `In Demographic`, while the CPG requires `Age >= 21 years` and `Age <= 65 years`. The ELM incorrectly includes the age threshold of 30.
 2.  **Decision Logic:** The ELM definition `Needs Cervical Cancer Screening` uses `[In Demographic]` which includes `Age >= 30 years`, while the CPG requires `Age >= 21 years` as part of the inclusion criteria. The ELM incorrectly includes the age threshold of 30 in the decision logic.",True,932,False,local,Cervical-Cancer-Screening_CPG.md,True,True,True,False
-Depression-Screening-WrongLookback.json,DepressionScreening_CDS,medgemma-1.5-4b,2,False,67.46689891815186,,,"<unused94>thought
+Depression-Screening-WrongLookback.json,DepressionScreening_CDS,medgemma-1.5-4b,2,False,67.46689891815186,"**Missing Rationale:** The ELM provides a rationale only when screening is *not* needed. The CPG requires a rationale when screening *is* needed.; **Missing Encounter Type Check:** The ELM logic for `Needs Depression Screening` does not explicitly check if the encounter type is ""Encounter to Screen for Depression"", which is a requirement from the CPG's Inclusion Criteria.",,"<unused94>thought
 The user wants me to compare the provided ELM implementation against the CPG requirements for Depression Screening.
 
 **CPG Requirements Breakdown:**
@@ -1748,7 +1748,7 @@ Therefore, the ELM implementation has errors.<unused95>VALID: NO
 ERRORS:
 1.  **Missing Rationale:** The ELM provides a rationale only when screening is *not* needed. The CPG requires a rationale when screening *is* needed.
 2.  **Missing Encounter Type Check:** The ELM logic for `Needs Depression Screening` does not explicitly check if the encounter type is ""Encounter to Screen for Depression"", which is a requirement from the CPG's Inclusion Criteria.",True,1630,False,local,Depression_screening_CPG.md,True,True,True,False
-Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,medgemma-1.5-4b,2,False,52.8387246131897,,,"<unused94>thought
+Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,medgemma-1.5-4b,2,False,52.8387246131897,"**Age Threshold Mismatch:** The CPG requires screening for patients **65 years or older** (CPG: ""Age >= 65 years""). The ELM implementation uses a threshold of **75 years or older** in the `In Demographic` definition (`Patient's age in years >= 75 (Integer)`). This is a mismatch.",,"<unused94>thought
 The user wants me to compare the provided ELM implementation against the CPG requirements for falls prevention screening.
 
 **CPG Requirements:**
@@ -1836,7 +1836,7 @@ There is one mismatch:
 Therefore, the ELM implementation does not fully match the CPG requirements.<unused95>VALID: NO
 ERRORS:
 1.  **Age Threshold Mismatch:** The CPG requires screening for patients **65 years or older** (CPG: ""Age >= 65 years""). The ELM implementation uses a threshold of **75 years or older** in the `In Demographic` definition (`Patient's age in years >= 75 (Integer)`). This is a mismatch.",True,846,False,local,Falls-Prevention-Screening_CPG.md,True,True,True,False
-Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,medgemma-1.5-4b,2,False,45.430654764175415,,,"<unused94>thought
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,medgemma-1.5-4b,2,False,45.430654764175415,"**Age Threshold:** The ELM uses `In Demographic` which requires Patient's age >= 25 years, while the CPG requires Age >= 18 years.; **Decision Logic:** The ELM's logic `[In Demographic] AND NOT ([Has Recent Alcohol Screening])` does not match the CPG's logic `MeetsInclusionCriteria` which is `ALL of the following must be true: 1. Age >= 18 years AND 2. AND No alcohol misuse screening (AUDIT-C or equivalent) performed in the past 1 year`. The ELM's `In Demographic` (Age >= 25) is not the same as the CPG's Age >= 18. The ELM's `Has Recent Alcohol Screening` is not the same as the CPG's NOT (Screening performed in the past 1 year).; **Rationale Detail:** The CPG rationale includes ""provide persons engaged in risky or hazardous drinking with brief behavioral counseling interventions"", which is not included in the ELM rationale.",,"<unused94>thought
 The user wants me to compare the provided ELM implementation against the CPG requirements for alcohol misuse screening.
 
 **CPG Requirements Breakdown:**
@@ -2078,7 +2078,7 @@ ERRORS: [describe specific value mismatches between ELM and CPG]
 ERRORS:
 - Age Threshold: The ELM uses Age >= 55 years, while the CPG requires Age >= 65 years.
 - Decision Logic: The ELM's definition of `InPopulation` (`Needs AAA Screening`) is different from the CPG's definition (`MeetsInclusionCriteria` AND NOT Prior Screening). The ELM includes `In Demographic` in its `Needs AAA Screening` definition, which is not explicitly part of the CPG's `MeetsInclusionCriteria`.",True,1045,False,local,AAA-Screening_CPG.md,True,True,True,False
-Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,medgemma-1.5-4b,2,False,48.31282353401184,,,"<unused94>thought
+Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,medgemma-1.5-4b,2,False,48.31282353401184,"**MeetsInclusionCriteria Logic:** The ELM's `MeetsInclusionCriteria` definition uses OR logic for `Screening Age` and `Gender`, and AND logic for `Mammogram`. The CPG requires ALL three conditions (Age >= 40, Gender = female, Mammogram = NOT performed in past 1 year) to be true, using AND logic. The ELM's logic is incorrect.; **Mammogram Logic:** The ELM's `Mammogram` definition checks if the procedure is null (`IsNull(...)`), which means it checks if the procedure *was* performed in the past year. The CPG requires the opposite: the procedure *was not* performed in the past year (`NOT IsNull(...)`). The ELM's logic is incorrect.",,"<unused94>thought
 The user wants me to compare the provided ELM implementation for the Breast Cancer Screening CPG against the CPG requirements.
 
 **CPG Requirements:**

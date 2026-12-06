@@ -274,7 +274,7 @@ def run_single_trial(infer_fn, items, model_id, trial_num):
                  "warnings": [], "source": "embedded", "time_seconds": 0}
         else:
             prompt = build_prompt(item["elm_json"], item["library_name"],
-                                  item["cpg_content"], max_chars=MAX_PROMPT_CHARS)
+                                  item["cpg_content"], max_chars=None)
             start = time.time()
             try:
                 answer = infer_fn(prompt)
@@ -292,7 +292,7 @@ def run_single_trial(infer_fn, items, model_id, trial_num):
                 print(f"  ERROR: {e}")
                 r = {"file": item["file_name"], "library": item["library_name"],
                      "model": model_id, "trial": trial_num,
-                     "valid": False,
+                     "valid": None,
                      "errors": [f"API error: {str(e)[:200]}"],
                      "warnings": [], "source": "error",
                      "time_seconds": time.time() - start}

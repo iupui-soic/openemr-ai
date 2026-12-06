@@ -307,7 +307,7 @@ def run_single_trial(infer_fn, items, model_id, ablation_mode, trial_num):
                  "warnings": [], "source": "embedded", "time_seconds": 0}
         else:
             prompt = build_prompt(item["elm_json"], item["library_name"],
-                                  item["cpg_content"], max_chars=MAX_PROMPT_CHARS,
+                                  item["cpg_content"], max_chars=None,
                                   ablation_mode=ablation_mode)
             start = time.time()
             try:
@@ -326,7 +326,7 @@ def run_single_trial(infer_fn, items, model_id, ablation_mode, trial_num):
                 r = {"file": item["file_name"], "library": item["library_name"],
                      "model": model_id, "trial": trial_num,
                      "ablation": ablation_mode,
-                     "valid": False,
+                     "valid": None,
                      "errors": [f"API error: {str(e)[:200]}"],
                      "warnings": [], "source": "error",
                      "time_seconds": time.time() - start}

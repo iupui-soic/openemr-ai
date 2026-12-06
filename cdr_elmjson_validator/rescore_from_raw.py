@@ -48,7 +48,8 @@ def main():
 
     paths = sorted({p for pattern in (args.files or [str(HERE / d) for d in DEFAULT])
                     for p in glob.glob(pattern)})
-    total = 0
+    total_verdicts = 0
+    total_rows = 0
     for path in paths:
         with open(path, newline="") as f:
             reader = csv.DictReader(f)
@@ -56,28 +57,43 @@ def main():
         if "raw_response" not in fields:
             continue
         changed = 0
+        verdicts = 0
         for row in rows:
-            if not row["raw_response"]:
+            raw = row.get("raw_response")
+            if raw is None or (raw == "" and row.get("source") in ("embedded", "error")):
                 continue
-            parsed = parse(row["raw_response"])
-            if parsed["valid"] == as_bool(row["valid"]):
+            parsed = parse(raw)
+            new_valid = "" if parsed["valid"] is None else str(parsed["valid"])
+            new_errors = "; ".join(parsed["errors"])
+            new_warnings = "; ".join(parsed["warnings"])
+            new_parse_ok = str(parsed["parse_ok"])
+            new_correct = str(parsed["valid"] == as_bool(row["expected_valid"]))
+            if (new_valid == row["valid"] and new_errors == row.get("errors", "")
+                    and new_warnings == row.get("warnings", "")
+                    and new_parse_ok == row.get("parse_ok", new_parse_ok)):
                 continue
+            verdict_changed = new_valid != row["valid"]
             changed += 1
+            if verdict_changed:
+                verdicts += 1
             was = row["valid"] or "no verdict"
-            row["valid"] = "" if parsed["valid"] is None else str(parsed["valid"])
-            row["errors"] = "; ".join(parsed["errors"])
-            row["warnings"] = "; ".join(parsed["warnings"])
-            row["parse_ok"] = str(parsed["parse_ok"])
-            row["correct"] = str(parsed["valid"] == as_bool(row["expected_valid"]))
-            print(f"  {Path(path).name}: {row['file']}: {was} -> {row['valid'] or 'no verdict'}"
-                  f" (expected {row['expected_valid']})")
-        total += changed
+            row["valid"] = new_valid
+            row["errors"] = new_errors
+            row["warnings"] = new_warnings
+            row["parse_ok"] = new_parse_ok
+            row["correct"] = new_correct
+            if verdict_changed:
+                print(f"  {Path(path).name}: {row['file']}: {was} -> {row['valid'] or 'no verdict'}"
+                      f" (expected {row['expected_valid']})")
+        total_verdicts += verdicts
+        total_rows += changed
         if changed and args.write:
             with open(path, "w", newline="") as f:
                 writer = csv.DictWriter(f, fieldnames=fields)
                 writer.writeheader()
                 writer.writerows(rows)
-    print(f"{total} verdict(s) differ in {len(paths)} file(s)" + ("" if args.write or not total else ". Run with --write to apply."))
+    print(f"{total_verdicts} verdict(s) and {total_rows} row(s) differ in {len(paths)} file(s)"
+          + ("" if args.write or not total_rows else ". Run with --write to apply."))
 
 
 if __name__ == "__main__":

@@ -99,7 +99,7 @@ Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,gpt-oss-1
 **ERRORS:** **None**  
 
 All numeric thresholds, time intervals, logical operators, and value‑set references in the ELM implementation align exactly with the Clinical Practice Guideline requirements.",True,stop,1936,823,groq,Chlamydia_Screening_CPG.md,True,True,True,True
-Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,gpt-oss-120b,False,1.2120187282562256,"None – all numeric thresholds, time intervals, value‑set references, and logical operators (AND/NOT) correctly implement the Clinical Practice Guideline.",,"**1. AGE THRESHOLDS**  
+Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,gpt-oss-120b,True,1.2120187282562256,,,"**1. AGE THRESHOLDS**  
 - Required: Age ≥ 18 years (Screening Age) – **MATCH** (ELM defines *Screening Age* as “Patient's age in years ≥ 18 (Integer)”).  
 
 **2. TIME INTERVALS**  
@@ -113,7 +113,7 @@ Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Fol
 ### Verdict
 **VALID:** **YES**  
 
-**ERRORS:** **None** – all numeric thresholds, time intervals, value‑set references, and logical operators (AND/NOT) correctly implement the Clinical Practice Guideline.",True,stop,1120,531,groq,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,False,True
+**ERRORS:** **None** – all numeric thresholds, time intervals, value‑set references, and logical operators (AND/NOT) correctly implement the Clinical Practice Guideline.",True,stop,1120,531,groq,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
 Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,gpt-oss-120b,True,0.9612166881561279,,,"**1. AGE THRESHOLDS**  
 - Screening Age ≥ 40 years – **MATCH** (ELM uses “Patient’s age in years >= 40”)
 
@@ -308,7 +308,7 @@ Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,gpt-oss-120b,False,1.30
 2. **Mis‑labeling of threshold as a “time interval”** – The ELM summary places the HbA1c numeric cutoff under “Time Intervals,” which is inaccurate; the CPG does not define any look‑back period for this test.  
 
 All other elements (age rule and value‑set reference) are correctly implemented.",True,stop,665,574,groq,Type-2-Diabetes-Diagnosis_CPG.md,True,True,True,False
-Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,gpt-oss-120b,False,1.027625322341919,"None – all numeric thresholds, time intervals, value‑set references, and logical operators (AND/NOT) correctly implement the CPG decision logic.",,"**1. AGE THRESHOLDS**  
+Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,gpt-oss-120b,True,1.027625322341919,,,"**1. AGE THRESHOLDS**  
 - Age ≥ 21 years – **match** (CPG: “Age ≥ 21 years”; ELM: “Patient's age in years ≥ 21”)  
 - Age ≤ 65 years – **match** (CPG: “Age ≤ 65 years”; ELM: “Patient's age in years ≤ 65”)  
 
@@ -323,7 +323,7 @@ Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,gpt-oss-120b,False,
 ### Verdict
 **VALID:** **YES**  
 
-**ERRORS:** None – all numeric thresholds, time intervals, value‑set references, and logical operators (AND/NOT) correctly implement the CPG decision logic.",True,stop,603,425,groq,Cervical-Cancer-Screening_CPG.md,True,True,False,True
+**ERRORS:** None – all numeric thresholds, time intervals, value‑set references, and logical operators (AND/NOT) correctly implement the CPG decision logic.",True,stop,603,425,groq,Cervical-Cancer-Screening_CPG.md,True,True,True,True
 Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,gpt-oss-120b,False,1.6282579898834229,,,"**1. AGE THRESHOLDS**  
 - Age ≥ 50 years – **MATCH** (ELM: `Patient's age in years >= 50`)  
 - Age ≤ 80 years – **MATCH** (ELM: `Patient's age in years <= 80`)  
@@ -628,7 +628,7 @@ Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,gpt-oss-120b,False,0.9
 1. **Age threshold mismatch** – CPG specifies inclusion for adults **≥ 18 years**, but the ELM restricts to **≥ 25 years**. This excludes eligible patients aged 18‑24 and therefore does not faithfully implement the guideline.  
 
 All other elements (time interval and value set) are correct.",True,stop,287,385,groq,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
-Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,gpt-oss-120b,False,2.1827640533447266,,,"**1. AGE THRESHOLDS**  
+Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,gpt-oss-120b,False,2.1827640533447266,"**Time interval mismatch** – the guideline requires “no DEXA scan in the past **2 years**,” but the ELM uses a 6‑month look‑back window.; **Female sex check does not reference the required value set** – the guideline specifies using the “Female Administrative Sex” value set (`2.16.840.1.113883.3.560.100.2`). The ELM implementation uses a plain string comparison (`gender.value = female`) instead of a value‑set‑based check.",,"**1. AGE THRESHOLDS**  
 | CPG Requirement | ELM Implementation | Match? |
 |-----------------|--------------------|--------|
 | Age ≥ 65 years | `In Demographic` = patient age in years ≥ 65 (integer) | **Match** |

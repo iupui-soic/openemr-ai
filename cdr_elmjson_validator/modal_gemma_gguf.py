@@ -1,6 +1,6 @@
 """
 Modal deployment of Gemma 4 26B A4B and Gemma 4 31B via Unsloth GGUF Q4_K_M
-using llama-cpp-python on A10G GPU.
+using llama-cpp-python on Modal A100-80GB GPU.
 
 Why this path:
   Earlier attempts to run Gemma 4 at 4-bit via bitsandbytes NF4 (on Modal)
