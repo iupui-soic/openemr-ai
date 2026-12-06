@@ -2402,7 +2402,7 @@ ERRORS: None
 - The value set for Fall Risk Assessment is not referenced correctly from the specified ValueSet.
 - The value set for Age is not referenced correctly from the specified ValueSet.
 - The value set for Time Interval is not referenced correctly from the specified ValueSet.",True,807,False,local,Falls-Prevention-Screening_CPG.md,True,True,True,False
-Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,llama-3.2-1b,1,,3.3397297859191895,,,"## Validation Report
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,llama-3.2-1b,1,False,3.3397297859191895,,,"## Validation Report
 
 ### Numeric Value Mismatches
 
@@ -2436,7 +2436,7 @@ Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,llama-3.2-1b,1,,3.3397
 
 ### Rationale Mismatches
 
-- Rationale: ELM: USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older, including pregnant women, and provide persons engaged in risky or hazardous drinking with brief behavioral counseling interventions. Grade B recommendation. CPG: USPSTF 2018 Alcohol Misuse Screening Recommendation.",False,801,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
+- Rationale: ELM: USPSTF recommends screening for unhealthy alcohol use in primary care settings in adults 18 years or older, including pregnant women, and provide persons engaged in risky or hazardous drinking with brief behavioral counseling interventions. Grade B recommendation. CPG: USPSTF 2018 Alcohol Misuse Screening Recommendation.",True,801,False,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
 Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,llama-3.2-1b,1,True,9.414002180099487,,,"## Validation of Clinical Decision Support (CDS) Implementation
 
 ### Overview
@@ -2846,7 +2846,7 @@ Compare the ELM implementation against the CPG requirements.
 
 ### Mismatches:
 - **Age <= 75 years**: The ELM implementation requires **Age <= 75 years**, but the CPG requires **",False,1004,False,local,AAA-Screening_CPG.md,True,True,False,False
-Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,llama-3.2-1b,1,,3.4778125286102295,,,"## Validation Report
+Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,llama-3.2-1b,1,False,3.4778125286102295,,,"## Validation Report
 
 ### Numeric Value Mismatches
 
@@ -2898,7 +2898,7 @@ Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,llama-3.2-1b,1,
 
 ## Summary
 
-The ELM implementation does not match the CPG requirements in all aspects. The mismatches are due to incorrect implementation of the logical structure, numeric value mismatches, and incorrect logical operators.",False,738,False,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+The ELM implementation does not match the CPG requirements in all aspects. The mismatches are due to incorrect implementation of the logical structure, numeric value mismatches, and incorrect logical operators.",True,738,False,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,False
 Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,llama-3.2-1b,1,False,4.10608983039856,[List of mismatches above],,"## Validation Report
 
 ### Numeric Value Mismatches

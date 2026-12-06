@@ -307,15 +307,31 @@ cells of these two conditions would not be reproduced by the current code.
    corrected parser and the raw answer saved, so their rows no longer depend
    on the re-score. MedGemma 4B and Qwen-2.5-3B answer "VALID: YES, ERRORS:
    None" to all 205 prompts, so their 39.0% is the always-valid baseline.
-   Llama-3.2-1B gives a free-text report with no "VALID:" line in 67 of 205
+   Llama-3.2-1B gives a free-text report with no "VALID:" line in 58 of 205
    answers. Those are scored as wrong on every case, where the first run
-   scored them as valid (41.5% then, 34.6% now). MedGemma 1.5 4B was 70.2% as
+   scored them as valid (41.5% then, 38.0% now). MedGemma 1.5 4B was 70.2% as
    first scored, 66.3% after the re-score and is 64.9% in the rerun. The
    first runs are in `results/multi_trial/superseded/`.
-   Raw answers are still missing for the Groq, OpenRouter and OpenAI runs. One
-   cell there cannot be checked: GPT-OSS under the minimal and structured
-   prompts, where every answer was scored valid with no error text, which the
-   old parser also gave to an answer it could not read.
+   The two GPT-OSS models of the prompt study were also run again on
+   2026-12-06 (`modal_groq_prompts.py`). Their first runs scored 39.0% under
+   the minimal and structured prompts, with every answer read as valid. In the
+   rerun those cells are 75.6% to 80.5%: under these prompts the models write
+   "**VALID:** NO" or a list item "- **VALID:** **NO**", which the first
+   parser could not read and scored as valid. The list-item form was added to
+   `parse_response` on 2026-12-06, and `rescore_from_raw.py` applied it to
+   every stored raw answer (29 verdicts: 20 in the GPT-OSS prompt files and 9
+   for Llama-3.2-1B). The first prompt files are in
+   `results/prompts/superseded/`.
+   Under the standard and few-shot prompts all 162 answers of the rerun that
+   are not empty start the verdict line with a plain "VALID:", the form the
+   first parser could read, so the artifact does not reach the GPT-OSS rows of
+   the main table.
+   Raw answers are still missing for the main-table and ablation runs of the
+   eight larger models and for the Qwen3-32B and Llama 3.3 70B columns of the
+   prompt study. Under the structured prompt those two columns store "valid"
+   with no error text for 37 and 33 of 41 answers, which is what the first
+   parser gave to an answer it could not read, so their low cells cannot be
+   told from the same artifact.
 6. **Simplifier omissions**: the simplifier does not carry over `With`
    relationship clauses, `sort` clauses or `Concatenate` expressions, and it
    lists every quantity, including laboratory thresholds such as 190 mg/dL,
@@ -419,4 +435,4 @@ Pre-rendered Jupyter notebooks with all analysis outputs:
 | [`01_elm_validation_results.ipynb`](../notebooks/01_elm_validation_results.ipynb) | Main results across 16 models with per-category disaggregation, Fisher test, McNemar pairwise. The Fisher test is superseded by `analyze_elm_41.py` (see Statistical Tests) |
 | [`02_error_analysis.ipynb`](../notebooks/02_error_analysis.ipynb) | Heatmap, case difficulty, error disaggregation, qualitative examples |
 | [`03_ablation_study.ipynb`](../notebooks/03_ablation_study.ipynb) | Component contribution analysis across 8 frontier models |
-| [`04_prompt_engineering.ipynb`](../notebooks/04_prompt_engineering.ipynb) | 5 strategies × 3 models comparison |
+| [`04_prompt_engineering.ipynb`](../notebooks/04_prompt_engineering.ipynb) | 5 strategies × 3 models comparison, rendered before the GPT-OSS rerun of 2026-12-06 |

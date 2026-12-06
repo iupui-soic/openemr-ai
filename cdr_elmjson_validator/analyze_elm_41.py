@@ -99,13 +99,15 @@ def read(pattern, **extra):
         d = pd.read_csv(f)
         for k, fn in extra.items():
             d[k] = fn(os.path.basename(f), d)
+        d["has_raw"] = "raw_response" in d.columns
         frames.append(d)
     d = pd.concat(frames, ignore_index=True)
     d["expected_valid"] = d["expected_valid"].astype(bool)
     # Files written since the parser was corrected hold the raw answer. An answer
-    # with no verdict line has an empty "valid" there. It is scored as wrong on
-    # every case, so it is given the verdict opposite to the label.
-    has_raw = d["raw_response"].notna() if "raw_response" in d else pd.Series(False, index=d.index)
+    # with no verdict line has an empty "valid" there, and so does an empty
+    # answer (a reasoning model that used its whole token limit). Both are
+    # scored as wrong on every case, so they get the verdict opposite to the label.
+    has_raw = d["has_raw"]
     d["unparsed"] = has_raw & d["valid"].isna()
     d["valid"] = d["valid"].where(~d["unparsed"], ~d["expected_valid"]).astype(bool)
     d["valid_rescored"] = [v if raw else rescore_row(v, e)
@@ -206,16 +208,18 @@ def main():
     first = read("multi_trial/superseded/results-*-trial*.csv")
     refresh_summary(multi)
     ablation = read("ablation_multi_trial/results-*-trial*.csv")
-    prompts = read("prompts/results-*.csv",
-                   prompt_mode=lambda name, d: next(
-                       m for m in PROMPT_MODES if name.endswith(f"-{m}.csv")))
+    mode_of = lambda name, d: next(m for m in PROMPT_MODES if name.endswith(f"-{m}.csv"))  # noqa: E731
+    prompts = read("prompts/results-*.csv", prompt_mode=mode_of)
+    # First GPT-OSS prompt runs, replaced on 2026-12-06 by runs that save the raw answer.
+    prompts_first = read("prompts/superseded/results-*.csv", prompt_mode=mode_of)
 
     # 1. Rows the old parser read wrongly.
     rescore = []
     for label, d, keys in [("multi_trial", multi, ["model"]),
                            ("multi_trial/superseded", first, ["model"]),
                            ("ablation_multi_trial", ablation, ["model", "ablation"]),
-                           ("prompts", prompts, ["model", "prompt_mode"])]:
+                           ("prompts", prompts, ["model", "prompt_mode"]),
+                           ("prompts/superseded", prompts_first, ["model", "prompt_mode"])]:
         for key, g in d.groupby(keys):
             changed = int((g["valid"] != g["valid_rescored"]).sum())
             if changed:
@@ -288,12 +292,17 @@ def main():
         by_mode = {m: x.set_index("file") for m, x in g.groupby("prompt_mode")}
         for mode in PROMPT_MODES:
             x = by_mode[mode]
+            old = prompts_first[(prompts_first["model"] == model) & (prompts_first["prompt_mode"] == mode)]
             pacc.append({"model": model, "prompt_mode": mode,
                          "accuracy_stored": round(100 * x["correct"].mean(), 1),
                          "accuracy_rescored": round(100 * x["correct_rescored"].mean(), 1),
                          "rows_changed": int((x["valid"] != x["valid_rescored"]).sum()),
                          "all_rows_valid_with_no_error_text": bool(
-                             x["valid"].all() and x["errors"].isna().all())})
+                             x["valid"].all() and x["errors"].isna().all()),
+                         "raw_answers_saved": bool(x["has_raw"].all()),
+                         "answers_with_no_verdict": int(x["unparsed"].sum()),
+                         "first_run_stored": round(100 * old["correct"].mean(), 1) if len(old) else "",
+                         "first_run_rescored": round(100 * old["correct_rescored"].mean(), 1) if len(old) else ""})
         std = by_mode["standard"]["correct_rescored"]
         for mode in PROMPT_MODES:
             if mode == "standard":

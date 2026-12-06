@@ -3,12 +3,18 @@
 Generate Figure 3: Per-Case Heatmap for the ELM Simplifier paper.
 
 Layout (top to bottom):
-  Semantic Invalid (3 cases)   -- hardest, paper's key finding
+  Valid (16 cases)
   Parametric Invalid (13 cases)
-  Valid (15 cases)             -- bottom block
+  Semantic Invalid (12 cases)
 
-X-axis: models grouped by tier (Frontier | Mid-range | Small)
+X-axis: models grouped by tier (Open-weight Frontier | Proprietary | Mid-range | Small)
         with vertical separators between tiers.
+
+A cell is correct when the model was correct in at least 3 of its 5 trials, so
+the percentage under each model is its majority-vote accuracy and can differ
+from the mean accuracy over trials. The trial files are read from
+results/multi_trial/, which holds the rerun of 2026-12-06 for the eight models
+of 4B and below.
 
 Colors: colorblind-safe blue (#4575b4) for correct,
         orange (#d73027) for incorrect, with hatching as
@@ -398,17 +404,18 @@ def generate_figure3():
     # Suggested caption
     print("\n--- Suggested caption ---")
     print(
-        "Figure 3. Per-case validation heatmap across 12 open-weight LLMs. "
-        "Rows represent 31 test cases grouped into valid cases "
+        "Figure 3. Per-case validation heatmap across 16 LLMs (15 open-weight "
+        "and one proprietary reference). "
+        f"Rows represent {n_valid + n_param + n_semantic} test cases grouped into valid cases "
         f"(n={n_valid}, top), parametric invalid cases (n={n_param}, middle), "
         f"and semantic logic invalid cases (n={n_semantic}, bottom). "
-        "Columns represent models ordered by tier: Frontier (>=20B parameters), "
-        "Mid-range (3-4B), and Small (1-3B), separated by vertical lines. "
-        "Blue cells indicate correct predictions; orange-red hatched cells "
-        "indicate incorrect predictions. Within each block, cases are sorted "
-        "by difficulty (easiest at top, hardest at bottom). "
-        "All four frontier models achieve 100% accuracy on parametric invalid "
-        "cases, but semantic logic errors remain challenging across all tiers."
+        "Columns are grouped into open-weight models of 20B and above, the proprietary "
+        "reference, and two groups of open-weight models of 4B and below, separated by vertical lines. "
+        "A cell is correct when the model was correct in at least 3 of 5 trials, "
+        "and the percentage under each model is that majority-vote accuracy. "
+        "Blue cells indicate correct verdicts; orange-red hatched cells "
+        "indicate incorrect verdicts. Within each block, cases are sorted "
+        "by difficulty (easiest at top, hardest at bottom)."
     )
 
 

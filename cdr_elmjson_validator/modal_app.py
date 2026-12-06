@@ -428,6 +428,7 @@ _SPECIAL_TOKEN = re.compile(
     r'<unused\d+>|<\|[^|>]*\|>|</?s>|<(?:start|end)_of_turn>|<eos>|<pad>')
 _THINK_BLOCK = re.compile(r'<think>.*?</think>', re.S | re.I)
 _VERDICT = re.compile(r'^VALID\s*:\s*(YES|NO|TRUE|FALSE)\b', re.I)
+_LIST_MARKER = re.compile(r'^(?:[-*+\u2022]\s+|\d+[.)]\s+)+')
 _NONE_LIKE = re.compile(
     r'^(none|n/?a|no errors?(?: found)?|no warnings?(?: found)?)\s*(?:[.;:,(\-]|$)',
     re.I)
@@ -443,8 +444,9 @@ def parse_response(response):
     """Parse the model's structured answer.
 
     The verdict is the last "VALID: YES/NO" line. Markdown bold and special
-    tokens are removed first, so "**VALID:** NO" and "None<unused95>VALID: YES"
-    are read correctly. A "YES" with a listed error is still scored invalid, as
+    tokens are removed first, and a list marker in front of the verdict is
+    ignored, so "**VALID:** NO", "- **VALID:** **NO**" and
+    "None<unused95>VALID: YES" are read correctly. A "YES" with a listed error is still scored invalid, as
     before, and is marked with conflict=True. An answer with no verdict line
     gives valid=None and parse_ok=False. It is never read as valid.
     """
@@ -463,7 +465,10 @@ def parse_response(response):
         plain = re.sub(r'^[#>\s]+', '', line).replace('**', '').replace('__', '').strip()
         upper = plain.upper()
 
-        m = _VERDICT.match(plain)
+        # The verdict may also sit behind a list marker ("- **VALID:** **NO**",
+        # "2. VALID: YES"). Only the verdict is read that way: a draft often
+        # lists "- ERRORS: ..." items that are not the final answer.
+        m = _VERDICT.match(_LIST_MARKER.sub('', plain).strip())
         if m:
             verdict = m.group(1).upper() in ('YES', 'TRUE')
             section = None

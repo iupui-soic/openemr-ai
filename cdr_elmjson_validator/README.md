@@ -45,7 +45,9 @@ GROQ_API_KEY=your_key python run_experiments_direct.py --model gpt-oss-20b
 | `modal_small_models.py` | Runs `run_new_models_multi_trial.py --local-weights` for one model on a Modal L40S and brings the trial files back (used for Gemma 3 4B) |
 | `run_ablation_multi_trial.py`, `run_new_ablation_multi_trial.py` | The 4-condition ablation, 5 trials, for the same two groups |
 | `run_ablation.py`, `run_experiments_direct.py`, `run_all_expanded.py` | Single-run ablation, direct Groq runner, all models on the expanded benchmark |
-| `run_prompt_experiments_41.py`, `analyze_prompt_41.py` | Prompt strategies on 41 cases and their summary |
+| `run_prompt_experiments_41.py`, `analyze_prompt_41.py` | Prompt strategies on 41 cases and their summary. `--models`, `--modes` and `--output-dir` select what is run. Each row keeps the raw answer, the stop reason and the length of the reasoning text |
+| `modal_groq_prompts.py` | Runs `run_prompt_experiments_41.py` on Modal, where the Groq key is a secret, and brings the files back (used for the GPT-OSS rerun) |
+| `rescore_from_raw.py` | Parses every stored raw answer again with the current `parse_response` and rewrites the verdict columns where they differ. Reports only, unless `--write` is given |
 | `run_prompt_experiments.py` | Earlier prompt runner (31 cases, through Modal) |
 | `modal_gemma_gguf.py`, `run_gemma_gguf.py`, `modal_gemma_nf4.py`, `run_gemma_nf4_modal.py`, `run_small_models_local.py` | Gemma 4 runners (GGUF and NF4) and the local small-model runner |
 | `create_expanded_cases.py`, `create_semantic_cases.py` | Scripts that generated the 6 parametric variants and the 8 semantic error cases |
@@ -62,8 +64,9 @@ GROQ_API_KEY=your_key python run_experiments_direct.py --model gpt-oss-20b
 | `results/multi_trial/` | 16 models x 5 trials x 41 cases, with `multi_trial_summary.csv` and `per_case_stability.csv` (the four Groq models). The files of the eight models of 4B and below are from the rerun of 2026-12-06 and hold the raw answer, the prompt length and whether the answer had a verdict |
 | `results/multi_trial/superseded/` | The first runs of those eight models, without raw answers |
 | `results/ablation_multi_trial/` | 8 models x 4 conditions x 5 trials x 41 cases |
-| `results/prompts/` | 4 Groq models x 5 strategies on 41 cases (`_31cases_backup/` holds the original 31-case run) |
-| `results/analysis/` | Statistical outputs and the Figure 3 heatmap. The heatmap was drawn on 2026-04-11 and shows the first runs of the models of 4B and below |
+| `results/prompts/` | 4 Groq models x 5 strategies on 41 cases, single runs (`_31cases_backup/` holds the original 31-case run). The GPT-OSS files are from the rerun of 2026-12-06 and hold the raw answers |
+| `results/prompts/superseded/` | The first GPT-OSS prompt runs, without raw answers |
+| `results/analysis/` | Statistical outputs and the Figure 3 heatmap, which shows the majority vote of five trials per case and was redrawn on 2026-12-06 from the rerun files |
 | `results/results-*.csv`, `results/ablation/` | Single-run results from the 31-case version |
 
 `results/analysis/` holds two generations of statistics. The files ending in `_41.csv` are written by `analyze_elm_41.py` from the 41-case trial files and are the ones the main README uses. The other files (`elm_accuracy_wilson_ci.csv`, `elm_mcnemar_pairwise.csv`, `elm_fisher_group.json` and the rest) were computed on 2026-04-05 on the 31-case version of the benchmark, before Gemma 4, Qwen3.5 35B A3B and GPT-5.4-mini were added. The Fisher test among them pools model-by-case cells as independent trials and is not used.

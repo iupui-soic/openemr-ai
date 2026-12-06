@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Run prompt-mode comparison (5 strategies × 3 models) on the 41-case
+"""Run prompt-mode comparison (5 strategies × 4 models) on the 41-case
 benchmark via Groq. Mirrors the behaviour of run_multi_trial.py but does
 single-run per (model, prompt) combination and writes one CSV per pair into
-results/prompts/."""
+results/prompts/.
 
+    python run_prompt_experiments_41.py                         # every missing (model, prompt) file
+    python run_prompt_experiments_41.py --models gpt-oss-20b gpt-oss-120b \
+        --modes minimal structured --output-dir results/prompts/rerun
+
+Each row holds the raw answer, why the model stopped (finish_reason) and the
+length of its reasoning text, so an empty answer can be told from an unread one."""
+
+import argparse
 import csv
 import json
 import os
@@ -80,12 +88,19 @@ def run_one(client, model_id, groq_model, items, prompt_mode):
                     model=groq_model,
                     messages=[{"role": "user", "content": prompt}],
                     temperature=TEMPERATURE, max_tokens=4096)
-                answer = resp.choices[0].message.content.strip()
+                choice = resp.choices[0]
+                # A reasoning model can spend the whole budget before it answers,
+                # which leaves the content empty or None.
+                answer = (choice.message.content or "").strip()
                 parsed = parse_response(answer)
+                usage = getattr(resp, "usage", None)
                 r = {"file": item["file_name"], "library": item["library_name"],
                      "model": model_id, "valid": parsed["valid"],
                      "errors": parsed["errors"], "warnings": parsed["warnings"],
                      "raw_response": answer, "parse_ok": parsed["parse_ok"],
+                     "finish_reason": choice.finish_reason,
+                     "reasoning_chars": len(getattr(choice.message, "reasoning", None) or ""),
+                     "completion_tokens": getattr(usage, "completion_tokens", None),
                      "source": "groq", "time_seconds": time.time() - start}
             except Exception as e:
                 print(f"  ERROR: {e}")
@@ -110,7 +125,8 @@ def run_one(client, model_id, groq_model, items, prompt_mode):
 def save_results(results, output_path):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = ["file", "library", "model", "valid", "time_seconds",
-                  "errors", "warnings", "raw_response", "parse_ok", "source", "cpg_file", "has_cpg",
+                  "errors", "warnings", "raw_response", "parse_ok", "finish_reason", "reasoning_chars",
+                  "completion_tokens", "source", "cpg_file", "has_cpg",
                   "has_ground_truth", "correct", "expected_valid"]
     with open(output_path, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction='ignore')
@@ -123,6 +139,14 @@ def save_results(results, output_path):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--models", nargs="+", choices=list(GROQ_MODELS), default=list(GROQ_MODELS))
+    ap.add_argument("--modes", nargs="+", choices=PROMPT_MODES, default=PROMPT_MODES)
+    ap.add_argument("--output-dir", default=str(OUTPUT_DIR),
+                    help="a (model, prompt) pair whose file is already there is skipped")
+    args = ap.parse_args()
+    output_dir = Path(args.output_dir)
+
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
         env_file = BASE_DIR.parent / ".env"
@@ -142,11 +166,12 @@ def main():
     items = load_test_data()
     print(f"Loaded {len(items)} test cases")
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    for model_id, groq_model in GROQ_MODELS.items():
-        for mode in PROMPT_MODES:
-            output_path = OUTPUT_DIR / f"results-{model_id}-{mode}.csv"
+    for model_id in args.models:
+        groq_model = GROQ_MODELS[model_id]
+        for mode in args.modes:
+            output_path = output_dir / f"results-{model_id}-{mode}.csv"
             if output_path.exists():
                 print(f"\n  Skipping {model_id} {mode} (already exists)")
                 continue

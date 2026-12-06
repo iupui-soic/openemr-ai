@@ -376,7 +376,7 @@ The ELM implementation does not accurately implement the decision logic for coun
 ### Conclusion
 
 The ELM implementation does not accurately implement the decision logic for counting conditions and medication requests. The implementation does not account for age thresholds and time intervals, which may lead to incorrect or incomplete patient data. The implementation does not correctly handle the logical structure of the decision logic, which may lead to incorrect or incomplete patient data.",False,483,False,local,Condition_Medication_Count_CPG.md,True,True,False,True
-Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,llama-3.2-1b,2,,12.021774291992188,,,"## Validation Report
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,llama-3.2-1b,2,True,12.021774291992188,,,"## Validation Report
 
 ### Numeric Value Mismatches
 
@@ -451,7 +451,7 @@ Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,llama-3.2
 
 3. NOT (EXISTS (FROM [Results Present For Chlamydia Screening] AS S WHERE S.issued IN [Today - 1 years to Today])) AND NOT (EXISTS (Retrieve ProcedureRequest where type in ValueSet ""Chlamydia Screening"" AS P WHERE P.orderedOn SAME_OR_AFTER Today)) AND NOT (EXISTS (Retrieve Observation where type in ValueSet ""Reason for not performing Chlamydia Screening"")) - mismatch
    - Valid: YES
-   - Error: NOT (EXISTS (FROM [Results Present For Chlamydia Screening] AS S WHERE S.issued IN [Today - 1 years to Today]) AND NOT EXISTS (Retrieve ProcedureRequest where type in ValueSet ""Chlamydia Screening"" AS P WHERE P.orderedOn SAME_OR_AFTER Today)) AND NOT EXISTS (Retrieve Observation where type in ValueSet ""Reason for not performing Chlamydia Screening"")) is incorrect. The correct logical structure should be: NOT EXISTS (Retrieve ProcedureRequest where type in ValueSet ""Chlamydia Screening"" AS P WHERE P.orderedOn SAME_OR_AFTER Today) AND EXISTS (Retrieve Observation where type in ValueSet ""Reason for not performing Chlamydia Screening"")",False,733,False,local,Chlamydia_Screening_CPG.md,True,True,False,True
+   - Error: NOT (EXISTS (FROM [Results Present For Chlamydia Screening] AS S WHERE S.issued IN [Today - 1 years to Today]) AND NOT EXISTS (Retrieve ProcedureRequest where type in ValueSet ""Chlamydia Screening"" AS P WHERE P.orderedOn SAME_OR_AFTER Today)) AND NOT EXISTS (Retrieve Observation where type in ValueSet ""Reason for not performing Chlamydia Screening"")) is incorrect. The correct logical structure should be: NOT EXISTS (Retrieve ProcedureRequest where type in ValueSet ""Chlamydia Screening"" AS P WHERE P.orderedOn SAME_OR_AFTER Today) AND EXISTS (Retrieve Observation where type in ValueSet ""Reason for not performing Chlamydia Screening"")",True,733,False,local,Chlamydia_Screening_CPG.md,True,True,True,True
 Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,llama-3.2-1b,2,,3.8222804069519043,,,"## Validation Report
 
 ### Numeric Value Mismatches
@@ -999,7 +999,7 @@ IF [InPopulation] THEN warning (String) ELSE null
 
 ## Task:
 The ELM implementation correctly implements the CPG requirements. All numeric values match EXACTLY, and the logical structure correctly implements the decision logic.",False,900,False,local,Cervical-Cancer-Screening_CPG.md,True,True,False,True
-Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,llama-3.2-1b,2,,12.818828105926514,,,"## Validation Report
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,llama-3.2-1b,2,True,12.818828105926514,,,"## Validation Report
 
 ### Numeric Value Mismatches
 
@@ -1083,7 +1083,7 @@ The ELM implementation does not fully meet the CPG requirements. The following m
 - The CPG requires the use of the ""Low Dose CT Chest"" value set for the ""Suggestions"" condition. The ELM implementation uses the ""Low Dose CT Chest"" value set.
 - The CPG requires the use of the ""Low Dose CT Chest"" value set for the ""Errors"" condition. The ELM implementation uses the ""Low Dose CT Chest"" value set.
 
-The final answer is: NO",False,1010,False,local,Lung-Cancer-Screening_CPG.md,True,True,False,True
+The final answer is: NO",True,1010,False,local,Lung-Cancer-Screening_CPG.md,True,True,True,True
 AAA-Screening.json,AAA_Screening_CDS,llama-3.2-1b,2,,4.361398220062256,,,"## Validation of Clinical Decision Support (CDS) Implementation Against Clinical Practice Guideline (CPG) Requirements
 
 ### Age Thresholds
@@ -1832,7 +1832,7 @@ ERRORS: None
 OR if there are mismatches:
 VALID: NO
 ERRORS: [describe specific value mismatches between ELM and CPG]",True,1526,False,local,Osteoporosis-Screening_CPG.md,True,True,True,False
-AAA-Screening-WrongAge.json,AAA_Screening_CDS,llama-3.2-1b,2,,34.919944763183594,,,"## Validation Report
+AAA-Screening-WrongAge.json,AAA_Screening_CDS,llama-3.2-1b,2,True,34.919944763183594,,,"## Validation Report
 
 ### Numeric Value Mismatches
 
@@ -2132,7 +2132,7 @@ AAA-Screening-WrongAge.json,AAA_Screening_CDS,llama-3.2-1b,2,,34.919944763183594
   - Valid: YES
 - Age: Inclusion Criteria: 75 years, but ELM implementation: 55 years
   - Valid: YES
-- Age: Inclusion Criteria: 65 to 75",False,1004,False,local,AAA-Screening_CPG.md,True,True,False,False
+- Age: Inclusion Criteria: 65 to 75",True,1004,False,local,AAA-Screening_CPG.md,True,True,False,False
 Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,llama-3.2-1b,2,,6.855271816253662,,,"## Validation Report
 
 ### Numeric Value Mismatches

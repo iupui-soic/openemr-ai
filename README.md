@@ -253,7 +253,7 @@ Means over 5 trials. The Groq, OpenRouter and local models ran at temperature 0.
 | Llama-3.2-3B † | 3B | 40.0% | 1.3 | 1.00 | 0.02 | 0.57 | 0.03 | 2% | 2% |
 | MedGemma 4B † | 4B | 39.0% | 0.0 | 1.00 | 0.00 | 0.56 | 0.00 | 0% | 0% |
 | Qwen-2.5-3B † | 3B | 39.0% | 0.0 | 1.00 | 0.00 | 0.56 | 0.00 | 0% | 0% |
-| Llama-3.2-1B † § | 1B | 34.6% | 5.0 | 0.24 | 0.42 | 0.22 | 0.44 | 45% | 38% |
+| Llama-3.2-1B † § | 1B | 38.0% | 5.1 | 0.29 | 0.44 | 0.27 | 0.46 | 48% | 40% |
 | Qwen-2.5-1.5B † | 1.5B | 32.7% | 1.3 | 0.81 | 0.02 | 0.49 | 0.03 | 3% | 0% |
 
 How to read this table:
@@ -263,7 +263,7 @@ How to read this table:
 - **41 cases are few.** One case is 2.4 percentage points. The ±SD column is variation between trials of the same model on the same cases, not uncertainty from the choice of cases. A 95% Wilson interval for 37 of 41 correct runs from 77.5% to 96.1%, so the order among the eight larger models is not established. Exact McNemar tests on the majority vote per case separate none of their 28 pairs (smallest P=.22).
 - **The cases are not independent.** They come from 23 guidelines, and 18 of the 25 invalid cases are edited copies of 11 valid cases. The intervals and tests do not correct for that.
 - **† The eight models of 4B and below were run again on 2026-12-06.** Their first runs did not save the raw answer and were scored with a parser that read "VALID: YES" as invalid when the ERRORS field was anything other than the literal "none", and read an answer with no verdict line as valid. The rows above are from the rerun, with the corrected parser and every raw answer saved: seven models on the same RTX 6000 Ada machine as before, and Gemma 3 4B from its weights on a Modal L40S (its first run went through OpenRouter, and all 205 verdicts are the same). MedGemma 1.5 4B was 70.2% as first scored, 66.3% once those rows were read correctly, and is 64.9% in the rerun. MedGemma 4B and Qwen-2.5-3B answer "VALID: YES, ERRORS: None" to all 205 prompts, so their 39.0% is the always-valid baseline and not a parsing artifact. The first runs also cut every prompt at 4,096 tokens, which removed the answer format from the one prompt that is longer (the USPSTF statin library). The rerun sends it whole, except to Phi-3 Mini, whose context is 4,096 tokens. The first runs are in `results/multi_trial/superseded/`, and `elm_metrics_41.csv` holds both.
-- **§ Llama-3.2-1B does not keep to the answer format.** 67 of its 205 answers are a free-text report with no "VALID:" line. They are scored as wrong on every case, so its sensitivity and specificity are both low. The first run scored such answers as valid, which is why it showed 41.5%.
+- **§ Llama-3.2-1B does not keep to the answer format.** 58 of its 205 answers are a free-text report with no "VALID:" line. They are scored as wrong on every case, so its sensitivity and specificity are both low. The first run scored such answers as valid, which is why it showed 41.5%. Nine more answers give the verdict as a list item ("- Valid: NO"), which the parser reads since 2026-12-06.
 - **Three valid labels are contested.** The eight larger models reject `Lung-Cancer-Screening.json` in 40 of 40 trials, the USPSTF statin library in 37 of 40 and `Depression_screening.json` in 20 of 40, which is 97 of their 200 false negatives. In each, the guideline's inclusion text has a criterion that the ELM does not implement. The labels are unchanged, and the detail is in [`BENCHMARK.md`](cdr_elmjson_validator/test_data/BENCHMARK.md) (limitation 7).
 - **Statistics.** `cdr_elmjson_validator/analyze_elm_41.py` computes the Wilson intervals and exact McNemar tests from the stored trial files (`results/analysis/*_41.csv`), with the case as the unit. The other files in that folder are from the 31-case version, and the Fisher test among them is not used.
 
@@ -291,21 +291,22 @@ How to read this table:
 
 ### Prompt Strategy Comparison (41 Test Cases, 4 Groq Models × 5 Strategies)
 
-Single-run accuracy at temperature 0.1 (`run_prompt_experiments_41.py`), after the parser re-score (`results/analysis/prompt_accuracy_rescored_41.csv`). Bold = the best or tied-best strategy per model.
+Single-run accuracy at temperature 0.1 (`run_prompt_experiments_41.py`, `results/analysis/prompt_accuracy_rescored_41.csv`). Bold = the best or tied-best strategy per model.
 
-| Strategy | Qwen3-32B | GPT-OSS-120B | GPT-OSS-20B | Llama 3.3 70B |
+| Strategy | Qwen3-32B ¶ | GPT-OSS-120B † | GPT-OSS-20B † | Llama 3.3 70B ¶ |
 |---|:---:|:---:|:---:|:---:|
-| **Few-shot** (2 exemplars) | **92.7** | **90.2** | **85.4** | **85.4** |
-| **Standard** (direct comparison) | **92.7** | 85.4 | 75.6 | **85.4** |
-| Chain-of-thought ‡ | 75.6 | 43.9 | 68.3 | 78.0 |
-| Minimal | 70.7 | 39.0 | 39.0 | **85.4** |
-| Structured checklist | 43.9 | 39.0 | 39.0 | 53.7 |
+| Few-shot (2 exemplars) | **92.7** | **87.8** | 85.4 | **85.4** |
+| Standard (direct comparison) | **92.7** | **87.8** | 78.0 | **85.4** |
+| Chain-of-thought | 75.6 | 82.9 | **90.2** | 78.0 |
+| Minimal | 70.7 | 78.0 | 75.6 | **85.4** |
+| Structured checklist | 43.9 | 80.5 | 78.0 | 53.7 |
 
-- **Few-shot is best or tied-best for every model, and not significantly better than standard for any** (exact McNemar P from .22 to 1.0). It matches standard for Qwen3-32B and Llama 3.3 70B and is 5 to 10 points above it for the two GPT-OSS models. The two exemplars are test cases (`Falls-Prevention-Screening` and `Hypertension-Screening`). All four models already classified both correctly under the standard prompt.
-- **Chain-of-thought lowered accuracy most for GPT-OSS 120B** (85.4 to 43.9) and Qwen3-32B (92.7 to 75.6). For GPT-OSS 20B (75.6 to 68.3) and Llama 3.3 70B (85.4 to 78.0) the difference is within what 41 cases can resolve.
-- **‡ The chain-of-thought row was scored again.** These prompts do not ask for an exact answer format, and the parser used for the runs scored an answer with "ERRORS: \*\*None\*\*" as invalid. Nine rows changed. Earlier versions of this table gave 73.2, 43.9, 51.2 and 80.5.
-- **The structured and minimal prompts gave both GPT-OSS models 39.0%**, the score of answering "valid" every time. In these four cells all 164 answers were scored valid with no error text. The same parser read an answer that had no "VALID:" line as valid, and the raw answers were not saved, so these data cannot tell a model that answered "valid" from answers the parser could not read.
-- These are single runs, so a difference of one or two cases (2.4 to 4.9 points) between cells is within the trial variation of the main table. The large drops are not.
+- **† The two GPT-OSS columns were run again on 2026-12-06 with the raw answer saved, and their low cells were a scoring artifact.** The first runs gave both models 39.0% under the minimal and structured prompts, and GPT-OSS 120B 43.9% under chain-of-thought. In the rerun those five cells are 75.6% to 82.9%. In those five cells the models write the verdict in Markdown, as "\*\*VALID:\*\* NO" or as a list item, in 197 of the 205 answers. The parser of the first runs could not read that form and scored an answer it could not read as valid. The first runs are in `results/prompts/superseded/`.
+- **No prompt differs from the standard prompt for either GPT-OSS model** (exact McNemar P from .13 to 1.0). The largest difference is chain-of-thought for GPT-OSS 20B, 90.2 against 78.0, which is six cases against one (P=.13). The cells that were already readable moved by at most one case between the first run and the rerun (standard 85.4 to 87.8 and 75.6 to 78.0, few-shot 90.2 to 87.8 and 85.4 to 85.4).
+- **Few-shot is best or tied-best for three of the four models, and not significantly better than standard for any** (P from .25 to 1.0). The two exemplars are test cases (`Falls-Prevention-Screening` and `Hypertension-Screening`).
+- **¶ The Qwen3-32B and Llama 3.3 70B columns are first runs with no raw answers.** They were scored with the first parser and re-scored from the stored fields, which changed one chain-of-thought row for each (73.2 and 80.5 before). Their low cells cannot be checked. Under the structured prompt the stored verdict is "valid" with no error text for 37 of 41 Qwen3-32B answers and 33 of 41 Llama 3.3 70B answers, which is the pattern the artifact above gives. These cells (43.9 and 53.7, and Qwen3-32B at 70.7 and 75.6) should not be read as an effect of the prompt until those two models are run again.
+- **Five GPT-OSS 20B answers are empty** (three under minimal, one each under standard and few-shot). The model used the whole limit of 4,096 tokens on reasoning. They are scored as wrong.
+- These are single runs, so a difference of one or two cases (2.4 to 4.9 points) between cells is within the trial variation of the main table.
 
 ## Automated CPT and ICD-10 Coding
 

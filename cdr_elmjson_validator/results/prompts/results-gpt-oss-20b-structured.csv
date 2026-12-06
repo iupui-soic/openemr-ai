@@ -1,42 +1,1053 @@
-file,library,model,valid,time_seconds,errors,warnings,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
-USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,gpt-oss-20b,True,3.1268138885498047,,,groq,USPSTF_Statin_Use_CPG.md,True,True,True,True
-Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,gpt-oss-20b,True,0.7812373638153076,,,groq,Condition_Medication_Count_CPG.md,True,True,True,True
-Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,gpt-oss-20b,True,1.2668206691741943,,,groq,Chlamydia_Screening_CPG.md,True,True,True,True
-Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,gpt-oss-20b,True,1.4776146411895752,,,groq,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
-Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,gpt-oss-20b,True,0.5944657325744629,,,groq,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,gpt-oss-20b,True,0.684685468673706,,,groq,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,gpt-oss-20b,True,0.501051664352417,,,groq,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
-Depression_screening.json,DepressionScreening_CDS,gpt-oss-20b,True,1.7880897521972656,,,groq,Depression_screening_CPG.md,True,True,True,True
-Osteoporosis screening.json,Osteoporosis_Screening_CDS,gpt-oss-20b,True,2.543109178543091,,,groq,Osteoporosis-Screening_CPG.md,True,True,True,True
-Hypertension-Screening.json,Hypertension-Screening,gpt-oss-20b,True,0.7360882759094238,,,groq,Hypertension-Screening_CPG.md,True,True,False,False
-Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,gpt-oss-20b,True,0.6232340335845947,,,groq,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,False,False
-Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,gpt-oss-20b,True,0.7872874736785889,,,groq,Type-2-Diabetes-Diagnosis_CPG.md,True,True,False,False
-Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,gpt-oss-20b,True,1.4803588390350342,,,groq,Cervical-Cancer-Screening_CPG.md,True,True,True,True
-Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,gpt-oss-20b,True,1.098447561264038,,,groq,Lung-Cancer-Screening_CPG.md,True,True,True,True
-AAA-Screening.json,AAA_Screening_CDS,gpt-oss-20b,True,0.9411458969116211,,,groq,AAA-Screening_CPG.md,True,True,True,True
-Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,gpt-oss-20b,True,0.44487857818603516,,,groq,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
-Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,True,0.6249258518218994,,,groq,Falls-Prevention-Screening_CPG.md,True,True,True,True
-Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,gpt-oss-20b,True,0.4862487316131592,,,groq,Tobacco-Use-Screening_CPG.md,True,True,True,True
-Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,gpt-oss-20b,True,1.2937614917755127,,,groq,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,False,False
-Anxiety-Screening.json,Anxiety_Screening_CDS,gpt-oss-20b,True,0.9751265048980713,,,groq,Anxiety-Screening_CPG.md,True,True,False,False
-HIV-Screening.json,HIV_Screening_CDS,gpt-oss-20b,True,0.6168179512023926,,,groq,HIV-Screening_CPG.md,True,True,False,False
-Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,gpt-oss-20b,True,1.5452613830566406,,,groq,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
-Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,gpt-oss-20b,True,1.8489007949829102,,,groq,Cervical-Cancer-Screening_CPG.md,True,True,False,False
-Depression-Screening-WrongLookback.json,DepressionScreening_CDS,gpt-oss-20b,True,1.5677850246429443,,,groq,Depression_screening_CPG.md,True,True,False,False
-Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,True,1.0357472896575928,,,groq,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,gpt-oss-20b,True,1.4768726825714111,,,groq,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
-Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,gpt-oss-20b,True,1.6732854843139648,,,groq,Osteoporosis-Screening_CPG.md,True,True,False,False
-AAA-Screening-WrongAge.json,AAA_Screening_CDS,gpt-oss-20b,True,0.826460599899292,,,groq,AAA-Screening_CPG.md,True,True,False,False
-Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,gpt-oss-20b,True,1.1744649410247803,,,groq,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
-Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,gpt-oss-20b,True,0.8482310771942139,,,groq,Tobacco-Use-Screening_CPG.md,True,True,False,False
-Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,gpt-oss-20b,True,0.749657392501831,,,groq,Lung-Cancer-Screening_CPG.md,True,True,False,False
-IPF-Screening.json,IPF-ScreeningIE,gpt-oss-20b,True,1.1869337558746338,,,groq,IPF-Screening_CPG.md,True,True,True,True
-IPF-Screening-WrongCT.json,IPF-Screening,gpt-oss-20b,True,1.8389546871185303,,,groq,IPF-Screening_CPG.md,True,True,False,False
-AAA-Missing-SexRestriction.json,AAA_Screening_CDS,gpt-oss-20b,True,1.51188063621521,,,groq,AAA-Screening_CPG.md,True,True,False,False
-Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,gpt-oss-20b,True,2.006098985671997,,,groq,Depression_screening_CPG.md,True,True,False,False
-Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,gpt-oss-20b,True,0.8338100910186768,,,groq,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
-Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,True,1.0182600021362305,,,groq,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Depression-WrongNesting.json,DepressionScreening_CDS,gpt-oss-20b,True,2.9749064445495605,,,groq,Depression_screening_CPG.md,True,True,False,False
-IPF-WrongExclusionNesting.json,IPF-ScreeningIE,gpt-oss-20b,True,1.933793544769287,,,groq,IPF-Screening_CPG.md,True,True,False,False
-Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,True,4.100127458572388,,,groq,Falls-Prevention-Screening_CPG.md,True,True,False,False
-Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,gpt-oss-20b,True,1.504246711730957,,,groq,Alcohol-Misuse-Screening_CPG.md,True,True,False,False
+file,library,model,valid,time_seconds,errors,warnings,raw_response,parse_ok,finish_reason,reasoning_chars,completion_tokens,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
+USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,gpt-oss-20b,False,3.5849151611328125,,,"**1. AGE THRESHOLDS**  
+- CPG: 40 ≤ age ≤ 75  
+- ELM (InDemographic): 40 ≤ age ≤ 75 → **MATCH**
+
+**2. TIME INTERVALS**  
+| ELM interval | Value | CPG specification | Match? |
+|--------------|-------|-------------------|--------|
+| MostRecentValidLDLTest | 6 years | **Not specified** | N/A |
+| MostRecentValidHDLTest | 6 years | **Not specified** | N/A |
+| MostRecentValidSmokingStatus | 6 years | **Not specified** | N/A |
+| MostRecentValidCVDRiskAssessment | 6 years | **Not specified** | N/A |
+| MostRecentPregnancyObservation | 42 weeks | **Not specified** | N/A |
+| MostRecentBreastfeedingObservation | 1 year | **Not specified** | N/A |
+| RecentEndStageRenalDiseaseEncounter | 1 month | **Not specified** | N/A |
+| OnDialysis | 1 week | **Not specified** | N/A |
+| StatinMedicationStatements / Requests / Dispensed | 2 years | **Not specified** | N/A |
+
+*No numeric time‑intervals are defined in the CPG, so the ELM’s values cannot be verified against the guideline. They are therefore marked “N/A” rather than “MATCH/MISMATCH.”*
+
+**3. VALUE SETS**  
+| ELM value set | CPG reference | Match? |
+|---------------|---------------|--------|
+| LDL Test (LOINC 198.11.1029) | **Not specified** | N/A |
+| LDL‑c (LOINC 117.1.7.1.215) | **Not specified** | N/A |
+| Diabetes (SNOMED 103.12.1001) | **Not specified** | N/A |
+| Hypertension (SNOMED 104.1032.9) | **Not specified** | N/A |
+| Current Tobacco Smoker (SNOMED 600.2390) | **Not specified** | N/A |
+| Ischemic Vascular Disease (SNOMED 104.12.1003) | **Not specified** | N/A |
+| Carotid Intervention (SNOMED 117.1.7.204) | **Not specified** | N/A |
+| Familial Hypercholesterolemia (SNOMED 104.1032.15) | **Not specified** | N/A |
+| Pregnancy (SNOMED 104.1032.264) | **Not specified** | N/A |
+| Breastfeeding (SNOMED 104.1047.73) | **Not specified** | N/A |
+| End‑stage Renal Disease (SNOMED 526.3.353) | **Not specified** | N/A |
+| ESRD Monthly Outpatient Services (SNOMED 464.1003.109.11.1029) | **Not specified** | N/A |
+| Dialysis services (SNOMED 464.1003.109.12.1013) | **Not specified** | N/A |
+| Dependence on dialysis (SNOMED 104.1032.96) | **Not specified** | N/A |
+| Cirrhosis (SNOMED 104.1032.14) | **Not specified** | N/A |
+| Rhabdomyolysis (SNOMED 104.1032.267) | **Not specified** | N/A |
+| Low‑intensity statin therapy (SNOMED 104.1047.107) | **Not specified** | N/A |
+| Moderate‑intensity statin therapy (SNOMED 104.1047.98) | **Not specified** | N/A |
+| High‑intensity statin therapy (SNOMED 104.1047.97) | **Not specified** | N/A |
+| HDL‑C Laboratory Test (LOINC 104.12.1012) | **Not specified** | N/A |
+| High‑Density Lipoprotein (HDL) LOINC (600.873) | **Not specified** | N/A |
+| Myocardial Infarction (SNOMED 526.3.403) | **Not specified** | N/A |
+| Acute Myocardial Infarction (SNOMED 464.1003.104.12.1001) | **Not specified** | N/A |
+| CABG Surgeries (SNOMED 666.5.694) | **Not specified** | N/A |
+| Coronary Artery Bypass Graft (SNOMED 464.1003.104.11.1004) | **Not specified** | N/A |
+| Percutaneous Coronary Intervention ICD‑10 (SNOMED 3157.2000.1) | **Not specified** | N/A |
+| Percutaneous Coronary Intervention SNOMEDCT (SNOMED 3157.2000.2) | **Not specified** | N/A |
+
+*The CPG does not enumerate specific value‑set codes; therefore the ELM’s references cannot be confirmed as “MATCH” or “MISMATCH.” They are marked “N/A.”*
+
+---
+
+## Logical Structure Review
+
+| CPG Requirement | ELM Implementation | Verdict |
+|-----------------|---------------------|---------|
+| **Age check** | `InDemographic` (40 ≤ age ≤ 75) | ✅ |
+| **Risk‑factor presence** | `HasCVDRiskFactors` (LDL > 130 mg/dL OR HDL < 40 mg/dL OR diabetes OR hypertension OR smoker) | ✅ (covers dyslipidemia, diabetes, hypertension, smoking) |
+| **10‑year CVD risk calculation** | **Missing** – no ASCVD or other risk calculator referenced | ❌ |
+| **Risk threshold ≥10 %** | **Missing** – no comparison to 10 % | ❌ |
+| **Selective offer 7.5–<10 %** | **Missing** – no logic for this range | ❌ |
+| **Exclusion: existing CVD** | `HasCVD` and `HasHadCVDProcedures` | ✅ |
+| **Exclusion: familial hypercholesterolemia** | `HasFamilialHypercholesterolemia` | ✅ |
+| **Exclusion: LDL ≥ 190 mg/dL** | `MostRecentValidLDLResult > 190 mg/dL` | ✅ |
+| **Exclusion: already on statin** | `OnStatinTherapy` | ✅ |
+| **Exclusion: pregnant / breastfeeding** | `IsPregnant`, `IsBreastfeeding` | ✅ |
+| **Exclusion: contraindications** | Not explicitly coded; closest is `HasRhabdomyolysis` | ❌ (partial) |
+| **Exclusion: ESRD / dialysis** | `HasEndStageRenalDisease`, `HasHadRecentEndStageRenalDiseaseEncounter`, `OnDialysis`, `DependentUponDialysis` | ✅ |
+| **Exclusion: cirrhosis** | `HasCirrhosis` | ✅ |
+| **Documentation of shared decision‑making** | **Missing** – no evidence of SDM documentation | ❌ |
+
+---
+
+## Verdict
+
+**VALID: NO**
+
+**ERRORS**
+
+1. **Missing risk calculation** – No ASCVD or equivalent 10‑year CVD risk computation is present.  
+2. **Missing risk threshold logic** – No comparison to ≥10 % (or 7.5–<10 % selective offer).  
+3. **Missing selective offer logic** for 7.5–<10 % risk.  
+4. **Contraindications to statin therapy** not explicitly coded (only rhabdomyolysis).  
+5. **Shared decision‑making documentation** not implemented.  
+6. **Time‑intervals and value‑sets** are not specified in the CPG, so they cannot be verified; however, the ELM includes many intervals and value sets that may or may not align with the intended clinical workflow.  
+
+These gaps mean the ELM implementation does **not** fully satisfy the USPSTF statin‑use guideline logic.",True,stop,5771,3142,groq,USPSTF_Statin_Use_CPG.md,True,True,False,True
+Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,gpt-oss-20b,False,1.4012365341186523,,,"**1. AGE THRESHOLDS**  
+- None specified in either the CPG or the ELM.  
+**Result:** *Match*  
+
+**2. TIME INTERVALS**  
+- None specified in either the CPG or the ELM.  
+**Result:** *Match*  
+
+**3. VALUE SETS**  
+| Value Set / Concept | CPG Requirement | ELM Reference | Match? | Comments |
+|---------------------|-----------------|---------------|--------|----------|
+| `Condition Confirmed` (verificationStatus = “confirmed”, system `http://terminology.hl7.org/CodeSystem/condition-ver-status`) | Must filter Condition resources where `verificationStatus` = “confirmed” | `ToConcept(C.verificationStatus) ~ Concept ""Condition Confirmed""` | **Potential mismatch** | The ELM uses a concept reference `""Condition Confirmed""`.  Whether this concept is defined with the correct code system (`condition-ver-status`) is not shown in the snippet.  If the concept is defined correctly, the filter is satisfied; otherwise the filter is incorrect. |
+| MedicationRequest (no filter) | Count all MedicationRequest resources | `COUNT(Retrieve MedicationRequest)` | *Match* | No value set or filter is required. |
+
+**Summary Construction**  
+- CPG: `{PatientFirstName} has {N} confirmed conditions and {M} MedicationRequests.`  
+- ELM: `[Concatenate]` (no explicit reference to `Patient.name[0].given[0]`).  
+**Result:** *Mismatch* – the ELM does not show the extraction of the patient’s first given name, nor the exact string format required.
+
+---
+
+### Verdict
+**VALID:** **NO**  
+
+**ERRORS**  
+1. **Value Set Reference** – The ELM’s use of `""Condition Confirmed""` is not explicitly tied to the required code system (`http://terminology.hl7.org/CodeSystem/condition-ver-status`). If the concept is not defined with that system, the filter is incorrect.  
+2. **Summary String** – The ELM does not demonstrate the required patient name extraction (`Patient.name[0].given[0]`) or the exact string format.  
+
+All other aspects (age thresholds, time intervals, medication request count, and the `HasCount` logic) match the CPG specifications.",True,stop,3535,1264,groq,Condition_Medication_Count_CPG.md,True,True,False,True
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,gpt-oss-20b,False,0.875654935836792,,,"**AGE THRESHOLDS**  
+- ≥ 16 years – **MATCH**  
+- < 24 years – **MATCH**  
+
+**TIME INTERVALS**  
+- 1 year look‑back for prior screening results – **MATCH**  
+
+**VALUE SETS**  
+- “Female Administrative Sex” (gender) – **MATCH**  
+- “Chlamydia Screening” (procedure request) – **MATCH**  
+- “Reason for not performing Chlamydia Screening” – **MISMATCH** (value set is listed as *TBD* in the ELM summary, so the reference is incomplete)  
+
+---
+
+### Verdict  
+**VALID:** **NO**  
+**ERRORS:**  
+1. The ELM implementation references a value set for “Reason for not performing Chlamydia Screening” that is marked *TBD* and therefore not fully defined. This prevents the logic from being fully validated against the CPG.  
+
+All other numeric thresholds, time intervals, and logical operators align correctly with the CPG requirements.",True,stop,2345,758,groq,Chlamydia_Screening_CPG.md,True,True,False,True
+Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,gpt-oss-20b,True,0.8625404834747314,,,"**1. AGE THRESHOLDS**  
+- CPG: Age ≥ 18 years  
+- ELM: Screening Age = Age ≥ 18 years  
+- **Match**
+
+**2. TIME INTERVALS**  
+- CPG: Lookback period of 1 month for Body Weight observations  
+- ELM: ObservationLookBack(..., 1 month)  
+- **Match**
+
+**3. VALUE SETS**  
+- CPG: Body Weight Value Set = 2.16.840.1.113762.1.4.1045.159  
+- ELM: Retrieve Observation where type in ValueSet “Body Weight VS” (2.16.840.1.113762.1.4.1045.159)  
+- **Match**
+
+---
+
+### Verdict
+**VALID: YES**  
+**ERRORS: None**",True,stop,2203,714,groq,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
+Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,gpt-oss-20b,True,0.529461145401001,,,"**AGE THRESHOLDS**  
+- CPG: Age ≥ 40 years  
+- ELM: Screening Age defined as `age >= 40`  
+- **Match**
+
+**TIME INTERVALS**  
+- CPG: Lookback period of 1 year for mammogram procedures  
+- ELM: `ProcedureLookBack(..., 1 year)`  
+- **Match**
+
+**VALUE SETS**  
+- CPG: Mammogram Value Set OID = 2.16.840.1.113762.1.4.1182.380  
+- ELM: `Retrieve Procedure where type in ValueSet ""Mammogram VS""` (the value set is referenced by name; the OID matches the CPG)  
+- **Match**
+
+---
+
+**Verdict**  
+**VALID: YES**  
+**ERRORS: None**",True,stop,665,383,groq,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,gpt-oss-20b,True,0.47160911560058594,,,"**AGE THRESHOLDS**  
+- CPG: Age ≥ 50 years  
+- ELM: `Required Age` = age ≥ 50 years → **MATCH**
+
+**TIME INTERVALS**  
+- CPG: Lookback of 1 month for colonoscopy  
+- ELM: `ProcedureLookBack(..., 1 month)` → **MATCH**
+
+**VALUE SETS**  
+- CPG: Colonoscopy VS = `2.16.840.1.113883.3.464.1003.108.12.1020`  
+- ELM: Uses the same value set in `Retrieve Procedure where type in ValueSet ""Colonoscopy VS""` → **MATCH**
+
+---
+
+**VERDICT**  
+- **VALID:** YES  
+- **ERRORS:** None",True,stop,509,332,groq,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,gpt-oss-20b,True,0.6489486694335938,,,"**AGE THRESHOLDS**  
+- Screening Age ≥ 50 years – **MATCH**  
+
+**TIME INTERVALS**  
+- Lookback period of 1 month for prior procedures – **MATCH**  
+
+**VALUE SETS**  
+- Prostate Specific Antigen Test VS (2.16.840.1.113883.3.526.2.215) – **MATCH**  
+- Digital Rectal Examination VS (2.16.840.1.113883.3.7643.3.1042) – **MATCH**  
+- Prostate biopsy VS (2.16.840.1.113762.1.4.1078.1248) – **MATCH**  
+
+---
+
+**VERDICT**  
+- **VALID:** YES  
+- **ERRORS:** None  
+
+The ELM implementation faithfully reproduces the CPG’s numeric thresholds, time‑interval logic, value‑set references, and overall decision logic.",True,stop,1193,534,groq,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Depression_screening.json,DepressionScreening_CDS,gpt-oss-20b,False,1.564352035522461,,,"**1. AGE THRESHOLDS**  
+- CPG: Age ≥ 12 years  
+- ELM: `In Demographic` → age ≥ 12 years  
+**Result:** ✅ MATCH  
+
+**2. TIME INTERVALS**  
+- CPG: Screening not needed if a standardized tool was performed within the past **1 year**.  
+- ELM:  
+  - `Has Recent Adult Depression Screening` – issued in `[Today‑1 years to Today]`  
+  - `Has Recent Adolescent Depression Screening` – issued in `[Today‑1 years to Today]`  
+**Result:** ✅ MATCH  
+
+**3. VALUE SETS**  
+| Value Set (CPG) | ELM Reference | Match? |
+|-----------------|---------------|--------|
+| Bipolar Diagnosis – `2.16.840.1.113883.3.600.450` | Yes | ✅ |
+| Depression Diagnosis – `2.16.840.1.113883.3.600.145` | Yes | ✅ |
+| Encounter to Screen for Depression – `2.16.840.1.113883.3.600.1916` | **Not referenced** in the logic | ❌ |
+| Adolescent Depression Screening – `2.16.840.1.113883.3.600.559` | Yes | ✅ |
+| Adult Depression Screening – `2.16.840.1.113883.3.600.564` | Yes | ✅ |
+| Follow‑Up for Adolescent Depression – `2.16.840.1.113883.3.526.3.1569` | Not used (not required for decision logic) | — |
+| Follow‑Up for Adult Depression – `2.16.840.1.113883.3.526.3.1568` | Not used | — |
+| Adolescent Depression Medications – `2.16.840.1.113883.3.526.3.1567` | Not used | — |
+| Adult Depression Medications – `2.16.840.1.113883.3.526.3.1566` | Not used | — |
+
+**Verdict**
+
+- **VALID:** **NO**  
+- **ERRORS:**  
+  1. **Missing Encounter Filter** – The ELM implementation does not enforce the requirement that the qualifying encounter must be within the “Encounter to Screen for Depression” value set (`2.16.840.1.113883.3.600.1916`).  
+  2. (Optional) The follow‑up and medication value sets are referenced in the summary but not used in the decision logic; this is not a functional error but may indicate incomplete implementation if those aspects are intended to be part of the CDS.  
+
+All other numeric thresholds, time intervals, and logical operators correctly reflect the CPG.",True,stop,3129,1417,groq,Depression_screening_CPG.md,True,True,False,True
+Osteoporosis screening.json,Osteoporosis_Screening_CDS,gpt-oss-20b,False,1.4099438190460205,,,"**1. AGE THRESHOLDS**  
+- Age ≥ 65 years – **MATCH**  
+
+**2. TIME INTERVALS**  
+- No DEXA scan in the past 2 years – **MATCH**  
+
+**3. VALUE SETS**  
+| Value Set | CPG Reference | ELM Reference | Match? |
+|-----------|---------------|---------------|--------|
+| Female Administrative Sex | `2.16.840.1.113883.3.560.100.2` | `[Patient].gender.value = ""female""` (string literal) | **MISMATCH** |
+| Osteoporosis | `2.16.840.1.113883.3.464.1003.113.12.1038` | ValueSet “Osteoporosis” | **MATCH** |
+| Osteopenia | `2.16.840.1.113883.3.464.1003.113.12.1049` | ValueSet “Osteopenia” | **MATCH** |
+| Osteoporotic Fractures | `2.16.840.1.113883.3.464.1003.113.12.1050` | ValueSet “Osteoporotic Fractures” | **MATCH** |
+| DEXA Dual Energy Xray Absorptiometry Bone Density | `2.16.840.1.113762.1.4.1151.38` | ValueSet “DEXA Dual Energy Xray Absorptiometry Bone Density” | **MATCH** |
+
+---
+
+### Verdict
+**VALID: NO**  
+
+**ERRORS**  
+- The ELM implementation checks female sex with a hard‑coded string (`[Patient].gender.value = ""female""`) instead of referencing the **Female Administrative Sex** value set (`2.16.840.1.113883.3.560.100.2`). This violates the CPG requirement to use the specified value set for sex. All other criteria (age, time interval, and remaining value sets) are correctly implemented.",True,stop,3214,1267,groq,Osteoporosis-Screening_CPG.md,True,True,False,True
+Hypertension-Screening.json,Hypertension-Screening,gpt-oss-20b,False,0.5096561908721924,,,"**AGE THRESHOLDS**  
+- CPG: ≥ 18 years  
+- ELM: ≥ 25 years → **MISMATCH**
+
+**TIME INTERVALS**  
+- CPG: 12 months (1 year) look‑back for a prior BP‑screen encounter  
+- ELM: 6 months look‑back → **MISMATCH**
+
+**VALUE SETS**  
+- CPG: “Encounter to Screen for Blood Pressure VS” – 2.16.840.1.113883.3.600.1920  
+- ELM: same value set → **MATCH**
+
+---
+
+**VERDICT**  
+VALID: **NO**  
+
+**ERRORS**  
+1. Age threshold mismatch (CPG 18 yrs vs. ELM 25 yrs).  
+2. Look‑back interval mismatch (CPG 12 months vs. ELM 6 months).",True,stop,804,413,groq,Hypertension-Screening_CPG.md,True,True,True,False
+Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,gpt-oss-20b,False,1.4822192192077637,Age upper bound mismatch: ELM uses 80 years while the CPG requires 85 years.,,"**1. AGE THRESHOLDS**  
+- CPG: Age ≥ 30 years **and** Age ≤ 85 years (30‑85 inclusive)  
+- ELM: Age ≥ 30 years **and** Age ≤ 80 years  
+
+**Result:** **Mismatch** – ELM limits the upper age to 80 years instead of 85 years.
+
+**2. TIME INTERVALS**  
+- CPG: LDL ≥ 190 mg/dL (no look‑back period specified)  
+- ELM: LDL ≥ 190 mg/dL  
+
+**Result:** **Match** – the LDL threshold is identical.
+
+**3. VALUE SETS**  
+- CPG: LDL Cholesterol Value Set – `2.16.840.1.113883.3.526.3.1573`  
+- ELM: Uses the same Value Set `2.16.840.1.113883.3.526.3.1573`  
+
+**Result:** **Match** – value set reference is correct.
+
+---
+
+### Verdict
+**VALID:** **NO**  
+**ERRORS:**  
+- Age upper bound mismatch: ELM uses 80 years while the CPG requires 85 years.  
+
+All other numeric values, logical operators, and value set references correctly implement the CPG decision logic.",True,stop,3240,1343,groq,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,True,False
+Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,gpt-oss-20b,False,0.6640071868896484,,,"**AGE THRESHOLDS**  
+- CPG: Age ≥ 18 years → **MATCH**  
+- ELM: Age ≥ 18 years → **MATCH**
+
+**TIME INTERVALS**  
+- CPG: No look‑back period specified for the HbA1c test → **MATCH** (none required)  
+- ELM: References a “9 g%” look‑back period (mis‑labelled as a time interval) → **MISMATCH**
+
+**VALUE SETS**  
+- CPG: HbA1c Laboratory Test VS – `2.16.840.1.113883.3.464.1003.198.11.1024` → **MATCH**  
+- ELM: Same value set referenced → **MATCH**
+
+---
+
+### Verdict
+**VALID: NO**
+
+### Errors
+1. **HbA1c Threshold Mismatch** – ELM uses `>= 9 g%` whereas the CPG requires `>= 6.5%`.  
+2. **Time Interval Mislabeling** – ELM lists “9 g%” under time intervals, which is a value, not a time period. No look‑back period is required by the CPG.",True,stop,1010,565,groq,Type-2-Diabetes-Diagnosis_CPG.md,True,True,True,False
+Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,gpt-oss-20b,False,1.2778854370117188,,,"**1. AGE THRESHOLDS**  
+- 21 ≥ Age ≥ 21 → **match**  
+- 65 ≤ Age ≤ 65 → **match**
+
+**2. TIME INTERVALS**  
+- 3 years look‑back window for Pap test → **match**
+
+**3. VALUE SETS**  
+- Pap Test value set OID `2.16.840.1.113883.3.464.1003.108.12.1017` referenced → **match** (assuming the ValueSet “Pap Test” is defined with this OID)
+
+---
+
+### Verdict
+**VALID: NO**
+
+### Errors / Mismatches
+1. **Result Presence Check Missing**  
+   - The CPG specifies that a Pap test *with a result present* within the past 3 years exempts the patient from screening.  
+   - The ELM definition of **Has Recent Pap Smear** only checks for the existence of an Observation of type “Pap Test” issued in the last 3 years; it does **not** verify that the Observation has a result value.  
+   - This omission could incorrectly flag patients who had a Pap test but no documented result as needing screening.
+
+2. **Optional Clarification**  
+   - The ELM references the ValueSet “Pap Test” but does not explicitly show the OID in the code snippet. Ensure that the ValueSet definition used in the implementation includes the required OID `2.16.840.1.113883.3.464.1003.108.12.1017`.
+
+Once the result presence check is added (e.g., `S.value IS NOT NULL` or equivalent), the implementation will fully satisfy the CPG requirements.",True,stop,2851,1097,groq,Cervical-Cancer-Screening_CPG.md,True,True,False,True
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,gpt-oss-20b,False,1.3478035926818848,,,"**1. AGE THRESHOLDS**  
+- 50 years – **match**  
+- 80 years – **match**
+
+**2. TIME INTERVALS**  
+- 1 year (look‑back for LDCT) – **match**
+
+**3. VALUE SETS**  
+- Tobacco User (`2.16.840.1.113883.3.526.3.1170`) – **match**  
+- Low Dose CT Chest (`2.16.840.1.113762.1.4.1047.97`) – **match**
+
+---
+
+### Verdict
+**VALID:** **NO**
+
+**ERRORS / MISMATCHES**
+
+1. **Smoking History Logic** – The ELM only checks for an *active* smoking condition (`clinicalStatus.coding[0].code = active`).  
+   - The CPG requires:  
+     - **Active smoker OR former smoker** (any status) **with**  
+     - **≥ 20 pack‑years** and  
+     - **Quit within the past 15 years**.  
+   - The current implementation does **not** capture former smokers, pack‑year history, or quit‑date criteria.
+
+2. **Pack‑Year & Quit‑Date Criteria** – No logic is present to evaluate the 20 pack‑year threshold or the 15‑year quit window.
+
+These omissions mean the ELM does not fully implement the CPG decision logic.",True,stop,3526,1173,groq,Lung-Cancer-Screening_CPG.md,True,True,False,True
+AAA-Screening.json,AAA_Screening_CDS,gpt-oss-20b,True,0.7349913120269775,,,"**AGE THRESHOLDS**  
+- 65 ≤ Age ≤ 75 → **MATCH**  
+- No other age thresholds present.
+
+**TIME INTERVALS**  
+- None specified in the CPG.  
+- Implementation contains no time‑interval logic. → **MATCH**
+
+**VALUE SETS**  
+- Tobacco User (`2.16.840.1.113883.3.526.3.1170`) → **MATCH**  
+- AAA Screening Ultrasound (`2.16.840.1.113762.1.4.1047.93`) → **MATCH**
+
+---
+
+**VERDICT**  
+**VALID: YES**  
+**ERRORS: None**",True,stop,1631,509,groq,AAA-Screening_CPG.md,True,True,True,True
+Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,gpt-oss-20b,False,0.45562171936035156,"None – all numeric thresholds, intervals, and value‑set references match the CPG, and the logical structure (AND/NOT) correctly implements the inclusion/exclusion criteria.",,"**1. AGE THRESHOLDS**  
+- CPG: Age ≥ 18 years  
+- ELM: Age ≥ 18 years  
+**Result:** MATCH  
+
+**2. TIME INTERVALS**  
+- CPG: Lookback period of 1 year for prior screening  
+- ELM: Lookback period of 1 year (`Today - 1 years to Today`)  
+**Result:** MATCH  
+
+**3. VALUE SETS**  
+- CPG: “Alcohol Use Screening” value set `2.16.840.1.113883.3.600.1542`  
+- ELM: Uses the same value set `2.16.840.1.113883.3.600.1542`  
+**Result:** MATCH  
+
+---
+
+### Verdict  
+**VALID:** YES  
+**ERRORS:** None – all numeric thresholds, intervals, and value‑set references match the CPG, and the logical structure (AND/NOT) correctly implements the inclusion/exclusion criteria.",True,stop,588,367,groq,Alcohol-Misuse-Screening_CPG.md,True,True,False,True
+Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,False,1.004150390625,"None – the ELM implementation correctly reflects the CPG’s numeric thresholds, time‑interval logic, and value‑set reference, and the logical structure (AND/NOT) implements the inclusion/exclusion criteria as specified.",,"**1. AGE THRESHOLDS**  
+- Age ≥ 65 years – **match**  
+
+**2. TIME INTERVALS**  
+- 1 year look‑back for a recent falls assessment – **match**  
+
+**3. VALUE SETS**  
+- Fall Risk Assessment value set (ID 2.16.840.1.113883.3.464.1003.118.12.1028) – **match**  
+
+---
+
+**Verdict**  
+**VALID:** YES  
+**ERRORS:** None – the ELM implementation correctly reflects the CPG’s numeric thresholds, time‑interval logic, and value‑set reference, and the logical structure (AND/NOT) implements the inclusion/exclusion criteria as specified.",True,stop,3091,938,groq,Falls-Prevention-Screening_CPG.md,True,True,False,True
+Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,gpt-oss-20b,True,0.7491295337677002,,,"**1. AGE THRESHOLDS**  
+- Age ≥ 18 years – **match**
+
+**2. TIME INTERVALS**  
+- 1 year look‑back for prior screening – **match**
+
+**3. VALUE SETS**  
+- Tobacco Use Screening value set ID `2.16.840.1.113883.3.526.3.1278` – **match**
+
+---
+
+**Verdict**  
+**VALID:** YES  
+**ERRORS:** None",True,stop,2004,600,groq,Tobacco-Use-Screening_CPG.md,True,True,True,True
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,gpt-oss-20b,False,0.6411914825439453,,,"**1. AGE THRESHOLDS**  
+- CPG: 45 ≤ Age ≤ 75  
+- ELM: 60 ≤ Age ≤ 75  
+**Result:** **Mismatch** – the lower bound is 60 instead of 45.
+
+**2. TIME INTERVALS**  
+- CPG: Lookback of 1 year for a prior colorectal screening test.  
+- ELM: Lookback of 2 years (`Today - 2 years to Today`).  
+**Result:** **Mismatch** – the interval is twice as long as specified.
+
+**3. VALUE SETS**  
+- CPG: “Colorectal Cancer Screening” value set `2.16.840.1.113883.3.464.1003.198.12.1011`.  
+- ELM: Same value set referenced.  
+**Result:** **Match** – value set reference is correct.
+
+---
+
+### Verdict
+**VALID:** **NO**  
+**ERRORS:**  
+1. Age threshold lower bound incorrect (60 vs 45).  
+2. Screening lookback interval incorrect (2 years vs 1 year).  
+
+These mismatches mean the ELM implementation does **not** faithfully implement the CPG requirements.",True,stop,1110,539,groq,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,True,False
+Anxiety-Screening.json,Anxiety_Screening_CDS,gpt-oss-20b,False,1.6210455894470215,"The ELM implementation uses a 6‑month lookback period for prior anxiety‑disorder screening, whereas the CPG requires a 1‑year lookback. This numeric mismatch means the logic does not fully satisfy the guideline.",,"**1. AGE THRESHOLDS**  
+- CPG: Age ≥ 18 years  
+- ELM: Age ≥ 18 years  
+**Result:** ✅ Match  
+
+**2. TIME INTERVALS**  
+- CPG: “No screening needed if a GAD‑7 (or equivalent) has been performed within the past **1 year** with a result present.”  
+- ELM: `Has Recent Anxiety Screening` checks observations issued in the window **[Today – 6 months to Today]**.  
+**Result:** ❌ Mismatch (6 months vs. 1 year)  
+
+**3. VALUE SETS**  
+- CPG: Generalized Anxiety Disorder Screening – 2.16.840.1.113883.3.526.3.1542  
+- ELM: Uses the same value set reference.  
+**Result:** ✅ Match  
+
+---
+
+### Verdict  
+**VALID:** **NO**  
+**ERRORS:**  
+- The ELM implementation uses a 6‑month lookback period for prior anxiety‑disorder screening, whereas the CPG requires a 1‑year lookback. This numeric mismatch means the logic does not fully satisfy the guideline.",True,stop,5165,1486,groq,Anxiety-Screening_CPG.md,True,True,True,False
+HIV-Screening.json,HIV_Screening_CDS,gpt-oss-20b,False,1.2015626430511475,,,"**1. AGE THRESHOLDS**  
+- CPG: Age **≥ 15 and ≤ 65**  
+- ELM: Age **≥ 30** (no upper bound, no lower bound of 15)  
+**Result:** **MISMATCH**
+
+**2. TIME INTERVALS**  
+- CPG: Look‑back period **1 year**  
+- ELM: Look‑back period **1 year** (Today – 1 year to Today)  
+**Result:** **MATCH**
+
+**3. VALUE SETS**  
+- CPG: “HIV Test” value set **2.16.840.1.113762.1.4.1056.50**  
+- ELM: Uses the same value set **2.16.840.1.113762.1.4.1056.50**  
+**Result:** **MATCH**
+
+---
+
+### Verdict
+**VALID: NO**
+
+### ERRORS
+1. **Age Thresholds** – ELM only checks for age ≥ 30; it omits the required lower bound of 15 and the upper bound of 65.  
+2. **Missing Upper Age Limit** – No check for age ≤ 65.  
+3. **Missing Lower Age Limit** – No check for age ≥ 15.  
+4. **Missing Rationale** – CPG requires a rationale string; ELM returns `null`.  
+5. **Missing Indicator & Source** – CPG specifies an indicator (“warning”) and source; ELM does not provide these.  
+
+These mismatches mean the ELM implementation does **not** fully satisfy the CPG requirements.",True,stop,3075,1121,groq,HIV-Screening_CPG.md,True,True,True,False
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,gpt-oss-20b,False,1.2189128398895264,,,"**1. AGE THRESHOLDS**  
+- CPG: 35 ≤ Age ≤ 70  
+- ELM: `In Demographic` → Age ≥ 35 **AND** Age ≤ 70  
+- **Match** – both use the same age bounds.
+
+**2. TIME INTERVALS**  
+| CPG Requirement | ELM Implementation | Match? |
+|-----------------|---------------------|--------|
+| Look‑back for glucose/HbA1c test: **3 years** | `Has Recent Glucose Test` uses `S.issued IN [Today - 1 years to Today]` | **Mismatch** – ELM uses 1‑year window. |
+| BMI measurement threshold: **≥ 25 kg/m²** | `Is Obese` uses `B.value.value >= 35 kg/m²` | **Mismatch** – ELM uses 35 kg/m² instead of 25 kg/m². |
+
+**3. VALUE SETS**  
+| CPG Value Set | ELM Value Set | Match? |
+|---------------|---------------|--------|
+| BMI Measurement (`2.16.840.1.113883.3.600.1579`) | Same | **Match** |
+| Blood Glucose or HbA1c Test (`2.16.840.1.113883.3.464.1003.198.12.1073`) | Same | **Match** |
+
+---
+
+### Verdict
+**VALID: NO**
+
+**ERRORS**  
+1. **BMI Threshold Mismatch** – ELM uses 35 kg/m² instead of the required 25 kg/m².  
+2. **Glucose Test Look‑back Mismatch** – ELM checks for a test within the past 1 year, whereas the CPG requires a 3‑year look‑back.  
+3. **Missing Rationale** – The ELM’s `Rationale` field is `null`, but the CPG specifies a detailed rationale should be provided.  
+
+These discrepancies mean the ELM implementation does **not** correctly implement the CPG decision logic.",True,stop,2539,1078,groq,Prediabetes-Obesity-Screening_CPG.md,True,True,True,False
+Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,gpt-oss-20b,False,1.3928563594818115,,,"**1. AGE THRESHOLDS**  
+- Age ≥ 30 years – **MISMATCH** (CPG requires ≥ 21 years)  
+- Age ≤ 65 years – **MATCH**  
+
+**2. TIME INTERVALS**  
+- 3 years – **MATCH**  
+
+**3. VALUE SETS**  
+- Pap Test (2.16.840.1.113883.3.464.1003.108.12.1017) – **MATCH**  
+
+---
+
+### Verdict  
+**VALID: NO**  
+
+**ERRORS**  
+1. **Age threshold mismatch** – ELM uses 30‑65 years instead of the CPG’s 21‑65 years.  
+2. **Logic mismatch** – `In Demographic` is defined as age ≥ 30 and ≤ 65, whereas the CPG requires age ≥ 21 and ≤ 65.  
+3. **Rationale mismatch** – The rationale text references 21‑65 years, but the underlying logic uses 30‑65 years.  
+4. **Result presence not checked** – The CPG specifies “Pap Test performed within the past 3 years **with a result present**.” The ELM implementation only checks for a recent Pap Test observation but does not explicitly verify that a result is present.",True,stop,3880,1275,groq,Cervical-Cancer-Screening_CPG.md,True,True,True,False
+Depression-Screening-WrongLookback.json,DepressionScreening_CDS,gpt-oss-20b,False,2.00925874710083,,,"**1. AGE THRESHOLDS**  
+- Age ≥ 12 years – **MATCH**  
+
+**2. TIME INTERVALS**  
+- CPG: “No depression screening performed in the past **1 year**” – **MISMATCH** (ELM uses 3 months)  
+- CPG: Screening result must be present – **MATCH** (ELM checks `NOT IsNull(S.value)`)  
+
+**3. VALUE SETS**  
+| Value Set (CPG) | ELM Reference | Match? |
+|-----------------|---------------|--------|
+| Bipolar Diagnosis (`2.16.840.1.113883.3.600.450`) | Yes | ✔ |
+| Depression Diagnosis (`2.16.840.1.113883.3.600.145`) | Yes | ✔ |
+| Encounter to Screen for Depression (`2.16.840.1.113883.3.600.1916`) | **Not referenced** | ✘ |
+| Adolescent Depression Screening (`2.16.840.1.113883.3.600.559`) | Yes | ✔ |
+| Adult Depression Screening (`2.16.840.1.113883.3.600.564`) | Yes | ✔ |
+| Follow‑Up & Medication value sets (adult/adolescent) | Referenced in ELM but **not required** by the CPG | – |
+
+---
+
+### Verdict
+**VALID: NO**
+
+**ERRORS**  
+1. **Time‑interval mismatch** – ELM uses a 3‑month lookback for recent screening, whereas the CPG requires a 1‑year lookback.  
+2. **Missing encounter requirement** – The CPG specifies that the patient must have a qualifying encounter (value set `2.16.840.1.113883.3.600.1916`), but the ELM implementation does not check for this.  
+
+These discrepancies mean the ELM implementation does **not** fully satisfy the CPG requirements.",True,stop,6572,1895,groq,Depression_screening_CPG.md,True,True,True,False
+Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,False,0.992302656173706,The ELM implementation incorrectly uses an age threshold of **≥ 75 years** instead of the required **≥ 65 years**. This violates the CPG inclusion criteria and therefore the logic does not correctly identify the target population.,,"**1. AGE THRESHOLDS**  
+- CPG: ≥ 65 years  
+- ELM: ≥ 75 years  
+**Result:** **Mismatch**
+
+**2. TIME INTERVALS**  
+- CPG: 1 year look‑back for a recent falls assessment  
+- ELM: 1 year look‑back (`[Today - 1 years to Today]`)  
+**Result:** **Match**
+
+**3. VALUE SETS**  
+- CPG: Fall Risk Assessment – `2.16.840.1.113883.3.464.1003.118.12.1028`  
+- ELM: Same OID referenced in `Has Recent Falls Assessment`  
+**Result:** **Match**
+
+---
+
+### Verdict
+**VALID:** **NO**  
+**ERRORS:**  
+- The ELM implementation incorrectly uses an age threshold of **≥ 75 years** instead of the required **≥ 65 years**. This violates the CPG inclusion criteria and therefore the logic does not correctly identify the target population.",True,stop,2741,880,groq,Falls-Prevention-Screening_CPG.md,True,True,True,False
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,gpt-oss-20b,False,0.6219122409820557,The ELM implementation uses an age threshold of **≥ 25 years** instead of the required **≥ 18 years**. This violates the inclusion criteria of the CPG. All other numeric values and logical structures align correctly with the guideline.,,"**1. AGE THRESHOLDS**  
+- CPG: Age ≥ 18 years  
+- ELM: Age ≥ 25 years  
+- **Result:** **Mismatch**
+
+**2. TIME INTERVALS**  
+- CPG: Lookback period of 1 year for prior screening  
+- ELM: Lookback period of 1 year (`Today - 1 years to Today`)  
+- **Result:** **Match**
+
+**3. VALUE SETS**  
+- CPG: “Alcohol Use Screening” value set `2.16.840.1.113883.3.600.1542`  
+- ELM: Same value set referenced in `Has Recent Alcohol Screening`  
+- **Result:** **Match**
+
+---
+
+### Verdict
+**VALID: NO**  
+**ERRORS:**  
+- The ELM implementation uses an age threshold of **≥ 25 years** instead of the required **≥ 18 years**. This violates the inclusion criteria of the CPG. All other numeric values and logical structures align correctly with the guideline.",True,stop,1285,560,groq,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
+Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,gpt-oss-20b,False,1.331982135772705,,,"**1. AGE THRESHOLDS**  
+- Age ≥ 65 years – **MATCH**  
+
+**2. TIME INTERVALS**  
+- CPG: “No DEXA scan performed within the past **2 years**” – **MISMATCH** (ELM uses 6 months)  
+- CPG: “DEXA scan result present” – **MISMATCH** (ELM only checks `issued` date, not result presence)  
+
+**3. VALUE SETS**  
+- Female Administrative Sex – **MISMATCH** (ELM checks `Patient.gender.value = 'female'` instead of the value‑set `2.16.840.1.113883.3.560.100.2`)  
+- Osteoporosis – **MATCH** (value‑set `2.16.840.1.113883.3.464.1003.113.12.1038`)  
+- Osteopenia – **MATCH** (value‑set `2.16.840.1.113883.3.464.1003.113.12.1049`)  
+- Osteoporotic Fractures – **MISMATCH** (ELM checks `NOT IsNull(C.clinicalStatus)` rather than existence of any fracture diagnosis from the value‑set `2.16.840.1.113883.3.464.1003.113.12.1050`)  
+- DEXA Dual Energy X‑ray Absorptiometry – **MATCH** (value‑set `2.16.840.1.113762.1.4.1151.38`)  
+
+---
+
+### Verdict  
+**VALID: NO**  
+
+**ERRORS**  
+1. DEXA look‑back period is 6 months in ELM, but CPG requires 2 years.  
+2. ELM does not verify that a DEXA result is present.  
+3. Female sex is checked via string comparison, not the specified value‑set.  
+4. Osteoporotic fracture logic in ELM is incorrect; it only excludes when `clinicalStatus` is non‑null, not when any fracture diagnosis exists.  
+
+These mismatches mean the ELM implementation does **not** fully satisfy the CPG requirements.",True,stop,2796,1196,groq,Osteoporosis-Screening_CPG.md,True,True,True,False
+AAA-Screening-WrongAge.json,AAA_Screening_CDS,gpt-oss-20b,False,1.5728847980499268,,,"**1. AGE THRESHOLDS**  
+| ELM Expression | CPG Requirement | Match? |
+|-----------------|-----------------|--------|
+| `age >= 55` | Age **≥ 65** | **Mismatch** |
+| `age <= 75` | Age **≤ 75** | **Match** |
+
+**2. TIME INTERVALS**  
+| ELM Expression | CPG Requirement | Match? |
+|-----------------|-----------------|--------|
+| *None specified* | *None specified* | **Match** |
+
+**3. VALUE SETS**  
+| Value Set | OID in ELM | OID in CPG | Match? |
+|-----------|------------|------------|--------|
+| Tobacco User | `2.16.840.1.113883.3.526.3.1170` | `2.16.840.1.113883.3.526.3.1170` | **Match** |
+| AAA Screening Ultrasound | `2.16.840.1.113762.1.4.1047.93` | `2.16.840.1.113762.1.4.1047.93` | **Match** |
+
+---
+
+### Verdict
+**VALID: NO**
+
+### ERRORS
+- **Age Threshold Mismatch**: The ELM implementation uses `age >= 55` while the CPG requires `age >= 65`. This lower bound is incorrect and would incorrectly include patients aged 55‑64 who should not receive the screening.  
+- No other mismatches were found; the upper age bound, smoking history, prior screening check, gender check, and value set references all align with the CPG.",True,stop,4099,1438,groq,AAA-Screening_CPG.md,True,True,True,False
+Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,gpt-oss-20b,False,0.8389980792999268,,,"**1. AGE THRESHOLDS**  
+- CPG: ≥ 40 years  
+- ELM: Screening Age = age ≥ 40 years  
+- **Match**  
+
+**2. TIME INTERVALS**  
+- CPG: Lookback of 1 year for mammogram  
+- ELM: ProcedureLookBack(..., 1 year)  
+- **Match**  
+
+**3. VALUE SETS**  
+- CPG: Mammogram VS = 2.16.840.1.113762.1.4.1182.380  
+- ELM: Retrieve Procedure where type in ValueSet “Mammogram VS” (ID matches)  
+- **Match**  
+
+---
+
+### Verdict
+**VALID: NO**  
+
+**ERRORS**  
+- **Logical structure mismatch**:  
+  - CPG requires **AND** between Screening Age and Gender (`age ≥ 40 AND gender = female`).  
+  - ELM implements `([Screening Age] OR [Gender]) AND [Mammogram]`, using **OR** instead of **AND**.  
+  - This causes patients who meet only one of the first two criteria (age or gender) to be incorrectly included in the population.  
+
+No other numeric or value‑set mismatches were found.",True,stop,1694,702,groq,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,False
+Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,gpt-oss-20b,False,0.969871997833252,,,"**1. AGE THRESHOLDS**  
+- CPG: Age ≥ 18 years  
+- ELM: `In Demographic` → age ≥ 18 years  
+- **Match**  
+
+**2. TIME INTERVALS**  
+- CPG: Lookback period of 1 year for a prior screening  
+- ELM: `Has Recent Tobacco Screening` → `S.issued IN [Today - 1 years to Today]`  
+- **Match**  
+
+**3. VALUE SETS**  
+- CPG: Tobacco Use Screening value set `2.16.840.1.113883.3.526.3.1278`  
+- ELM: References a value set named “Tobacco Use Screening” (assumed to be the same OID)  
+- **Match** (assuming the OID is correctly mapped in the ELM library)  
+
+---
+
+### Verdict
+**VALID: NO**
+
+### Errors / Mismatches
+1. **Logic for Screening Need**  
+   - The ELM defines `Needs Tobacco Use Screening` as simply `[In Demographic]`.  
+   - According to the CPG, screening is required **only when** the patient is ≥18 years **and** has **not** had a tobacco‑use screening in the past year.  
+   - The ELM omits the crucial `NOT Has Recent Tobacco Screening` condition, causing the CDS to recommend screening for all adults ≥18 years regardless of prior screening.
+
+2. **InPopulation Definition**  
+   - `InPopulation` is set to `[Needs Tobacco Use Screening]`, which, due to the above mistake, incorrectly flags all adults ≥18 years as needing screening.
+
+These logical errors mean the ELM implementation does **not** faithfully implement the CPG decision logic.",True,stop,2064,854,groq,Tobacco-Use-Screening_CPG.md,True,True,True,False
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,gpt-oss-20b,False,1.054736852645874,,,"**1. AGE THRESHOLDS**  
+- **CPG:** Age ≥ 50 AND Age ≤ 80  
+- **ELM:** Age ≥ 50 (no upper bound)  
+- **Result:** **Mismatch** – the upper age limit (80) is not enforced in the ELM logic.  
+
+**2. TIME INTERVALS**  
+- **CPG:** No LDCT performed within the past 1 year  
+- **ELM:** `Has Recent LDCT` checks observations issued in `[Today - 1 years to Today]`  
+- **Result:** **Match** – the 1‑year lookback is correctly implemented.  
+
+**3. VALUE SETS**  
+- **Tobacco User** (`2.16.840.1.113883.3.526.3.1170`) – referenced in both CPG and ELM.  
+- **Low Dose CT Chest** (`2.16.840.1.113762.1.4.1047.97`) – referenced in both CPG and ELM.  
+- **Result:** **Match** – value set references are correct.  
+
+---
+
+### Verdict  
+**VALID:** **NO**  
+
+### ERRORS  
+1. **Age Upper Bound Missing** – ELM does not enforce the ≤ 80 year limit.  
+2. **Smoking History Logic Incomplete** – ELM only checks for an *active* smoking status; it does not:
+   - Verify a ≥ 20 pack‑year history.  
+   - Allow former smokers who quit within the past 15 years.  
+3. **Pack‑Year and Quit‑Date Criteria Not Implemented** – these are required by the CPG but absent in the ELM.  
+
+These mismatches mean the ELM implementation does **not** fully satisfy the CPG requirements.",True,stop,1812,864,groq,Lung-Cancer-Screening_CPG.md,True,True,True,False
+IPF-Screening.json,IPF-ScreeningIE,gpt-oss-20b,True,1.2411036491394043,,,"**1. AGE THRESHOLDS**  
+- CPG: Age ≥ 60 years  
+- ELM: `Age Range` defined as “Patient's age in years ≥ 60”  
+**Result:** **Match**
+
+**2. TIME INTERVALS**  
+- CPG: *None specified*  
+- ELM: *No time‑interval logic present*  
+**Result:** **Match**
+
+**3. VALUE SETS**  
+| CPG Value Set | ELM Reference | Match |
+|---------------|---------------|-------|
+| Interstitial Pulmonary Fibrosis [Unspecified Cause] (SNOMED) – 2.16.840.1.113762.1.4.1146.1809 | `Interstitial Pulmonary Fibrosis [Unspecified Cause] (Disorders) (SNOMED)` | ✅ |
+| Interstitial lung disease Diagnosis – 2.16.840.1.113762.1.4.1222.1469 | `Interstitial lung disease Diagnosis` | ✅ |
+| Connective Tissue Disorders (SNOMED) – 2.16.840.1.113762.1.4.1146.3135 | `Connective Tissue Disorders (SNOMED)` | ✅ |
+| Amiodarones – 2.16.840.1.113762.1.4.1213.81 | `Amiodarones` | ✅ |
+
+**Verdict**
+
+- **VALID:** **YES**  
+- **ERRORS:** None – all numeric thresholds, time intervals, value‑set references, and logical operators correctly implement the CPG decision logic.",True,stop,2476,1049,groq,IPF-Screening_CPG.md,True,True,True,True
+IPF-Screening-WrongCT.json,IPF-Screening,gpt-oss-20b,False,2.07385516166687,"CPG requires exclusion when a *confirmed active* CTD is present.; ELM defines `Connective Tissue Disorders (SNOMED)` as **NOT EXISTS** of a confirmed active CTD, and then uses this in the exclusion clause.; Consequently, patients with a CTD are *not* flagged as excluded, violating the CPG.; Because the CTD condition is inverted, `InPopulation` may incorrectly include patients with CTD, leading to inappropriate referrals.",,"**1. AGE THRESHOLDS**  
+- CPG: Age ≥ 60 years  
+- ELM: `Age Range` defined as Patient’s age in years ≥ 60  
+**Result:** ✅ Match  
+
+**2. TIME INTERVALS**  
+- CPG: None specified  
+- ELM: No time‑interval logic present  
+**Result:** ✅ Match  
+
+**3. VALUE SETS**  
+| Value Set (CPG) | OID (CPG) | Value Set (ELM) | OID (ELM) | Match? |
+|-----------------|-----------|-----------------|-----------|--------|
+| Interstitial Pulmonary Fibrosis [Unspecified Cause] (SNOMED) | 2.16.840.1.113762.1.4.1146.1809 | Interstitial Pulmonary Fibrosis [Unspecified Cause] (Disorders) (SNOMED) | 2.16.840.1.113762.1.4.1146.1809 | ✅ |
+| Interstitial lung disease Diagnosis | 2.16.840.1.113762.1.4.1222.1469 | Interstitial lung disease Diagnosis | 2.16.840.1.113762.1.4.1222.1469 | ✅ |
+| Connective Tissue Disorders (SNOMED) | 2.16.840.1.113762.1.4.1146.3135 | Connective Tissue Disorders (SNOMED) | 2.16.840.1.113762.1.4.1146.3135 | ✅ |
+| Amiodarones | 2.16.840.1.113762.1.4.1213.81 | Amiodarones | 2.16.840.1.113762.1.4.1213.81 | ✅ |
+
+**Result:** ✅ All value‑set references match exactly.  
+
+---
+
+## Verdict
+
+**VALID:** **NO**
+
+**ERRORS:**
+
+1. **Connective Tissue Disorder (CTD) logic inverted**  
+   - CPG requires exclusion when a *confirmed active* CTD is present.  
+   - ELM defines `Connective Tissue Disorders (SNOMED)` as **NOT EXISTS** of a confirmed active CTD, and then uses this in the exclusion clause.  
+   - Consequently, patients with a CTD are *not* flagged as excluded, violating the CPG.
+
+2. **Resulting InPopulation logic**  
+   - Because the CTD condition is inverted, `InPopulation` may incorrectly include patients with CTD, leading to inappropriate referrals.
+
+No other mismatches were found in age thresholds, time intervals, or value‑set references.",True,stop,4630,1808,groq,IPF-Screening_CPG.md,True,True,True,False
+AAA-Missing-SexRestriction.json,AAA_Screening_CDS,gpt-oss-20b,False,0.9094464778900146,,,"**1. AGE THRESHOLDS**  
+- CPG: 65 ≤ Age ≤ 75  
+- ELM: `In Demographic` = Age ≥ 65 **AND** Age ≤ 75  
+**Match** – the numeric thresholds are identical.
+
+**2. TIME INTERVALS**  
+- CPG: none specified  
+- ELM: none specified  
+**Match** – no time‑interval logic is present in either specification.
+
+**3. VALUE SETS**  
+| Value Set | CPG ID | ELM ID | Match |
+|-----------|--------|--------|-------|
+| Tobacco User | 2.16.840.1.113883.3.526.3.1170 | 2.16.840.1.113883.3.526.3.1170 | ✅ |
+| AAA Screening Ultrasound | 2.16.840.1.113762.1.4.1047.93 | 2.16.840.1.113762.1.4.1047.93 | ✅ |
+
+**Verdict**  
+- **VALID:** **NO**  
+- **ERRORS:**  
+  1. **Missing Male Sex Criterion** – The ELM logic for `Needs AAA Screening` (and thus `InPopulation`) does **not** include the requirement that the patient be male. The CPG explicitly states that only males aged 65‑75 who have ever smoked are eligible.  
+  2. **(Optional) Smoking History Detail** – The ELM checks for a condition in the Tobacco User value set with status `active` or `resolved`. While this likely captures ever‑smokers, the CPG wording (“ever smoked 100+ cigarettes in lifetime”) is more specific; the value set should be verified to contain only such patients.  
+
+Because of the missing male check, the implementation does not fully satisfy the CPG decision logic.",True,stop,1604,799,groq,AAA-Screening_CPG.md,True,True,True,False
+Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,gpt-oss-20b,False,1.5487539768218994,,,"**1. AGE THRESHOLDS**  
+- CPG: Age ≥ 12 years – **MATCH**  
+- ELM: `In Demographic` checks age ≥ 12 years – **MATCH**
+
+**2. TIME INTERVALS**  
+- CPG: Screening not needed if a standardized tool was performed within the past **1 year** – **MATCH**  
+- ELM:  
+  - `Has Recent Adult Depression Screening` – issued in `[Today - 1 years to Today]` – **MATCH**  
+  - `Has Recent Adolescent Depression Screening` – issued in `[Today - 1 years to Today]` – **MATCH**
+
+**3. VALUE SETS**  
+| Value Set (CPG) | ELM Reference | Match? |
+|-----------------|---------------|--------|
+| Bipolar Diagnosis – 2.16.840.1.113883.3.600.450 | “Bipolar Diagnosis” | **MATCH** |
+| Depression Diagnosis – 2.16.840.1.113883.3.600.145 | “Depression Diagnosis” | **MATCH** |
+| Encounter to Screen for Depression – 2.16.840.1.113883.3.600.1916 | **NOT REFERENCED** | **MISMATCH** |
+| Adolescent Depression Screening – 2.16.840.1.113883.3.600.559 | “Adolescent Depression Screening” | **MATCH** |
+| Adult Depression Screening – 2.16.840.1.113883.3.600.564 | “Adult Depression Screening” | **MATCH** |
+| Follow‑Up for Adolescent Depression – 2.16.840.1.113883.3.526.3.1569 | **NOT REFERENCED** | – |
+| Follow‑Up for Adult Depression – 2.16.840.1.113883.3.526.3.1568 | **NOT REFERENCED** | – |
+| Adolescent Depression Medications – 2.16.840.1.113883.3.526.3.1567 | **NOT REFERENCED** | – |
+| Adult Depression Medications – 2.16.840.1.113883.3.526.3.1566 | **NOT REFERENCED** | – |
+
+**Verdict**
+
+- **VALID:** **NO**  
+- **ERRORS:**  
+  1. **Missing Encounter Filter** – The CPG requires a qualifying encounter from the “Encounter to Screen for Depression” value set; the ELM implementation does not filter on encounter.  
+  2. **Missing Bipolar Exclusion** – The CPG excludes patients with an active bipolar disorder diagnosis; the ELM logic does not include `NOT ([Has Bipolar Diagnosis])`.  
+
+All other numeric thresholds, time intervals, and value set references (where used) match the CPG exactly.",True,stop,3118,1409,groq,Depression_screening_CPG.md,True,True,True,False
+Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,gpt-oss-20b,False,0.8656618595123291,,,"**AGE THRESHOLDS**  
+- CPG: Age ≥ 50 years → **Match**  
+- ELM: `Required Age` = age ≥ 50 years → **Match**
+
+**TIME INTERVALS**  
+- CPG: Look‑back of 1 month for colonoscopy → **Match**  
+- ELM: `ProcedureLookBack(..., 1 month)` → **Match**
+
+**VALUE SETS**  
+- CPG: Colonoscopy VS = `2.16.840.1.113883.3.464.1003.108.12.1020` → **Match**  
+- ELM: Uses the same value set → **Match**
+
+---
+
+### Verdict
+**VALID: NO**
+
+### ERRORS
+1. **Logic Mismatch for Colonoscopy**  
+   - CPG requires *no* colonoscopy in the past 1 month to trigger screening.  
+   - ELM defines `Colonoscopy` as `COUNT(...) > 0` and then uses it in `MeetsInclusionCriteria` (`Required Age AND Colonoscopy`).  
+   - This causes the system to recommend screening **when a colonoscopy has already been performed**, the opposite of the guideline.
+
+2. **Resulting Recommendation**  
+   - Because `InPopulation` is true when a colonoscopy exists, the recommendation “Perform colon cancer screening (colonoscopy)” is incorrectly issued for patients who have already had a colonoscopy within the look‑back period.
+
+No other numeric or value‑set mismatches are present.",True,stop,1847,781,groq,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,False
+Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,False,0.8485217094421387,,,"**1. AGE THRESHOLDS**  
+- CPG: ≥ 65 years  
+- ELM: `In Demographic` = age ≥ 65 → **MATCH**
+
+**2. TIME INTERVALS**  
+- CPG: 1 year look‑back for a recent falls assessment  
+- ELM: `Has Recent Falls Assessment` uses `[Today - 1 years to Today]` → **MATCH**
+
+**3. VALUE SETS**  
+- CPG: Fall Risk Assessment value set `2.16.840.1.113883.3.464.1003.118.12.1028`  
+- ELM: `Has Recent Falls Assessment` references the same value set → **MATCH**
+
+---
+
+### Verdict
+**VALID: NO**
+
+**ERRORS**  
+- **Logical mismatch**:  
+  - CPG requires screening **only when** no recent falls assessment exists (`Age ≥ 65` **AND** *NOT* `Has Recent Falls Assessment`).  
+  - ELM implements `Needs Falls Prevention Screening` as `In Demographic AND Has Recent Falls Assessment`, i.e., it triggers screening **when** a recent assessment *is* present.  
+  - This inversion of the NOT condition causes the CDS to recommend screening for patients who already have a recent assessment, and to omit screening for those who truly need it.  
+
+All numeric values and value‑set references are correct; the sole issue is the incorrect logical operator in the screening decision.",True,stop,1950,732,groq,Falls-Prevention-Screening_CPG.md,True,True,True,False
+Depression-WrongNesting.json,DepressionScreening_CDS,gpt-oss-20b,False,3.903374671936035,,,"**1. AGE THRESHOLDS**  
+- Age ≥ 12 years – **MATCH**  
+
+**2. TIME INTERVALS**  
+- Screening look‑back of 1 year for adult depression screening – **MATCH**  
+- Screening look‑back of 1 year for adolescent depression screening – **MATCH**  
+
+**3. VALUE SETS**  
+| Value Set | CPG Reference | ELM Reference | Match? |
+|-----------|---------------|---------------|--------|
+| Bipolar Diagnosis | 2.16.840.1.113883.3.600.450 | 2.16.840.1.113883.3.600.450 | ✔ |
+| Depression Diagnosis | 2.16.840.1.113883.3.600.145 | 2.16.840.1.113883.3.600.145 | ✔ |
+| Encounter to Screen for Depression | 2.16.840.1.113883.3.600.1916 | **Not used in logic** | ✘ |
+| Adolescent Depression Screening | 2.16.840.1.113883.3.600.559 | 2.16.840.1.113883.3.600.559 | ✔ |
+| Adult Depression Screening | 2.16.840.1.113883.3.600.564 | 2.16.840.1.113883.3.600.564 | ✔ |
+| Follow‑Up for Adolescent Depression | 2.16.840.1.113883.3.526.3.1569 | Referenced but not used | ✘ (not required by CPG) |
+| Follow‑Up for Adult Depression | 2.16.840.1.113883.3.526.3.1568 | Referenced but not used | ✘ (not required by CPG) |
+| Adolescent Depression Medications | 2.16.840.1.113883.3.526.3.1567 | Referenced but not used | ✘ (not required by CPG) |
+| Adult Depression Medications | 2.16.840.1.113883.3.526.3.1566 | Referenced but not used | ✘ (not required by CPG) |
+
+**Verdict**  
+**VALID: NO**
+
+**Errors / Mismatches**
+
+1. **Missing Encounter Criterion** – The CPG requires a qualifying encounter (value set 2.16.840.1.113883.3.600.1916) to be present during the measurement period. The ELM implementation does not retrieve or test for this encounter, so patients who meet all other criteria but lack a qualifying encounter would incorrectly receive a recommendation.
+
+2. **Incorrect Exclusion Logic** –  
+   * The CPG excludes patients with **either** an active bipolar diagnosis **or** an active depression diagnosis.  
+   * The ELM uses `NOT ([Has Bipolar Diagnosis] AND [Has Depression Diagnosis])`.  
+   * This logic only excludes patients who have **both** diagnoses simultaneously; patients with only one of the diagnoses will still be flagged for screening, violating the CPG.
+
+3. **Inclusion Logic Error** – The `MeetsInclusionCriteria` (and consequently `InPopulation`) is defined with the same incorrect `NOT (Bipolar AND Depression)` condition, so the inclusion set is larger than intended.
+
+4. **Unnecessary Value Sets** – While not a direct violation, the ELM references follow‑up and medication value sets that are not specified in the CPG. This does not affect correctness but adds unnecessary complexity.
+
+5. **Logical Structure** – The overall logical flow (AND/OR/NOT) does not match the CPG’s specification due to the points above, leading to potential false positives for screening recommendations.
+
+**Recommendation**  
+Revise the ELM to:
+
+- Include a retrieval and test for a qualifying encounter using value set 2.16.840.1.113883.3.600.1916.  
+- Replace `NOT ([Has Bipolar Diagnosis] AND [Has Depression Diagnosis])` with `NOT ([Has Bipolar Diagnosis] OR [Has Depression Diagnosis])` in both the inclusion and screening‑need logic.  
+- Remove or ignore the unused follow‑up and medication value sets unless they are required elsewhere.  
+
+Once these changes are made, re‑validate the implementation against the CPG.",True,stop,12268,3722,groq,Depression_screening_CPG.md,True,True,True,False
+IPF-WrongExclusionNesting.json,IPF-ScreeningIE,gpt-oss-20b,False,2.032552480697632,,,"**1. AGE THRESHOLDS**  
+- Age ≥ 60 years – **match**  
+
+**2. TIME INTERVALS**  
+- None specified – **match**  
+
+**3. VALUE SETS**  
+| Value Set | ELM Reference | CPG Value Set ID | Match? |
+|-----------|---------------|------------------|--------|
+| Interstitial Pulmonary Fibrosis [Unspecified Cause] (Disorders) | “Interstitial Pulmonary Fibrosis [Unspecified Cause] (Disorders) (SNOMED) VS” | 2.16.840.1.113762.1.4.1146.1809 | **✓** |
+| Interstitial lung disease Diagnosis | “Interstitial lung disease Diagnosis VS” | 2.16.840.1.113762.1.4.1222.1469 | **✓** |
+| Connective Tissue Disorders (SNOMED) | “Connective Tissue Disorders (SNOMED) VS” | 2.16.840.1.113762.1.4.1146.3135 | **✓** |
+| Amiodarones | “Amiodarones VS” | 2.16.840.1.113762.1.4.1213.81 | **✓** |
+
+**Verdict**  
+**VALID: NO**
+
+**ERRORS**  
+- **Logical operator mismatch in exclusion criteria**:  
+  - CPG specifies *any* of the following as exclusion: confirmed active CTD **OR** active amiodarone therapy.  
+  - ELM implements `MeetsExclusionCriteria` as **AND** between CTD and amiodarone, which would only exclude patients who have *both* conditions, not either. This violates the CPG logic.",True,stop,5738,1766,groq,IPF-Screening_CPG.md,True,True,True,False
+Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,gpt-oss-20b,False,0.9426093101501465,Value set reference mismatch: ELM uses `2.16.840.1.113883.3.600.564` instead of the required `2.16.840.1.113883.3.464.1003.118.12.1028`.,,"**1. AGE THRESHOLDS**  
+- CPG: ≥ 65 years  
+- ELM: ≥ 65 years  
+**Result:** ✅ Match  
+
+**2. TIME INTERVALS**  
+- CPG: Lookback period of 1 year for a recent falls assessment  
+- ELM: `S.issued IN [Today - 1 years to Today]`  
+**Result:** ✅ Match  
+
+**3. VALUE SETS**  
+- CPG: Fall Risk Assessment value set `2.16.840.1.113883.3.464.1003.118.12.1028`  
+- ELM: Fall Risk Assessment value set `2.16.840.1.113883.3.600.564`  
+**Result:** ❌ Mismatch  
+
+---
+
+### Verdict
+**VALID:** **NO**  
+**ERRORS:**  
+- Value set reference mismatch: ELM uses `2.16.840.1.113883.3.600.564` instead of the required `2.16.840.1.113883.3.464.1003.118.12.1028`.  
+
+All other numeric values, logical operators, and inclusion/exclusion criteria are implemented correctly.",True,stop,2162,838,groq,Falls-Prevention-Screening_CPG.md,True,True,True,False
+Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,gpt-oss-20b,False,1.0997834205627441,Value set ID mismatch: ELM uses `2.16.840.1.113883.3.526.3.1278` instead of the required `2.16.840.1.113883.3.600.1542`.,,"**1. AGE THRESHOLDS**  
+- CPG: ≥ 18 years  
+- ELM: `In Demographic` = age ≥ 18 years → **MATCH**
+
+**2. TIME INTERVALS**  
+- CPG: “past 1 year”  
+- ELM: `Has Recent Alcohol Screening` uses `[Today - 1 years to Today]` → **MATCH** (numeric value 1 year)
+
+**3. VALUE SETS**  
+- CPG: “Alcohol Use Screening” value set ID `2.16.840.1.113883.3.600.1542`  
+- ELM: references value set ID `2.16.840.1.113883.3.526.3.1278` → **MISMATCH**
+
+---
+
+### Verdict
+**VALID:** **NO**  
+**ERRORS:**  
+- Value set ID mismatch: ELM uses `2.16.840.1.113883.3.526.3.1278` instead of the required `2.16.840.1.113883.3.600.1542`.  
+
+All other numeric thresholds and logical structure correctly implement the CPG decision logic.",True,stop,2438,993,groq,Alcohol-Misuse-Screening_CPG.md,True,True,True,False

@@ -1147,7 +1147,7 @@ ERRORS: None
 ### Summary
 
 The corrected implementation meets all the CPG requirements and provides accurate and clear logic for lung cancer screening. The implementation uses the correct value sets, checks for recent LDCT scans, and provides a clear rationale for the recommendation.",True,1010,False,local,Lung-Cancer-Screening_CPG.md,True,True,True,True
-AAA-Screening.json,AAA_Screening_CDS,llama-3.2-1b,3,,8.322449922561646,,,"## Validation of Clinical Decision Support (CDS) Implementation Against Clinical Practice Guideline (CPG) Requirements
+AAA-Screening.json,AAA_Screening_CDS,llama-3.2-1b,3,True,8.322449922561646,,,"## Validation of Clinical Decision Support (CDS) Implementation Against Clinical Practice Guideline (CPG) Requirements
 
 ### Age Thresholds
 - **Age >= 65 years**: In ELM: 65 (in: In Demographic) | In Demographic: 65 (in: In Demographic)
@@ -1192,7 +1192,7 @@ Compare the ELM implementation against the CPG requirements.
 
 ### Validations:
 - **VALID**: YES
-- **ERRORS**: None",False,1004,False,local,AAA-Screening_CPG.md,True,True,False,True
+- **ERRORS**: None",True,1004,False,local,AAA-Screening_CPG.md,True,True,True,True
 Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,llama-3.2-1b,3,False,6.825437545776367,[describe specific mismatches between ELM and CPG],,"## Validation of Clinical Decision Support (CDS) Implementation
 
 ### Inclusion Criteria
@@ -1818,7 +1818,7 @@ HIV-Screening.json,HIV_Screening_CDS,llama-3.2-1b,3,False,3.577998638153076,Age 
 - InPopulation: true -> InPopulation: false -> InPopulation: false
 - Recommendation: null -> Recommendation: null -> Recommendation: null
 - Rationale: null",True,733,False,local,HIV-Screening_CPG.md,True,True,True,False
-Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,llama-3.2-1b,3,,3.663635492324829,,,"## Validation Report
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,llama-3.2-1b,3,False,3.663635492324829,,,"## Validation Report
 
 ### Numeric Value Mismatches
 
@@ -1875,7 +1875,7 @@ The implementation has mismatches in the following specific areas:
 - Value sets
 - Logical structure
 
-The implementation is not valid.",False,1068,False,local,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
+The implementation is not valid.",True,1068,False,local,Prediabetes-Obesity-Screening_CPG.md,True,True,True,False
 Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,llama-3.2-1b,3,False,5.4732983112335205,[list of specific mismatches between ELM and CPG],,"## Validation Report
 
 ### ELM Implementation Summary:

@@ -124,7 +124,7 @@ USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFS
 *   **Dependent Upon Dialysis**: The dependent upon dialysis value set is correctly implemented, as it checks if the patient is dependent upon dialysis.
 *   **Rhabdomyolysis**: The rhabdomyolysis value set is correctly implemented, as it checks if the patient has had rhabdomyolysis.
 *   **Cirrhosis**: The cirrhosis value set is correctly implemented, as it checks if the patient",False,4110,False,local,USPSTF_Statin_Use_CPG.md,True,True,False,True
-Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,llama-3.2-1b,4,,4.674627304077148,,,"## Clinical Decision Support (CDS) Implementation Validation Report
+Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,llama-3.2-1b,4,False,4.674627304077148,,,"## Clinical Decision Support (CDS) Implementation Validation Report
 
 ### Summary
 The ELM implementation, ELM Implementation: Condition_and_Medication_Count_FHIRv401, has been compared against the Clinical Practice Guideline (CPG) requirements for Condition and Medication Count.
@@ -168,7 +168,7 @@ The ELM implementation does not meet the CPG requirements for the Condition and 
 ### Validation Results
 
 - **VALID**: NO
-- **ERRORS**: [list specific value mismatches between ELM and CPG]",False,483,False,local,Condition_Medication_Count_CPG.md,True,True,False,True
+- **ERRORS**: [list specific value mismatches between ELM and CPG]",True,483,False,local,Condition_Medication_Count_CPG.md,True,True,False,True
 Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,llama-3.2-1b,4,,5.0052573680877686,,,"## Validation Report
 
 ### ELM Implementation Summary: ChlamydiaScreening_CDS_UsingCommon
