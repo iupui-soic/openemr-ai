@@ -73,8 +73,8 @@ def main():
     print(f"Notes: " + ", ".join(f"{m} {int((df.model == m).sum())}" for m in models))
 
     ratings = pd.read_csv(f"{D}/round2_ratings_long.csv")
-    ratings["composite"] = ratings[DIMS].mean(axis=1)
-    note = ratings.groupby(key)[["composite"]].mean().reset_index()
+    grp = ratings.groupby(key)[DIMS]
+    note = pd.DataFrame({"composite": (grp.sum().sum(axis=1) / grp.count().sum(axis=1)).round(12)}).reset_index()
     rated = df.merge(note, on=key)
     means = df.groupby("model")[cols].mean().reindex(models)
     means["clinician_composite"] = note.groupby("model").composite.mean().reindex(models)

@@ -180,7 +180,7 @@ def main():
     key = pd.MultiIndex.from_frame(notes[["conversation", "model"]])
     H = {m: r.pivot_table(index=["conversation", "model"], columns="rater", values=m).reindex(key)[raters].values
          for m in MEASURES}
-    Hmean = pd.DataFrame({m: H[m].mean(1) for m in MEASURES}, index=key)
+    Hmean = pd.DataFrame({m: np.round(H[m].mean(1), 12) for m in MEASURES}, index=key)
     sys.path.insert(0, f"{R}/clinician_validation")
     from generate_rating_packets import load_summary
     print(f"Clinician ratings: {len(r)} of {len(notes)} notes by {len(raters)} raters; "
@@ -210,10 +210,13 @@ def main():
     extra = [m for m in sorted(first.model.unique()) if m not in RATED]
     words = {k: len((load_summary(k[1], k[0]) or "").split()) for k in set(key) | {i for j in judges for i in J[j].index}}
     common = key
-    for j in judges:
+    # Average one primary entry per judge family (exclude "-low" sensitivity duplicates so
+    # Claude and GPT are not double-weighted relative to Gemini).
+    primary_judges = [j for j in judges if not j.endswith("-low")]
+    for j in primary_judges:
         common = common.intersection(J[j].index)
-    if len(judges) >= 2 and len(common) >= 30:  # the mean of the judges on the notes they all scored, as one more judge
-        J["mean of judges"] = sum(J[j].loc[common] for j in judges) / len(judges)
+    if len(primary_judges) >= 2 and len(common) >= 30:  # equal-weight mean of the distinct primary judges
+        J["mean of judges"] = sum(J[j].loc[common] for j in primary_judges) / len(primary_judges)
     names = list(J)
     have = {j: np.array([k in J[j].index for k in key]) for j in names}
     every = np.array([k in common for k in key])

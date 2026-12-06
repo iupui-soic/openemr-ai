@@ -54,14 +54,15 @@ ALL_METRICS = LEGACY_METRICS + SOTA_METRICS + ["summary_words"]
 
 
 def wil(a, b):
-    d = np.asarray(a) - np.asarray(b)
-    return 1.0 if np.allclose(d, 0) else float(stats.wilcoxon(a, b).pvalue)
+    d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
+    d = np.where(np.abs(d) < 1e-9, 0.0, d)
+    return 1.0 if np.all(d == 0) else float(stats.wilcoxon(d).pvalue)
 
 
 def rank_biserial(a, b):
     """Matched-pairs rank-biserial correlation for Wilcoxon signed-rank test (a minus b)."""
     d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
-    nz = d[d != 0]
+    nz = d[np.abs(d) > 1e-9]
     if len(nz) == 0:
         return 0.0
     ranks = stats.rankdata(np.abs(nz))
@@ -143,9 +144,11 @@ def main():
     met = met.merge(sota, on=["conversation", "model"], how="inner", validate="one_to_one")
     assert len(met) == 239, f"Expected 239 merged metric rows, got {len(met)}"
 
-    note = allr.groupby(["conversation", "model", "round"])[DIMS].mean().reset_index()
-    note["composite"] = note[DIMS].mean(axis=1)
-    note["composite_no_org"] = note[[d for d in DIMS if d != "organization"]].mean(axis=1)
+    grp = allr.groupby(["conversation", "model", "round"])
+    note = grp[DIMS].mean().round(12).reset_index()
+    note["composite"] = (grp[DIMS].sum().sum(axis=1) / grp[DIMS].count().sum(axis=1)).round(12).values
+    no_org = [d for d in DIMS if d != "organization"]
+    note["composite_no_org"] = (grp[no_org].sum().sum(axis=1) / grp[no_org].count().sum(axis=1)).round(12).values
     df = note.merge(met, on=["conversation", "model"], how="inner", validate="one_to_one")
 
     # ------------------------------------------------------------------

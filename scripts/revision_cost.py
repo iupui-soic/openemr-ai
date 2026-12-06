@@ -21,7 +21,7 @@ import pandas as pd
 # ----------------------------------------------------------------------------------------------
 # List prices (US$), retrieved PRICE_DATE
 # ----------------------------------------------------------------------------------------------
-PRICE_DATE = "2026-11-11"
+PRICE_DATE = "2026-11-26"
 MODAL_URL = "https://modal.com/pricing"
 GROQ_URL = "https://console.groq.com/docs/models"
 MODAL_GPU_PER_S = {"A10": 0.000306, "L40S": 0.000542, "A100-40GB": 0.000583, "A100-80GB": 0.000694}
@@ -42,10 +42,16 @@ GROQ_PER_M_TOKENS = {  # (input, output)
 ASR_LOG = "openemr_whisper_wer/results/voxtral-mini-timing.csv"
 ASR_LOG_GPU = "L40S"                                              # Modal GPU whose price the logged seconds are charged at
 ASR_LOG_MODEL = "Voxtral Mini 3B"
-DURATION_LOG = "openemr_whisper_wer/results/fareez_der.csv"       # duration_s per file
-# The deployed service runs Parakeet TDT 1.1B on a Modal A10G, but its Modal runs did not log
-# per-file processing time. This scenario prices it with the Voxtral GPU seconds as a stand-in.
+# The deployed service runs Parakeet TDT 1.1B on a Modal A10G. Per-file processing time was
+# measured on the same local RTX 6000 Ada (one process per GPU, rel_pos_local_attn [256, 256],
+# 270 valid Fareez files) in fareez-parakeet.csv; A10 pricing below applies the Modal A10 rate
+# to those RTX 6000 Ada seconds (L40S matches the 48 GB Ada hardware class directly).
+PARAKEET_LOG = "openemr_whisper_wer/results/fareez-parakeet.csv"
+PARAKEET_06B_LOG = "openemr_whisper_wer/results/fareez-parakeet-tdt-06b-v2.csv"
 DEPLOYED_ASR_GPU = "A10"
+# Deployed Modal transcription service scaledown window (smart-ambient-listening/transcription-service/modal_asr.py)
+DEPLOYED_SCALEDOWN_S = 120
+CORRUPT_FAREEZ = {"RES0002", "RES0054"}
 # Condition extraction call: first 2,000 characters of the transcript plus a short instruction,
 # at most 20 output tokens (deployed app settings). About 4 characters per token.
 EXTRACT_INPUT_TOKENS = 2000 / 4 + 100
@@ -81,8 +87,15 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--repo", default="."); a = ap.parse_args()
     repo = a.repo.rstrip("/"); R = f"{repo}/rag_models"
 
-    asr = pd.read_csv(f"{repo}/{ASR_LOG}"); asr = asr[asr.dataset == "fareez"]; dur = pd.read_csv(f"{repo}/{DURATION_LOG}")
-    gpu_s = asr.compute_s.mean(); audio_s = dur.duration_s.mean()
+    asr = pd.read_csv(f"{repo}/{ASR_LOG}")
+    asr = asr[(asr.dataset == "fareez") & (~asr.name.isin(CORRUPT_FAREEZ))]
+    gpu_s = asr.compute_s.mean(); audio_s = asr.duration_s.mean()
+    pk = pd.read_csv(f"{repo}/{PARAKEET_LOG}")
+    pk = pk[(~pk.name.isin(CORRUPT_FAREEZ)) & (pk.compute_s.notna())]
+    pk_s = pk.compute_s.mean()
+    pk06 = pd.read_csv(f"{repo}/{PARAKEET_06B_LOG}")
+    pk06 = pk06[(~pk06.name.isin(CORRUPT_FAREEZ)) & (pk06.compute_s.notna())]
+    pk06_s = pk06.compute_s.mean()
     tok = {}
     for m in GROQ_PER_M_TOKENS:
         d = pd.read_csv(f"{R}/results/fareez/evaluation_results_{m}.csv"); d = d[d.patient_name != "AVERAGE"]
@@ -92,13 +105,17 @@ def main():
     print(f"Prices retrieved {PRICE_DATE}. Modal: {MODAL_URL}. Groq: {GROQ_URL}.")
     print(f"Modal GPU, US$ per second: {MODAL_GPU_PER_S}")
     print(f"Groq, US$ per million tokens (input, output): {GROQ_PER_M_TOKENS}")
-    print(f"Audio duration per encounter: {audio_s:.0f} s ({audio_s/60:.1f} min), mean of {len(dur)} Fareez recordings "
-          f"({dur.duration_s.sum()/3600:.1f} h in total), from {DURATION_LOG}")
-    print(f"ASR GPU seconds per encounter: {gpu_s:.1f} s (median {asr.compute_s.median():.1f}, max {asr.compute_s.max():.1f}), "
-          f"{ASR_LOG_MODEL} on a local RTX 6000 Ada, priced at the Modal {ASR_LOG_GPU} rate, {len(asr)} files, from {ASR_LOG}. "
-          f"Processing time only; container start-up and idle time before scale-down are not included.")
+    print(f"Audio duration per encounter: {audio_s:.0f} s ({audio_s/60:.1f} min), mean of {len(asr)} valid Fareez recordings "
+          f"({asr.duration_s.sum()/3600:.1f} h in total, excluding RES0002/RES0054), from {ASR_LOG}")
+    print(f"ASR GPU seconds per encounter (Voxtral Mini 3B): {gpu_s:.1f} s (median {asr.compute_s.median():.1f}, max {asr.compute_s.max():.1f}), "
+          f"local RTX 6000 Ada, priced at the Modal {ASR_LOG_GPU} rate, {len(asr)} files, from {ASR_LOG}.")
+    print(f"ASR GPU seconds per encounter (Parakeet TDT 1.1B): {pk_s:.2f} s (median {pk.compute_s.median():.2f}, max {pk.compute_s.max():.2f}), "
+          f"local RTX 6000 Ada (rel_pos_local_attn [256, 256]), {len(pk)} files, from {PARAKEET_LOG}. "
+          f"(Parakeet TDT 0.6B v2 on same GPU: {pk06_s:.2f} s mean, median {pk06.compute_s.median():.2f}, max {pk06.compute_s.max():.2f}.)")
+    print(f"Processing time only for base rows; isolated-encounter sensitivity rows below add Modal's {DEPLOYED_SCALEDOWN_S}s scaledown idle window.")
     for m, (i, o, n) in tok.items():
-        print(f"Generation tokens, {m}: input {i:.0f}, output {o:.0f} (mean of {n} Fareez conversations)")
+        print(f"Generation tokens, {m}: input {i:.0f}, visible output {o:.0f} (mean of {n} Fareez conversations; "
+              f"tiktoken estimate on message.content only — excludes Groq-billed reasoning_effort='medium' tokens)")
     print(f"Condition extraction: {EXTRACT_INPUT_TOKENS:.0f} input and {EXTRACT_OUTPUT_TOKENS} output tokens (assumed from the deployed settings)")
 
     rows = []
@@ -109,17 +126,24 @@ def main():
         ext = (EXTRACT_INPUT_TOKENS * e_in + EXTRACT_OUTPUT_TOKENS * e_out) / 1e6
         return gen, ext
     scenarios = [
-        ("Logged ASR run: Voxtral Mini 3B at the L40S price; gpt-oss-20b", ASR_LOG_GPU, "gpt-oss-20b"),
-        ("Logged ASR run: Voxtral Mini 3B at the L40S price; gpt-oss-120b", ASR_LOG_GPU, "gpt-oss-120b"),
-        ("Deployed GPU type: A10 at the logged GPU seconds; gpt-oss-20b", DEPLOYED_ASR_GPU, "gpt-oss-20b"),
+        ("Logged ASR run: Voxtral Mini 3B at the L40S price; gpt-oss-20b", ASR_LOG_GPU, "gpt-oss-20b", gpu_s, 0.0, "Voxtral RTX 6000 Ada"),
+        ("Logged ASR run: Voxtral Mini 3B at the L40S price; gpt-oss-120b", ASR_LOG_GPU, "gpt-oss-120b", gpu_s, 0.0, "Voxtral RTX 6000 Ada"),
+        ("Deployed ASR model (measured): Parakeet TDT 1.1B at L40S price; gpt-oss-20b", ASR_LOG_GPU, "gpt-oss-20b", pk_s, 0.0, "Parakeet 1.1B RTX 6000 Ada"),
+        ("Deployed ASR model (measured): Parakeet TDT 1.1B at A10 price; gpt-oss-20b", DEPLOYED_ASR_GPU, "gpt-oss-20b", pk_s, 0.0, "Parakeet 1.1B RTX 6000 Ada timing"),
+        (f"Deployed ASR model (isolated + {DEPLOYED_SCALEDOWN_S}s Modal idle): Parakeet 1.1B A10; gpt-oss-20b",
+         DEPLOYED_ASR_GPU, "gpt-oss-20b", pk_s, float(DEPLOYED_SCALEDOWN_S), "Parakeet 1.1B RTX 6000 Ada timing"),
+        (f"Voxtral stand-in (isolated + {DEPLOYED_SCALEDOWN_S}s Modal idle): A10 at Voxtral GPU s; gpt-oss-20b",
+         DEPLOYED_ASR_GPU, "gpt-oss-20b", gpu_s, float(DEPLOYED_SCALEDOWN_S), "Voxtral RTX 6000 Ada timing"),
     ]
-    for name, gpu, m in scenarios:
-        c_asr = gpu_s * MODAL_GPU_PER_S[gpu]; gen, ext = llm_cost(m)
+    for name, gpu, m, compute_s, idle_s, timing_src in scenarios:
+        bill_s = compute_s + idle_s
+        c_asr = bill_s * MODAL_GPU_PER_S[gpu]; gen, ext = llm_cost(m)
+        idle_note = f" ({compute_s:.2f}s compute + {idle_s:.0f}s scaledown idle, {timing_src})" if idle_s else f" (compute only, {timing_src})"
         rows.append(dict(part="A. Marginal compute cost per encounter", item=name,
                          asr_usd=round(c_asr, 4), llm_generation_usd=round(gen, 4), llm_extraction_usd=round(ext, 5),
                          total_usd=round(c_asr + gen + ext, 4),
-                         basis=f"{gpu_s:.1f} GPU s x ${MODAL_GPU_PER_S[gpu]}/s; {tok[m][0]:.0f} in x ${GROQ_PER_M_TOKENS[m][0]}/M + "
-                               f"{tok[m][1]:.0f} out x ${GROQ_PER_M_TOKENS[m][1]}/M; prices {PRICE_DATE}"))
+                         basis=f"{bill_s:.2f} GPU s{idle_note} x ${MODAL_GPU_PER_S[gpu]}/s; {tok[m][0]:.0f} in x ${GROQ_PER_M_TOKENS[m][0]}/M + "
+                               f"{tok[m][1]:.0f} visible out x ${GROQ_PER_M_TOKENS[m][1]}/M (excludes reasoning tokens); prices {PRICE_DATE}"))
 
     print("\n" + "=" * 100); print("TOTAL COST OF OWNERSHIP, SELF-HOSTED (all inputs are assumptions)"); print("=" * 100)
     for k, d in TCO.items():

@@ -80,8 +80,9 @@ def main():
     rat = rat.merge(key, on=["summary_id","rater"], validate="one_to_one")
     rat = rat[~((rat.conversation == "MSK0037") & (rat.model == "medgemma-4b"))].copy()
     met = met[~((met.conversation == "MSK0037") & (met.model == "medgemma-4b"))].copy()
-    clin = rat.groupby(["conversation","model"])[DIMS].mean().reset_index()
-    clin["composite"] = clin[DIMS].mean(axis=1)
+    grp = rat.groupby(["conversation","model"])[DIMS]
+    clin = grp.mean().round(12).reset_index()
+    clin["composite"] = (grp.sum().sum(axis=1) / grp.count().sum(axis=1)).round(12).values
     metric_cols = [c for c in METRICS if c in met.columns]
     df = clin.merge(met[["conversation","model"] + metric_cols + [LENGTH]], on=["conversation","model"], how="inner")
     print(f"Notes with both metrics and ratings: {len(df)} (expected 159); ratings: {len(rat)} (expected 477)")

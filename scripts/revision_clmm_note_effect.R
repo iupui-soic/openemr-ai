@@ -53,19 +53,34 @@ cat("Ratings:", nrow(d), " notes:", nlevels(d$note), " conversations:", nlevels(
 fit <- function(formula, data) {
   tryCatch(clmm(formula, data = data, link = "logit", nAGQ = 1), error = function(e) NULL)
 }
+fit_diag <- function(f) {
+  if (is.null(f)) return(list(conv = NA_integer_, cond_h = NA_real_, singular = TRUE, ok = FALSE))
+  conv <- suppressWarnings(as.integer(f$optRes$convergence))
+  if (length(conv) != 1L) conv <- NA_integer_
+  ch_raw <- tryCatch(summary(f)$info$cond.H, error = function(e) NA)
+  ch <- suppressWarnings(as.numeric(ch_raw))
+  if (length(ch) != 1L) ch <- NA_real_
+  singular <- !is.finite(ch)
+  ok <- !is.na(conv) && conv == 0L && !singular && ch < 1e6
+  list(conv = conv, cond_h = ch, singular = singular, ok = ok)
+}
 sd_of <- function(f, name) if (is.null(f)) NA else round(sqrt(as.numeric(VarCorr(f)[[name]])), 2)
 lr_p <- function(f0, f1, df) {
   if (is.null(f0) || is.null(f1)) return(c(NA, NA))
+  d0 <- fit_diag(f0); d1 <- fit_diag(f1)
+  if (d0$singular || d1$singular) return(c(NA, NA))
   lr <- max(0, 2 * (as.numeric(logLik(f1)) - as.numeric(logLik(f0))))
   c(round(lr, 1), pchisq(lr, df, lower.tail = FALSE))
 }
 # An odds ratio is not reported when the estimate sits at a boundary: every rating of one
 # model in one category (complete separation) gives a huge estimate with no usable interval.
 or_text <- function(f, term) {
+  d <- fit_diag(f)
+  if (d$singular) return("Not estimable (singular Hessian)")
   co <- tryCatch(summary(f)$coefficients, error = function(e) NULL)
   if (is.null(co) || !(term %in% rownames(co))) return("Not estimable")
   b <- co[term, "Estimate"]; s <- co[term, "Std. Error"]
-  if (!is.finite(b) || !is.finite(s) || abs(b) > 8 || s > 5) return("Not estimable (separation)")
+  if (!is.finite(b) || !is.finite(s) || s <= 1e-6 || abs(b) > 8 || s > 5) return("Not estimable (separation)")
   sprintf("%.2f (%.2f to %.2f)", exp(b), exp(b - qnorm(.975) * s), exp(b + qnorm(.975) * s))
 }
 
@@ -84,8 +99,11 @@ model_rows <- mclapply(seq_len(nrow(jobs)), function(i) {
   g1 <- fit(y ~ model + rater + (1 | conversation), x)
   g0 <- fit(y ~ rater + (1 | conversation), x)
   a <- lr_p(f0, f1, k); b <- lr_p(g0, g1, k)
+  df1 <- fit_diag(f1)
   row <- data.frame(scope = jobs$scope[i], dimension = jobs$dim[i], n_ratings = nrow(x), n_notes = nlevels(x$note),
                     df = k, lr_chi2 = a[1], p = a[2], conversation_sd = sd_of(f1, "conversation"), note_sd = sd_of(f1, "note"),
+                    converged = !is.na(df1$conv) && df1$conv == 0L,
+                    cond_hess = if (is.finite(df1$cond_h)) round(df1$cond_h, 1) else NA_real_,
                     lr_chi2_without_note = b[1], p_without_note = b[2], reference = sc$levels[1])
   for (m in c(R1[-1], R2)) {
     term <- paste0("model", m)
@@ -97,7 +115,7 @@ models <- do.call(rbind, model_rows)
 write.csv(models, file.path(dir, "clmm_note_effect_models.csv"), row.names = FALSE)
 cat("\n== Model effect, with and without the note intercept\n")
 print(models[, c("scope", "dimension", "n_ratings", "df", "lr_chi2", "p", "conversation_sd", "note_sd",
-                 "lr_chi2_without_note", "p_without_note")], row.names = FALSE, digits = 3)
+                 "converged", "cond_hess", "lr_chi2_without_note", "p_without_note")], row.names = FALSE, digits = 3)
 cat("\n== Odds ratios against the reference model, with the note intercept\n")
 print(models[, c("scope", "dimension", "reference", grep("^or_", names(models), value = TRUE))], row.names = FALSE)
 
@@ -113,14 +131,28 @@ metric_rows <- mclapply(seq_len(nrow(mjobs)), function(i) {
   one <- function(re) {
     f1 <- fit(as.formula(paste("y ~ zm +", base, re)), x)
     f0 <- fit(as.formula(paste("y ~", base, re)), x)
-    if (is.null(f1)) return(list(or = NA, lo = NA, hi = NA, p = NA, f = NULL))
-    co <- summary(f1)$coefficients; b <- co["zm", "Estimate"]; s <- co["zm", "Std. Error"]
-    list(or = exp(b), lo = exp(b - qnorm(.975) * s), hi = exp(b + qnorm(.975) * s), p = lr_p(f0, f1, 1)[2], f = f1)
+    d1 <- fit_diag(f1)
+    pval <- lr_p(f0, f1, 1)[2]
+    if (is.null(f1) || d1$singular || is.na(pval)) {
+      return(list(or = NA, lo = NA, hi = NA, p = NA, conv = d1$conv, cond_h = d1$cond_h, f = f1))
+    }
+    co <- tryCatch(summary(f1)$coefficients, error = function(e) NULL)
+    if (is.null(co) || !("zm" %in% rownames(co))) {
+      return(list(or = NA, lo = NA, hi = NA, p = NA, conv = d1$conv, cond_h = d1$cond_h, f = f1))
+    }
+    b <- co["zm", "Estimate"]; s <- co["zm", "Std. Error"]
+    if (!d1$ok || !is.finite(b) || !is.finite(s) || s < 1e-3 || s > 5 || abs(b) > 8) {
+      return(list(or = NA, lo = NA, hi = NA, p = if (d1$ok) pval else NA, conv = d1$conv, cond_h = d1$cond_h, f = f1))
+    }
+    list(or = exp(b), lo = exp(b - qnorm(.975) * s), hi = exp(b + qnorm(.975) * s),
+         p = pval, conv = d1$conv, cond_h = d1$cond_h, f = f1)
   }
   a <- one("+ (1 | conversation) + (1 | note)"); b <- one("+ (1 | conversation)")
   data.frame(scope = mjobs$scope[i], metric = mjobs$metric[i], dimension = mjobs$dim[i], n = nrow(x),
              or_per_sd = round(a$or, 2), ci_lo = round(a$lo, 2), ci_hi = round(a$hi, 2), p = a$p,
              note_sd = sd_of(a$f, "note"), conversation_sd = sd_of(a$f, "conversation"),
+             converged = !is.na(a$conv) && a$conv == 0L,
+             cond_hess = if (is.finite(a$cond_h)) round(a$cond_h, 1) else NA_real_,
              or_without_note = round(b$or, 2), ci_lo_without_note = round(b$lo, 2), ci_hi_without_note = round(b$hi, 2),
              p_without_note = b$p)
 }, mc.cores = CORES)
@@ -139,3 +171,22 @@ cat("\n== Accuracy and composite-relevant rows, all six models\n")
 print(metrics[metrics$scope == "all six models" & metrics$dimension %in% c("accuracy", "completeness"),
               c("metric", "dimension", "or_per_sd", "ci_lo", "ci_hi", "p", "or_without_note", "p_without_note", "note_sd")],
       row.names = FALSE, digits = 3)
+
+# ---------------------------------------------------------------- 3. rater x model interaction
+int_rows <- mclapply(seq_len(nrow(jobs)), function(i) {
+  sc <- scopes[[jobs$scope[i]]]; x <- droplevels(sc$data)
+  x$model <- factor(x$model, levels = sc$levels); x$y <- factor(x[[jobs$dim[i]]], ordered = TRUE)
+  df_int <- (length(sc$levels) - 1) * (nlevels(x$rater) - 1)
+  f_add <- fit(y ~ model + rater + (1 | conversation) + (1 | note), x)
+  f_int <- fit(y ~ model * rater + (1 | conversation) + (1 | note), x)
+  di <- fit_diag(f_int)
+  res <- lr_p(f_add, f_int, df_int)
+  data.frame(scope = jobs$scope[i], dimension = jobs$dim[i], n_ratings = nrow(x),
+             df = df_int, lr_chi2_interaction = res[1], p_interaction = res[2],
+             converged = !is.na(di$conv) && di$conv == 0L,
+             cond_hess = if (is.finite(di$cond_h)) round(di$cond_h, 1) else NA_real_)
+}, mc.cores = CORES)
+interactions <- do.call(rbind, int_rows)
+write.csv(interactions, file.path(dir, "clmm_note_effect_interactions.csv"), row.names = FALSE)
+cat("\n== Rater x model interaction tests (with note intercept)\n")
+print(interactions, row.names = FALSE, digits = 3)

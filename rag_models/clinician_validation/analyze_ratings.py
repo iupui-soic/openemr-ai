@@ -55,9 +55,10 @@ def load_data():
 
     ratings = pd.concat(frames, ignore_index=True)
 
-    # Merge with answer key
-    merged = ratings.merge(key[["summary_id", "conversation", "model", "specialty", "condition"]],
-                           on="summary_id", how="left")
+    # Merge with answer key (match on summary_id and rater; drop failed generation MSK0037/medgemma-4b)
+    merged = ratings.merge(key[["summary_id", "rater", "conversation", "model", "specialty", "condition"]],
+                           on=["summary_id", "rater"], how="left")
+    merged = merged[~((merged["conversation"] == "MSK0037") & (merged["model"] == "medgemma-4b"))].copy()
 
     # Ensure numeric ratings
     for dim in DIMENSIONS:
@@ -80,7 +81,7 @@ def compute_gwet_ac2(merged):
         # Build item x rater matrix (irrCAC expects subjects as rows, raters as columns)
         pivot = merged.pivot_table(index="item", columns="rater", values=dim, aggfunc="first")
         pivot = pivot.dropna()
-        cac = CAC(pivot, weights="ordinal")
+        cac = CAC(pivot, weights="ordinal", categories=[1, 2, 3, 4, 5])
         gwet_result = cac.gwet()
         coeff = gwet_result["est"]["coefficient_value"]
         ci_low = gwet_result["est"]["confidence_interval"][0]

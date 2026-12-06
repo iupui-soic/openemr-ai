@@ -87,7 +87,9 @@ def main():
             print(f"{name} {d:17s} AC2={gwet_ac2(mat):.3f} alpha={kripp_alpha(mat):.3f}")
 
     # ---------- model means ----------
-    note = allr.groupby(["round","conversation","model"])[DIMS].mean().reset_index(); note["composite"] = note[DIMS].mean(1)
+    grp = allr.groupby(["round","conversation","model"])[DIMS]
+    note = grp.mean().round(12).reset_index()
+    note["composite"] = (grp.sum().sum(axis=1) / grp.count().sum(axis=1)).round(12).values
     mm = note.groupby("model")[DIMS + ["composite"]].agg(["mean","std"]).reindex(MODELS).round(2)
     mm.columns = [f"{d}_{s}" for d, s in mm.columns]; mm.to_csv(f"{out}/round2_model_means{tag}.csv")
     print("\n== Mean rating by model (rater-averaged per note; round one models from round one)")
@@ -97,7 +99,8 @@ def main():
     for x, y in pairs:
         line = []
         for d in DIMS + ["composite"]:
-            w = note.pivot_table(index="conversation", columns="model", values=d)[[x, y]].dropna(); diff = w[x] - w[y]
+            w = note.pivot_table(index="conversation", columns="model", values=d)[[x, y]].dropna()
+            diff = np.where(np.abs(w[x].values - w[y].values) < 1e-9, 0.0, w[x].values - w[y].values)
             p = stats.wilcoxon(diff).pvalue if (diff != 0).any() else 1.0
             line.append(f"{d[:6]} {diff.mean():+.2f} P={fp(p)}")
         print(f"{x} minus {y}{' (cross-round)' if (x in R2) != (y in R2) else ''}: " + "; ".join(line))

@@ -18,7 +18,7 @@ import argparse, itertools, os, sys
 import numpy as np, pandas as pd
 from scipy import stats, optimize
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from revision_rating_analyses import gwet_ac2, kripp_alpha, qwk, fp
+from revision_rating_analyses import gwet_ac2, kripp_alpha, qwk, fp, or_text
 from revision_metric_vs_clinician import clmm_x
 
 DIMS = ["accuracy", "completeness", "organization", "conciseness", "clinical_utility", "overall_quality"]
@@ -36,8 +36,9 @@ def min_detectable_W(alpha, N, k, power=0.8):
 
 
 def wil(a, b):
-    d = np.asarray(a) - np.asarray(b)
-    return 1.0 if np.allclose(d, 0) else stats.wilcoxon(a, b).pvalue
+    d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
+    d = np.where(np.abs(d) < 1e-9, 0.0, d)
+    return 1.0 if np.all(d == 0) else stats.wilcoxon(d).pvalue
 
 
 def main():
@@ -81,7 +82,9 @@ def main():
               ", ".join(f"{d[:5]} {np.mean(s[d+'_2'] - s[d+'_1']):+.2f}" for d in DIMS))
 
     # ---------- Friedman over six models ----------
-    note = allr.groupby(["conversation", "model"])[DIMS].mean(); note["composite"] = note[DIMS].mean(1)
+    grp = allr.groupby(["conversation", "model"])[DIMS]
+    note = grp.mean().round(12)
+    note["composite"] = (grp.sum().sum(axis=1) / grp.count().sum(axis=1)).round(12)
     blocks = note["accuracy"].unstack()[MODELS].dropna().index; N = len(blocks); k = len(MODELS)
     print(f"\n== Friedman over six models on rater-averaged scores ({N} complete conversation blocks)")
     for d in DIMS + ["composite"]:
@@ -128,7 +131,7 @@ def main():
                    conv_sd=round(float(full["sigma"]), 2), converged=full["converged"])
         for j, m in enumerate(others):
             b, s = full["beta"][j], full["se"][j]
-            row[f"or_{m}"] = "not estimable" if d == "organization" else f"{np.exp(b):.2f} ({np.exp(b-1.96*s):.2f} to {np.exp(b+1.96*s):.2f})"
+            row[f"or_{m}"] = or_text(b, s)
         crow.append(row)
     cl = pd.DataFrame(crow); cl.to_csv(f"{out}/six_model_clmm.csv", index=False); print(cl.T.to_string())
 

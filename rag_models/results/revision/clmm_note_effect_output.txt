@@ -20,65 +20,65 @@ Ratings: 717  notes: 239  conversations: 40
  round_1  overall_quality       477  3    66.7 2.16e-14            1.22    0.64
  round_2  overall_quality       240  1    73.2 1.17e-17            1.73    0.57
  all_six  overall_quality       717  5   130.6 1.75e-26            1.08    0.94
- lr_chi2_without_note p_without_note
-                  8.4       3.86e-02
-                 85.6       2.23e-20
-                 76.4       4.67e-15
-                247.4       2.41e-53
-                235.9       3.14e-53
-                453.6       8.38e-96
-                279.1       3.29e-60
-                208.8       2.50e-47
-                512.3      1.79e-108
-                 23.2       3.65e-05
-                  0.7       4.01e-01
-                107.5       1.40e-21
-                 99.7       1.77e-21
-                155.5       1.07e-35
-                231.7       4.55e-48
-                 92.0       8.32e-20
-                162.2       3.70e-37
-                218.9       2.53e-45
+ converged cond_hess lr_chi2_without_note p_without_note
+      TRUE   4.0e+01                  8.4       3.86e-02
+      TRUE   1.4e+01                 85.6       2.23e-20
+      TRUE   6.2e+01                 76.4       4.67e-15
+      TRUE   6.2e+01                247.4       2.41e-53
+      TRUE   5.9e+01                   NA             NA
+      TRUE   9.5e+01                453.6       8.38e-96
+      TRUE        NA                   NA             NA
+      TRUE   1.2e+07                   NA             NA
+      TRUE   1.4e+06                512.3      1.79e-108
+      TRUE   1.3e+02                 23.2       3.65e-05
+      TRUE   5.9e+01                  0.7       4.01e-01
+      TRUE   7.0e+01                107.5       1.40e-21
+      TRUE   4.4e+01                 99.7       1.77e-21
+      TRUE   3.1e+01                155.5       1.07e-35
+      TRUE   7.3e+01                231.7       4.55e-48
+      TRUE   4.3e+01                 92.0       8.32e-20
+      TRUE   2.9e+01                162.2       3.70e-37
+      TRUE   7.3e+01                218.9       2.53e-45
 
 == Odds ratios against the reference model, with the note intercept
-   scope        dimension     reference             or_gpt-oss-20b
- round_1         accuracy  gpt-oss-120b        0.88 (0.54 to 1.43)
- round_2         accuracy llama-4-scout                           
- all_six         accuracy  gpt-oss-120b        0.89 (0.52 to 1.50)
- round_1     completeness  gpt-oss-120b        0.36 (0.20 to 0.66)
- round_2     completeness llama-4-scout                           
- all_six     completeness  gpt-oss-120b        0.37 (0.20 to 0.69)
- round_1     organization  gpt-oss-120b Not estimable (separation)
- round_2     organization llama-4-scout                           
- all_six     organization  gpt-oss-120b Not estimable (separation)
- round_1      conciseness  gpt-oss-120b       5.76 (1.13 to 29.30)
- round_2      conciseness llama-4-scout                           
- all_six      conciseness  gpt-oss-120b        2.64 (1.27 to 5.48)
- round_1 clinical_utility  gpt-oss-120b        0.83 (0.48 to 1.42)
- round_2 clinical_utility llama-4-scout                           
- all_six clinical_utility  gpt-oss-120b        0.83 (0.44 to 1.56)
- round_1  overall_quality  gpt-oss-120b        0.79 (0.45 to 1.41)
- round_2  overall_quality llama-4-scout                           
- all_six  overall_quality  gpt-oss-120b        0.79 (0.41 to 1.54)
-               or_qwen3-32b             or_medgemma-4b
-        0.64 (0.39 to 1.05)        0.51 (0.31 to 0.85)
-                                                      
-        0.64 (0.38 to 1.09)        0.51 (0.30 to 0.87)
-        0.21 (0.11 to 0.39)        0.01 (0.00 to 0.02)
-                                                      
-        0.22 (0.11 to 0.41)        0.01 (0.00 to 0.02)
- Not estimable (separation) Not estimable (separation)
-                                                      
- Not estimable (separation) Not estimable (separation)
-        1.32 (0.26 to 6.61)        0.23 (0.04 to 1.18)
-                                                      
-        1.16 (0.57 to 2.38)        0.58 (0.28 to 1.23)
-        0.78 (0.46 to 1.33)        0.09 (0.05 to 0.16)
-                                                      
-        0.76 (0.41 to 1.44)        0.07 (0.04 to 0.14)
-        0.71 (0.40 to 1.26)        0.09 (0.04 to 0.16)
-                                                      
-        0.69 (0.36 to 1.34)        0.07 (0.03 to 0.13)
+   scope        dimension     reference                   or_gpt-oss-20b
+ round_1         accuracy  gpt-oss-120b              0.88 (0.54 to 1.43)
+ round_2         accuracy llama-4-scout                                 
+ all_six         accuracy  gpt-oss-120b              0.89 (0.52 to 1.50)
+ round_1     completeness  gpt-oss-120b              0.36 (0.20 to 0.66)
+ round_2     completeness llama-4-scout                                 
+ all_six     completeness  gpt-oss-120b              0.37 (0.20 to 0.69)
+ round_1     organization  gpt-oss-120b Not estimable (singular Hessian)
+ round_2     organization llama-4-scout                                 
+ all_six     organization  gpt-oss-120b       Not estimable (separation)
+ round_1      conciseness  gpt-oss-120b             5.76 (1.13 to 29.30)
+ round_2      conciseness llama-4-scout                                 
+ all_six      conciseness  gpt-oss-120b              2.64 (1.27 to 5.48)
+ round_1 clinical_utility  gpt-oss-120b              0.83 (0.48 to 1.42)
+ round_2 clinical_utility llama-4-scout                                 
+ all_six clinical_utility  gpt-oss-120b              0.83 (0.44 to 1.56)
+ round_1  overall_quality  gpt-oss-120b              0.79 (0.45 to 1.41)
+ round_2  overall_quality llama-4-scout                                 
+ all_six  overall_quality  gpt-oss-120b              0.79 (0.41 to 1.54)
+                     or_qwen3-32b                   or_medgemma-4b
+              0.64 (0.39 to 1.05)              0.51 (0.31 to 0.85)
+                                                                  
+              0.64 (0.38 to 1.09)              0.51 (0.30 to 0.87)
+              0.21 (0.11 to 0.39)              0.01 (0.00 to 0.02)
+                                                                  
+              0.22 (0.11 to 0.41)              0.01 (0.00 to 0.02)
+ Not estimable (singular Hessian) Not estimable (singular Hessian)
+                                                                  
+       Not estimable (separation)       Not estimable (separation)
+              1.32 (0.26 to 6.61)              0.23 (0.04 to 1.18)
+                                                                  
+              1.16 (0.57 to 2.38)              0.58 (0.28 to 1.23)
+              0.78 (0.46 to 1.33)              0.09 (0.05 to 0.16)
+                                                                  
+              0.76 (0.41 to 1.44)              0.07 (0.04 to 0.14)
+              0.71 (0.40 to 1.26)              0.09 (0.04 to 0.16)
+                                                                  
+              0.69 (0.36 to 1.34)              0.07 (0.03 to 0.13)
            or_llama-4-scout             or_qwen3.8-27b
                                                       
                                  17.42 (8.03 to 37.77)
@@ -99,10 +99,10 @@ Ratings: 717  notes: 239  conversations: 40
                                94.04 (32.60 to 271.22)
         0.06 (0.03 to 0.12)        1.55 (0.81 to 2.99)
 
-== Metric odds ratios: fits 396 , not fitted 22 
-all six models  P<.05 without the note intercept:  88 of 132; with it:  87; median interval width ratio 1.43; median note SD 1.35
-round one       P<.05 without the note intercept:  80 of 110; with it:  78; median interval width ratio 1.34; median note SD 1.11
-round two       P<.05 without the note intercept:  55 of 132; with it:  57; median interval width ratio 1.32; median note SD 1.37
+== Metric odds ratios: fits 396 , not fitted 50 
+all six models  P<.05 without the note intercept:  72 of 110; with it:  72; median interval width ratio 1.36; median note SD 1.12
+round one       P<.05 without the note intercept:  79 of 109; with it:  77; median interval width ratio 1.34; median note SD 1.11
+round two       P<.05 without the note intercept:  52 of 127; with it:  54; median interval width ratio 1.32; median note SD 1.38
 
 == Accuracy and composite-relevant rows, all six models
                         metric    dimension or_per_sd ci_lo ci_hi        p
@@ -195,3 +195,43 @@ round two       P<.05 without the note intercept:  55 of 132; with it:  57; medi
             0.75       2.16e-02    1.45
             0.70       1.68e-03    1.45
             0.83       1.49e-01    1.46
+
+== Rater x model interaction tests (with note intercept)
+   scope        dimension n_ratings df lr_chi2_interaction p_interaction
+ round_1         accuracy       477  6                14.9      2.09e-02
+ round_2         accuracy       240  2                18.2      1.09e-04
+ all_six         accuracy       717 10                65.0      3.97e-10
+ round_1     completeness       477  6                10.1      1.22e-01
+ round_2     completeness       240  2                74.1      8.09e-17
+ all_six     completeness       717 10               103.3      1.16e-17
+ round_1     organization       477  6                  NA            NA
+ round_2     organization       240  2                24.3      5.18e-06
+ all_six     organization       717 10                  NA            NA
+ round_1      conciseness       477  6                  NA            NA
+ round_2      conciseness       240  2                 3.7      1.59e-01
+ all_six      conciseness       717 10               387.5      4.36e-77
+ round_1 clinical_utility       477  6                44.4      6.06e-08
+ round_2 clinical_utility       240  2                31.7      1.31e-07
+ all_six clinical_utility       717 10                83.0      1.26e-13
+ round_1  overall_quality       477  6                30.1      3.81e-05
+ round_2  overall_quality       240  2                19.1      7.06e-05
+ all_six  overall_quality       717 10                60.3      3.13e-09
+ converged cond_hess
+      TRUE       190
+      TRUE        47
+      TRUE       310
+      TRUE       160
+      TRUE       210
+      TRUE       290
+      TRUE        NA
+      TRUE   1500000
+      TRUE        NA
+     FALSE        NA
+      TRUE        66
+      TRUE       640
+      TRUE       140
+      TRUE        70
+      TRUE       280
+      TRUE       140
+      TRUE        58
+      TRUE       280

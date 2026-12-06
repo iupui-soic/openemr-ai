@@ -27,19 +27,19 @@ metric                                                amazon-ergo  rank   range 
 Note length (words)                                      1381.625     -    529.250 to 1005.100    +0.39  (outside)
 BLEU                                                        0.024     2      0.009 to 0.025       +0.04  -0.12
 ROUGE-L                                                     0.139     4      0.115 to 0.147       -0.15  -0.03
-SBERT (default, 256 tokens)                                 0.496     6      0.491 to 0.534       +0.01  +0.08
+SBERT (default, 256 tokens)                                 0.496     6      0.491 to 0.534       +0.02  +0.08
 BERTScore F1 (default, 510 tokens)                          0.808     1      0.799 to 0.807       -0.05  +0.00 (outside)
 MedCAT entity recall                                        0.548     1      0.306 to 0.489       +0.36  +0.22 (outside)
 scispaCy entity recall                                      0.528     1      0.300 to 0.480       +0.40  +0.28 (outside)
 MedCAT entity precision                                     0.225     6      0.192 to 0.404       -0.32  -0.11
 scispaCy entity precision                                   0.275     6      0.227 to 0.490       -0.28  -0.06
-BERTScore F1 (full text)                                    0.815     4      0.809 to 0.822       +0.06  +0.20
-SBERT (full text)                                           0.631     5      0.569 to 0.651       +0.53  +0.51
+BERTScore F1 (full text)                                    0.815     4      0.809 to 0.822       +0.05  +0.20
+SBERT (full text)                                           0.631     5      0.569 to 0.651       +0.53  +0.52
 BGE-large (full text)                                       0.813     1      0.775 to 0.808       +0.46  +0.39 (outside)
 S-PubMedBERT (full text)                                    0.972     5      0.965 to 0.974       +0.45  +0.41
 NLI supported sentences (transcript)                        0.605     4      0.401 to 0.733       -0.24  -0.04
 NLI supported sentences (transcript + chart)                0.674     4      0.425 to 0.773       -0.31  -0.12
-NLI contradiction (transcript)                              0.178     3      0.170 to 0.211       +0.06  -0.00
+NLI contradiction (transcript)                              0.178     3      0.170 to 0.211       +0.07  -0.00
 NLI contradiction (transcript + chart)                      0.218     4      0.197 to 0.290       +0.12  -0.04
 
 == amazon-ergo minus each other model, paired over conversations (95% bootstrap interval; * excludes zero)
@@ -188,19 +188,19 @@ metric                                          amazon-ergo-1000w  rank   range 
 Note length (words)                                       759.075     -    529.250 to 1005.100    +0.39 
 BLEU                                                        0.012     4      0.009 to 0.025       +0.04  -0.12
 ROUGE-L                                                     0.138     4      0.115 to 0.147       -0.15  -0.03
-SBERT (default, 256 tokens)                                 0.507     4      0.491 to 0.534       +0.01  +0.08
+SBERT (default, 256 tokens)                                 0.507     4      0.491 to 0.534       +0.02  +0.08
 BERTScore F1 (default, 510 tokens)                          0.799     7      0.799 to 0.807       -0.05  +0.00 (outside)
 MedCAT entity recall                                        0.460     2      0.306 to 0.489       +0.36  +0.22
 scispaCy entity recall                                      0.443     2      0.300 to 0.480       +0.40  +0.28
 MedCAT entity precision                                     0.275     3      0.192 to 0.404       -0.32  -0.11
 scispaCy entity precision                                   0.331     3      0.227 to 0.490       -0.28  -0.06
-BERTScore F1 (full text)                                    0.813     5      0.809 to 0.822       +0.06  +0.20
-SBERT (full text)                                           0.627     5      0.569 to 0.651       +0.53  +0.51
+BERTScore F1 (full text)                                    0.813     5      0.809 to 0.822       +0.05  +0.20
+SBERT (full text)                                           0.627     5      0.569 to 0.651       +0.53  +0.52
 BGE-large (full text)                                       0.800     4      0.775 to 0.808       +0.46  +0.39
 S-PubMedBERT (full text)                                    0.969     5      0.965 to 0.974       +0.45  +0.41
 NLI supported sentences (transcript)                        0.651     4      0.401 to 0.733       -0.24  -0.04
 NLI supported sentences (transcript + chart)                0.705     4      0.425 to 0.773       -0.31  -0.12
-NLI contradiction (transcript)                              0.175     3      0.170 to 0.211       +0.06  -0.00
+NLI contradiction (transcript)                              0.175     3      0.170 to 0.211       +0.07  -0.00
 NLI contradiction (transcript + chart)                      0.215     3      0.197 to 0.290       +0.12  -0.04
 
 == amazon-ergo-1000w minus each other model, paired over conversations (95% bootstrap interval; * excludes zero)
@@ -366,19 +366,19 @@ metric                                              kimi-k3.1-pro  rank   range 
 Note length (words)                                      1411.650     -    529.250 to 1005.100    +0.39  (outside)
 BLEU                                                        0.028     1      0.009 to 0.025       +0.04  -0.12 (outside)
 ROUGE-L                                                     0.142     4      0.115 to 0.147       -0.15  -0.03
-SBERT (default, 256 tokens)                                 0.527     3      0.491 to 0.534       +0.01  +0.08
+SBERT (default, 256 tokens)                                 0.527     3      0.491 to 0.534       +0.02  +0.08
 BERTScore F1 (default, 510 tokens)                          0.809     1      0.799 to 0.807       -0.05  +0.00 (outside)
 MedCAT entity recall                                        0.572     1      0.306 to 0.489       +0.36  +0.22 (outside)
 scispaCy entity recall                                      0.548     1      0.300 to 0.480       +0.40  +0.28 (outside)
 MedCAT entity precision                                     0.230     5      0.192 to 0.404       -0.32  -0.11
 scispaCy entity precision                                   0.284     5      0.227 to 0.490       -0.28  -0.06
-BERTScore F1 (full text)                                    0.817     3      0.809 to 0.822       +0.06  +0.20
-SBERT (full text)                                           0.651     3      0.569 to 0.651       +0.53  +0.51
+BERTScore F1 (full text)                                    0.817     3      0.809 to 0.822       +0.05  +0.20
+SBERT (full text)                                           0.651     3      0.569 to 0.651       +0.53  +0.52
 BGE-large (full text)                                       0.822     1      0.775 to 0.808       +0.46  +0.39 (outside)
 S-PubMedBERT (full text)                                    0.974     1      0.965 to 0.974       +0.45  +0.41 (outside)
 NLI supported sentences (transcript)                        0.639     4      0.401 to 0.733       -0.24  -0.04
 NLI supported sentences (transcript + chart)                0.685     4      0.425 to 0.773       -0.31  -0.12
-NLI contradiction (transcript)                              0.177     3      0.170 to 0.211       +0.06  -0.00
+NLI contradiction (transcript)                              0.177     3      0.170 to 0.211       +0.07  -0.00
 NLI contradiction (transcript + chart)                      0.219     4      0.197 to 0.290       +0.12  -0.04
 
 == kimi-k3.1-pro minus each other model, paired over conversations (95% bootstrap interval; * excludes zero)

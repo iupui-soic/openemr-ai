@@ -18,16 +18,16 @@ overall_quality   chi2=45.8 P=<.001 W=0.392 (95% CI 0.26 to 0.55)
 minimal detectable W at 80% power: alpha .05 -> 0.093; alpha .05/6 -> 0.136
 
 == Wilcoxon post hoc (Bonferroni over 36 tests)
-accuracy          gpt-oss-120b vs gpt-oss-20b: diff 0.09 P=.15 Pbonf36=1.00
-accuracy          gpt-oss-120b vs qwen3-32b: diff 0.21 P=.02 Pbonf36=.75
-accuracy          gpt-oss-120b vs medgemma-4b: diff 0.30 P=.005 Pbonf36=.19
-accuracy          gpt-oss-20b vs qwen3-32b: diff 0.12 P=.24 Pbonf36=1.00
-accuracy          gpt-oss-20b vs medgemma-4b: diff 0.21 P=.06 Pbonf36=1.00
-accuracy          qwen3-32b vs medgemma-4b: diff 0.09 P=.32 Pbonf36=1.00
-completeness      gpt-oss-120b vs gpt-oss-20b: diff 0.22 P=<.001 Pbonf36=.02
-completeness      gpt-oss-120b vs qwen3-32b: diff 0.31 P=<.001 Pbonf36=.002
+accuracy          gpt-oss-120b vs gpt-oss-20b: diff 0.09 P=.56 Pbonf36=1.00
+accuracy          gpt-oss-120b vs qwen3-32b: diff 0.21 P=.03 Pbonf36=.99
+accuracy          gpt-oss-120b vs medgemma-4b: diff 0.30 P=.02 Pbonf36=.78
+accuracy          gpt-oss-20b vs qwen3-32b: diff 0.12 P=.14 Pbonf36=1.00
+accuracy          gpt-oss-20b vs medgemma-4b: diff 0.21 P=.09 Pbonf36=1.00
+accuracy          qwen3-32b vs medgemma-4b: diff 0.09 P=.40 Pbonf36=1.00
+completeness      gpt-oss-120b vs gpt-oss-20b: diff 0.22 P=.001 Pbonf36=.04
+completeness      gpt-oss-120b vs qwen3-32b: diff 0.31 P=<.001 Pbonf36=<.001
 completeness      gpt-oss-120b vs medgemma-4b: diff 1.12 P=<.001 Pbonf36=<.001
-completeness      gpt-oss-20b vs qwen3-32b: diff 0.09 P=.26 Pbonf36=1.00
+completeness      gpt-oss-20b vs qwen3-32b: diff 0.09 P=.40 Pbonf36=1.00
 completeness      gpt-oss-20b vs medgemma-4b: diff 0.90 P=<.001 Pbonf36=<.001
 completeness      qwen3-32b vs medgemma-4b: diff 0.81 P=<.001 Pbonf36=<.001
 organization      gpt-oss-120b vs gpt-oss-20b: diff 0.00 P=1.00 Pbonf36=1.00
@@ -36,22 +36,22 @@ organization      gpt-oss-120b vs medgemma-4b: diff 1.02 P=<.001 Pbonf36=<.001
 organization      gpt-oss-20b vs qwen3-32b: diff 0.06 P=.06 Pbonf36=1.00
 organization      gpt-oss-20b vs medgemma-4b: diff 1.02 P=<.001 Pbonf36=<.001
 organization      qwen3-32b vs medgemma-4b: diff 0.96 P=<.001 Pbonf36=<.001
-conciseness       gpt-oss-120b vs gpt-oss-20b: diff -0.28 P=<.001 Pbonf36=.02
-conciseness       gpt-oss-120b vs qwen3-32b: diff -0.07 P=.77 Pbonf36=1.00
-conciseness       gpt-oss-120b vs medgemma-4b: diff 0.24 P=.50 Pbonf36=1.00
+conciseness       gpt-oss-120b vs gpt-oss-20b: diff -0.28 P=<.001 Pbonf36=.003
+conciseness       gpt-oss-120b vs qwen3-32b: diff -0.07 P=.17 Pbonf36=1.00
+conciseness       gpt-oss-120b vs medgemma-4b: diff 0.24 P=.98 Pbonf36=1.00
 conciseness       gpt-oss-20b vs qwen3-32b: diff 0.21 P=.003 Pbonf36=.10
-conciseness       gpt-oss-20b vs medgemma-4b: diff 0.52 P=.005 Pbonf36=.19
-conciseness       qwen3-32b vs medgemma-4b: diff 0.31 P=.49 Pbonf36=1.00
-clinical_utility  gpt-oss-120b vs gpt-oss-20b: diff 0.08 P=.25 Pbonf36=1.00
+conciseness       gpt-oss-20b vs medgemma-4b: diff 0.52 P=.008 Pbonf36=.27
+conciseness       qwen3-32b vs medgemma-4b: diff 0.31 P=.46 Pbonf36=1.00
+clinical_utility  gpt-oss-120b vs gpt-oss-20b: diff 0.08 P=.32 Pbonf36=1.00
 clinical_utility  gpt-oss-120b vs qwen3-32b: diff 0.13 P=.09 Pbonf36=1.00
 clinical_utility  gpt-oss-120b vs medgemma-4b: diff 0.89 P=<.001 Pbonf36=<.001
-clinical_utility  gpt-oss-20b vs qwen3-32b: diff 0.05 P=.58 Pbonf36=1.00
+clinical_utility  gpt-oss-20b vs qwen3-32b: diff 0.05 P=.52 Pbonf36=1.00
 clinical_utility  gpt-oss-20b vs medgemma-4b: diff 0.81 P=<.001 Pbonf36=<.001
 clinical_utility  qwen3-32b vs medgemma-4b: diff 0.76 P=<.001 Pbonf36=<.001
-overall_quality   gpt-oss-120b vs gpt-oss-20b: diff 0.09 P=.27 Pbonf36=1.00
-overall_quality   gpt-oss-120b vs qwen3-32b: diff 0.15 P=.04 Pbonf36=1.00
+overall_quality   gpt-oss-120b vs gpt-oss-20b: diff 0.09 P=.17 Pbonf36=1.00
+overall_quality   gpt-oss-120b vs qwen3-32b: diff 0.15 P=.08 Pbonf36=1.00
 overall_quality   gpt-oss-120b vs medgemma-4b: diff 0.90 P=<.001 Pbonf36=<.001
-overall_quality   gpt-oss-20b vs qwen3-32b: diff 0.06 P=.42 Pbonf36=1.00
+overall_quality   gpt-oss-20b vs qwen3-32b: diff 0.06 P=.55 Pbonf36=1.00
 overall_quality   gpt-oss-20b vs medgemma-4b: diff 0.80 P=<.001 Pbonf36=<.001
 overall_quality   qwen3-32b vs medgemma-4b: diff 0.74 P=<.001 Pbonf36=<.001
 
@@ -150,7 +150,7 @@ organization      rho=0.46 (95% CI 0.26 to 0.62)
 conciseness       rho=-0.46 (95% CI -0.58 to -0.30)
 clinical_utility  rho=0.19 (95% CI 0.05 to 0.33)
 overall_quality   rho=0.16 (95% CI 0.03 to 0.30)
-composite         rho=0.20 (95% CI 0.05 to 0.34)
+composite         rho=0.20 (95% CI 0.05 to 0.33)
 mean words by model: {'gpt-oss-120b': 1005.1, 'gpt-oss-20b': 756.4, 'medgemma-4b': 564.8, 'qwen3-32b': 831.5}
 
 == Keyword flags (patterns from results/fareez/error_analysis.ipynb)

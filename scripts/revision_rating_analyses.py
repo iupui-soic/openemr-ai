@@ -118,7 +118,8 @@ def main():
     if not a.include_failed:
         m = m[~failed].copy()
     print(f"Ratings analysed: {len(m)}")
-    avg = m.groupby(["conversation","model"])[DIMS].mean()
+    grp = m.groupby(["conversation","model"])[DIMS]
+    avg = grp.mean().round(12)
     blocks = avg[DIMS[0]].unstack().dropna().index; avgc = avg.loc[avg.index.get_level_values(0).isin(blocks)]; N = len(blocks)
     print(f"Complete conversation blocks: {N}")
 
@@ -184,7 +185,8 @@ def main():
         body = parts[i+1].split("SECTION C: AI-GENERATED SUMMARY")[1].split("\n", 2)[2]
         words[parts[i]] = len(re.split(r"\n-{40,}\n", body)[0].split())
     k1 = key[key.rater == "rater_1"].assign(words=lambda x: x.summary_id.map(words)).set_index(["conversation","model"]).words
-    A = avg.copy(); A["words"] = k1.reindex(A.index).values; A["composite"] = A[DIMS].mean(axis=1)
+    A = avg.copy(); A["words"] = k1.reindex(A.index).values
+    A["composite"] = (grp.sum().sum(axis=1) / grp.count().sum(axis=1)).round(12)
     convs = A.index.get_level_values(0).unique().values; groups = {c: A.xs(c, level=0) for c in convs}
     for d in DIMS + ["composite"]:
         rho = stats.spearmanr(A.words, A[d]).correlation; bs = []

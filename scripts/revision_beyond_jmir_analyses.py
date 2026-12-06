@@ -71,8 +71,12 @@ def load_transcripts(names):
 
 def load_merged_df():
     r = pd.read_csv(f"{REV}/round2_ratings_long.csv")
-    r["composite"] = r[DIMS].mean(axis=1)
-    notes = r.groupby(["conversation", "model", "round"])[DIMS + ["composite"]].mean().reset_index()
+    # Compute exact rational note means rounded to 12 decimals so identical 18-rating sums
+    # never fracture into distinct float64 values due to summation order.
+    notes = r.groupby(["conversation", "model", "round"])[DIMS].mean().round(12).reset_index()
+    comp_sum = r.groupby(["conversation", "model", "round"])[DIMS].sum().sum(axis=1)
+    comp_cnt = r.groupby(["conversation", "model", "round"])[DIMS].count().sum(axis=1)
+    notes["composite"] = (comp_sum / comp_cnt).round(12).values
     m1 = pd.read_csv(f"{REV}/fareez_automated_metrics.csv").rename(columns={"sbert_coherence": "sbert_similarity"})
     m2 = pd.read_csv(f"{REV}/fareez_round2_metrics.csv")
     sota = pd.read_csv(f"{REV}/fareez_sota_metrics.csv")
@@ -265,8 +269,8 @@ def run_paired_selection(df):
     rows = []
     for rd, plab, m1, m2 in pairs:
         cs = [c for c in convs if (c, m1) in idx.index and (c, m2) in idx.index]
-        nt_comp = [c for c in cs if idx.loc[(c, m1), "composite"] != idx.loc[(c, m2), "composite"]]
-        nt_acc = [c for c in cs if idx.loc[(c, m1), "accuracy"] != idx.loc[(c, m2), "accuracy"]]
+        nt_comp = [c for c in cs if abs(idx.loc[(c, m1), "composite"] - idx.loc[(c, m2), "composite"]) > 1e-9]
+        nt_acc = [c for c in cs if abs(idx.loc[(c, m1), "accuracy"] - idx.loc[(c, m2), "accuracy"]) > 1e-9]
         m1_comp_wins = sum(1 for c in nt_comp if idx.loc[(c, m1), "composite"] > idx.loc[(c, m2), "composite"])
         m1_acc_wins = sum(1 for c in nt_acc if idx.loc[(c, m1), "accuracy"] > idx.loc[(c, m2), "accuracy"])
         for col, rlab, lower_better in rules:
@@ -432,12 +436,18 @@ def run_asr_all11_common():
         "medasr": "MedASR",
     }
     p_all = p_old.copy()
-    wer_norm_fareez = {}
     for k, fn in new_files.items():
         d = pd.read_csv(f"{ASR}/{fn}").set_index("name")
         d = d[~d.index.isin({"RES0002", "RES0054"})]
         p_all[k] = d["wer"]
-        wer_norm_fareez[k] = 100.0 * d["wer_norm"].mean()
+
+    # Populate wer_norm_all for all 11 models from the unified Whisper normalizer summary
+    norm_path = f"{REV}/asr_normalized_wer_summary.csv"
+    wer_norm_fareez = {}
+    if os.path.exists(norm_path):
+        ns = pd.read_csv(norm_path)
+        ns = ns[ns["dataset"] == "fareez"]
+        wer_norm_fareez = dict(zip(ns["key"], ns["wer_norm"]))
 
     common = p_all.dropna().index
     rows = []
@@ -447,7 +457,7 @@ def run_asr_all11_common():
             files_completed=int(p_all[k].notna().sum()),
             wer_all=round(100.0 * p_all[k].mean(), 2),
             wer_common=round(100.0 * p_all.loc[common, k].mean(), 2),
-            wer_norm_all=(round(wer_norm_fareez[k], 2) if k in wer_norm_fareez else np.nan),
+            wer_norm_all=(round(float(wer_norm_fareez[k]), 2) if k in wer_norm_fareez else np.nan),
         ))
     out = pd.DataFrame(rows).sort_values("wer_all")
     out.to_csv(f"{REV}/fareez_wer_all11_common.csv", index=False)

@@ -22,26 +22,28 @@ Whisper Large v3 Turbo     57      18.69     14.34           13.42           15.
                 MedASR     57      64.59     65.98           62.99           68.91            62.92            68.75            66.02            66.65 day1_consultation07            89.5             64.59            65.98                 11                11
 
 Lowest normalized WER: Ishiki ASR 1.0. Not separated from it by the paired bootstrap: Qwen3-ASR-1.7B.
-Model pairs with a significant difference: 48 of 55. After Holm adjustment over the 55 pairs: 44.
+Model pairs with a significant difference (percentile 95% CI): 48 of 55 (BCa 95% CI: 46 of 55). After Holm adjustment over the 55 pairs: 44.
   no longer significant after Holm: Parakeet TDT 0.6B v2 vs Qwen3-ASR-1.7B (P 0.0078, adjusted 0.0858)
   no longer significant after Holm: Granite Speech 5.0 2B vs Groq Whisper v3 Turbo (P 0.0148, adjusted 0.1480)
   no longer significant after Holm: Groq Whisper v3 Turbo vs Whisper Large v3 Turbo (P 0.0200, adjusted 0.1800)
   no longer significant after Holm: Parakeet TDT 1.1B vs Qwen3-ASR-1.7B (P 0.0406, adjusted 0.3248)
+  percentile vs BCa differ (unadjusted): Parakeet TDT 0.6B v2 vs Qwen3-ASR-1.7B (pct [+0.58, +2.64], BCa [-0.43, +2.48], P_holm 0.0858)
+  percentile vs BCa differ (unadjusted): Parakeet TDT 1.1B vs Qwen3-ASR-1.7B (pct [+0.07, +1.96], BCa [-0.82, +1.82], P_holm 0.3248)
 
 Adjacent models in the normalized ranking (delta is first minus second, percentage points):
-  Ishiki ASR 1.0             vs Qwen3-ASR-1.7B             n= 57  delta  -0.01 [ -1.24,  +0.74]  not significant
-  Qwen3-ASR-1.7B             vs Parakeet TDT 1.1B          n= 57  delta  -1.21 [ -1.96,  -0.07]  significant
-  Parakeet TDT 1.1B          vs Parakeet TDT 0.6B v2       n= 57  delta  -0.60 [ -0.91,  -0.32]  significant
-  Parakeet TDT 0.6B v2       vs Whisper Large v3           n= 57  delta  -0.70 [ -1.02,  -0.38]  significant
-  Whisper Large v3           vs Whisper Large v3 Turbo     n= 57  delta  -0.19 [ -0.48,  +0.08]  not significant
-  Whisper Large v3 Turbo     vs Groq Whisper v3 Turbo      n= 57  delta  -0.32 [ -0.57,  -0.06]  significant
-  Groq Whisper v3 Turbo      vs Granite Speech 5.0 2B      n= 57  delta  -0.48 [ -0.87,  -0.10]  significant
-  Granite Speech 5.0 2B      vs Voxtral Mini 3B            n= 57  delta  -0.69 [ -3.52,  +1.30]  not significant
-  Voxtral Mini 3B            vs Canary 1B-v2               n= 57  delta  -1.47 [ -4.07,  +1.78]  not significant
-  Canary 1B-v2               vs MedASR                     n= 57  delta -48.68 [-51.54, -45.69]  significant
+  Ishiki ASR 1.0             vs Qwen3-ASR-1.7B             n= 57  delta  -0.01 pct[ -1.24,  +0.74] BCa[ -2.33,  +0.62]  not significant
+  Qwen3-ASR-1.7B             vs Parakeet TDT 1.1B          n= 57  delta  -1.21 pct[ -1.96,  -0.07] BCa[ -1.82,  +0.82]  unadjusted only (fails Holm)
+  Parakeet TDT 1.1B          vs Parakeet TDT 0.6B v2       n= 57  delta  -0.60 pct[ -0.91,  -0.32] BCa[ -0.92,  -0.34]  significant (Holm)
+  Parakeet TDT 0.6B v2       vs Whisper Large v3           n= 57  delta  -0.70 pct[ -1.02,  -0.38] BCa[ -1.02,  -0.37]  significant (Holm)
+  Whisper Large v3           vs Whisper Large v3 Turbo     n= 57  delta  -0.19 pct[ -0.48,  +0.08] BCa[ -0.49,  +0.09]  not significant
+  Whisper Large v3 Turbo     vs Groq Whisper v3 Turbo      n= 57  delta  -0.32 pct[ -0.57,  -0.06] BCa[ -0.56,  -0.05]  unadjusted only (fails Holm)
+  Groq Whisper v3 Turbo      vs Granite Speech 5.0 2B      n= 57  delta  -0.48 pct[ -0.87,  -0.10] BCa[ -0.87,  -0.10]  unadjusted only (fails Holm)
+  Granite Speech 5.0 2B      vs Voxtral Mini 3B            n= 57  delta  -0.69 pct[ -3.52,  +1.30] BCa[ -5.02,  +1.12]  not significant
+  Voxtral Mini 3B            vs Canary 1B-v2               n= 57  delta  -1.47 pct[ -4.07,  +1.78] BCa[ -3.66,  +2.73]  not significant
+  Canary 1B-v2               vs MedASR                     n= 57  delta -48.68 pct[-51.54, -45.69] BCa[-51.43, -45.65]  significant (Holm)
 
 ==============================================================================================================
-Fareez OSCE: 270 files, 250 completed by all of 11 models (left out of the common subset: none)
+Fareez OSCE: 270 files, 270 completed by all of 11 models (left out of the common subset: none)
 ==============================================================================================================
 check Granite Speech 5.0 2B: stored wer_norm mean 10.88, recomputed 10.86, largest per-file difference 0.59 points
 check Qwen3-ASR-1.7B: stored wer_norm mean 10.28, recomputed 10.26, largest per-file difference 0.60 points
@@ -50,32 +52,35 @@ check Ishiki ASR 1.0: stored wer_norm mean 8.47, recomputed 8.49, largest per-fi
 Per-model scores, sorted by normalized WER (percent). The interval is a bootstrap over files.
 The 'common' columns and the ranks use only the files completed by every model in the common subset.
                  model  files  wer_basic  wer_norm  wer_norm_ci_lo  wer_norm_ci_hi  wer_norm_bca_lo  wer_norm_bca_hi  wer_norm_pooled  wer_norm_median worst_file  worst_wer_norm  wer_basic_common  wer_norm_common  rank_basic_common  rank_norm_common
-        Ishiki ASR 1.0    270      20.83      8.49            8.20            8.77             8.21             8.77             8.45             8.41    RES0057            17.3             20.76             8.44                 10                 1
-      Whisper Large v3    270      13.47      9.63            9.38            9.88             9.38             9.89             9.57             9.61    RES0057            16.6             13.43             9.61                  4                 2
-  Parakeet TDT 0.6B v2    250      12.51      9.79            9.52           10.06             9.52            10.06             9.74             9.85    RES0057            15.5             12.51             9.79                  1                 3
-Whisper Large v3 Turbo    270      13.39      9.88            9.62           10.13             9.62            10.14             9.81             9.80    RES0057            16.9             13.34             9.87                  3                 4
-       Voxtral Mini 3B    270      12.94     10.15            9.89           10.41             9.89            10.40            10.11            10.06    RES0182            17.4             12.93            10.14                  2                 5
-        Qwen3-ASR-1.7B    270      14.55     10.26            8.83           12.85             8.97            16.04            10.29             8.84    MSK0008           333.1             14.59            10.31                  8                 7
- Groq Whisper v3 Turbo    270      13.61     10.28           10.02           10.54            10.02            10.54            10.21            10.20    RES0057            17.5             13.59            10.31                  6                 6
- Granite Speech 5.0 2B    270      13.54     10.86           10.60           11.12            10.60            11.11            10.82            10.75    RES0185            16.8             13.49            10.82                  5                 8
-     Parakeet TDT 1.1B    250      14.19     11.04           10.72           11.37            10.72            11.38            10.93            10.81    RES0165            20.2             14.19            11.04                  7                 9
-          Canary 1B-v2    270      15.25     12.49           11.98           13.04            12.03            13.12            12.52            11.87    RES0213            42.2             15.20            12.45                  9                10
-                MedASR    270      43.95     41.56           39.72           43.40            39.71            43.48            40.87            39.62    RES0210            92.2             44.37            41.70                 11                11
+        Ishiki ASR 1.0    270      20.83      8.49            8.21            8.77             8.22             8.78             8.45             8.41    RES0057            17.3             20.83             8.49                 10                 1
+      Whisper Large v3    270      13.46      9.62            9.38            9.87             9.37             9.87             9.57             9.61    RES0057            16.6             13.46             9.62                  5                 2
+     Parakeet TDT 1.1B    270      12.78      9.86            9.61           10.11             9.62            10.12             9.76             9.65    RES0057            18.1             12.78             9.86                  2                 3
+Whisper Large v3 Turbo    270      13.39      9.87            9.62           10.13             9.61            10.12             9.80             9.80    RES0057            16.9             13.39             9.87                  4                 4
+  Parakeet TDT 0.6B v2    270      12.76     10.01            9.75           10.27             9.76            10.26             9.99            10.01    RES0057            16.0             12.76            10.01                  1                 5
+       Voxtral Mini 3B    270      12.94     10.15            9.89           10.42             9.89            10.41            10.11            10.06    RES0182            17.4             12.94            10.15                  3                 6
+        Qwen3-ASR-1.7B    270      14.55     10.26            8.83           12.85             8.96            15.83            10.29             8.84    MSK0008           333.1             14.55            10.26                  8                 7
+ Groq Whisper v3 Turbo    270      13.61     10.28           10.02           10.54            10.02            10.54            10.20            10.20    RES0057            17.5             13.61            10.28                  7                 8
+ Granite Speech 5.0 2B    270      13.54     10.86           10.60           11.11            10.59            11.11            10.82            10.75    RES0185            16.8             13.54            10.86                  6                 9
+          Canary 1B-v2    270      15.25     12.49           11.98           13.05            12.03            13.11            12.51            11.87    RES0213            42.2             15.25            12.49                  9                10
+                MedASR    270      43.94     41.56           39.72           43.41            39.74            43.43            40.87            39.62    RES0210            92.2             43.94            41.56                 11                11
 
 Lowest normalized WER: Ishiki ASR 1.0. Not separated from it by the paired bootstrap: none.
-Model pairs with a significant difference: 44 of 55. After Holm adjustment over the 55 pairs: 43.
-  no longer significant after Holm: Parakeet TDT 0.6B v2 vs Whisper Large v3 (P 0.0056, adjusted 0.0672)
+Model pairs with a significant difference (percentile 95% CI): 44 of 55 (BCa 95% CI: 44 of 55). After Holm adjustment over the 55 pairs: 40.
+  no longer significant after Holm: Parakeet TDT 0.6B v2 vs Voxtral Mini 3B (P 0.0108, adjusted 0.1620)
+  no longer significant after Holm: Parakeet TDT 0.6B v2 vs Whisper Large v3 Turbo (P 0.0198, adjusted 0.2574)
+  no longer significant after Holm: Voxtral Mini 3B vs Parakeet TDT 1.1B (P 0.0202, adjusted 0.2574)
+  no longer significant after Holm: Parakeet TDT 1.1B vs Whisper Large v3 (P 0.0126, adjusted 0.1764)
 
 Adjacent models in the normalized ranking (delta is first minus second, percentage points):
-  Ishiki ASR 1.0             vs Whisper Large v3           n=270  delta  -1.14 [ -1.29,  -0.99]  significant
-  Whisper Large v3           vs Parakeet TDT 0.6B v2       n=250  delta  -0.18 [ -0.30,  -0.05]  significant
-  Parakeet TDT 0.6B v2       vs Whisper Large v3 Turbo     n=250  delta  -0.08 [ -0.19,  +0.03]  not significant
-  Whisper Large v3 Turbo     vs Voxtral Mini 3B            n=270  delta  -0.27 [ -0.40,  -0.15]  significant
-  Voxtral Mini 3B            vs Qwen3-ASR-1.7B             n=270  delta  -0.11 [ -2.65,  +1.27]  not significant
-  Qwen3-ASR-1.7B             vs Groq Whisper v3 Turbo      n=270  delta  -0.02 [ -1.37,  +2.50]  not significant
-  Groq Whisper v3 Turbo      vs Granite Speech 5.0 2B      n=270  delta  -0.58 [ -0.75,  -0.40]  significant
-  Granite Speech 5.0 2B      vs Parakeet TDT 1.1B          n=250  delta  -0.22 [ -0.49,  +0.05]  not significant
-  Parakeet TDT 1.1B          vs Canary 1B-v2               n=250  delta  -1.42 [ -2.03,  -0.87]  significant
-  Canary 1B-v2               vs MedASR                     n=270  delta -29.07 [-31.00, -27.19]  significant
+  Ishiki ASR 1.0             vs Whisper Large v3           n=270  delta  -1.13 pct[ -1.29,  -0.98] BCa[ -1.29,  -0.98]  significant (Holm)
+  Whisper Large v3           vs Parakeet TDT 1.1B          n=270  delta  -0.23 pct[ -0.42,  -0.05] BCa[ -0.44,  -0.06]  unadjusted only (fails Holm)
+  Parakeet TDT 1.1B          vs Whisper Large v3 Turbo     n=270  delta  -0.01 pct[ -0.20,  +0.18] BCa[ -0.19,  +0.19]  not significant
+  Whisper Large v3 Turbo     vs Parakeet TDT 0.6B v2       n=270  delta  -0.14 pct[ -0.26,  -0.02] BCa[ -0.26,  -0.02]  unadjusted only (fails Holm)
+  Parakeet TDT 0.6B v2       vs Voxtral Mini 3B            n=270  delta  -0.14 pct[ -0.25,  -0.03] BCa[ -0.26,  -0.04]  unadjusted only (fails Holm)
+  Voxtral Mini 3B            vs Qwen3-ASR-1.7B             n=270  delta  -0.11 pct[ -2.71,  +1.26] BCa[ -5.50,  +1.16]  not significant
+  Qwen3-ASR-1.7B             vs Groq Whisper v3 Turbo      n=270  delta  -0.02 pct[ -1.37,  +2.51] BCa[ -1.28,  +4.93]  not significant
+  Groq Whisper v3 Turbo      vs Granite Speech 5.0 2B      n=270  delta  -0.58 pct[ -0.76,  -0.41] BCa[ -0.76,  -0.41]  significant (Holm)
+  Granite Speech 5.0 2B      vs Canary 1B-v2               n=270  delta  -1.63 pct[ -2.16,  -1.17] BCa[ -2.23,  -1.21]  significant (Holm)
+  Canary 1B-v2               vs MedASR                     n=270  delta -29.07 pct[-30.95, -27.22] BCa[-31.06, -27.25]  significant (Holm)
 
 Saved asr_normalized_wer_per_file.csv, asr_normalized_wer_summary.csv and asr_normalized_wer_pairwise.csv in rag_models/results/revision/
