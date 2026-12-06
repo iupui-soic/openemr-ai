@@ -67,6 +67,11 @@ LOOP_GUARD_KWARGS = {
     "logprob_threshold": -1.0,
     "no_speech_threshold": 0.6,
     "return_timestamps": True,
+    # Every dataset here is English. Without these the model guesses the language, and in a
+    # first rerun on 2026-12-06 it answered 23 accented Kaggle utterances (Large v3) and 3
+    # (Large v3 Turbo) in Malay, Hindi or Punjabi, each scored at about 100%.
+    "language": "en",
+    "task": "transcribe",
 }
 
 
@@ -414,9 +419,13 @@ def run_local_pipeline(
         output_csv: str = "results.csv",
         use_large_v3: bool = False,
         loop_guards: bool = False,
+        shard: tuple | None = None,
 ):
     """
     Run Whisper WER evaluation on a local dataset (PriMock57 or Fareez OSCE).
+
+    shard (K, N) transcribes every N-th recording starting at the K-th, so that N
+    processes, each with its own container, can share a long run.
 
     Args:
         dataset_name: 'primock57' or 'fareez'
@@ -436,6 +445,8 @@ def run_local_pipeline(
     else:
         from fareez_utils import load_fareez_dataset
         entries = load_fareez_dataset("data/fareez_osce")
+    if shard:
+        entries = entries[shard[0]::shard[1]]
 
     print("=" * 60)
     print(f"Whisper Local Dataset WER Evaluation ({dataset_name})")
@@ -627,7 +638,30 @@ def main():
              "(Kaggle and local dataset modes). Without it the chunked pipeline is used, as in the first runs",
     )
 
+    parser.add_argument("--shard", default=None,
+                        help="K/N: with --local-dataset, every N-th recording starting at the K-th (K from 0). "
+                             "The output file gets the suffix .shardKofN")
+    parser.add_argument("--merge-shards", type=int, default=None, metavar="N",
+                        help="join the N shard files of --output into --output and exit")
     args = parser.parse_args()
+
+    if args.merge_shards:
+        import pandas as pd
+        parts = [f"{args.output}.shard{k}of{args.merge_shards}" for k in range(args.merge_shards)]
+        df = pd.concat([pd.read_csv(part) for part in parts]).sort_values("name")
+        if df.name.duplicated().any():
+            raise SystemExit("a recording is in more than one shard")
+        df.to_csv(args.output, index=False)
+        print(f"Wrote {args.output} ({len(df)} recordings from {args.merge_shards} shards)")
+        return
+
+    shard = None
+    if args.shard:
+        k, n = (int(x) for x in args.shard.split("/"))
+        if not 0 <= k < n:
+            raise SystemExit("--shard K/N needs 0 <= K < N")
+        shard = (k, n)
+        args.output = f"{args.output}.shard{k}of{n}"
 
     if args.local_dataset:
         run_local_pipeline(
@@ -635,6 +669,7 @@ def main():
             output_csv=args.output,
             use_large_v3=args.use_large_v3,
             loop_guards=args.loop_guards,
+            shard=shard,
         )
     elif args.kaggle:
         run_kaggle_pipeline(

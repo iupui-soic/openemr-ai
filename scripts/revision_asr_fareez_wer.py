@@ -53,11 +53,10 @@ def main():
                                max(1, len(words(TAG.sub(" ", str(r.ground_truth))))) for n, r in d.iterrows()})
         print(f"done {NAMES[k]}", flush=True)
     P = pd.DataFrame(per)
-    all8 = P.dropna().index; seven = P.drop(columns="whisper-v3").dropna().index
+    common = P.dropna().index
     rows = [dict(model=NAMES[k], files=int(P[k].notna().sum()), wer=round(100 * P[k].mean(), 2),
-                 wer_common_7=(round(100 * P.loc[seven, k].mean(), 2) if k != "whisper-v3" else None),
-                 wer_common_8=round(100 * P.loc[all8, k].mean(), 2)) for k in NAMES]
-    print(f"\nFiles common to all 8 models: {len(all8)}; to all except Whisper Large v3: {len(seven)}")
+                 wer_common=round(100 * P.loc[common, k].mean(), 2)) for k in NAMES]
+    print(f"\nFiles common to all {len(NAMES)} models: {len(common)}")
     print(pd.DataFrame(rows).sort_values("wer").to_string(index=False))
     P.to_csv("fareez_wer_labels_removed.csv")
 

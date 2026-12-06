@@ -439,21 +439,19 @@ def run_asr_all11_common():
         p_all[k] = d["wer"]
         wer_norm_fareez[k] = 100.0 * d["wer_norm"].mean()
 
-    common_all11 = p_all.dropna().index
-    common_10 = p_all.drop(columns=["whisper-v3"]).dropna().index
+    common = p_all.dropna().index
     rows = []
     for k in p_all.columns:
         rows.append(dict(
             key=k, model=name_map[k],
             files_completed=int(p_all[k].notna().sum()),
             wer_all=round(100.0 * p_all[k].mean(), 2),
-            wer_common_10=(round(100.0 * p_all.loc[common_10, k].mean(), 2) if k != "whisper-v3" else np.nan),
-            wer_common_11=round(100.0 * p_all.loc[common_all11, k].mean(), 2),
+            wer_common=round(100.0 * p_all.loc[common, k].mean(), 2),
             wer_norm_all=(round(wer_norm_fareez[k], 2) if k in wer_norm_fareez else np.nan),
         ))
     out = pd.DataFrame(rows).sort_values("wer_all")
     out.to_csv(f"{REV}/fareez_wer_all11_common.csv", index=False)
-    print(f"Common to 10 models (excl Whisper Large v3): {len(common_10)}; common to all 11 models: {len(common_all11)}")
+    print(f"Files common to all {p_all.shape[1]} models: {len(common)}")
     print(out.to_string(index=False))
     return out
 

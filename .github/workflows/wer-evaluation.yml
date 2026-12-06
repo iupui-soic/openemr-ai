@@ -321,7 +321,7 @@ jobs:
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
           cd openemr_whisper_wer
-          python whisper_wer.py --kaggle --use-large-v3 --output-dir .
+          python whisper_wer.py --kaggle --use-large-v3 --loop-guards --output-dir .
 
       - name: Upload results artifact
         uses: actions/upload-artifact@v4

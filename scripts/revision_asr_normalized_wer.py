@@ -61,8 +61,9 @@ DATASETS = {"primock57": "PriMock57", "fareez": "Fareez OSCE"}
 CORRUPT = {"RES0002", "RES0054"}
 PUNCT = {i: None for i in range(sys.maxunicode + 1) if unicodedata.category(chr(i)).startswith("P")}
 TAG = re.compile(r"(?:(?<=\s)|^)[DP]:(?=\s|$)")
-# Whisper Large v3 completed 83 of the 270 Fareez files, so it is left out of the common subset
-# that the ranks are computed on. Its own row is still reported, on the files it completed.
+# A model that completed fewer than half of a dataset's files is left out of the common subset
+# that the ranks are computed on, and its own row is still reported on the files it completed.
+# That was Whisper Large v3 on Fareez (83 of 270 files) until its rerun of 2026-12-06.
 MIN_SHARE_FOR_COMMON = 0.5
 
 _normalizer = EnglishTextNormalizer()
