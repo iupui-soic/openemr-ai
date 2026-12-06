@@ -6,8 +6,8 @@ Reads the long rating file written by revision_round2_analysis.py (run that firs
 packets and returned rating files (for the 15 anchor notes per rater), and the per-note metric files.
 
 Prints: ratings by model, anchor test-retest, Friedman tests over six models with Kendall W,
-pairwise Wilcoxon tests (Bonferroni over 90), cumulative link mixed models with a round effect
-identified by the anchors, agreement, per-rater results, between-model tests of each automated
+pairwise Wilcoxon tests (Bonferroni over 90), cumulative link mixed models over the six models,
+agreement, per-rater results, between-model tests of each automated
 metric, and the model-level comparison of metrics with ratings.
 
 Run:  python scripts/revision_six_model_analysis.py --repo .
@@ -107,24 +107,25 @@ def main():
         s = pw[pw.dimension == d]
         print(d + ": " + "; ".join(f"{r.model_a} vs {r.model_b} {r.mean_diff:+.2f} P={fp(r.p)} adj={fp(r.p_bonferroni_90)}" for r in s.itertuples()))
 
-    # ---------- CLMM with round effect identified by anchors ----------
-    print("\n== Cumulative link mixed models: model, rater and round fixed; conversation random. Anchor re-ratings included so that round is estimable")
-    long = pd.concat([allr[["rater", "round", "conversation", "model"] + DIMS], anc[["rater", "round", "conversation", "model"] + DIMS]])
+    # ---------- CLMM over six models ----------
+    # No round term. Each model was rated in one round only, so without the repeated anchor
+    # notes round is determined by the model. An earlier version added the 45 anchor re-ratings
+    # to estimate a round effect. 266 of the 270 repeated scores were copies of round one, so
+    # that estimate described the copying and not the raters, and it is no longer fitted.
+    # scripts/revision_clmm_note_effect.R fits the same models with a random intercept for the note.
+    print("\n== Cumulative link mixed models: model and rater fixed; conversation random. No round term (see the script)")
+    long = allr[["rater", "round", "conversation", "model"] + DIMS]
     others = [m for m in MODELS if m != REF]
     Xm = np.column_stack([(long.model == m).astype(float).values for m in others])
     Xr = np.column_stack([(long.rater == r).astype(float).values for r in RATERS[1:]])
-    Xround = (long["round"] == 2).astype(float).values[:, None]
     crow = []
     for d in DIMS:
         y = long[d].values
-        full = clmm_x(y, np.column_stack([Xm, Xr, Xround]), long.conversation.values)
-        nomodel = clmm_x(y, np.column_stack([Xr, Xround]), long.conversation.values)
-        noround = clmm_x(y, np.column_stack([Xm, Xr]), long.conversation.values)
-        lr = 2 * (nomodel["nll"] - full["nll"]); lrr = 2 * (noround["nll"] - full["nll"])
+        full = clmm_x(y, np.column_stack([Xm, Xr]), long.conversation.values)
+        nomodel = clmm_x(y, Xr, long.conversation.values)
+        lr = 2 * (nomodel["nll"] - full["nll"])
         row = dict(dimension=d, n=len(long), lr_model=round(lr, 1), p_model=fp(stats.chi2.sf(max(lr, 0), len(others))),
-                   or_round2=round(float(np.exp(full["beta"][-1])), 2),
-                   round_ci=f"{np.exp(full['beta'][-1]-1.96*full['se'][-1]):.2f} to {np.exp(full['beta'][-1]+1.96*full['se'][-1]):.2f}",
-                   p_round=fp(stats.chi2.sf(max(lrr, 0), 1)), conv_sd=round(float(full["sigma"]), 2), converged=full["converged"])
+                   conv_sd=round(float(full["sigma"]), 2), converged=full["converged"])
         for j, m in enumerate(others):
             b, s = full["beta"][j], full["se"][j]
             row[f"or_{m}"] = "not estimable" if d == "organization" else f"{np.exp(b):.2f} ({np.exp(b-1.96*s):.2f} to {np.exp(b+1.96*s):.2f})"
