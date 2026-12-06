@@ -4,7 +4,10 @@ token limit was raised, and what the WER of every model is on the recordings whe
 
 voxtral_mini_wer.py generated at most 2,048 new tokens per recording when the first PriMock57
 and Fareez transcripts were made. A long consultation needs more, so those transcripts ended
-before the recording did. They are kept in openemr_whisper_wer/results/superseded/. The
+before the recording did. Those first transcripts are not in the tree (git history, commit
+d2583b2). The stored outputs were written while they were in
+openemr_whisper_wer/results/superseded/, and the before-and-after columns are only written
+when they are put back there. The
 transcripts in openemr_whisper_wer/results/ are from the rerun of 2026-12-06 with the limit
 scaled to the length of the recording (about 8 tokens per second of audio).
 

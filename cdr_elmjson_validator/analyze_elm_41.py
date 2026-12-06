@@ -5,8 +5,7 @@ results/multi_trial/, results/ablation_multi_trial/ and results/prompts/ and
 writes to results/analysis/:
 
   parser_rescore_41.csv            rows the old parser read wrongly, per result set
-  elm_metrics_41.csv               per-model metrics, as stored and after the re-score, and
-                                   for the first runs in results/multi_trial/superseded/
+  elm_metrics_41.csv               per-model metrics, as stored and after the re-score
   elm_accuracy_wilson_ci_41.csv    Wilson 95% interval on the majority-vote accuracy
   elm_mcnemar_pairwise_41.csv      exact McNemar test for each pair of the eight larger models
   ablation_mcnemar_41.csv          exact McNemar test, full pipeline against each ablation
@@ -22,8 +21,9 @@ with "<unused95>" the verdict after the token is used. Rows where a model put
 correct statements under ERRORS cannot be found this way and are left as stored.
 
 The eight models of 4B and below were run again on 2026-12-06 with the corrected
-parser and the raw answer saved. Those files need no re-score. Their first runs
-are in results/multi_trial/superseded/ and are reported beside the rerun.
+parser and the raw answer saved, and so were the GPT-OSS and Qwen3-32B prompt
+files. Those files need no re-score. The first runs they replaced are not in
+the tree. They are in the git history (commit d2583b2 is the last that holds them).
 
 The case is the unit of analysis. A model's five trials on one case are reduced
 to a majority vote, and tests compare models on the same 41 cases. Model-by-case
@@ -55,7 +55,9 @@ OUT = RESULTS / "analysis"
 
 LARGER = ["qwen3-32b", "gpt-oss-120b", "qwen3.5-35b-a3b", "llama-3.3-70b",
           "gemma-4-31b", "gpt-5.4-mini", "gemma-4-26b-a4b", "gpt-oss-20b"]
-PROMPT_MODELS = ["qwen3-32b", "gpt-oss-120b", "gpt-oss-20b", "llama-3.3-70b"]
+# Llama 3.3 70B was in the first prompt study. Groq no longer serves it, so its cells could not be run
+# again with the raw answer saved, and its column was removed (git history, commit d2583b2).
+PROMPT_MODELS = ["qwen3-32b", "gpt-oss-120b", "gpt-oss-20b"]
 PROMPT_MODES = ["few-shot", "standard", "cot", "minimal", "structured"]
 ABLATIONS = ["no_cpg", "no_simplify", "no_cpg_no_simplify"]
 
@@ -204,22 +206,16 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
     multi = read("multi_trial/results-*-trial*.csv")
-    # First runs of the models of 4B and below, replaced on 2026-12-06 by runs that save the raw answer.
-    first = read("multi_trial/superseded/results-*-trial*.csv")
     refresh_summary(multi)
     ablation = read("ablation_multi_trial/results-*-trial*.csv")
     mode_of = lambda name, d: next(m for m in PROMPT_MODES if name.endswith(f"-{m}.csv"))  # noqa: E731
     prompts = read("prompts/results-*.csv", prompt_mode=mode_of)
-    # First GPT-OSS prompt runs, replaced on 2026-12-06 by runs that save the raw answer.
-    prompts_first = read("prompts/superseded/results-*.csv", prompt_mode=mode_of)
 
     # 1. Rows the old parser read wrongly.
     rescore = []
     for label, d, keys in [("multi_trial", multi, ["model"]),
-                           ("multi_trial/superseded", first, ["model"]),
                            ("ablation_multi_trial", ablation, ["model", "ablation"]),
-                           ("prompts", prompts, ["model", "prompt_mode"]),
-                           ("prompts/superseded", prompts_first, ["model", "prompt_mode"])]:
+                           ("prompts", prompts, ["model", "prompt_mode"])]:
         for key, g in d.groupby(keys):
             changed = int((g["valid"] != g["valid_rescored"]).sum())
             if changed:
@@ -238,9 +234,6 @@ def main():
     rows = []
     for model, g in multi.groupby("model"):
         for label, col in [("stored", "valid"), ("rescored", "valid_rescored")]:
-            rows.append({"model": model, "scoring": label, **metrics(g, col)})
-    for model, g in first.groupby("model"):
-        for label, col in [("first_run_stored", "valid"), ("first_run_rescored", "valid_rescored")]:
             rows.append({"model": model, "scoring": label, **metrics(g, col)})
     table = pd.DataFrame(rows).sort_values(["accuracy", "model"], ascending=[False, True])
     table.to_csv(OUT / "elm_metrics_41.csv", index=False)
@@ -292,7 +285,6 @@ def main():
         by_mode = {m: x.set_index("file") for m, x in g.groupby("prompt_mode")}
         for mode in PROMPT_MODES:
             x = by_mode[mode]
-            old = prompts_first[(prompts_first["model"] == model) & (prompts_first["prompt_mode"] == mode)]
             pacc.append({"model": model, "prompt_mode": mode,
                          "accuracy_stored": round(100 * x["correct"].mean(), 1),
                          "accuracy_rescored": round(100 * x["correct_rescored"].mean(), 1),
@@ -300,9 +292,7 @@ def main():
                          "all_rows_valid_with_no_error_text": bool(
                              x["valid"].all() and x["errors"].isna().all()),
                          "raw_answers_saved": bool(x["has_raw"].all()),
-                         "answers_with_no_verdict": int(x["unparsed"].sum()),
-                         "first_run_stored": round(100 * old["correct"].mean(), 1) if len(old) else "",
-                         "first_run_rescored": round(100 * old["correct_rescored"].mean(), 1) if len(old) else ""})
+                         "answers_with_no_verdict": int(x["unparsed"].sum())})
         std = by_mode["standard"]["correct_rescored"]
         for mode in PROMPT_MODES:
             if mode == "standard":
@@ -323,18 +313,6 @@ def main():
     print(pd.DataFrame(rescore).to_string(index=False))
     print("\nPer-model metrics after the re-score:")
     print(table[table["scoring"] == "rescored"].drop(columns="scoring").to_string(index=False))
-    print("\nModels of 4B and below, first run against the rerun that saved the raw answer:")
-    both = table[table["scoring"].isin(["first_run_stored", "first_run_rescored"])
-                 | (table["model"].isin(first["model"].unique()) & (table["scoring"] == "rescored"))]
-    print(both.pivot(index="model", columns="scoring", values="accuracy")[
-        ["first_run_stored", "first_run_rescored", "rescored"]].rename(
-        columns={"rescored": "rerun"}).sort_values("rerun", ascending=False).to_string())
-    same = (multi[multi["model"].isin(first["model"].unique())]
-            .merge(first, on=["model", "trial", "file"], suffixes=("", "_first")))
-    majority = lambda d, col: d.groupby(["model", "file"])[col].sum() >= 3  # noqa: E731
-    agree = (majority(same, "valid") == majority(same, "valid_rescored_first")).groupby("model").sum()
-    print("Cases (of 41) where the majority verdict of the rerun matches the re-scored first run:")
-    print(agree.to_string())
     sig = sum(r["p_exact"] < 0.05 for r in pairs)
     print(f"\nLarger-model pairs with exact McNemar P < .05: {sig} of {len(pairs)} "
           f"(after Holm: {sum(r['p_holm'] < 0.05 for r in pairs)})")

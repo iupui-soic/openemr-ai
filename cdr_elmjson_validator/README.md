@@ -20,7 +20,7 @@ python run_ablation.py --model gpt-oss-20b
 # Prompt mode (cot, few-shot, structured, minimal)
 python run_validation.py --model gpt-oss-20b --prompt-mode few-shot
 
-# Prompt strategies on the 41-case benchmark (4 Groq models x 5 strategies)
+# Prompt strategies on the 41-case benchmark (3 models x 5 strategies)
 GROQ_API_KEY=your_key python run_prompt_experiments_41.py
 python analyze_prompt_41.py
 
@@ -62,13 +62,13 @@ GROQ_API_KEY=your_key python run_experiments_direct.py --model gpt-oss-20b
 | Folder | Contents |
 |---|---|
 | `results/multi_trial/` | 16 models x 5 trials x 41 cases, with `multi_trial_summary.csv` and `per_case_stability.csv` (the four Groq models). The files of the eight models of 4B and below are from the rerun of 2026-12-06 and hold the raw answer, the prompt length and whether the answer had a verdict |
-| `results/multi_trial/superseded/` | The first runs of those eight models, without raw answers |
 | `results/ablation_multi_trial/` | 8 models x 4 conditions x 5 trials x 41 cases |
-| `results/prompts/` | 4 Groq models x 5 strategies on 41 cases, single runs (`_31cases_backup/` holds the original 31-case run). The GPT-OSS files are from the rerun of 2026-12-06 and hold the raw answers |
-| `results/prompts/superseded/` | The first GPT-OSS prompt runs, without raw answers |
+| `results/prompts/` | 3 models x 5 strategies on 41 cases, single runs (`_31cases_backup/` holds the original 31-case run). The GPT-OSS files are from the rerun of 2026-12-06 and hold the raw answers. The Llama 3.3 70B files were removed because the model could not be run again |
 | `results/analysis/` | Statistical outputs and the Figure 3 heatmap, which shows the majority vote of five trials per case and was redrawn on 2026-12-06 from the rerun files |
 | `results/results-*.csv`, `results/ablation/` | Single-run results from the 31-case version |
 
 `results/analysis/` holds two generations of statistics. The files ending in `_41.csv` are written by `analyze_elm_41.py` from the 41-case trial files and are the ones the main README uses. The other files (`elm_accuracy_wilson_ci.csv`, `elm_mcnemar_pairwise.csv`, `elm_fisher_group.json` and the rest) were computed on 2026-04-05 on the 31-case version of the benchmark, before Gemma 4, Qwen3.5 35B A3B and GPT-5.4-mini were added. The Fisher test among them pools model-by-case cells as independent trials and is not used.
 
 The runs of the eight larger models, the ablation and the prompt study were scored with an earlier response parser, and their raw answers were not saved. The eight models of 4B and below were run again with the corrected parser and the raw answers saved. `test_data/BENCHMARK.md` (limitations 5 to 10) describes what that affects, the constructs the simplifier does not carry over, and the difference in how raw JSON was prepared for the ablation.
+
+Result files that a rerun replaced (the first runs of the eight models of 4B and below, and the first GPT-OSS and Llama 3.3 70B prompt files) are not kept in the tree. They are in the git history, and commit `d2583b2` is the last commit that holds them.

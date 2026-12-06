@@ -311,7 +311,7 @@ cells of these two conditions would not be reproduced by the current code.
    answers. Those are scored as wrong on every case, where the first run
    scored them as valid (41.5% then, 38.0% now). MedGemma 1.5 4B was 70.2% as
    first scored, 66.3% after the re-score and is 64.9% in the rerun. The
-   first runs are in `results/multi_trial/superseded/`.
+   first runs are in the git history (commit `d2583b2`), not in the tree.
    The two GPT-OSS models of the prompt study were also run again on
    2026-12-06 (`modal_groq_prompts.py`). Their first runs scored 39.0% under
    the minimal and structured prompts, with every answer read as valid. In the
@@ -320,15 +320,17 @@ cells of these two conditions would not be reproduced by the current code.
    parser could not read and scored as valid. The list-item form was added to
    `parse_response` on 2026-12-06, and `rescore_from_raw.py` applied it to
    every stored raw answer (29 verdicts: 20 in the GPT-OSS prompt files and 9
-   for Llama-3.2-1B). The first prompt files are in
-   `results/prompts/superseded/`.
+   for Llama-3.2-1B). The first prompt files are in the git history
+   (commit `d2583b2`).
    Under the standard and few-shot prompts all 162 answers of the rerun that
    are not empty start the verdict line with a plain "VALID:", the form the
    first parser could read, so the artifact does not reach the GPT-OSS rows of
    the main table.
    Raw answers are still missing for the main-table and ablation runs of the
-   eight larger models and for the Qwen3-32B and Llama 3.3 70B columns of the
-   prompt study. Under the structured prompt those two columns store "valid"
+   eight larger models and for the Qwen3-32B column of the prompt study. The
+   Llama 3.3 70B column was removed from the prompt study: Groq no longer
+   serves the model, so it could not be run again. Under the structured
+   prompt the Qwen3-32B and Llama 3.3 70B columns stored "valid"
    with no error text for 37 and 33 of 41 answers, which is what the first
    parser gave to an answer it could not read, so their low cells cannot be
    told from the same artifact.
@@ -435,4 +437,4 @@ Pre-rendered Jupyter notebooks with all analysis outputs:
 | [`01_elm_validation_results.ipynb`](../notebooks/01_elm_validation_results.ipynb) | Main results across 16 models with per-category disaggregation, Fisher test, McNemar pairwise. The Fisher test is superseded by `analyze_elm_41.py` (see Statistical Tests) |
 | [`02_error_analysis.ipynb`](../notebooks/02_error_analysis.ipynb) | Heatmap, case difficulty, error disaggregation, qualitative examples |
 | [`03_ablation_study.ipynb`](../notebooks/03_ablation_study.ipynb) | Component contribution analysis across 8 frontier models |
-| [`04_prompt_engineering.ipynb`](../notebooks/04_prompt_engineering.ipynb) | 5 strategies × 3 models comparison, rendered before the GPT-OSS rerun of 2026-12-06 |
+| [`04_prompt_engineering.ipynb`](../notebooks/04_prompt_engineering.ipynb) | Prompt strategy comparison, rendered before the GPT-OSS rerun of 2026-12-06 and before the Llama 3.3 70B files were removed, so its stored output is out of date |

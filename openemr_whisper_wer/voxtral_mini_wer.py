@@ -63,7 +63,7 @@ def max_new_tokens_for(audio_path: str) -> int:
     does not cut a transcript short, and a transcript that starts to repeat
     itself still stops. The first PriMock57 and Fareez transcripts were made
     with a fixed limit of 2,048, which ended 14 PriMock57 and 28 Fareez
-    transcripts early. They are in results/superseded/, and the transcripts
+    transcripts early. They are in the git history (commit d2583b2), and the transcripts
     in results/ are from the rerun of 2026-12-06 with this limit
     (scripts/revision_asr_voxtral_cap.py).
     """
