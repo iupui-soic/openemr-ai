@@ -1,11 +1,12 @@
 """
-How many Voxtral Mini 3B transcripts stop before the end of the recording, and what the WER of
-every model is on the recordings where they do not.
+Which Voxtral Mini 3B transcripts stop before the end of the recording, before and after the
+token limit was raised, and what the WER of every model is on the recordings where they do not.
 
-voxtral_mini_wer.py and voxtral_mini_modal.py generated at most 2,048 new tokens per recording
-when the stored PriMock57 and Fareez transcripts were made. A long consultation needs more, so
-those transcripts end before the recording does. Two PriMock57 transcripts instead end in a
-repetition loop that ran until the same limit.
+voxtral_mini_wer.py generated at most 2,048 new tokens per recording when the first PriMock57
+and Fareez transcripts were made. A long consultation needs more, so those transcripts ended
+before the recording did. They are kept in openemr_whisper_wer/results/superseded/. The
+transcripts in openemr_whisper_wer/results/ are from the rerun of 2026-12-06 with the limit
+scaled to the length of the recording (about 8 tokens per second of audio).
 
 A transcript is counted as incomplete when the last TAIL_WORDS or more words of the reference
 have no matching word in it, in the word alignment that the WER is computed from, or when it
@@ -14,7 +15,8 @@ v3 Turbo on the same audio, as a check that the rule does not flag transcripts t
 
 Outputs, in rag_models/results/revision/:
   asr_voxtral_cap_files.csv    one row per Voxtral transcript: reference and transcript length,
-                               unmatched reference words at the end, and the flag
+                               unmatched reference words at the end, the flag, and the same
+                               for the superseded transcript with the WER of both
   asr_voxtral_cap_subset.csv   WER of every model on the recordings whose Voxtral transcript is complete
 
 Run: python scripts/revision_asr_voxtral_cap.py --repo . > rag_models/results/revision/asr_voxtral_cap_output.txt
@@ -60,8 +62,8 @@ def unmatched_tail(ref, hyp):
     return len(ref_words) - last
 
 
-def load(res, ds, key):
-    d = completed(pd.read_csv(f"{res}/{ds}-{key}.csv"))
+def load(res, ds, key, path=None):
+    d = completed(pd.read_csv(path or f"{res}/{ds}-{key}.csv"))
     if ds == "fareez":
         d = d[~d.name.isin(CORRUPT)].copy()
         d["ground_truth"] = [TAG.sub(" ", str(t)) for t in d.ground_truth]
@@ -81,6 +83,8 @@ def main():
     for ds, ds_name in DATASETS.items():
         vox = load(res, ds, "voxtral-mini")
         groq = load(res, ds, "groq")
+        old_path = f"{res}/superseded/{ds}-voxtral-mini-2048-tokens.csv"
+        old = load(res, ds, "voxtral-mini", old_path) if os.path.exists(old_path) else None
         flags = {}
         for name, r in vox.iterrows():
             ref, hyp = basic(r.ground_truth), basic(r.transcript)
@@ -89,10 +93,22 @@ def main():
                       if name in groq.index else np.nan)
             loop = final_run(hyp)
             flags[name] = tail >= TAIL_WORDS or loop >= LOOP_WORDS
-            file_rows.append(dict(dataset=ds, name=name, ref_words=len(ref.split()),
-                                  voxtral_words=len(hyp.split()), voxtral_unmatched_tail=tail,
-                                  voxtral_final_repeat=loop,
-                                  groq_unmatched_tail=g_tail, voxtral_incomplete=flags[name]))
+            e, k = edits_and_words(ref, hyp)
+            row = dict(dataset=ds, name=name, ref_words=len(ref.split()),
+                       voxtral_words=len(hyp.split()), voxtral_unmatched_tail=tail,
+                       voxtral_final_repeat=loop,
+                       groq_unmatched_tail=g_tail, voxtral_incomplete=flags[name],
+                       voxtral_wer_basic=round(100 * e / k, 2))
+            if old is not None and name in old.index:
+                o_ref, o_hyp = basic(old.loc[name].ground_truth), basic(old.loc[name].transcript)
+                o_tail, o_loop = unmatched_tail(o_ref, o_hyp), final_run(o_hyp)
+                e, k = edits_and_words(o_ref, o_hyp)
+                row.update(superseded_words=len(o_hyp.split()), superseded_unmatched_tail=o_tail,
+                           superseded_final_repeat=o_loop,
+                           superseded_incomplete=o_tail >= TAIL_WORDS or o_loop >= LOOP_WORDS,
+                           superseded_wer_basic=round(100 * e / k, 2),
+                           transcript_unchanged=o_hyp == hyp)
+            file_rows.append(row)
         F = pd.DataFrame([r for r in file_rows if r["dataset"] == ds])
         n_bad = int(F.voxtral_incomplete.sum())
         print(f"\n{'=' * 100}\n{ds_name}: {n_bad} of {len(F)} Voxtral transcripts are incomplete "
@@ -102,12 +118,34 @@ def main():
         print(f"Groq Whisper v3 Turbo transcripts flagged by the same rule: "
               f"{int((F.groq_unmatched_tail >= TAIL_WORDS).sum())} of {int(F.groq_unmatched_tail.notna().sum())}")
         bad = F[F.voxtral_incomplete]
-        print(f"Incomplete transcripts: reference {int(bad.ref_words.min())} to {int(bad.ref_words.max())} words, "
-              f"transcript {int(bad.voxtral_words.min())} to {int(bad.voxtral_words.max())} words, "
-              f"median share of the reference after the last match "
-              f"{100 * (bad.voxtral_unmatched_tail / bad.ref_words).median():.1f}%")
-        print(f"Longest complete Voxtral transcript: {int(F[~F.voxtral_incomplete].voxtral_words.max())} words")
+        if len(bad):
+            print("Incomplete transcripts:")
+            print(bad[["name", "ref_words", "voxtral_words", "voxtral_unmatched_tail", "voxtral_final_repeat",
+                       "voxtral_wer_basic"]].to_string(index=False))
+        print(f"WER, case and punctuation removed, all {len(F)} recordings: mean {F.voxtral_wer_basic.mean():.2f}, "
+              f"median {F.voxtral_wer_basic.median():.2f}"
+              + (f"; without the {n_bad} incomplete: mean {F[~F.voxtral_incomplete].voxtral_wer_basic.mean():.2f}" if n_bad else ""))
 
+        if "superseded_incomplete" in F:
+            was = F[F.superseded_incomplete == True]  # noqa: E712
+            rest = F[F.superseded_incomplete == False]  # noqa: E712
+            print(f"\nAgainst the superseded transcripts (limit of 2,048 new tokens):")
+            print(f"  incomplete then: {len(was)} of {len(F)}. Of those, complete now: {int((~was.voxtral_incomplete).sum())}")
+            print(f"  WER on those {len(was)} recordings: mean {was.superseded_wer_basic.mean():.2f} then, "
+                  f"{was.voxtral_wer_basic.mean():.2f} now "
+                  f"({int((was.voxtral_wer_basic < was.superseded_wer_basic).sum())} lower, "
+                  f"{int((was.voxtral_wer_basic > was.superseded_wer_basic).sum())} higher); "
+                  f"mean words {was.superseded_words.mean():.0f} then, {was.voxtral_words.mean():.0f} now")
+            changed = rest[rest.transcript_unchanged == False]  # noqa: E712
+            print(f"  of the {len(rest)} complete then, word for word the same now: {len(rest) - len(changed)}"
+                  + (f"; the other {len(changed)} gained {', '.join(str(int(a - b)) for a, b in zip(changed.voxtral_words, changed.superseded_words))} words"
+                     if len(changed) else ""))
+            print(f"  WER over all {len(F)} recordings: mean {F.superseded_wer_basic.mean():.2f} then, {F.voxtral_wer_basic.mean():.2f} now; "
+                  f"median {F.superseded_wer_basic.median():.2f} then, {F.voxtral_wer_basic.median():.2f} now")
+
+        if not n_bad:
+            print("\nEvery Voxtral transcript is complete, so there is no subset table for this dataset.")
+            continue
         keep = [n for n, f in flags.items() if not f]
         for key, label in NAMES.items():
             d = load(res, ds, key)

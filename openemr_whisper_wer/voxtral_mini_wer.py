@@ -7,6 +7,11 @@ Uses transformers' Voxtral integration. Runs locally on RTX 6000 Ada.
 Usage:
     python voxtral_mini_wer.py --dataset both
     python voxtral_mini_wer.py --dataset primock57 --limit 5
+    CUDA_VISIBLE_DEVICES=1 python voxtral_mini_wer.py --dataset fareez --shard 1/2
+
+--shard K/N transcribes every N-th recording starting at the K-th, so that N
+processes can share the work across GPUs. Each writes <dataset>-voxtral-mini.shardKofN.csv,
+and --merge-shards N joins those files into the usual CSV.
 
 Outputs:
     results/primock57-voxtral-mini.csv
@@ -56,9 +61,11 @@ def max_new_tokens_for(audio_path: str) -> int:
 
     About 8 tokens per second of audio is well above fast speech, so the limit
     does not cut a transcript short, and a transcript that starts to repeat
-    itself still stops. The stored PriMock57 and Fareez transcripts were made
+    itself still stops. The first PriMock57 and Fareez transcripts were made
     with a fixed limit of 2,048, which ended 14 PriMock57 and 28 Fareez
-    transcripts early (scripts/revision_asr_voxtral_cap.py).
+    transcripts early. They are in results/superseded/, and the transcripts
+    in results/ are from the rerun of 2026-12-06 with this limit
+    (scripts/revision_asr_voxtral_cap.py).
     """
     try:
         seconds = sf.info(audio_path).duration
@@ -100,7 +107,7 @@ def calc_wer(reference: str, hypothesis: str) -> dict:
     }
 
 
-def run_primock57(model, processor, device, output_csv: Path, limit: int | None):
+def run_primock57(model, processor, device, output_csv: Path, limit: int | None, shard=None):
     from primock57_utils import merge_channels
 
     audio_dir = WER_ROOT / "data" / "primock57" / "mixed_audio"
@@ -109,6 +116,8 @@ def run_primock57(model, processor, device, output_csv: Path, limit: int | None)
                     for p in tg_dir.glob("*_doctor.TextGrid")})
     if limit:
         bases = bases[:limit]
+    if shard:
+        bases = bases[shard[0]::shard[1]]
 
     rows = []
     for i, base in enumerate(bases, 1):
@@ -145,12 +154,14 @@ def run_primock57(model, processor, device, output_csv: Path, limit: int | None)
     print(f"Wrote {output_csv}")
 
 
-def run_fareez(model, processor, device, output_csv: Path, limit: int | None):
+def run_fareez(model, processor, device, output_csv: Path, limit: int | None, shard=None):
     audio_dir = WER_ROOT / "data" / "fareez_osce" / "wav_16khz"
     transcript_dir = WER_ROOT / "data" / "fareez_osce" / "Data" / "Clean Transcripts"
     files = sorted(p.stem for p in audio_dir.glob("*.wav"))
     if limit:
         files = files[:limit]
+    if shard:
+        files = files[shard[0]::shard[1]]
 
     rows = []
     for i, base in enumerate(files, 1):
@@ -194,23 +205,52 @@ def run_fareez(model, processor, device, output_csv: Path, limit: int | None):
     print(f"Wrote {output_csv}")
 
 
+def merge_shards(out_dir: Path, dataset: str, n: int):
+    """Join the N shard files of one dataset into the usual CSV, in file-name order."""
+    parts = [out_dir / f"{dataset}-{SHORT_NAME}.shard{k}of{n}.csv" for k in range(n)]
+    missing = [p.name for p in parts if not p.exists()]
+    if missing:
+        raise SystemExit(f"Missing shard files: {', '.join(missing)}")
+    df = pd.concat([pd.read_csv(p) for p in parts]).sort_values("name")
+    if df.name.duplicated().any():
+        raise SystemExit(f"{dataset}: a recording is in more than one shard")
+    out = out_dir / f"{dataset}-{SHORT_NAME}.csv"
+    df.to_csv(out, index=False)
+    print(f"Wrote {out} ({len(df)} recordings from {n} shards)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", choices=["primock57", "fareez", "both"], default="both")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--shard", default=None, help="K/N: every N-th recording starting at the K-th (K from 0)")
+    ap.add_argument("--merge-shards", type=int, default=None, metavar="N",
+                    help="join the N shard files of --dataset and exit")
     ap.add_argument("--output-dir", default=str(WER_ROOT / "results"))
     args = ap.parse_args()
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    datasets = ["primock57", "fareez"] if args.dataset == "both" else [args.dataset]
+    if args.merge_shards:
+        for ds in datasets:
+            merge_shards(out_dir, ds, args.merge_shards)
+        return
+
+    shard, tag = None, ""
+    if args.shard:
+        k, n = (int(x) for x in args.shard.split("/"))
+        if not 0 <= k < n:
+            raise SystemExit("--shard K/N needs 0 <= K < N")
+        shard, tag = (k, n), f".shard{k}of{n}"
     model, processor, device = load_model()
 
-    if args.dataset in ("primock57", "both"):
+    if "primock57" in datasets:
         run_primock57(model, processor, device,
-                      out_dir / f"primock57-{SHORT_NAME}.csv", args.limit)
-    if args.dataset in ("fareez", "both"):
+                      out_dir / f"primock57-{SHORT_NAME}{tag}.csv", args.limit, shard)
+    if "fareez" in datasets:
         run_fareez(model, processor, device,
-                   out_dir / f"fareez-{SHORT_NAME}.csv", args.limit)
+                   out_dir / f"fareez-{SHORT_NAME}{tag}.csv", args.limit, shard)
 
 
 if __name__ == "__main__":
