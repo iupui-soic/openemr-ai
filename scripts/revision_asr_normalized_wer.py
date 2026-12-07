@@ -15,9 +15,9 @@ For each model and file it computes:
 Fareez references have the "D:" and "P:" speaker labels removed, and the two references with
 text-encoding errors (RES0002, RES0054) are left out, as in revision_asr_fareez_wer.py.
 
-The institutional and Kaggle result files of the WER workflow hold scores only, with no text, so
-they cannot be rescored here (except kaggle-results-parakeet-tdt-06b-v2.csv and stored Whisper Edge
-transcripts). Their normalized scores in the README come from the three speech_llm_wer.py models.
+The institutional and Kaggle result files of the WER workflow hold scores only, with no text
+(except kaggle-results-parakeet-tdt-06b-v2.csv), so they are not rescored here. Their normalized
+scores in the README are the means of the wer_norm column that each of the 11 models stores at run time.
 
 Models are compared with a paired bootstrap over the files that both models of a pair completed
 (10,000 resamples of files). A difference is marked significant when its 95% interval excludes zero.

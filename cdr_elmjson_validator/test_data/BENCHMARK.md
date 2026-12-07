@@ -415,4 +415,4 @@ Pre-rendered Jupyter notebooks with all analysis outputs:
 | [`03_ablation_study.ipynb`](../notebooks/03_ablation_study.ipynb) | Component contribution analysis |
 | [`04_prompt_engineering.ipynb`](../notebooks/04_prompt_engineering.ipynb) | Prompt strategy comparison for the six models of the prompt study, from the current files |
 
-The stored output of notebooks 01 to 03 does not include Qwen3.8 27B, Kimi K3.1 Pro and Amazon Ergo 1.0.
+The stored output of notebooks 01 to 03 does not include Qwen3.8 27B, Kimi K3.1 Pro and Amazon Ergo 1.0. The stored output of notebook 01 also shows the small models before their raw answers were saved and scored (for example Llama-3.2-1B at 41.5%, now 35.6%), and it uses a Fisher test between size groups that the tables here do not report. The tables in this file and in the README are the current results.

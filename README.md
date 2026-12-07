@@ -12,7 +12,7 @@ Artificial Intelligence tooling for OpenEMR. This branch holds the research expe
 
 - **ASR benchmarks:** 6 institutional doctor-patient conversations (IU Indianapolis), 385 short single-speaker utterances ([Kaggle Medical Speech](https://www.kaggle.com/datasets/paultimothymooney/medical-speech-transcription-and-intent), `validate` split), 57 mock primary care consultations ([PriMock57](https://github.com/babylonhealth/primock57), ~9 h), and 272 simulated OSCE interviews ([Fareez et al.](https://springernature.figshare.com/collections/5545842), 51.9 h; 270 scored after excluding 2 UTF-16-corrupt transcripts `RES0002`/`RES0054`).
 - **Note schema index (built once offline):** Structure-only outlines (section, test, and diagnosis names; no clinical values or narrative) extracted from 1,000 MIMIC-IV notes with a locally hosted MedGemma 27B. Not redistributed here.
-- **SOAP note evaluations:** (a) 6 institutional cases with transcripts, OpenEMR chart extracts, and manually written reference SOAP notes; (b) 40 Fareez OSCE conversations using gold speaker-labelled transcripts paired with condition-matched, MIMIC-IV-derived charts from the OpenEMR training instance (11,030 patients: MIMIC-IV-derived records, Synthea records, and the 6 institutional records).
+- **SOAP note evaluations:** (a) 6 institutional cases with transcripts, OpenEMR chart extracts, and manually written reference SOAP notes; (b) 40 Fareez OSCE conversations using gold speaker-labelled transcripts paired with condition-matched, MIMIC-IV-derived charts from the OpenEMR training instance (11,030 patients: MIMIC-IV-derived records, Synthea records, and the 6 institutional records). The 40 charts used here (`rag_models/data/fareez_openemr_extracts`) are MIMIC-IV records with a Synthea layer added and matched by age, sex, diagnosis and LOINC codes.
 
 ---
 
@@ -22,7 +22,7 @@ Eleven ASR models evaluated on four clinical speech datasets. The main metric is
 
 ### WER (%) after text normalization
 
-Whisper `EnglishTextNormalizer` applied identically to every reference and transcript (`scripts/revision_asr_normalized_wer.py`; all 11 models complete `57/57` PriMock57 and `270/270` Fareez files). Fareez speaker labels (`D:`/`P:`) are stripped from all references. Intervals are 10,000-resample percentile bootstraps over files (BCa intervals in `rag_models/results/revision/asr_normalized_wer_summary.csv`). The Institutional and Kaggle columns are means of the normalized score stored per file at run time (`wer_norm` in `openemr_whisper_wer/results/`), because those result files keep no text; with six recordings, a difference of about half a point on the Institutional set is within run-to-run variation. Bold = lowest in column.
+Whisper `EnglishTextNormalizer` applied identically to every reference and transcript (`scripts/revision_asr_normalized_wer.py`; all 11 models complete `57/57` PriMock57 and `270/270` Fareez files). Fareez speaker labels (`D:`/`P:`) are stripped from all references. Intervals are 10,000-resample percentile bootstraps over files (BCa intervals in `rag_models/results/revision/asr_normalized_wer_summary.csv`). The Institutional and Kaggle columns are means of the normalized score stored per file at run time (`wer_norm` in `openemr_whisper_wer/results/`), because those result files keep scores only (one Kaggle file also keeps its text); with six recordings, a difference of about half a point on the Institutional set is within run-to-run variation. Bold = lowest in column.
 
 | Model | Institutional (n=6) | Kaggle (n=385) | PriMock57 (n=57) | 95% CI | Fareez OSCE (n=270) | 95% CI |
 |-------|:-------------------:|:--------------:|:----------------:|:------:|:-------------------:|:------:|
@@ -57,9 +57,9 @@ Measured transcription throughput (compute time only; Modal prices of 2026-11-26
 
 ### Key ASR findings
 
-- **Ishiki ASR 1.0 has the lowest normalized WER on three of the four datasets:** on Kaggle it is `2.70 pp` below the next model (`10.05%` vs `12.75%` for Qwen3-ASR-1.7B), and on the six Institutional recordings it is second (`4.91%` vs `4.80%` for Voxtral Mini 3B, within run-to-run variation). On Fareez it is Holm-separated from every other model (`8.49%`; `1.13 pp` below Whisper Large v3, 95% CI `0.98` to `1.29`), and on PriMock57 it is tied with Qwen3-ASR-1.7B (`11.62%` vs `11.64%`, difference `-0.01 pp`, 95% CI `-1.24` to `+0.74`).
+- **Ishiki ASR 1.0 has the lowest normalized WER on three of the four datasets:** on Kaggle it is `2.7 pp` below the next model (`10.05%` vs `12.75%` for Qwen3-ASR-1.7B), and on the six Institutional recordings it is second (`4.91%` vs `4.80%` for Voxtral Mini 3B, within run-to-run variation). On Fareez it is Holm-separated from every other model (`8.49%`; `1.1 pp` below Whisper Large v3, 95% CI `1.0` to `1.3`), and on PriMock57 it is tied with Qwen3-ASR-1.7B (`11.62%` vs `11.64%`, 95% CI of the difference `-1.2` to `+0.7 pp`).
 - **Pairwise significance (55 pairs/dataset):** Paired bootstrap separates `48/55` pairs on PriMock57 (`44` after Holm; `46` BCa) and `44/55` on Fareez (`40` after Holm; `44` BCa). On Fareez, Whisper Large v3 (`9.62%`), Parakeet TDT 1.1B (`9.86%`), Whisper Large v3 Turbo (`9.87%`), Parakeet TDT 0.6B v2 (`10.01%`), and Voxtral Mini 3B (`10.15%`) cluster within `0.53 pp` and adjacent pairs are not separated after Holm adjustment.
-- **Deployed stack & cost (`scripts/revision_cost.py`):** Production runs **Parakeet TDT 1.1B** on a Modal A10G (`smart-ambient-listening/transcription-service/modal_asr.py`) plus **GPT-OSS-20B** on Groq. Marginal compute cost per 11.4-min encounter is **$0.0020–$0.0026** compute-only (**$0.0387** for an isolated encounter including Modal's `120 s` scaledown idle window; **$0.0153** compute-only with Voxtral Mini 3B on L40S).
+- **Deployed stack & cost (`scripts/revision_cost.py`):** Production runs **Parakeet TDT 1.1B** on a Modal A10G (`smart-ambient-listening/transcription-service/modal_asr.py`) plus **GPT-OSS-20B** on Groq. Marginal compute cost per 11.4-min encounter is **about $0.002 to $0.003** compute-only (**about $0.04** for an isolated encounter including Modal's `120 s` scaledown idle window; **about $0.015** compute-only with Voxtral Mini 3B on L40S).
 - **Medical dictation ASR fails on dialogues:** MedASR has the highest WER on every dataset (`38.07%` to `65.98%`).
 
 ---
@@ -81,7 +81,7 @@ On the **six institutional cases** (7 models × 3 runs against written reference
 | GPT-OSS 120B | 1 | Groq (5.4s) | 2.70 (0.90) | 4.14 (0.57) | 5.00 (0.00) | 3.64 (0.99) | 3.54 (0.88) | 3.44 (0.86) | 3.74 |
 | GPT-OSS 20B | 1 | Groq (2.9s) | 2.62 (0.92) | 3.92 (0.64) | 5.00 (0.00) | 3.92 (0.78) | 3.47 (0.85) | 3.35 (0.86) | 3.71 |
 | Qwen3 32B | 1 | Groq (4.3s) | 2.50 (0.90) | 3.83 (0.62) | 4.94 (0.27) | 3.70 (0.71) | 3.42 (0.91) | 3.29 (0.90) | 3.61 |
-| MedGemma 4B-IT | 1 | Modal A10G (44.5s) | 2.41 (0.79) | 3.02 (0.68) | 3.98 (1.02) | 3.39 (1.21) | 2.66 (0.81) | 2.55 (0.90) | 3.00 |
+| MedGemma 4B-IT | 1 | Modal A10G (45.2s) | 2.41 (0.79) | 3.02 (0.68) | 3.98 (1.02) | 3.39 (1.21) | 2.66 (0.81) | 2.55 (0.90) | 3.00 |
 | Qwen3.8 27B | 2 | Groq (8.9s) | 2.85 (0.83) | 4.22 (0.46) | 4.88 (0.33) | 3.28 (0.68) | 3.67 (0.80) | 3.54 (0.68) | 3.74 |
 | LLaMA 4 Scout | 2 | Bedrock (5.5s) | 2.10 (0.59) | 3.11 (0.46) | 3.67 (0.92) | 3.21 (0.73) | 2.58 (0.57) | 2.52 (0.53) | 2.86 |
 
@@ -89,7 +89,7 @@ On the **six institutional cases** (7 models × 3 runs against written reference
   - **Round 1 (Friedman, 39 complete blocks):** Significant differences on organization (`W=0.94`), completeness (`W=0.74`), clinical utility (`W=0.42`), overall quality (`W=0.39`; all `P<.001`), and conciseness (`W=0.12, P=.002`), with MedGemma 4B lowest; no difference on accuracy (`W=0.04, P=.16`).
   - **Round 2 (paired Wilcoxon, 40 blocks):** Qwen3.8 27B beat LLaMA 4 Scout on five dimensions (`+0.75` to `+1.21`, adjusted `P<.001`) and not conciseness (`+0.07, P=.69`).
   - **Exploratory pooled (6 models):** `P<.001` on all six dimensions; the four top composites (`3.61–3.74`) are not separated from each other, and all exceed MedGemma 4B (`3.00`) and LLaMA 4 Scout (`2.86`).
-- **Cumulative link mixed models (`scripts/revision_clmm_note_effect.R`):** Adding a note random intercept lowers model LR $\chi^2$ by `19%–55%` (round-1 accuracy `P=.039`; round-2 conciseness `P=.52`; round-1 organization unestimable due to complete separation at 5/5). Across 346 converged metric-by-dimension fits, CI widths increase by `1.32–1.36×` (`9` lose `P<.05`, `9` gain it). `Rater × model` interactions are significant on most dimensions (`P<.001`).
+- **Cumulative link mixed models (`scripts/revision_clmm_note_effect.R`):** Adding a note random intercept lowers model LR $\chi^2$ by `19%–55%` in 14 of the 15 comparable fits and leaves round-1 accuracy unchanged (`P=.039`, note variance zero); round-2 conciseness stays non-significant (`P=.52`), and round-1 organization is unestimable due to complete separation at 5/5. Across 346 converged metric-by-dimension fits, CI widths increase by `1.3–1.4×` (`9` lose `P<.05`, `9` gain it). `Rater × model` interactions are significant on most dimensions (`P<.001`).
 - **Accuracy is the weakest dimension (`2.10–2.85` of 5)** across all models, so clinician review remains essential.
 - **Preference vs. fact & inter-rater agreement (239 notes):** Gwet's AC2 is `0.71–0.93` and Krippendorff's alpha is `0.04–0.51`. Organization, conciseness, clinical utility, and overall quality reflect clinician documentation preferences ([Cohen et al., 2019](https://doi.org/10.1007/s11606-019-05025-3); [Overhage et al., 2024](https://doi.org/10.1055/s-0044-1782228)); on accuracy, alpha rose from `0.10` in Round 1 (no model separation) to `0.47` in Round 2 (all three raters independently preferred Qwen3.8 27B, each `P<.001`).
 
@@ -126,7 +126,7 @@ Evaluates whether LLMs can verify compiled Expression Logical Model (ELM) JSON r
 
 ### Results (41 Test Cases, 19 Models × 5 Trials)
 
-Means over 5 trials (`T=0.1` for Groq, OpenRouter, GGUF, and local bfloat16 models; provider default sampling for GPT-5.4-mini, Kimi K3.1 Pro, and Amazon Ergo 1.0, which reject temperature; Bedrock models use 32,768 max tokens vs 4,096 elsewhere). `Sens.`/`Spec.`/`F1` treat valid as positive; `F1 (inv.)` treats defective rules as positive.
+Means over 5 trials (`T=0.1` for Groq, OpenRouter, GGUF, and local bfloat16 models; provider default sampling for GPT-5.4-mini, Kimi K3.1 Pro, and Amazon Ergo 1.0, which reject temperature; output limit 32,768 tokens for Bedrock models, 1,024 for the two Gemma 4 GGUF models and 4,096 elsewhere). `Sens.`/`Spec.`/`F1` treat valid as positive; `F1 (inv.)` treats defective rules as positive.
 
 | Model | Params / Serving | Accuracy | ±SD | Sens. | Spec. | F1 | F1 (inv.) | Param | Semantic |
 |-------|------------------|----------|-----|-------|-------|----|-----------|-------|----------|
@@ -158,7 +158,7 @@ Means over 5 trials (`T=0.1` for Groq, OpenRouter, GGUF, and local bfloat16 mode
 | Condition | Amazon Ergo 1.0 | Qwen3.8 27B | Qwen3-32B | Kimi K3.1 Pro | Llama 70B | Qwen3.5 35B | GPT-OSS 120B | Gemma 4 31B | GPT-5.4-mini | Gemma 4 26B | GPT-OSS 20B |
 |-----------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Full (simplified+CPG) | **89.3±2.2** | **88.8±2.8** | **88.3±2.7** | **87.8±2.4** | **84.9±1.1** | **83.9±3.3** | **83.9±2.8** | **82.9±0.0** | **82.9±2.4** | 80.5±0.0 | **80.0±2.0** |
-| No CPG | 70.2 (Δ-19) | 61.5 (Δ-27) | 60.0 (Δ-28) | 65.9 (Δ-22) | 51.7 (Δ-33) | 51.7 (Δ-32) | 62.4 (Δ-22) | 61.0 (Δ-22) | 69.3 (Δ-14) | 53.7 (Δ-27) | 62.4 (Δ-18) |
+| No CPG | 70.2 (Δ-19) | 61.5 (Δ-27) | 60.0 (Δ-28) | 65.9 (Δ-22) | 51.7 (Δ-33) | 51.7 (Δ-32) | 62.4 (Δ-21) | 61.0 (Δ-22) | 69.3 (Δ-14) | 53.7 (Δ-27) | 62.4 (Δ-18) |
 | No Simplification | 78.5 (Δ-11) | 80.5 (Δ-8) | 83.9 (Δ-4) | 86.8 (Δ-1) | 82.9 (Δ-2) | 77.1 (Δ-7) | 80.5 (Δ-3) | 68.3 (Δ-15) | 75.1 (Δ-8) | **82.4 (Δ+2)** | 70.7 (Δ-9) |
 | Neither | 76.6 (Δ-13) | 70.2 (Δ-19) | 62.4 (Δ-26) | 76.6 (Δ-11) | 45.9 (Δ-39) | 40.0 (Δ-44) | 68.8 (Δ-15) | 68.3 (Δ-15) | 71.2 (Δ-12) | 53.7 (Δ-27) | 58.0 (Δ-22) |
 

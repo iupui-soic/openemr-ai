@@ -78,7 +78,7 @@ Summary table of the institutional and Kaggle means: `cd .. && python scripts/ge
 
 ## Where the values come from
 
-- **Institutional and Kaggle.** Means of the per-file scores in `results/institutional-*.csv` and `results/kaggle-*.csv`. These files hold scores only, with no text, so the normalized score is computed during the run and stored in the column `wer_norm`. A run of the institutional set outside the WER workflow writes the reference and the transcript to its output file: write that file outside the repository and copy only the score columns here (`scores_only` in `wer_utils.py`).
+- **Institutional and Kaggle.** Means of the per-file scores in `results/institutional-*.csv` and `results/kaggle-*.csv`. These files hold scores only, with no text, so the normalized score is computed during the run and stored in the column `wer_norm`. The one exception is `results/kaggle-results-parakeet-tdt-06b-v2.csv`, which also keeps the reference and transcript of the public Kaggle utterances. A run of the institutional set outside the WER workflow writes the reference and the transcript to its output file: write that file outside the repository and copy only the score columns here (`scores_only` in `wer_utils.py`).
 - **PriMock57 and Fareez.** `results/primock57-*.csv` and `results/fareez-*.csv` hold the reference and the transcript of every file. All 11 models completed 57 of 57 and 270 of 270 files. The table values are recomputed from these files by the two scripts above.
 - **Fareez references.** The "D:" and "P:" speaker labels are removed from every reference, and two references with text-encoding errors (RES0002, RES0054) are excluded, which leaves 270 of 272 files.
 - **Normalized WER.** The Whisper English text normalizer is applied to reference and transcript. Models are compared with a paired bootstrap over files (10,000 resamples), with a BCa interval per model and Holm-adjusted P values over the 55 pairs of a dataset. The values differ by at most 0.06 points from the `wer_norm` column that `speech_llm_wer.py` stored, because the word lists of the normalizer differ between versions of `whisper-normalizer`.
@@ -108,7 +108,7 @@ Summary table of the institutional and Kaggle means: `cd .. && python scripts/ge
 | `wer_utils.py` | WER calculation and the Notion and Kaggle fetchers |
 | `primock57_utils.py`, `fareez_utils.py` | Dataset loaders (channel mixing, MP3 to WAV) |
 | `kaggle_dataset.py` | Modal volume setup for the Kaggle data |
-| `diarization/` | Diarization error rate scripts for the three conversation datasets |
+| `diarization/` | Diarization error rate scripts (pyannote 3.1). Only the PriMock57 result is kept (`results/primock57_der.csv`, mean DER 0.21), because it is the one dataset with timed speaker turns |
 | `results/` | Per-file WER result CSVs, one per model and dataset |
 
 ## Earlier scripts
