@@ -18,11 +18,11 @@ Artificial Intelligence tooling for OpenEMR. This branch holds the research expe
 
 ## Ambient listening: ASR Model Evaluation (Word Error Rate)
 
-Eleven ASR models evaluated on four clinical speech datasets. The main metric is WER after text normalization, with confidence intervals and pairwise tests on the two datasets whose transcripts are stored (PriMock57 and Fareez OSCE). Run commands, per-model settings and the WER with only case and punctuation removed, which also covers Whisper Edge, are in [`openemr_whisper_wer/README.md`](openemr_whisper_wer/README.md); per-file CSVs live in `openemr_whisper_wer/results/`.
+Twelve ASR models evaluated on four clinical speech datasets (MedGemma 2 E4B on two so far). The main metric is WER after text normalization, with confidence intervals and pairwise tests on the two datasets whose transcripts are stored (PriMock57 and Fareez OSCE). Run commands, per-model settings and the WER with only case and punctuation removed, which also covers Whisper Edge, are in [`openemr_whisper_wer/README.md`](openemr_whisper_wer/README.md); per-file CSVs live in `openemr_whisper_wer/results/`.
 
 ### WER (%) after text normalization
 
-Whisper `EnglishTextNormalizer` applied identically to every reference and transcript (`scripts/revision_asr_normalized_wer.py`; all 11 models complete `57/57` PriMock57 and `270/270` Fareez files). Fareez speaker labels (`D:`/`P:`) are stripped from all references. Intervals are 10,000-resample percentile bootstraps over files (BCa intervals in `rag_models/results/revision/asr_normalized_wer_summary.csv`). The Institutional and Kaggle columns are means of the normalized score stored per file at run time (`wer_norm` in `openemr_whisper_wer/results/`), because those result files keep scores only (one Kaggle file also keeps its text); with six recordings, a difference of about half a point on the Institutional set is within run-to-run variation. Bold = lowest in column.
+Whisper `EnglishTextNormalizer` applied identically to every reference and transcript (`scripts/revision_asr_normalized_wer.py`; all 12 models complete `57/57` PriMock57 and `270/270` Fareez files). Fareez speaker labels (`D:`/`P:`) are stripped from all references. Intervals are 10,000-resample percentile bootstraps over files (BCa intervals in `rag_models/results/revision/asr_normalized_wer_summary.csv`). The Institutional and Kaggle columns are means of the normalized score stored per file at run time (`wer_norm` in `openemr_whisper_wer/results/`), because those result files keep scores only (one Kaggle file also keeps its text); with six recordings, a difference of about half a point on the Institutional set is within run-to-run variation. Bold = lowest in column.
 
 | Model | Institutional (n=6) | Kaggle (n=385) | PriMock57 (n=57) | 95% CI | Fareez OSCE (n=270) | 95% CI |
 |-------|:-------------------:|:--------------:|:----------------:|:------:|:-------------------:|:------:|
@@ -36,11 +36,13 @@ Whisper `EnglishTextNormalizer` applied identically to every reference and trans
 | Granite Speech 5.0 2B | 5.97 | 13.59 | 15.14 | 14.23–16.09 | 10.86 | 10.60–11.11 |
 | Voxtral Mini 3B | **4.80** | 14.75 | 15.83 † | 13.73–18.58 | 10.15 | 9.89–10.42 |
 | Canary 1B-v2 | 6.40 | 14.89 | 17.30 | 15.84–19.02 | 12.49 | 11.98–13.05 |
+| MedGemma 2 E4B ‡ | Not run | Not run | 17.90 | 16.61–19.28 | 13.13 | 12.69–13.62 |
 | MedASR | 38.58 | 38.07 | 65.98 | 62.99–68.91 | 41.56 | 39.72–43.41 |
 
 - § One Fareez recording (`MSK0008`) loops (`333.1%` WER; median across 270 files is `8.84%`, BCa CI `8.96–15.83%`).
 - † Two PriMock57 recordings make Voxtral loop. Normalization removes most of the repeated text (worst file `63.2%`, median `14.64%`; other 55 files average `14.11%`), so this table understates that failure: with only case and punctuation removed the two files score `300.6%` and `126.9%`.
-- **Why normalized:** number format, contractions and fillers are not recognition errors. With only case and punctuation removed the order follows each model's output style: Ishiki ASR 1.0, which writes `"3"` and `"i have"`, is 10th of 11 on Fareez there and 1st here. That table is in [`openemr_whisper_wer/README.md`](openemr_whisper_wer/README.md#wer--with-case-and-punctuation-removed).
+- ‡ MedGemma 2 E4B has not been run on Institutional or Kaggle yet; the `evaluate-medgemma-2-e4b` job of the WER workflow runs both. No file is above 100% WER (median `17.43%` and `12.55%`). On Fareez it writes a stray `ate]` 297 times in 151 transcripts, and in `MSK0009`, `MSK0020` and `RES0087` the normalizer drops the text between a stray `[` and the next `]` as a bracketed note: with that text kept, the worst file, `MSK0020`, scores `13.0%` instead of `38.2%`, and the Fareez mean would be `12.93%`.
+- **Why normalized:** number format, contractions and fillers are not recognition errors. With only case and punctuation removed the order follows each model's output style: Ishiki ASR 1.0, which writes `"3"` and `"i have"`, is 11th of 12 on Fareez there and 1st here. That table is in [`openemr_whisper_wer/README.md`](openemr_whisper_wer/README.md#wer--with-case-and-punctuation-removed).
 
 ### Speed, GPU memory, and marginal cost
 
@@ -58,7 +60,7 @@ Measured transcription throughput (compute time only; Modal prices of 2026-11-26
 ### Key ASR findings
 
 - **Ishiki ASR 1.0 has the lowest normalized WER on three of the four datasets:** on Kaggle it is `2.7 pp` below the next model (`10.05%` vs `12.75%` for Qwen3-ASR-1.7B), and on the six Institutional recordings it is second (`4.91%` vs `4.80%` for Voxtral Mini 3B, within run-to-run variation). On Fareez it is Holm-separated from every other model (`8.49%`; `1.1 pp` below Whisper Large v3, 95% CI `1.0` to `1.3`), and on PriMock57 it is tied with Qwen3-ASR-1.7B (`11.62%` vs `11.64%`, 95% CI of the difference `-1.2` to `+0.7 pp`).
-- **Pairwise significance (55 pairs/dataset):** Paired bootstrap separates `48/55` pairs on PriMock57 (`44` after Holm; `46` BCa) and `44/55` on Fareez (`40` after Holm; `44` BCa). On Fareez, Whisper Large v3 (`9.62%`), Parakeet TDT 1.1B (`9.86%`), Whisper Large v3 Turbo (`9.87%`), Parakeet TDT 0.6B v2 (`10.01%`), and Voxtral Mini 3B (`10.15%`) cluster within `0.53 pp` and adjacent pairs are not separated after Holm adjustment.
+- **Pairwise significance (66 pairs/dataset):** Paired bootstrap separates `57/66` pairs on PriMock57 (`53` after Holm; `55` BCa) and `54/66` on Fareez (`49` after Holm; `53` BCa). On Fareez, Whisper Large v3 (`9.62%`), Parakeet TDT 1.1B (`9.86%`), Whisper Large v3 Turbo (`9.87%`), Parakeet TDT 0.6B v2 (`10.01%`), and Voxtral Mini 3B (`10.15%`) cluster within `0.53 pp` and adjacent pairs are not separated after Holm adjustment.
 - **Deployed stack & cost (`scripts/revision_cost.py`):** Production runs **Parakeet TDT 1.1B** on a Modal A10G (`smart-ambient-listening/transcription-service/modal_asr.py`) plus **GPT-OSS-20B** on Groq. Marginal compute cost per 11.4-min encounter is **about $0.002 to $0.003** compute-only (**about $0.04** for an isolated encounter including Modal's `120 s` scaledown idle window; **about $0.015** compute-only with Voxtral Mini 3B on L40S).
 - **Medical dictation ASR fails on dialogues:** MedASR has the highest WER on every dataset (`38.07%` to `65.98%`).
 
