@@ -143,7 +143,7 @@ CASE_LABELS = {
 # ── Model tier ordering (matches Table I) ────────────────────────────────────
 # Frontier ordered by accuracy on 41-case benchmark (descending)
 TIER_FRONTIER = [
-    "qwen3-32b", "medgemma-2-26b-a4b", "qwen3.8-27b", "gpt-oss-120b", "qwen3.5-35b-a3b",
+    "medgemma-2-26b-a4b", "qwen3-32b", "qwen3.8-27b", "gpt-oss-120b", "qwen3.5-35b-a3b",
     "llama-3.3-70b", "gemma-4-31b", "gemma-4-26b-a4b",
     "gpt-oss-20b",
 ]
