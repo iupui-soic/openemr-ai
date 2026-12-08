@@ -8,7 +8,8 @@ BASE = Path(__file__).parent
 PROMPTS = BASE / "results" / "prompts"
 ANALYSIS = BASE / "results" / "analysis"
 
-MODELS = ["qwen3-32b", "gpt-oss-120b", "gpt-oss-20b", "qwen3.8-27b", "kimi-k3.1-pro", "amazon-ergo"]
+MODELS = ["qwen3-32b", "gpt-oss-120b", "gpt-oss-20b", "qwen3.8-27b", "kimi-k3.1-pro", "amazon-ergo",
+          "medgemma-2-26b-a4b"]
 MODES = ["standard", "few-shot", "cot", "structured", "minimal"]
 
 

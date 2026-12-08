@@ -5,6 +5,11 @@ Run multiple trials of frontier models via Groq API for reproducibility analysis
 Runs N trials of the 4 frontier models at temperature=0.1 (matching the original
 experiment), saves per-trial results, and computes per-case stability and
 aggregate statistics (mean, std, min, max accuracy).
+
+--local-weights runs one open-weight model (--model, one of LOCAL_WEIGHTS in
+run_prompt_experiments_41.py) from its Hugging Face weights with the functions of
+the prompt study, so the settings cannot drift apart; modal_local_weights.py runs
+it on a Modal GPU. A trial whose file is already there is skipped.
 """
 
 import os
@@ -246,6 +251,9 @@ def main():
     parser.add_argument("--prompt-mode", default="standard",
                         choices=["standard", "few-shot", "cot", "structured", "minimal"],
                         help="Prompt strategy (default: standard)")
+    parser.add_argument("--local-weights", action="store_true",
+                        help="run --model from its Hugging Face weights (LOCAL_WEIGHTS in run_prompt_experiments_41.py)")
+    parser.add_argument("--batch-size", type=int, default=6, help="prompts per batch with --local-weights")
     args = parser.parse_args()
     if args.output_dir:
         global RESULTS_DIR
@@ -260,6 +268,26 @@ def main():
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     all_results = []
+
+    if args.local_weights:
+        from run_prompt_experiments_41 import LOCAL_WEIGHTS, load_local, run_one_local
+        if args.model not in LOCAL_WEIGHTS:
+            print(f"ERROR: --local-weights needs --model, one of {list(LOCAL_WEIGHTS)}")
+            sys.exit(1)
+        model, tokenizer = load_local(LOCAL_WEIGHTS[args.model])
+        suffix = f"-{args.prompt_mode}" if args.prompt_mode != "standard" else ""
+        for trial in range(1, num_trials + 1):
+            trial_path = RESULTS_DIR / f"results-{args.model}{suffix}-trial{trial}.csv"
+            if trial_path.exists():
+                print(f"\n  Skipping trial {trial} ({trial_path.name} exists)")
+                continue
+            print(f"\n  --- {args.model} trial {trial}/{num_trials} (local weights) ---", flush=True)
+            results = run_one_local(model, tokenizer, args.model, items, args.prompt_mode, args.batch_size)
+            for r in results:
+                r["trial"] = trial
+            save_trial_results(results, trial_path)
+        print("\nDone.")
+        return
 
     models_to_run = GROQ_MODELS
     if args.model:
