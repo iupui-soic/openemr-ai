@@ -20,7 +20,7 @@ python run_ablation.py --model gpt-oss-20b
 # Prompt mode (cot, few-shot, structured, minimal)
 python run_validation.py --model gpt-oss-20b --prompt-mode few-shot
 
-# Prompt strategies on the 41-case benchmark (6 models x 5 strategies)
+# Prompt strategies on the 41-case benchmark (7 models x 5 strategies)
 GROQ_API_KEY=your_key python run_prompt_experiments_41.py
 python analyze_prompt_41.py
 
@@ -43,7 +43,8 @@ GROQ_API_KEY=your_key python run_experiments_direct.py --model gpt-oss-20b
 | `elm_simplifier.py` | ELM JSON to simplified format |
 | `run_multi_trial.py`, `run_new_models_multi_trial.py` | 5 trials at T=0.1 for the Groq models, and for the OpenRouter, OpenAI, Gemma 4 and local models. `--local-weights` runs a model from its Hugging Face weights, and `--first-trial` lets two processes share one model's trials |
 | `modal_small_models.py` | Runs `run_new_models_multi_trial.py --local-weights` for one model on a Modal L40S and brings the trial files back (used for Gemma 3 4B) |
-| `run_ablation_multi_trial.py`, `run_new_ablation_multi_trial.py` | The 4-condition ablation, 5 trials, for the same two groups |
+| `modal_local_weights.py` | Runs the `--local-weights` runners on a Modal GPU with transformers 5.16.1, which models built on Gemma 4 need, and brings the files back: the five trials, the ablation and the prompt study of MedGemma 2 26B A4B on an A100-80GB (`--runner multi_trial`, `ablation`, `prompts`), and `run_new_models_multi_trial.py` for MedGemma 2 E4B on an L40S (`--runner small`) |
+| `run_ablation_multi_trial.py`, `run_new_ablation_multi_trial.py` | The 4-condition ablation, 5 trials, for the same two groups. `run_multi_trial.py` and `run_ablation_multi_trial.py` take `--local-weights` for a model of the prompt study's `LOCAL_WEIGHTS` |
 | `run_ablation.py`, `run_experiments_direct.py`, `run_all_expanded.py` | Single-run ablation, direct Groq runner, all models on the expanded benchmark |
 | `run_prompt_experiments_41.py`, `analyze_prompt_41.py` | Prompt strategies on 41 cases and their summary. `--models`, `--modes` and `--output-dir` select what is run. Each row keeps the raw answer, the stop reason and the length of the reasoning text |
 | `modal_groq_prompts.py` | Runs the Groq runners on Modal, where the Groq key is a secret, and brings the files back: the prompt study, the five trials (`--runner multi_trial`) and the ablation (`--runner ablation`). Used for the GPT-OSS models and Qwen3.8 27B |
@@ -63,12 +64,12 @@ GROQ_API_KEY=your_key python run_experiments_direct.py --model gpt-oss-20b
 
 | Folder | Contents |
 |---|---|
-| `results/multi_trial/` | 19 models x 5 trials x 41 cases, with `multi_trial_summary.csv` and `per_case_stability.csv` (all 19 models) |
-| `results/ablation_multi_trial/` | 11 models x 4 conditions x 5 trials x 41 cases, with `ablation_multi_trial_summary.csv` |
-| `results/prompts/` | 6 models x 5 strategies on 41 cases, single runs, with the raw answer of every call (`_31cases_backup/` holds the original 31-case run). Qwen3-32B was run from its open weights (`--local-weights`) |
+| `results/multi_trial/` | 21 models x 5 trials x 41 cases, with `multi_trial_summary.csv` and `per_case_stability.csv` (all 21 models) |
+| `results/ablation_multi_trial/` | 12 models x 4 conditions x 5 trials x 41 cases, with `ablation_multi_trial_summary.csv` |
+| `results/prompts/` | 7 models x 5 strategies on 41 cases, single runs, with the raw answer of every call (`_31cases_backup/` holds the original 31-case run). Qwen3-32B and MedGemma 2 26B A4B were run from their open weights (`--local-weights`), the second on a Modal A100 |
 | `results/analysis/` | Statistical outputs and the Figure 3 heatmap (majority vote of five trials per case) |
 | `results/results-*.csv`, `results/ablation/` | Single-run results from the 31-case version |
 
 `results/analysis/` holds two generations of statistics. The files ending in `_41.csv` are written by `analyze_elm_41.py` and are the ones the main README uses. The other files are from the 31-case version of the benchmark and are not used.
 
-Raw answers are stored for the eight models of 4B and below, for Qwen3.8 27B, Kimi K3.1 Pro and Amazon Ergo 1.0, and for the whole prompt study. `rescore_from_raw.py` re-reads them with the current parser. The main-table and ablation runs of the other eight larger models have no stored raw answer. A result file that a rerun replaced is in the git history, not in the tree. Limitations of the benchmark, of the parser and of the simplifier are in [`test_data/BENCHMARK.md`](test_data/BENCHMARK.md).
+Raw answers are stored for the nine models of 4B and below (MedGemma 2 E4B counted by its 4B effective parameters), for Qwen3.8 27B, Kimi K3.1 Pro, Amazon Ergo 1.0 and MedGemma 2 26B A4B, and for the whole prompt study. `rescore_from_raw.py` re-reads them with the current parser. The main-table and ablation runs of the other eight larger models have no stored raw answer. A result file that a rerun replaced is in the git history, not in the tree. Limitations of the benchmark, of the parser and of the simplifier are in [`test_data/BENCHMARK.md`](test_data/BENCHMARK.md).

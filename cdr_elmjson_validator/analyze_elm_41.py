@@ -53,14 +53,16 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
 OUT = RESULTS / "analysis"
 
-# The models above 4B. The last three were added on 2026-12-06 (Qwen3.8 27B at Groq, Kimi K3.1 Pro
-# and Amazon Ergo 1.0 at Amazon Bedrock), with the raw answer saved.
+# The models above 4B. Qwen3.8 27B (Groq), Kimi K3.1 Pro and Amazon Ergo 1.0 (Amazon Bedrock) were
+# added on 2026-12-06, and MedGemma 2 26B A4B (bfloat16 weights on a Modal A100) on 2026-12-08,
+# with the raw answer saved.
 LARGER = ["qwen3-32b", "gpt-oss-120b", "qwen3.5-35b-a3b", "llama-3.3-70b",
           "gemma-4-31b", "gpt-5.4-mini", "gemma-4-26b-a4b", "gpt-oss-20b",
-          "qwen3.8-27b", "kimi-k3.1-pro", "amazon-ergo"]
+          "qwen3.8-27b", "kimi-k3.1-pro", "amazon-ergo", "medgemma-2-26b-a4b"]
 # Llama 3.3 70B was in the first prompt study. Groq no longer serves it, so its cells could not be run
 # again with the raw answer saved, and its column was removed (git history, commit d2583b2).
-PROMPT_MODELS = ["qwen3-32b", "gpt-oss-120b", "gpt-oss-20b", "qwen3.8-27b", "kimi-k3.1-pro", "amazon-ergo"]
+PROMPT_MODELS = ["qwen3-32b", "gpt-oss-120b", "gpt-oss-20b", "qwen3.8-27b", "kimi-k3.1-pro", "amazon-ergo",
+                 "medgemma-2-26b-a4b"]
 PROMPT_MODES = ["few-shot", "standard", "cot", "minimal", "structured"]
 ABLATIONS = ["no_cpg", "no_simplify", "no_cpg_no_simplify"]
 

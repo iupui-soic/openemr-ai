@@ -8,11 +8,22 @@ results/prompts/.
     python run_prompt_experiments_41.py --models gpt-oss-20b gpt-oss-120b \
         --modes minimal structured --output-dir results/prompts/rerun
     python run_prompt_experiments_41.py --models qwen3-32b --local-weights     # open weights on local GPUs
+    python run_prompt_experiments_41.py --models medgemma-2-26b-a4b --local-weights --batch-size 1  # as stored
 
 Groq stopped serving Qwen3-32B and Llama 3.3 70B in 2026. --local-weights runs
 a model from its Hugging Face weights instead (LOCAL_WEIGHTS below), in bfloat16
 across the visible GPUs, with the model's own chat template and reasoning
 default, temperature 0.1 and top-p 0.95, and the same limit of 4,096 new tokens.
+
+MedGemma 2 26B A4B (google/medgemma-2-26B-A4B-it, released 2026-12-03) runs the
+same way, from its Hugging Face weights. Its chat template leaves thinking off
+unless asked, the mode in which Gemma 4 26B A4B, the model it is built on, was
+run (modal_gemma_gguf.py). The template already begins with <bos>, so the
+rendered text is tokenized without adding a second one. run_multi_trial.py and
+run_ablation_multi_trial.py run open weights through the same functions
+(--local-weights), and modal_local_weights.py runs the three runners on a Modal GPU.
+The stored MedGemma 2 26B A4B files were run one prompt at a time (--batch-size 1);
+in batches of six, some verdicts changed with the other prompts in the batch.
 
 Each row holds the raw answer, why the model stopped (finish_reason) and the
 length of its reasoning text, so an empty answer can be told from an unread one."""
@@ -46,6 +57,7 @@ PROMPT_MODES = ["standard", "cot", "structured", "minimal", "few-shot"]
 LOCAL_WEIGHTS = {
     "qwen3-32b": "Qwen/Qwen3-32B",
     "llama-3.3-70b": "meta-llama/Llama-3.3-70B-Instruct",
+    "medgemma-2-26b-a4b": "google/medgemma-2-26B-A4B-it",
 }
 MAX_NEW_TOKENS = 4096
 
@@ -145,7 +157,10 @@ def generate_local(model, tokenizer, prompts):
 
     texts = [tokenizer.apply_chat_template([{"role": "user", "content": p}], tokenize=False,
                                            add_generation_prompt=True) for p in prompts]
-    enc = tokenizer(texts, return_tensors="pt", padding=True).to(model.device)
+    # A chat template that writes the <bos> itself must not get a second one from the tokenizer.
+    bos = tokenizer.bos_token
+    add_special = not (bos and texts[0].startswith(bos))
+    enc = tokenizer(texts, return_tensors="pt", padding=True, add_special_tokens=add_special).to(model.device)
     with torch.no_grad():
         out = model.generate(**enc, max_new_tokens=MAX_NEW_TOKENS, do_sample=True,
                              temperature=TEMPERATURE, top_p=0.95)
@@ -163,16 +178,33 @@ def generate_local(model, tokenizer, prompts):
     return results
 
 
-def run_one_local(model, tokenizer, model_id, items, prompt_mode, batch_size):
-    results = []
-    for start in range(0, len(items), batch_size):
-        batch = items[start:start + batch_size]
-        prompts = [build_prompt(it["elm_json"], it["library_name"], it["cpg_content"],
-                                max_chars=None, prompt_mode=prompt_mode) for it in batch]
+def run_one_local(model, tokenizer, model_id, items, prompt_mode, batch_size, ablation_mode="full",
+                  token_budget=None):
+    """One pass over the cases with local weights, with the prompts of the API path (max_chars=None).
+
+    With token_budget the cases are batched by prompt length, so that a batch holds at most that
+    many padded prompt tokens and a long raw-JSON prompt runs alone. The rows keep the case order.
+    """
+    prompts = [build_prompt(it["elm_json"], it["library_name"], it["cpg_content"], max_chars=None,
+                            ablation_mode=ablation_mode, prompt_mode=prompt_mode) for it in items]
+    if token_budget:
+        lengths = [len(tokenizer(p, add_special_tokens=False).input_ids) for p in prompts]
+        batches, current = [], []
+        for k in sorted(range(len(items)), key=lambda k: lengths[k]):
+            if current and (len(current) == batch_size or lengths[k] * (len(current) + 1) > token_budget):
+                batches.append(current)
+                current = []
+            current.append(k)
+        batches.append(current)
+    else:
+        batches = [list(range(s, min(s + batch_size, len(items)))) for s in range(0, len(items), batch_size)]
+    rows = {}
+    for batch in batches:
         t0 = time.time()
-        outs = generate_local(model, tokenizer, prompts)
+        outs = generate_local(model, tokenizer, [prompts[k] for k in batch])
         seconds = (time.time() - t0) / len(batch)
-        for item, o in zip(batch, outs):
+        for k, o in zip(batch, outs):
+            item = items[k]
             parsed = parse_response(o["answer"])
             r = {"file": item["file_name"], "library": item["library_name"], "model": model_id,
                  "valid": parsed["valid"], "errors": parsed["errors"], "warnings": parsed["warnings"],
@@ -183,9 +215,10 @@ def run_one_local(model, tokenizer, model_id, items, prompt_mode, batch_size):
                  "cpg_file": item.get("cpg_file"), "has_cpg": item["cpg_content"] is not None,
                  "expected_valid": item["expected_valid"], "has_ground_truth": True}
             r["correct"] = r["valid"] == item["expected_valid"]
-            results.append(r)
-        done = sum(1 for r in results if r["correct"])
-        print(f"    [{len(results)}/{len(items)}] correct so far {done} ({seconds:.1f}s per prompt)", flush=True)
+            rows[k] = r
+        done = sum(1 for r in rows.values() if r["correct"])
+        print(f"    [{len(rows)}/{len(items)}] correct so far {done} ({seconds:.1f}s per prompt)", flush=True)
+    results = [rows[k] for k in range(len(items))]
     correct = sum(1 for r in results if r["correct"])
     print(f"    => {correct}/{len(results)} ({correct/len(results)*100:.1f}%)", flush=True)
     return results
@@ -209,7 +242,8 @@ def save_results(results, output_path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", nargs="+", choices=list(GROQ_MODELS), default=list(GROQ_MODELS))
+    ap.add_argument("--models", nargs="+", default=list(GROQ_MODELS),
+                    choices=list(GROQ_MODELS) + [m for m in LOCAL_WEIGHTS if m not in GROQ_MODELS])
     ap.add_argument("--modes", nargs="+", choices=PROMPT_MODES, default=PROMPT_MODES)
     ap.add_argument("--output-dir", default=str(OUTPUT_DIR),
                     help="a (model, prompt) pair whose file is already there is skipped")

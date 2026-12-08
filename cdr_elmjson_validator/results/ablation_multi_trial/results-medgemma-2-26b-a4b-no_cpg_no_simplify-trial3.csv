@@ -1,0 +1,83 @@
+file,library,model,trial,ablation,valid,time_seconds,errors,warnings,raw_response,parse_ok,finish_reason,reasoning_chars,completion_tokens,prompt_tokens,source,cpg_file,has_cpg,has_ground_truth,correct,expected_valid
+USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401.json,USPSTFStatinUseForPrimaryPreventionOfCVDInAdultsSharedLogicFHIRv401,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,24.805833339691162,,,"VALID: YES
+ERRORS: None",True,stop,0,9,41719,local,USPSTF_Statin_Use_CPG.md,True,True,True,True
+Condition_and_Medication_Count_FHIRv401.json,Condition_and_Medication_Count_FHIRv401,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.2049565315246582,,,"VALID: YES
+ERRORS: None",True,stop,0,9,3254,local,Condition_Medication_Count_CPG.md,True,True,True,True
+Chlamydia_Screening_Common_CQL.json,ChlamydiaScreening_CDS_UsingCommon,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0837900638580322,,,"VALID: YES
+ERRORS: None",True,stop,0,9,2294,local,Chlamydia_Screening_CPG.md,True,True,True,True
+Adult-Weight-Screening-and-Follow-Up-OpenEMR.json,Adult-Weight-Screening-and-Follow-Up-OpenEMR,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.803370475769043,,,"VALID: YES
+ERRORS: None",True,stop,0,9,7142,local,Adult-Weight-Screening-and-Follow-Up-OpenEMR_CPG.md,True,True,True,True
+Breast-Cancer-Screening-OpenEMR.json,Breast-Cancer-Screening-OpenEMR,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.719054937362671,,,"VALID: YES
+ERRORS: None",True,stop,0,9,6068,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Colon-Cancer-Screening-OpenEMR.json,Colon-Cancer-Screening-OpenEMR,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.5571784973144531,,,"VALID: YES
+ERRORS: None",True,stop,0,9,5797,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Prostate-Cancer-Screening-OpenEMR.json,Prostate-Cancer-Screening-OpenEMR,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.7741217613220215,,,"VALID: YES
+ERRORS: None",True,stop,0,9,7018,local,Prostate-Cancer-Screening-OpenEMR_CPG.md,True,True,True,True
+Depression_screening.json,DepressionScreening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.2757413387298584,,,"VALID: YES
+ERRORS: None",True,stop,0,9,3777,local,Depression_screening_CPG.md,True,True,True,True
+Osteoporosis screening.json,Osteoporosis_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.2104132175445557,,,"VALID: YES
+ERRORS: None",True,stop,0,9,3193,local,Osteoporosis-Screening_CPG.md,True,True,True,True
+Hypertension-Screening.json,Hypertension-Screening,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.422760009765625,,,"VALID: YES
+ERRORS: None",True,stop,0,9,4877,local,Hypertension-Screening_CPG.md,True,True,False,False
+Statin-Therapy-for-CVD-Prevention.json,Statin-Therapy-for-CVD-Prevention,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.6099176406860352,,,"VALID: YES
+ERRORS: None",True,stop,0,9,6014,local,Statin-Therapy-for-CVD-Prevention_CPG.md,True,True,False,False
+Type-2-Diabetes-Diagnosis.json,Type-2-Diabetes-Diagnosis,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.542945384979248,,,"VALID: YES
+ERRORS: None",True,stop,0,9,5772,local,Type-2-Diabetes-Diagnosis_CPG.md,True,True,False,False
+Cervical-Cancer-Screening.json,Cervical_Cancer_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0867445468902588,,,"VALID: YES
+ERRORS: None",True,stop,0,9,2029,local,Cervical-Cancer-Screening_CPG.md,True,True,True,True
+Lung-Cancer-Screening.json,Lung_Cancer_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.106152057647705,,,"VALID: YES
+ERRORS: None",True,stop,0,9,2228,local,Lung-Cancer-Screening_CPG.md,True,True,True,True
+AAA-Screening.json,AAA_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.1009929180145264,,,"VALID: YES
+ERRORS: None",True,stop,0,9,2376,local,AAA-Screening_CPG.md,True,True,True,True
+Alcohol-Misuse-Screening.json,Alcohol_Misuse_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0775785446166992,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1735,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,True
+Falls-Prevention-Screening.json,Falls_Prevention_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0735118389129639,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1746,local,Falls-Prevention-Screening_CPG.md,True,True,True,True
+Tobacco-Use-Screening.json,Tobacco_Use_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0354433059692383,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1729,local,Tobacco-Use-Screening_CPG.md,True,True,True,True
+Colorectal-Cancer-Average-Risk-Screening.json,Colorectal_Cancer_AverageRisk_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0330276489257812,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1689,local,Colorectal-Cancer-Average-Risk-Screening_CPG.md,True,True,False,False
+Anxiety-Screening.json,Anxiety_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0337352752685547,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1590,local,Anxiety-Screening_CPG.md,True,True,False,False
+HIV-Screening.json,HIV_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0094895362854004,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1571,local,HIV-Screening_CPG.md,True,True,False,False
+Prediabetes-Obesity-Screening.json,Prediabetes_Obesity_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0912597179412842,,,"VALID: YES
+ERRORS: None",True,stop,0,9,2088,local,Prediabetes-Obesity-Screening_CPG.md,True,True,False,False
+Cervical-Cancer-Screening-WrongAge.json,Cervical_Cancer_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,False,9.397185564041138,"[The ELM logic for ""In Demographic"" defines the age range as 30 to 65 years (GreaterOrEqual 30 AND LessOrEqual 65). However, the ""Rationale"" statement explicitly cites the USPSTF recommendation for screening in women aged 21-65 years. This creates a mismatch where patients aged 21-29 are excluded from the screening recommendation despite the rationale stating they should be included.]",,"VALID: NO
+ERRORS: [The ELM logic for ""In Demographic"" defines the age range as 30 to 65 years (GreaterOrEqual 30 AND LessOrEqual 65). However, the ""Rationale"" statement explicitly cites the USPSTF recommendation for screening in women aged 21-65 years. This creates a mismatch where patients aged 21-29 are excluded from the screening recommendation despite the rationale stating they should be included.]",True,stop,0,101,2029,local,Cervical-Cancer-Screening_CPG.md,True,True,True,False
+Depression-Screening-WrongLookback.json,DepressionScreening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.2765326499938965,,,"VALID: YES
+ERRORS: None",True,stop,0,9,3777,local,Depression_screening_CPG.md,True,True,False,False
+Falls-Prevention-WrongAge.json,Falls_Prevention_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.06712007522583,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1746,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Alcohol-Misuse-WrongAge.json,Alcohol_Misuse_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,False,6.957279443740845,"[The 'In Demographic' expression defines the target population as patients aged 25 years or older (GreaterOrEqual 25), whereas the 'Rationale' statement correctly cites the USPSTF recommendation for adults 18 years or older. This creates a mismatch between the clinical guideline and the implemented logic.]",,"VALID: NO
+ERRORS: [The 'In Demographic' expression defines the target population as patients aged 25 years or older (GreaterOrEqual 25), whereas the 'Rationale' statement correctly cites the USPSTF recommendation for adults 18 years or older. This creates a mismatch between the clinical guideline and the implemented logic.]",True,stop,0,71,1735,local,Alcohol-Misuse-Screening_CPG.md,True,True,True,False
+Osteoporosis-WrongLookback.json,Osteoporosis_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.2039523124694824,,,"VALID: YES
+ERRORS: None",True,stop,0,9,3193,local,Osteoporosis-Screening_CPG.md,True,True,False,False
+AAA-Screening-WrongAge.json,AAA_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.1153430938720703,,,"VALID: YES
+ERRORS: None",True,stop,0,9,2376,local,AAA-Screening_CPG.md,True,True,False,False
+Breast-Cancer-WrongOperator.json,Breast-Cancer-Screening-OpenEMR,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.6277761459350586,,,"VALID: YES
+ERRORS: None",True,stop,0,9,6068,local,Breast-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+Tobacco-Missing-Exclusion.json,Tobacco_Use_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0379397869110107,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1663,local,Tobacco-Use-Screening_CPG.md,True,True,False,False
+Lung-Cancer-Missing-SubPopulation.json,Lung_Cancer_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,False,8.331990480422974,"[The 'In Demographic' expression checks if the patient's age is greater than or equal to 50, but the 'Rationale' statement references the USPSTF recommendation for adults aged 50-80 years. The ELM logic fails to include the upper age limit of 80 years, meaning the CDS would incorrectly trigger for patients over 80 who meet the other criteria.]",,"VALID: NO
+ERRORS: [The 'In Demographic' expression checks if the patient's age is greater than or equal to 50, but the 'Rationale' statement references the USPSTF recommendation for adults aged 50-80 years. The ELM logic fails to include the upper age limit of 80 years, meaning the CDS would incorrectly trigger for patients over 80 who meet the other criteria.]",True,stop,0,90,2059,local,Lung-Cancer-Screening_CPG.md,True,True,True,False
+IPF-Screening.json,IPF-ScreeningIE,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,12.193620920181274,,,"VALID: YES
+ERRORS: None",True,stop,0,9,29599,local,IPF-Screening_CPG.md,True,True,True,True
+IPF-Screening-WrongCT.json,IPF-Screening,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,12.500597476959229,,,"VALID: YES
+ERRORS: None",True,stop,0,9,29866,local,IPF-Screening_CPG.md,True,True,False,False
+AAA-Missing-SexRestriction.json,AAA_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.1098966598510742,,,"VALID: YES
+ERRORS: None",True,stop,0,9,2352,local,AAA-Screening_CPG.md,True,True,False,False
+Depression-Missing-BipolarExclusion.json,DepressionScreening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.269770860671997,,,"VALID: YES
+ERRORS: None",True,stop,0,9,3734,local,Depression_screening_CPG.md,True,True,False,False
+Colon-Cancer-Inverted-Procedure.json,Colon-Cancer-Screening-OpenEMR,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.563141107559204,,,"VALID: YES
+ERRORS: None",True,stop,0,9,5797,local,Colon-Cancer-Screening-OpenEMR_CPG.md,True,True,False,False
+Falls-Inverted-Assessment.json,Falls_Prevention_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0751032829284668,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1729,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Depression-WrongNesting.json,DepressionScreening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.2958941459655762,,,"VALID: YES
+ERRORS: None",True,stop,0,9,3783,local,Depression_screening_CPG.md,True,True,False,False
+IPF-WrongExclusionNesting.json,IPF-ScreeningIE,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,12.19715690612793,,,"VALID: YES
+ERRORS: None",True,stop,0,9,29599,local,IPF-Screening_CPG.md,True,True,False,False
+Falls-SwappedValueSet.json,Falls_Prevention_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0764658451080322,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1733,local,Falls-Prevention-Screening_CPG.md,True,True,False,False
+Alcohol-SwappedValueSet.json,Alcohol_Misuse_Screening_CDS,medgemma-2-26b-a4b,3,no_cpg_no_simplify,True,1.0905473232269287,,,"VALID: YES
+ERRORS: None",True,stop,0,9,1737,local,Alcohol-Misuse-Screening_CPG.md,True,True,False,False

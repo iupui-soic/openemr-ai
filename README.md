@@ -124,13 +124,14 @@ Evaluates whether LLMs can verify compiled Expression Logical Model (ELM) JSON r
 
 **Benchmark:** 41 curated ELM JSON cases across 23 guidelines: 16 valid, 25 invalid (13 parametric, 12 semantic logic errors). Always-valid baseline = `39.0%`; always-invalid baseline = `61.0%`.
 
-### Results (41 Test Cases, 19 Models × 5 Trials)
+### Results (41 Test Cases, 21 Models × 5 Trials)
 
 Means over 5 trials (`T=0.1` for Groq, OpenRouter, GGUF, and local bfloat16 models; provider default sampling for GPT-5.4-mini, Kimi K3.1 Pro, and Amazon Ergo 1.0, which reject temperature; output limit 32,768 tokens for Bedrock models, 1,024 for the two Gemma 4 GGUF models and 4,096 elsewhere). `Sens.`/`Spec.`/`F1` treat valid as positive; `F1 (inv.)` treats defective rules as positive.
 
 | Model | Params / Serving | Accuracy | ±SD | Sens. | Spec. | F1 | F1 (inv.) | Param | Semantic |
 |-------|------------------|----------|-----|-------|-------|----|-----------|-------|----------|
-| **Qwen3 32B** | 32B (Groq fp16) | **90.7%** | 2.0 | 0.88 | 0.93 | **0.88** | **0.92** | 100% | 85% |
+| **MedGemma 2 26B A4B** | 26B / 4B MoE (Modal A100 bf16) | **92.7%** | 0.0 | 0.94 | 0.92 | **0.91** | **0.94** | 100% | 83% |
+| **Qwen3 32B** | 32B (Groq fp16) | 90.7% | 2.0 | 0.88 | 0.93 | 0.88 | 0.92 | 100% | 85% |
 | **Qwen3.8 27B** | 27B (Groq, medium reasoning) | 87.8% | 1.7 | 0.69 | 1.00 | 0.81 | 0.91 | 100% | 100% |
 | Kimi K3.1 Pro | Hosted (Bedrock) | 87.8% | 1.7 | 0.69 | 1.00 | 0.81 | 0.91 | 100% | 100% |
 | Amazon Ergo 1.0 | Hosted (Bedrock) | 87.3% | 4.7 | 0.68 | 1.00 | 0.80 | 0.91 | 100% | 100% |
@@ -141,6 +142,7 @@ Means over 5 trials (`T=0.1` for Groq, OpenRouter, GGUF, and local bfloat16 mode
 | GPT-5.4-mini | Proprietary (OpenAI) | 81.0% | 3.2 | 0.51 | 1.00 | 0.67 | 0.87 | 100% | 100% |
 | **Gemma 4 26B A4B** | 26B / 4B MoE (Modal GGUF Q4_K_M) | 80.5% | 0.0 | 0.62 | 0.92 | 0.71 | 0.85 | 100% | 83% |
 | **GPT-OSS 20B** | 20B / 3.6B MoE (Groq MXFP4) | 79.5% | 4.1 | 0.60 | 0.92 | 0.70 | 0.84 | 92% | 92% |
+| MedGemma 2 E4B | 4B effective (Modal L40S bf16) | 78.0% | 0.0 | 1.00 | 0.64 | 0.78 | 0.78 | 100% | 25% |
 | MedGemma 1.5 4B | 4B (local bf16) | 64.9% | 1.3 | 0.93 | 0.47 | 0.67 | 0.62 | 69% | 23% |
 | Gemma 3 4B | 4B (Modal L40S bf16) | 48.8% | 0.0 | 1.00 | 0.16 | 0.60 | 0.28 | 31% | 0% |
 | Phi-3 Mini | 3.8B (local bf16) | 46.8% | 1.1 | 0.94 | 0.17 | 0.58 | 0.28 | 31% | 2% |
@@ -150,34 +152,35 @@ Means over 5 trials (`T=0.1` for Groq, OpenRouter, GGUF, and local bfloat16 mode
 | Llama-3.2-1B | 1B (local bf16) | 35.6% | 2.8 | 0.33 | 0.38 | 0.28 | 0.42 | 43% | 32% |
 | Qwen-2.5-1.5B | 1.5B (local bf16) | 32.7% | 1.3 | 0.81 | 0.02 | 0.49 | 0.03 | 3% | 0% |
 
-- **Statistical precision (`cdr_elmjson_validator/analyze_elm_41.py`):** Each case is `2.4 pp`; a 95% Wilson CI for `37/41` (`90.2%`) spans `77.5%–96.1%`, and exact McNemar tests on majority votes separate **0 of 55** pairs among the 11 larger models (`79.5%–90.7%`). Cases share 23 guidelines (18 invalid cases are mutations of 11 valid cases), and three valid cases (`Lung-Cancer-Screening`, `USPSTFStatin`, `Depression_screening`) have contested labels accounting for `131/276` false negatives among the 11 larger models ([`BENCHMARK.md`](cdr_elmjson_validator/test_data/BENCHMARK.md)).
-- **Small models (≤4B):** Only MedGemma 1.5 4B (`64.9%`, majority-vote Wilson CI `50.5%–78.4%`) exceeds the `61.0%` baseline; MedGemma 4B and Qwen-2.5-3B answer valid on all 205 prompts, and Llama-3.2-1B omits a verdict line in 58/205 answers (scored wrong).
+- **Statistical precision (`cdr_elmjson_validator/analyze_elm_41.py`):** Each case is `2.4 pp`; a 95% Wilson CI for `37/41` (`90.2%`) spans `77.5%–96.1%`, and exact McNemar tests on majority votes separate **0 of 66** pairs among the 12 larger models (`79.5%–92.7%`). Cases share 23 guidelines (18 invalid cases are mutations of 11 valid cases), and three valid cases (`Lung-Cancer-Screening`, `USPSTFStatin`, `Depression_screening`) have contested labels accounting for `136/281` false negatives among the 12 larger models ([`BENCHMARK.md`](cdr_elmjson_validator/test_data/BENCHMARK.md)).
+- **Small models (≤4B):** MedGemma 2 E4B (`78.0%`, majority-vote Wilson CI `63.3%–88.0%`) and MedGemma 1.5 4B (`64.9%`, `50.5%–78.4%`) exceed the `61.0%` baseline; MedGemma 4B and Qwen-2.5-3B answer valid on all 205 prompts, and Llama-3.2-1B omits a verdict line in 58/205 answers (scored wrong).
 
-### Ablation Study (11 Larger Models × 4 Conditions × 5 Trials)
+### Ablation Study (12 Larger Models × 4 Conditions × 5 Trials)
 
-| Condition | Amazon Ergo 1.0 | Qwen3.8 27B | Qwen3-32B | Kimi K3.1 Pro | Llama 70B | Qwen3.5 35B | GPT-OSS 120B | Gemma 4 31B | GPT-5.4-mini | Gemma 4 26B | GPT-OSS 20B |
-|-----------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Full (simplified+CPG) | **89.3±2.2** | **88.8±2.8** | **88.3±2.7** | **87.8±2.4** | **84.9±1.1** | **83.9±3.3** | **83.9±2.8** | **82.9±0.0** | **82.9±2.4** | 80.5±0.0 | **80.0±2.0** |
-| No CPG | 70.2 (Δ-19) | 61.5 (Δ-27) | 60.0 (Δ-28) | 65.9 (Δ-22) | 51.7 (Δ-33) | 51.7 (Δ-32) | 62.4 (Δ-21) | 61.0 (Δ-22) | 69.3 (Δ-14) | 53.7 (Δ-27) | 62.4 (Δ-18) |
-| No Simplification | 78.5 (Δ-11) | 80.5 (Δ-8) | 83.9 (Δ-4) | 86.8 (Δ-1) | 82.9 (Δ-2) | 77.1 (Δ-7) | 80.5 (Δ-3) | 68.3 (Δ-15) | 75.1 (Δ-8) | **82.4 (Δ+2)** | 70.7 (Δ-9) |
-| Neither | 76.6 (Δ-13) | 70.2 (Δ-19) | 62.4 (Δ-26) | 76.6 (Δ-11) | 45.9 (Δ-39) | 40.0 (Δ-44) | 68.8 (Δ-15) | 68.3 (Δ-15) | 71.2 (Δ-12) | 53.7 (Δ-27) | 58.0 (Δ-22) |
+| Condition | MedGemma 2 26B | Amazon Ergo 1.0 | Qwen3.8 27B | Qwen3-32B | Kimi K3.1 Pro | Llama 70B | Qwen3.5 35B | GPT-OSS 120B | Gemma 4 31B | GPT-5.4-mini | Gemma 4 26B | GPT-OSS 20B |
+|-----------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Full (simplified+CPG) | **92.7±0.0** | **89.3±2.2** | **88.8±2.8** | **88.3±2.7** | **87.8±2.4** | **84.9±1.1** | **83.9±3.3** | **83.9±2.8** | **82.9±0.0** | **82.9±2.4** | 80.5±0.0 | **80.0±2.0** |
+| No CPG | 55.1 (Δ-38) | 70.2 (Δ-19) | 61.5 (Δ-27) | 60.0 (Δ-28) | 65.9 (Δ-22) | 51.7 (Δ-33) | 51.7 (Δ-32) | 62.4 (Δ-21) | 61.0 (Δ-22) | 69.3 (Δ-14) | 53.7 (Δ-27) | 62.4 (Δ-18) |
+| No Simplification | 82.9 (Δ-10) | 78.5 (Δ-11) | 80.5 (Δ-8) | 83.9 (Δ-4) | 86.8 (Δ-1) | 82.9 (Δ-2) | 77.1 (Δ-7) | 80.5 (Δ-3) | 68.3 (Δ-15) | 75.1 (Δ-8) | **82.4 (Δ+2)** | 70.7 (Δ-9) |
+| Neither | 46.3 (Δ-46) | 76.6 (Δ-13) | 70.2 (Δ-19) | 62.4 (Δ-26) | 76.6 (Δ-11) | 45.9 (Δ-39) | 40.0 (Δ-44) | 68.8 (Δ-15) | 68.3 (Δ-15) | 71.2 (Δ-12) | 53.7 (Δ-27) | 58.0 (Δ-22) |
 
-- **CPG context is the dominant component:** Removing it drops accuracy by `14–33 pp` across all 11 models (McNemar `P<.05` in `7/11`, `3/11` after Holm: Qwen3-32B, Llama 3.3 70B, Qwen3.5 35B A3B).
-- **Simplifier effect is modest and context-dependent:** Removing simplification (`No Simplification`) is not statistically significant in any model (`0/11`, exact McNemar `P=.07` to `1.0`). With CPG context, it improves most models (`+1` to `+15 pp`, except Gemma 4 26B A4B `-2 pp`; Gemma 4 models truncate raw JSON to 24,000 chars while API models receive full untruncated JSON). Without CPG context, raw untruncated ELM JSON outperforms simplified ELM on the three newest long-context models (`+6.4` to `+10.7 pp`: Kimi `76.6%` vs `65.9%`, Qwen3.8 `70.2%` vs `61.5%`, Ergo `76.6%` vs `70.2%`), because the simplifier omits `With`/`sort`/`Concatenate` clauses and ValueSet metadata.
+- **CPG context is the dominant component:** Removing it drops accuracy by `14–38 pp` across all 12 models (McNemar `P<.05` in `8/12`, `4/12` after Holm: Qwen3-32B, Llama 3.3 70B, Qwen3.5 35B A3B, MedGemma 2 26B A4B).
+- **Simplifier effect is modest and context-dependent:** Removing simplification (`No Simplification`) is not statistically significant in any model (`0/12`, exact McNemar `P=.07` to `1.0`). With CPG context, it improves most models (`+1` to `+15 pp`, except Gemma 4 26B A4B `-2 pp`; Gemma 4 models truncate raw JSON to 24,000 chars while API models and MedGemma 2 26B A4B receive full untruncated JSON). Without CPG context, raw untruncated ELM JSON outperforms simplified ELM on the three long-context models added on 2026-12-06 (`+6.4` to `+10.7 pp`: Kimi `76.6%` vs `65.9%`, Qwen3.8 `70.2%` vs `61.5%`, Ergo `76.6%` vs `70.2%`), because the simplifier omits `With`/`sort`/`Concatenate` clauses and ValueSet metadata. MedGemma 2 26B A4B, which also receives the untruncated JSON, scores lower with it (`46.3%` vs `55.1%`).
 
-### Prompt Strategy Comparison (41 Test Cases, 6 Models × 5 Strategies)
+### Prompt Strategy Comparison (41 Test Cases, 7 Models × 5 Strategies)
 
-Single-run accuracy (`results/analysis/prompt_accuracy_41.csv`; Qwen3-32B run from bfloat16 weights on local RTX 6000 Ada). Bold = best or tied-best per model.
+Single-run accuracy (`results/analysis/prompt_accuracy_41.csv`; Qwen3-32B run from bfloat16 weights on local RTX 6000 Ada, MedGemma 2 26B A4B from bfloat16 weights on a Modal A100). Bold = best or tied-best per model.
 
-| Strategy | Qwen3-32B | GPT-OSS-120B | GPT-OSS-20B | Qwen3.8 27B | Kimi K3.1 Pro | Amazon Ergo 1.0 |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Few-shot (2 exemplars) | **90.2** | **87.8** | 85.4 | **95.1** | **95.1** | **92.7** |
-| Standard (direct comparison) | 87.8 | **87.8** | 78.0 | 85.4 | 85.4 | **92.7** |
-| Chain-of-thought | **90.2** | 82.9 | **90.2** | 87.8 | 85.4 | 85.4 |
-| Structured checklist | **90.2** | 85.4 | 82.9 | 85.4 | 82.9 | 85.4 |
-| Minimal | **90.2** | 82.9 | 78.0 | 82.9 | 87.8 | 85.4 |
+| Strategy | Qwen3-32B | GPT-OSS-120B | GPT-OSS-20B | Qwen3.8 27B | Kimi K3.1 Pro | Amazon Ergo 1.0 | MedGemma 2 26B A4B |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Few-shot (2 exemplars) | **90.2** | **87.8** | 85.4 | **95.1** | **95.1** | **92.7** | **92.7** |
+| Standard (direct comparison) | 87.8 | **87.8** | 78.0 | 85.4 | 85.4 | **92.7** | **92.7** |
+| Chain-of-thought | **90.2** | 82.9 | **90.2** | 87.8 | 85.4 | 85.4 | **92.7** |
+| Structured checklist | **90.2** | 85.4 | 82.9 | 85.4 | 82.9 | 85.4 | 51.2 |
+| Minimal | **90.2** | 82.9 | 78.0 | 82.9 | 87.8 | 85.4 | **92.7** |
 
-- **No prompt strategy significantly beats standard** for any of the six models (exact McNemar `P=.125` to `1.0`, `78.0%–95.1%` across all 30 cells). Few-shot includes two test cases (`Falls-Prevention-Screening`, `Hypertension-Screening`) as exemplars. The 4,096-token limit left 5 GPT-OSS-20B answers empty and cut 6 Qwen3.8 27B answers, 5 of them before a verdict (scored wrong); Bedrock models (32,768 cap) had none.
+- **No prompt strategy significantly beats standard** for any of the seven models (exact McNemar `P=.125` to `1.0` in 27 of the 28 comparisons, `78.0%–95.1%` in 34 of the 35 cells). Few-shot includes two test cases (`Falls-Prevention-Screening`, `Hypertension-Screening`) as exemplars. The 4,096-token limit left 5 GPT-OSS-20B answers empty and cut 6 Qwen3.8 27B answers, 5 of them before a verdict (scored wrong); Bedrock models (32,768 cap) and MedGemma 2 26B A4B had none.
+- **The one significant difference is a loss:** MedGemma 2 26B A4B with the structured checklist (`51.2%` vs `92.7%` standard, Holm-adjusted `P<.001`). 18 of its 41 answers give the verdict on a "VERDICT:" line ("VERDICT: VALID", "VERDICT: NO") in place of the requested "VALID: YES or NO" line, and they are scored as answers with no verdict.
 
 ---
 

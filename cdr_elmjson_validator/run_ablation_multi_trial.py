@@ -8,6 +8,14 @@ Conditions:
   no_cpg          – Simplified ELM only
   no_simplify     – Raw truncated JSON + CPG  (was "no_simplify" in original)
   no_cpg_no_simplify – Raw truncated JSON only (was "neither" in original)
+
+--local-weights runs one open-weight model (--model, one of LOCAL_WEIGHTS in
+run_prompt_experiments_41.py) from its Hugging Face weights with the functions of
+the prompt study; modal_local_weights.py runs it on a Modal GPU. Its prompts are
+those of the API models (max_chars=None, untruncated raw JSON), run one at a time.
+A --batch-size above 1 batches them by length up to --token-budget padded tokens,
+which can change a verdict that is close to a tie. A trial whose file is already
+there is skipped.
 """
 
 import os
@@ -231,6 +239,12 @@ def main():
                                              "instead of results/ablation_multi_trial/")
     parser.add_argument("--condition", nargs="+", help="Run specific condition(s) only",
                         choices=ABLATION_CONDITIONS)
+    parser.add_argument("--local-weights", action="store_true",
+                        help="run --model from its Hugging Face weights (LOCAL_WEIGHTS in run_prompt_experiments_41.py)")
+    parser.add_argument("--batch-size", type=int, default=1,
+                        help="prompts per batch with --local-weights (the stored files used 1)")
+    parser.add_argument("--token-budget", type=int, default=24000,
+                        help="padded prompt tokens per batch with --local-weights")
     args = parser.parse_args()
     if args.output_dir:
         global RESULTS_DIR
@@ -244,9 +258,32 @@ def main():
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
+    conditions = args.condition if args.condition else ABLATION_CONDITIONS
+    if args.local_weights:
+        from run_prompt_experiments_41 import LOCAL_WEIGHTS, load_local, run_one_local
+        if args.model not in LOCAL_WEIGHTS:
+            print(f"ERROR: --local-weights needs --model, one of {list(LOCAL_WEIGHTS)}")
+            sys.exit(1)
+        model, tokenizer = load_local(LOCAL_WEIGHTS[args.model])
+        for cond in conditions:
+            for trial in range(1, n_trials + 1):
+                trial_path = RESULTS_DIR / f"results-{args.model}-{cond}-trial{trial}.csv"
+                if trial_path.exists():
+                    print(f"\n  Skipping {trial_path.name} (exists)")
+                    continue
+                print(f"\n  --- {args.model} | {CONDITION_LABELS[cond]} | trial {trial}/{n_trials} (local weights) ---",
+                      flush=True)
+                results = run_one_local(model, tokenizer, args.model, items, "standard", args.batch_size,
+                                        ablation_mode=cond, token_budget=args.token_budget)
+                for r in results:
+                    r["trial"] = trial
+                    r["ablation"] = cond
+                save_trial_csv(results, trial_path)
+        print("\nDone.")
+        return
+
     all_results = []
     models = {args.model: GROQ_MODELS[args.model]} if args.model else GROQ_MODELS
-    conditions = args.condition if args.condition else ABLATION_CONDITIONS
 
     for model_id, groq_model in models.items():
         client = make_client(model_id)

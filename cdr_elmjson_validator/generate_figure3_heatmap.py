@@ -13,8 +13,8 @@ X-axis: models grouped by tier (Open-weight Frontier | Hosted reference | Mid-ra
 A cell is correct when the model was correct in at least 3 of its 5 trials, so
 the percentage under each model is its majority-vote accuracy and can differ
 from the mean accuracy over trials. The trial files are read from
-results/multi_trial/, which holds the rerun of 2026-12-06 for the eight models
-of 4B and below.
+results/multi_trial/, which holds the rerun of 2026-12-06 for eight of the models
+of 4B and below, and the MedGemma 2 E4B run.
 
 Colors: colorblind-safe blue (#4575b4) for correct,
         orange (#d73027) for incorrect, with hatching as
@@ -143,13 +143,13 @@ CASE_LABELS = {
 # ── Model tier ordering (matches Table I) ────────────────────────────────────
 # Frontier ordered by accuracy on 41-case benchmark (descending)
 TIER_FRONTIER = [
-    "qwen3-32b", "qwen3.8-27b", "gpt-oss-120b", "qwen3.5-35b-a3b",
+    "medgemma-2-26b-a4b", "qwen3-32b", "qwen3.8-27b", "gpt-oss-120b", "qwen3.5-35b-a3b",
     "llama-3.3-70b", "gemma-4-31b", "gemma-4-26b-a4b",
     "gpt-oss-20b",
 ]
 # Models reached only through a hosted API (Amazon Bedrock, OpenAI).
 TIER_PROPRIETARY = ["kimi-k3.1-pro", "amazon-ergo", "gpt-5.4-mini"]
-TIER_MIDRANGE = ["medgemma-1.5-4b", "phi-3-mini", "gemma-3-4b", "medgemma-4b"]
+TIER_MIDRANGE = ["medgemma-2-e4b", "medgemma-1.5-4b", "phi-3-mini", "gemma-3-4b", "medgemma-4b"]
 TIER_SMALL    = ["llama-3.2-1b", "qwen-2.5-3b", "llama-3.2-3b", "qwen-2.5-1.5b"]
 
 MODEL_DISPLAY = {
@@ -164,7 +164,9 @@ MODEL_DISPLAY = {
     "llama-3.3-70b":    "Llama-3.3-70B",
     "gpt-oss-20b":      "GPT-OSS-20B",
     "gpt-5.4-mini":     "GPT-5.4-mini",
+    "medgemma-2-26b-a4b": "MedGemma2-26B-A4B",
     "medgemma-1.5-4b":  "MedGemma1.5-4B",
+    "medgemma-2-e4b":   "MedGemma2-E4B",
     "phi-3-mini":       "Phi-3-Mini",
     "gemma-3-4b":       "Gemma-3-4B",
     "medgemma-4b":      "MedGemma-4B",
@@ -408,7 +410,7 @@ def generate_figure3():
     # Suggested caption
     print("\n--- Suggested caption ---")
     print(
-        "Figure 3. Per-case validation heatmap across 19 LLMs (16 open-weight "
+        "Figure 3. Per-case validation heatmap across 21 LLMs (18 open-weight "
         "and three hosted reference models). "
         f"Rows represent {n_valid + n_param + n_semantic} test cases grouped into valid cases "
         f"(n={n_valid}, top), parametric invalid cases (n={n_param}, middle), "

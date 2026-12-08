@@ -113,6 +113,13 @@ MODELS = {
         "hf_name": "google/medgemma-1.5-4b-it",
         "env_key": "HF_TOKEN",
     },
+    # MedGemma 2 E4B (2026-12-03) is built on Gemma 4, which needs transformers 5.15
+    # or later; modal_local_weights.py runs it on a Modal L40S.
+    "medgemma-2-e4b": {
+        "provider": "local",
+        "hf_name": "google/medgemma-2-E4B-it",
+        "env_key": "HF_TOKEN",
+    },
     # Local small models that ran clean (keep local)
     "llama-3.2-1b": {
         "provider": "local",
