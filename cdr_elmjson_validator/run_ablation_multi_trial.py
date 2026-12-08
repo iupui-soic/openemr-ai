@@ -12,9 +12,10 @@ Conditions:
 --local-weights runs one open-weight model (--model, one of LOCAL_WEIGHTS in
 run_prompt_experiments_41.py) from its Hugging Face weights with the functions of
 the prompt study; modal_local_weights.py runs it on a Modal GPU. Its prompts are
-those of the API models (max_chars=None, untruncated raw JSON), batched by length
-(--token-budget) so a long raw-JSON prompt runs alone. A trial whose file is
-already there is skipped.
+those of the API models (max_chars=None, untruncated raw JSON), run one at a time.
+A --batch-size above 1 batches them by length up to --token-budget padded tokens,
+which can change a verdict that is close to a tie. A trial whose file is already
+there is skipped.
 """
 
 import os
@@ -240,7 +241,8 @@ def main():
                         choices=ABLATION_CONDITIONS)
     parser.add_argument("--local-weights", action="store_true",
                         help="run --model from its Hugging Face weights (LOCAL_WEIGHTS in run_prompt_experiments_41.py)")
-    parser.add_argument("--batch-size", type=int, default=6, help="prompts per batch with --local-weights")
+    parser.add_argument("--batch-size", type=int, default=1,
+                        help="prompts per batch with --local-weights (the stored files used 1)")
     parser.add_argument("--token-budget", type=int, default=24000,
                         help="padded prompt tokens per batch with --local-weights")
     args = parser.parse_args()

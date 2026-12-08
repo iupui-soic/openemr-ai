@@ -281,7 +281,7 @@ Gemma 4 cells of these two conditions.
 
 1. **Sample size and clustering**: 41 cases do not rank the twelve larger
    models. Exact McNemar tests on the majority vote separate none of the 66
-   pairs (smallest P = .22). The cases are also not independent: they come
+   pairs (smallest P = .06). The cases are also not independent: they come
    from 23 guidelines, and 18 of the 25 invalid cases are edited copies of 11
    valid cases. No interval or test here corrects for that.
 2. **Error type coverage**: 13 parametric + 12 semantic errors across 4

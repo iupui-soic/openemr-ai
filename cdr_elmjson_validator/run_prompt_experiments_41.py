@@ -21,6 +21,8 @@ run (modal_gemma_gguf.py). The template already begins with <bos>, so the
 rendered text is tokenized without adding a second one. run_multi_trial.py and
 run_ablation_multi_trial.py run open weights through the same functions
 (--local-weights), and modal_local_weights.py runs the three runners on a Modal GPU.
+The stored MedGemma 2 26B A4B files were run one prompt at a time (--batch-size 1);
+in batches of six, some verdicts changed with the other prompts in the batch.
 
 Each row holds the raw answer, why the model stopped (finish_reason) and the
 length of its reasoning text, so an empty answer can be told from an unread one."""

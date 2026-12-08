@@ -139,7 +139,7 @@ GPU_FUNCTIONS = {"A100-80GB": run_a100, "L40S": run_l40s}
 
 @app.local_entrypoint()
 def main(runner: str, model: str, out_dir: str, picks: str = "", trials: int = 5, first_trial: int = 1,
-         batch_size: int = 6, token_budget: int = 24000, gpu: str = ""):
+         batch_size: int = 1, token_budget: int = 24000, gpu: str = ""):
     function = GPU_FUNCTIONS[gpu or MODEL_GPU.get(model, "A100-80GB")]
     files = function.remote(runner, model, picks.split(), trials, first_trial, batch_size, token_budget)
     target = Path(out_dir)

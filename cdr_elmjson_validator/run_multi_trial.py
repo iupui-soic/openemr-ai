@@ -253,7 +253,8 @@ def main():
                         help="Prompt strategy (default: standard)")
     parser.add_argument("--local-weights", action="store_true",
                         help="run --model from its Hugging Face weights (LOCAL_WEIGHTS in run_prompt_experiments_41.py)")
-    parser.add_argument("--batch-size", type=int, default=6, help="prompts per batch with --local-weights")
+    parser.add_argument("--batch-size", type=int, default=1,
+                        help="prompts per batch with --local-weights (the stored files used 1)")
     args = parser.parse_args()
     if args.output_dir:
         global RESULTS_DIR
