@@ -16,11 +16,14 @@ Writes ergo_metric_means.csv and ergo_metric_paired_differences.csv in rag_model
 
 Several unrated models can be given, each with its two metric files in the same order. The second and
 later ones are also compared with those before them. The stored files hold Amazon Ergo with the study
-prompt, Amazon Ergo with a 1,000-word limit added to it (amazon-ergo-1000w) and Kimi K3.1 Pro with the
-study prompt (kimi-k3.1-pro):
-    python scripts/revision_ergo_comparison.py --repo . --models amazon-ergo amazon-ergo-1000w kimi-k3.1-pro \
+prompt, Amazon Ergo with a 1,000-word limit added to it (amazon-ergo-1000w), Kimi K3.1 Pro with the
+study prompt (kimi-k3.1-pro), and MedGemma 2 26B A4B and E4B with the study prompt:
+    python scripts/revision_ergo_comparison.py --repo . \
+        --models amazon-ergo amazon-ergo-1000w kimi-k3.1-pro medgemma-2-26b-a4b medgemma-2-e4b \
         --basic fareez_ergo_metrics.csv fareez_ergo_1000w_metrics.csv fareez_kimi_metrics.csv \
+            fareez_medgemma2_26b_metrics.csv fareez_medgemma2_e4b_metrics.csv \
         --sota fareez_ergo_sota_metrics.csv fareez_ergo_1000w_sota_metrics.csv fareez_kimi_sota_metrics.csv \
+            fareez_medgemma2_26b_sota_metrics.csv fareez_medgemma2_e4b_sota_metrics.csv \
         > rag_models/results/revision/ergo_comparison_output.txt
 """
 import argparse, os

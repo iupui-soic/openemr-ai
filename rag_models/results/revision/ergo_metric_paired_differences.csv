@@ -356,3 +356,326 @@ kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),medgemma-
 kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),llama-4-scout,40,0.022613119333982468,0.009020543238148092,0.03624024622142315,True,30
 kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),amazon-ergo,40,0.0008583493530750274,-0.009834292819723487,0.011185492891818284,False,22
 kimi-k3.1-pro,nli_contra_inputs,NLI contradiction (transcript + chart),amazon-ergo-1000w,40,0.004616180993616581,-0.00829164071008563,0.017533876756206126,False,23
+medgemma-2-26b-a4b,summary_words,Note length (words),qwen3.8-27b,40,-258.8,-297.90125,-219.54750000000004,True,0
+medgemma-2-26b-a4b,summary_words,Note length (words),gpt-oss-120b,40,-336.875,-381.626875,-294.19875,True,0
+medgemma-2-26b-a4b,summary_words,Note length (words),gpt-oss-20b,40,-88.125,-122.15,-52.24937500000001,True,9
+medgemma-2-26b-a4b,summary_words,Note length (words),qwen3-32b,40,-163.25,-202.6275,-125.97187500000004,True,5
+medgemma-2-26b-a4b,summary_words,Note length (words),medgemma-4b,39,101.8974358974359,-30.59166666666667,213.8814102564101,False,33
+medgemma-2-26b-a4b,summary_words,Note length (words),llama-4-scout,40,138.975,109.299375,166.82874999999993,True,36
+medgemma-2-26b-a4b,summary_words,Note length (words),amazon-ergo,40,-713.4,-776.404375,-648.1956250000001,True,0
+medgemma-2-26b-a4b,summary_words,Note length (words),amazon-ergo-1000w,40,-90.85,-113.375625,-67.075,True,5
+medgemma-2-26b-a4b,summary_words,Note length (words),kimi-k3.1-pro,40,-743.425,-802.050625,-681.9237499999999,True,0
+medgemma-2-26b-a4b,bleu,BLEU,qwen3.8-27b,40,-0.00935990214159601,-0.011599343691541824,-0.007107205825148298,True,3
+medgemma-2-26b-a4b,bleu,BLEU,gpt-oss-120b,40,0.0038889808221667333,0.002290252680433792,0.0055562259503823255,True,29
+medgemma-2-26b-a4b,bleu,BLEU,gpt-oss-20b,40,0.006103546068860814,0.004333933483958829,0.00785640279181836,True,35
+medgemma-2-26b-a4b,bleu,BLEU,qwen3-32b,40,-5.9389187911343966e-05,-0.0015995390868991884,0.0014984322552415823,False,19
+medgemma-2-26b-a4b,bleu,BLEU,medgemma-4b,39,0.0042545979648276,0.0006944603604954428,0.007480687491626586,True,33
+medgemma-2-26b-a4b,bleu,BLEU,llama-4-scout,40,0.0013460105472016442,-0.0012577370466921088,0.0038503206045093032,False,28
+medgemma-2-26b-a4b,bleu,BLEU,amazon-ergo,40,-0.008483016265155845,-0.011108385904177617,-0.005755540697509514,True,5
+medgemma-2-26b-a4b,bleu,BLEU,amazon-ergo-1000w,40,0.0033150647089204926,0.001736125129564277,0.0049042610238672945,True,30
+medgemma-2-26b-a4b,bleu,BLEU,kimi-k3.1-pro,40,-0.012318200341746358,-0.014988663991395569,-0.009579486519606278,True,3
+medgemma-2-26b-a4b,rouge_l,ROUGE-L,qwen3.8-27b,40,-0.007057950244944727,-0.01205582729810719,-0.0019328360872708508,True,14
+medgemma-2-26b-a4b,rouge_l,ROUGE-L,gpt-oss-120b,40,0.021015591242070426,0.016413804242040583,0.025467915337004144,True,38
+medgemma-2-26b-a4b,rouge_l,ROUGE-L,gpt-oss-20b,40,0.017630442192373575,0.013114956021249652,0.021970339523292862,True,36
+medgemma-2-26b-a4b,rouge_l,ROUGE-L,qwen3-32b,40,0.006504017338138518,0.0017535008747729688,0.010964621919504246,True,30
+medgemma-2-26b-a4b,rouge_l,ROUGE-L,medgemma-4b,39,-0.009908485792816713,-0.02284216000172992,0.0034027531724068402,False,18
+medgemma-2-26b-a4b,rouge_l,ROUGE-L,llama-4-scout,40,-0.01144441642936376,-0.018016146348093967,-0.004705682522254766,True,8
+medgemma-2-26b-a4b,rouge_l,ROUGE-L,amazon-ergo,40,-0.0035975271663798657,-0.009396067077879149,0.002393966841935496,False,19
+medgemma-2-26b-a4b,rouge_l,ROUGE-L,amazon-ergo-1000w,40,-0.0018827175598056622,-0.006255555663337683,0.0025432132150118485,False,18
+medgemma-2-26b-a4b,rouge_l,ROUGE-L,kimi-k3.1-pro,40,-0.006535385421325179,-0.011524064957547242,-0.0016800590753557804,True,14
+medgemma-2-26b-a4b,sbert_similarity,"SBERT (default, 256 tokens)",qwen3.8-27b,40,0.04858350902795792,0.029142333921045066,0.06900859743356705,True,29
+medgemma-2-26b-a4b,sbert_similarity,"SBERT (default, 256 tokens)",gpt-oss-120b,40,0.04186035841703416,0.023361705951392666,0.061011417061090464,True,30
+medgemma-2-26b-a4b,sbert_similarity,"SBERT (default, 256 tokens)",gpt-oss-20b,40,0.023695156723260894,0.0004525914415717209,0.04771763587370516,True,25
+medgemma-2-26b-a4b,sbert_similarity,"SBERT (default, 256 tokens)",qwen3-32b,40,0.062169605493545554,0.028519668197259318,0.09665665834210811,True,27
+medgemma-2-26b-a4b,sbert_similarity,"SBERT (default, 256 tokens)",medgemma-4b,39,0.044330220191906675,0.02154519855976105,0.06772402102748552,True,27
+medgemma-2-26b-a4b,sbert_similarity,"SBERT (default, 256 tokens)",llama-4-scout,40,0.019253264367580413,0.0016138762421905994,0.03778689369559288,True,27
+medgemma-2-26b-a4b,sbert_similarity,"SBERT (default, 256 tokens)",amazon-ergo,40,0.057219173014163974,0.037209129780530925,0.07754902457818388,True,34
+medgemma-2-26b-a4b,sbert_similarity,"SBERT (default, 256 tokens)",amazon-ergo-1000w,40,0.045950884371995925,0.02664584631100297,0.06435126710683106,True,29
+medgemma-2-26b-a4b,sbert_similarity,"SBERT (default, 256 tokens)",kimi-k3.1-pro,40,0.026191396266222,0.007688136212527752,0.045198581721633636,True,28
+medgemma-2-26b-a4b,bert_f1,"BERTScore F1 (default, 510 tokens)",qwen3.8-27b,40,-0.0005226671695709228,-0.002228434979915619,0.0012407378852367376,False,19
+medgemma-2-26b-a4b,bert_f1,"BERTScore F1 (default, 510 tokens)",gpt-oss-120b,40,0.0032792001962661742,0.0017530446872115134,0.004898789860308169,True,29
+medgemma-2-26b-a4b,bert_f1,"BERTScore F1 (default, 510 tokens)",gpt-oss-20b,40,0.0034734651446342467,0.0017036214098334313,0.005343267396092414,True,28
+medgemma-2-26b-a4b,bert_f1,"BERTScore F1 (default, 510 tokens)",qwen3-32b,40,-1.8143653869628905e-05,-0.0017652781307697296,0.0018000910431146618,False,17
+medgemma-2-26b-a4b,bert_f1,"BERTScore F1 (default, 510 tokens)",medgemma-4b,39,0.0009457973333505484,-0.0025770593530092486,0.00494610411234391,False,18
+medgemma-2-26b-a4b,bert_f1,"BERTScore F1 (default, 510 tokens)",llama-4-scout,40,-0.005041860044002533,-0.006730887070298195,-0.0033093130961060527,True,6
+medgemma-2-26b-a4b,bert_f1,"BERTScore F1 (default, 510 tokens)",amazon-ergo,40,-0.005209428071975708,-0.006749868132174015,-0.003657293468713761,True,6
+medgemma-2-26b-a4b,bert_f1,"BERTScore F1 (default, 510 tokens)",amazon-ergo-1000w,40,0.0038060978055000304,0.002267298698425293,0.005469154007732868,True,28
+medgemma-2-26b-a4b,bert_f1,"BERTScore F1 (default, 510 tokens)",kimi-k3.1-pro,40,-0.0064671248197555545,-0.007985697723925114,-0.004853782951831819,True,4
+medgemma-2-26b-a4b,medcat_entity_recall,MedCAT entity recall,qwen3.8-27b,40,-0.07566352221069325,-0.09381561125063913,-0.05629794090850123,True,3
+medgemma-2-26b-a4b,medcat_entity_recall,MedCAT entity recall,gpt-oss-120b,40,-0.015661311708412264,-0.03423168486835524,0.003666448613790509,False,11
+medgemma-2-26b-a4b,medcat_entity_recall,MedCAT entity recall,gpt-oss-20b,40,0.017051745539583198,0.0030288520319556545,0.03185005422404412,True,24
+medgemma-2-26b-a4b,medcat_entity_recall,MedCAT entity recall,qwen3-32b,40,0.008723859676574294,-0.007754111101812994,0.025200000240549438,False,22
+medgemma-2-26b-a4b,medcat_entity_recall,MedCAT entity recall,medgemma-4b,39,0.10503320490750731,0.07973233218125222,0.1296196941903108,True,35
+medgemma-2-26b-a4b,medcat_entity_recall,MedCAT entity recall,llama-4-scout,40,0.05441009209560036,0.03606930599646184,0.0736131455268468,True,32
+medgemma-2-26b-a4b,medcat_entity_recall,MedCAT entity recall,amazon-ergo,40,-0.13466377787523504,-0.14978285313465695,-0.12001135789897449,True,0
+medgemma-2-26b-a4b,medcat_entity_recall,MedCAT entity recall,amazon-ergo-1000w,40,-0.04704043898663783,-0.06250828833237093,-0.0303643886170799,True,6
+medgemma-2-26b-a4b,medcat_entity_recall,MedCAT entity recall,kimi-k3.1-pro,40,-0.15859556097407834,-0.1704738381831163,-0.1470599935213891,True,0
+medgemma-2-26b-a4b,scispacy_entity_recall,scispaCy entity recall,qwen3.8-27b,40,-0.06125474423993449,-0.07794620764977915,-0.044858394927681046,True,2
+medgemma-2-26b-a4b,scispacy_entity_recall,scispaCy entity recall,gpt-oss-120b,40,0.01415294855239228,-0.00276897200188305,0.031016822250495922,False,20
+medgemma-2-26b-a4b,scispacy_entity_recall,scispaCy entity recall,gpt-oss-20b,40,0.04563435216561869,0.028918823383850916,0.06288304373598774,True,30
+medgemma-2-26b-a4b,scispacy_entity_recall,scispaCy entity recall,qwen3-32b,40,0.02740674950597597,0.010439286204789842,0.04511555622835961,True,24
+medgemma-2-26b-a4b,scispacy_entity_recall,scispaCy entity recall,medgemma-4b,39,0.11527530879027371,0.08765194695795728,0.14172155239290746,True,34
+medgemma-2-26b-a4b,scispacy_entity_recall,scispaCy entity recall,llama-4-scout,40,0.05791603336362318,0.03990384103858592,0.07687357888863912,True,34
+medgemma-2-26b-a4b,scispacy_entity_recall,scispaCy entity recall,amazon-ergo,40,-0.10962393444911926,-0.12259767434030613,-0.09675693707247467,True,0
+medgemma-2-26b-a4b,scispacy_entity_recall,scispaCy entity recall,amazon-ergo-1000w,40,-0.024737427747710698,-0.03814928959818423,-0.010890022725455738,True,10
+medgemma-2-26b-a4b,scispacy_entity_recall,scispaCy entity recall,kimi-k3.1-pro,40,-0.12952480174888878,-0.14397655853451483,-0.11535741203066954,True,0
+medgemma-2-26b-a4b,medcat_entity_precision,MedCAT entity precision,qwen3.8-27b,40,0.045668379900157895,0.03140139385550517,0.05998989980952447,True,35
+medgemma-2-26b-a4b,medcat_entity_precision,MedCAT entity precision,gpt-oss-120b,40,0.11630667854242024,0.10239753155809476,0.13039244542861742,True,40
+medgemma-2-26b-a4b,medcat_entity_precision,MedCAT entity precision,gpt-oss-20b,40,0.07975229326925719,0.06790443779030404,0.09186956657699219,True,40
+medgemma-2-26b-a4b,medcat_entity_precision,MedCAT entity precision,qwen3-32b,40,0.048260079045372474,0.03545751265044287,0.0603776477844862,True,36
+medgemma-2-26b-a4b,medcat_entity_precision,MedCAT entity precision,medgemma-4b,39,-0.09775578438195003,-0.12580509517428518,-0.07027232420653441,True,5
+medgemma-2-26b-a4b,medcat_entity_precision,MedCAT entity precision,llama-4-scout,40,-0.058308609093491004,-0.07531471693271168,-0.040839778683382774,True,6
+medgemma-2-26b-a4b,medcat_entity_precision,MedCAT entity precision,amazon-ergo,40,0.08304398273302237,0.06965422711047221,0.09637816253878095,True,39
+medgemma-2-26b-a4b,medcat_entity_precision,MedCAT entity precision,amazon-ergo-1000w,40,0.032914823434644705,0.01915786699018161,0.04624205984034672,True,29
+medgemma-2-26b-a4b,medcat_entity_precision,MedCAT entity precision,kimi-k3.1-pro,40,0.07848711337844112,0.06585597887237178,0.09081661754198013,True,39
+medgemma-2-26b-a4b,scispacy_entity_precision,scispaCy entity precision,qwen3.8-27b,40,0.04733149232095047,0.03247987682043505,0.06191320326051316,True,33
+medgemma-2-26b-a4b,scispacy_entity_precision,scispaCy entity precision,gpt-oss-120b,40,0.1431824825183114,0.12672051406313864,0.15940310375966898,True,40
+medgemma-2-26b-a4b,scispacy_entity_precision,scispaCy entity precision,gpt-oss-20b,40,0.08930263146306097,0.0736801684365366,0.10512121718913198,True,39
+medgemma-2-26b-a4b,scispacy_entity_precision,scispaCy entity precision,qwen3-32b,40,0.05285328390388555,0.03652186612839261,0.06972251755870344,True,34
+medgemma-2-26b-a4b,scispacy_entity_precision,scispaCy entity precision,medgemma-4b,39,-0.12317003807490924,-0.15811127638062406,-0.08772079898145985,True,5
+medgemma-2-26b-a4b,scispacy_entity_precision,scispaCy entity precision,llama-4-scout,40,-0.07911240985016428,-0.09821866188495489,-0.060535678113820456,True,5
+medgemma-2-26b-a4b,scispacy_entity_precision,scispaCy entity precision,amazon-ergo,40,0.09436000398560174,0.08115695870062788,0.10778049749331418,True,39
+medgemma-2-26b-a4b,scispacy_entity_precision,scispaCy entity precision,amazon-ergo-1000w,40,0.03855214724985737,0.02476270786498702,0.05246491763396593,True,31
+medgemma-2-26b-a4b,scispacy_entity_precision,scispaCy entity precision,kimi-k3.1-pro,40,0.0855611574819173,0.06987303279889777,0.100384135481489,True,38
+medgemma-2-26b-a4b,bert_f1_full,BERTScore F1 (full text),qwen3.8-27b,40,0.0016507946794078604,0.00011860891897556417,0.0031285976768858238,True,24
+medgemma-2-26b-a4b,bert_f1_full,BERTScore F1 (full text),gpt-oss-120b,40,0.009577627116814983,0.007615664363167884,0.011387451459975221,True,37
+medgemma-2-26b-a4b,bert_f1_full,BERTScore F1 (full text),gpt-oss-20b,40,0.004083907081366303,0.0022691059164839625,0.005912935236367108,True,28
+medgemma-2-26b-a4b,bert_f1_full,BERTScore F1 (full text),qwen3-32b,40,-0.003560059019774764,-0.005428847008909023,-0.0016101555712070713,True,9
+medgemma-2-26b-a4b,bert_f1_full,BERTScore F1 (full text),medgemma-4b,39,0.007054281732960692,0.0011255033389814323,0.014144329245915969,True,23
+medgemma-2-26b-a4b,bert_f1_full,BERTScore F1 (full text),llama-4-scout,40,-0.0037464625851059224,-0.005301506310904453,-0.002185595804299446,True,9
+medgemma-2-26b-a4b,bert_f1_full,BERTScore F1 (full text),amazon-ergo,40,0.0033436555826027448,0.001672515525791733,0.004881230972811988,True,31
+medgemma-2-26b-a4b,bert_f1_full,BERTScore F1 (full text),amazon-ergo-1000w,40,0.005421460900827643,0.003682865917462915,0.00710219567002987,True,33
+medgemma-2-26b-a4b,bert_f1_full,BERTScore F1 (full text),kimi-k3.1-pro,40,0.0010651931376313456,-0.0003781840709053648,0.0023936295007588467,False,26
+medgemma-2-26b-a4b,sbert_full,SBERT (full text),qwen3.8-27b,40,-0.01349467933177948,-0.02236612085253,-0.004654231742024425,True,11
+medgemma-2-26b-a4b,sbert_full,SBERT (full text),gpt-oss-120b,40,-0.008131065964698791,-0.018393453471362592,0.0019499437883496262,False,16
+medgemma-2-26b-a4b,sbert_full,SBERT (full text),gpt-oss-20b,40,-0.012145861983299255,-0.021811215803027154,-0.0013119457289576582,True,11
+medgemma-2-26b-a4b,sbert_full,SBERT (full text),qwen3-32b,40,-0.013359221816062927,-0.023730887547135354,-0.0025584143772721312,True,12
+medgemma-2-26b-a4b,sbert_full,SBERT (full text),medgemma-4b,39,0.06716249577510051,0.036022360775715266,0.1066706061649781,True,34
+medgemma-2-26b-a4b,sbert_full,SBERT (full text),llama-4-scout,40,0.03928801044821739,0.024827184677124026,0.052544350922107685,True,32
+medgemma-2-26b-a4b,sbert_full,SBERT (full text),amazon-ergo,40,0.0068279623985290526,-0.004335348308086395,0.01801292922347784,False,24
+medgemma-2-26b-a4b,sbert_full,SBERT (full text),amazon-ergo-1000w,40,0.010642379522323608,-7.758580148220033e-05,0.021608427874743933,False,23
+medgemma-2-26b-a4b,sbert_full,SBERT (full text),kimi-k3.1-pro,40,-0.01290874183177948,-0.023966514430940153,-0.0019535564631224024,True,13
+medgemma-2-26b-a4b,bge_large_full,BGE-large (full text),qwen3.8-27b,40,-0.01708925813436508,-0.022354045249521733,-0.011647822335362434,True,7
+medgemma-2-26b-a4b,bge_large_full,BGE-large (full text),gpt-oss-120b,40,-0.011820049583911895,-0.017126285545527933,-0.005969830043613911,True,8
+medgemma-2-26b-a4b,bge_large_full,BGE-large (full text),gpt-oss-20b,40,-0.003311958909034729,-0.007757526077330113,0.001368436627089975,False,15
+medgemma-2-26b-a4b,bge_large_full,BGE-large (full text),qwen3-32b,40,-0.00943172127008438,-0.015653913393616676,-0.0026021267101168644,True,8
+medgemma-2-26b-a4b,bge_large_full,BGE-large (full text),medgemma-4b,39,0.015869383628551777,0.006176574528217316,0.026602268218994127,True,25
+medgemma-2-26b-a4b,bge_large_full,BGE-large (full text),llama-4-scout,40,0.01464325338602066,0.008897993974387645,0.020574861317873,True,32
+medgemma-2-26b-a4b,bge_large_full,BGE-large (full text),amazon-ergo,40,-0.022297443449497224,-0.02753534633666277,-0.017171423509716986,True,4
+medgemma-2-26b-a4b,bge_large_full,BGE-large (full text),amazon-ergo-1000w,40,-0.00942532867193222,-0.014860314093530178,-0.004085155464708805,True,13
+medgemma-2-26b-a4b,bge_large_full,BGE-large (full text),kimi-k3.1-pro,40,-0.03125465661287308,-0.03506191309541464,-0.027286886386573322,True,1
+medgemma-2-26b-a4b,pubmedbert_full,S-PubMedBERT (full text),qwen3.8-27b,40,-0.0030111894011497498,-0.004018834233283996,-0.0019412456452846533,True,6
+medgemma-2-26b-a4b,pubmedbert_full,S-PubMedBERT (full text),gpt-oss-120b,40,-0.0011911854147911073,-0.002311549298465252,-9.60807129740716e-05,True,17
+medgemma-2-26b-a4b,pubmedbert_full,S-PubMedBERT (full text),gpt-oss-20b,40,-0.0014314055442810059,-0.0025090888142585755,-0.0003302163258194926,True,13
+medgemma-2-26b-a4b,pubmedbert_full,S-PubMedBERT (full text),qwen3-32b,40,-0.0031389951705932616,-0.004431611336767673,-0.0017858185246586824,True,5
+medgemma-2-26b-a4b,pubmedbert_full,S-PubMedBERT (full text),medgemma-4b,39,0.005463919578454433,0.0019313806524643533,0.00958913515011469,True,26
+medgemma-2-26b-a4b,pubmedbert_full,S-PubMedBERT (full text),llama-4-scout,40,0.0017141133546829223,7.300969213247304e-05,0.0034638641774654387,True,22
+medgemma-2-26b-a4b,pubmedbert_full,S-PubMedBERT (full text),amazon-ergo,40,-0.0011879190802574157,-0.0024045413732528688,5.176626145838153e-06,False,15
+medgemma-2-26b-a4b,pubmedbert_full,S-PubMedBERT (full text),amazon-ergo-1000w,40,0.0011088520288467408,-0.0004358740150928497,0.002641163989901542,False,24
+medgemma-2-26b-a4b,pubmedbert_full,S-PubMedBERT (full text),kimi-k3.1-pro,40,-0.0034379079937934876,-0.004533138386905194,-0.0023752016201615336,True,9
+medgemma-2-26b-a4b,nli_supported_frac_transcript,NLI supported sentences (transcript),qwen3.8-27b,40,-0.021693542483261732,-0.04912228366076528,0.006491342115381422,False,16
+medgemma-2-26b-a4b,nli_supported_frac_transcript,NLI supported sentences (transcript),gpt-oss-120b,40,0.23330604295476806,0.1996153997636751,0.2663576590248626,True,38
+medgemma-2-26b-a4b,nli_supported_frac_transcript,NLI supported sentences (transcript),gpt-oss-20b,40,0.16898697402278048,0.13805751928281454,0.19920846696438443,True,38
+medgemma-2-26b-a4b,nli_supported_frac_transcript,NLI supported sentences (transcript),qwen3-32b,40,0.08451036136553096,0.05048698537068184,0.11871191623898,True,32
+medgemma-2-26b-a4b,nli_supported_frac_transcript,NLI supported sentences (transcript),medgemma-4b,39,-0.10160294879195274,-0.15678136092402503,-0.03836880065418344,True,5
+medgemma-2-26b-a4b,nli_supported_frac_transcript,NLI supported sentences (transcript),llama-4-scout,40,-0.05409367655458288,-0.08715452948620742,-0.021085144073131414,True,12
+medgemma-2-26b-a4b,nli_supported_frac_transcript,NLI supported sentences (transcript),amazon-ergo,40,0.029943277961170883,0.0017264219726991865,0.056194297664297045,True,26
+medgemma-2-26b-a4b,nli_supported_frac_transcript,NLI supported sentences (transcript),amazon-ergo-1000w,40,-0.016855172116528067,-0.047766418470078495,0.014583857986732725,False,17
+medgemma-2-26b-a4b,nli_supported_frac_transcript,NLI supported sentences (transcript),kimi-k3.1-pro,40,-0.004046451232907195,-0.03355203079994911,0.024899823182381747,False,20
+medgemma-2-26b-a4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),qwen3.8-27b,40,0.014904034920820495,-0.010476822781423563,0.04044328301390778,False,23
+medgemma-2-26b-a4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),gpt-oss-120b,40,0.2950691715010788,0.265333779513548,0.3236926466719667,True,40
+medgemma-2-26b-a4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),gpt-oss-20b,40,0.23786652061131988,0.20823076892734252,0.2673532680040902,True,40
+medgemma-2-26b-a4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),qwen3-32b,40,0.14699038976134932,0.11491763024565785,0.178279974923667,True,39
+medgemma-2-26b-a4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),medgemma-4b,39,-0.05460006882497933,-0.10631482050529288,0.006058749661784207,False,11
+medgemma-2-26b-a4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),llama-4-scout,40,-0.031953612995360384,-0.0656091946789909,0.0015437241708611787,False,17
+medgemma-2-26b-a4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),amazon-ergo,40,0.04668867871278738,0.019741133512502538,0.07229153666708604,True,31
+medgemma-2-26b-a4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),amazon-ergo-1000w,40,0.014952575133186014,-0.01904390692146367,0.047585088647064296,False,23
+medgemma-2-26b-a4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),kimi-k3.1-pro,40,0.03533325360216692,0.007070333462596297,0.06186693470030294,True,29
+medgemma-2-26b-a4b,nli_contra_transcript,NLI contradiction (transcript),qwen3.8-27b,40,0.002371044084429741,-0.00817695374134928,0.012877424312755457,False,21
+medgemma-2-26b-a4b,nli_contra_transcript,NLI contradiction (transcript),gpt-oss-120b,40,-0.03503473829478025,-0.05179922340903431,-0.018596631991676993,True,9
+medgemma-2-26b-a4b,nli_contra_transcript,NLI contradiction (transcript),gpt-oss-20b,40,-0.031944529712200166,-0.04528361052274704,-0.019576774919405588,True,9
+medgemma-2-26b-a4b,nli_contra_transcript,NLI contradiction (transcript),qwen3-32b,40,-0.03210693784058094,-0.04909486819989979,-0.016035988740623,True,10
+medgemma-2-26b-a4b,nli_contra_transcript,NLI contradiction (transcript),medgemma-4b,39,-0.008113946383580184,-0.027985210234347063,0.011471467508146389,False,18
+medgemma-2-26b-a4b,nli_contra_transcript,NLI contradiction (transcript),llama-4-scout,40,0.006151518970727921,-0.009724981626495719,0.021428292668424546,False,23
+medgemma-2-26b-a4b,nli_contra_transcript,NLI contradiction (transcript),amazon-ergo,40,-0.0015505360439419746,-0.01369452745653689,0.010330524607561517,False,20
+medgemma-2-26b-a4b,nli_contra_transcript,NLI contradiction (transcript),amazon-ergo-1000w,40,0.0015463260933756828,-0.01240804819855839,0.015522993458434938,False,23
+medgemma-2-26b-a4b,nli_contra_transcript,NLI contradiction (transcript),kimi-k3.1-pro,40,-0.0011156709864735604,-0.01232899238821119,0.010229549645446239,False,19
+medgemma-2-26b-a4b,nli_contra_inputs,NLI contradiction (transcript + chart),qwen3.8-27b,40,-0.010500689782202244,-0.02473099418450147,0.004061119798570868,False,16
+medgemma-2-26b-a4b,nli_contra_inputs,NLI contradiction (transcript + chart),gpt-oss-120b,40,-0.08928084000945091,-0.10816273521631957,-0.06914896867237988,True,5
+medgemma-2-26b-a4b,nli_contra_inputs,NLI contradiction (transcript + chart),gpt-oss-20b,40,-0.06269829459488392,-0.08173604276962579,-0.044357507387176164,True,8
+medgemma-2-26b-a4b,nli_contra_inputs,NLI contradiction (transcript + chart),qwen3-32b,40,-0.01466897763311863,-0.029832527209073305,0.0005219543725251899,False,18
+medgemma-2-26b-a4b,nli_contra_inputs,NLI contradiction (transcript + chart),medgemma-4b,39,-0.018693893956832398,-0.05953729157455457,0.01425691950015531,False,22
+medgemma-2-26b-a4b,nli_contra_inputs,NLI contradiction (transcript + chart),llama-4-scout,40,0.003969151154160499,-0.009543565204367041,0.01762131195515394,False,21
+medgemma-2-26b-a4b,nli_contra_inputs,NLI contradiction (transcript + chart),amazon-ergo,40,-0.01778561882674694,-0.02910389901138842,-0.006875419598072774,True,13
+medgemma-2-26b-a4b,nli_contra_inputs,NLI contradiction (transcript + chart),amazon-ergo-1000w,40,-0.014027787186205388,-0.02817009357269853,0.00015924686100333724,False,17
+medgemma-2-26b-a4b,nli_contra_inputs,NLI contradiction (transcript + chart),kimi-k3.1-pro,40,-0.018643968179821967,-0.03077863309532404,-0.006443648925051102,True,11
+medgemma-2-e4b,summary_words,Note length (words),qwen3.8-27b,40,-285.775,-330.05,-244.99937500000001,True,1
+medgemma-2-e4b,summary_words,Note length (words),gpt-oss-120b,40,-363.85,-414.626875,-311.374375,True,1
+medgemma-2-e4b,summary_words,Note length (words),gpt-oss-20b,40,-115.1,-159.075,-68.64937500000002,True,8
+medgemma-2-e4b,summary_words,Note length (words),qwen3-32b,40,-190.225,-232.17687500000002,-150.575,True,4
+medgemma-2-e4b,summary_words,Note length (words),medgemma-4b,39,75.0,-62.13461538461537,185.97628205128203,False,33
+medgemma-2-e4b,summary_words,Note length (words),llama-4-scout,40,112.0,78.473125,145.85124999999996,True,34
+medgemma-2-e4b,summary_words,Note length (words),amazon-ergo,40,-740.375,-808.126875,-668.1962500000001,True,0
+medgemma-2-e4b,summary_words,Note length (words),amazon-ergo-1000w,40,-117.825,-147.975625,-87.875,True,4
+medgemma-2-e4b,summary_words,Note length (words),kimi-k3.1-pro,40,-770.4,-830.30125,-709.3887500000002,True,0
+medgemma-2-e4b,summary_words,Note length (words),medgemma-2-26b-a4b,40,-26.975,-47.475625,-5.69937500000001,True,12
+medgemma-2-e4b,bleu,BLEU,qwen3.8-27b,40,-0.007002933567164113,-0.009308689098313037,-0.004627757414524078,True,8
+medgemma-2-e4b,bleu,BLEU,gpt-oss-120b,40,0.00624594939659863,0.004480387901462655,0.00797459414466504,True,36
+medgemma-2-e4b,bleu,BLEU,gpt-oss-20b,40,0.00846051464329271,0.006340721310961296,0.010779466657796463,True,36
+medgemma-2-e4b,bleu,BLEU,qwen3-32b,40,0.002297579386520552,0.00023271143286586303,0.004381208797117036,True,25
+medgemma-2-e4b,bleu,BLEU,medgemma-4b,39,0.006626288319318308,0.0028084138936076714,0.010065292697033774,True,33
+medgemma-2-e4b,bleu,BLEU,llama-4-scout,40,0.00370297912163354,0.0012435670492731564,0.006166691180873705,True,28
+medgemma-2-e4b,bleu,BLEU,amazon-ergo,40,-0.00612604769072395,-0.009221231406582073,-0.002946124792005027,True,9
+medgemma-2-e4b,bleu,BLEU,amazon-ergo-1000w,40,0.005672033283352388,0.003485270394110392,0.008131238918802986,True,29
+medgemma-2-e4b,bleu,BLEU,kimi-k3.1-pro,40,-0.009961231767314463,-0.0128581678408094,-0.006975530337944424,True,5
+medgemma-2-e4b,bleu,BLEU,medgemma-2-26b-a4b,40,0.002356968574431896,0.0005296673941635765,0.004345608780658652,True,24
+medgemma-2-e4b,rouge_l,ROUGE-L,qwen3.8-27b,40,0.006906423720341182,0.0005718942795773302,0.013825276721179882,True,24
+medgemma-2-e4b,rouge_l,ROUGE-L,gpt-oss-120b,40,0.034979965207356335,0.028999436143897758,0.04125240755005202,True,39
+medgemma-2-e4b,rouge_l,ROUGE-L,gpt-oss-20b,40,0.03159481615765948,0.02563952057034328,0.03792155848072341,True,38
+medgemma-2-e4b,rouge_l,ROUGE-L,qwen3-32b,40,0.020468391303424427,0.015357933079992345,0.025563632084137703,True,37
+medgemma-2-e4b,rouge_l,ROUGE-L,medgemma-4b,39,0.00510345968353981,-0.007961776020682708,0.017502734024142375,False,23
+medgemma-2-e4b,rouge_l,ROUGE-L,llama-4-scout,40,0.0025199575359221493,-0.003981857390097751,0.008984081810692105,False,23
+medgemma-2-e4b,rouge_l,ROUGE-L,amazon-ergo,40,0.010366846798906043,0.004346236366155894,0.01670999796789149,True,28
+medgemma-2-e4b,rouge_l,ROUGE-L,amazon-ergo-1000w,40,0.012081656405480246,0.00732782256828442,0.01717364365476892,True,32
+medgemma-2-e4b,rouge_l,ROUGE-L,kimi-k3.1-pro,40,0.00742898854396073,0.001839284083243657,0.012942850693695466,True,27
+medgemma-2-e4b,rouge_l,ROUGE-L,medgemma-2-26b-a4b,40,0.013964373965285909,0.009621869799857331,0.018281820974027207,True,36
+medgemma-2-e4b,sbert_similarity,"SBERT (default, 256 tokens)",qwen3.8-27b,40,0.07940980270504952,0.05903329733759165,0.10033451177179813,True,34
+medgemma-2-e4b,sbert_similarity,"SBERT (default, 256 tokens)",gpt-oss-120b,40,0.07268665209412575,0.04721306476742029,0.09562813747674226,True,35
+medgemma-2-e4b,sbert_similarity,"SBERT (default, 256 tokens)",gpt-oss-20b,40,0.054521450400352486,0.027088311146944783,0.08249303085729481,True,27
+medgemma-2-e4b,sbert_similarity,"SBERT (default, 256 tokens)",qwen3-32b,40,0.09299589917063714,0.057761103054508586,0.12806471112184228,True,33
+medgemma-2-e4b,sbert_similarity,"SBERT (default, 256 tokens)",medgemma-4b,39,0.07738237503247383,0.05605405951157596,0.098412845035394,True,37
+medgemma-2-e4b,sbert_similarity,"SBERT (default, 256 tokens)",llama-4-scout,40,0.05007955804467201,0.02721913916990161,0.0705758279561996,True,33
+medgemma-2-e4b,sbert_similarity,"SBERT (default, 256 tokens)",amazon-ergo,40,0.08804546669125557,0.061338905077427626,0.11498767212033272,True,33
+medgemma-2-e4b,sbert_similarity,"SBERT (default, 256 tokens)",amazon-ergo-1000w,40,0.07677717804908753,0.05425307480618358,0.09853006547316909,True,34
+medgemma-2-e4b,sbert_similarity,"SBERT (default, 256 tokens)",kimi-k3.1-pro,40,0.0570176899433136,0.035972563587129115,0.07810164008289573,True,33
+medgemma-2-e4b,sbert_similarity,"SBERT (default, 256 tokens)",medgemma-2-26b-a4b,40,0.0308262936770916,0.006182140354067088,0.0554276001639664,True,28
+medgemma-2-e4b,bert_f1,"BERTScore F1 (default, 510 tokens)",qwen3.8-27b,40,-0.00026678144931793215,-0.002562386505305767,0.0019199967756867373,False,19
+medgemma-2-e4b,bert_f1,"BERTScore F1 (default, 510 tokens)",gpt-oss-120b,40,0.003535085916519165,0.0015598521754145622,0.005411795452237128,True,28
+medgemma-2-e4b,bert_f1,"BERTScore F1 (default, 510 tokens)",gpt-oss-20b,40,0.0037293508648872375,0.00181274451315403,0.0058686393126845355,True,29
+medgemma-2-e4b,bert_f1,"BERTScore F1 (default, 510 tokens)",qwen3-32b,40,0.00023774206638336182,-0.0016899239644408224,0.002213278152048587,False,23
+medgemma-2-e4b,bert_f1,"BERTScore F1 (default, 510 tokens)",medgemma-4b,39,0.0013142090577345628,-0.0025991718738507,0.005681631542169129,False,20
+medgemma-2-e4b,bert_f1,"BERTScore F1 (default, 510 tokens)",llama-4-scout,40,-0.004785974323749542,-0.006895828321576119,-0.0026900183781981475,True,13
+medgemma-2-e4b,bert_f1,"BERTScore F1 (default, 510 tokens)",amazon-ergo,40,-0.004953542351722717,-0.007105818539857864,-0.002901511751115323,True,10
+medgemma-2-e4b,bert_f1,"BERTScore F1 (default, 510 tokens)",amazon-ergo-1000w,40,0.004061983525753021,0.002262610122561455,0.006020692698657512,True,29
+medgemma-2-e4b,bert_f1,"BERTScore F1 (default, 510 tokens)",kimi-k3.1-pro,40,-0.006211239099502564,-0.008299793042242527,-0.004079834185540677,True,7
+medgemma-2-e4b,bert_f1,"BERTScore F1 (default, 510 tokens)",medgemma-2-26b-a4b,40,0.00025588572025299073,-0.0011687147989869117,0.0017185488343238818,False,22
+medgemma-2-e4b,medcat_entity_recall,MedCAT entity recall,qwen3.8-27b,40,-0.06829094640768757,-0.08443416646865472,-0.05227290324648069,True,4
+medgemma-2-e4b,medcat_entity_recall,MedCAT entity recall,gpt-oss-120b,40,-0.008288735905406578,-0.02564266621548726,0.008490364573360687,False,13
+medgemma-2-e4b,medcat_entity_recall,MedCAT entity recall,gpt-oss-20b,40,0.02442432134258888,0.008715686593292447,0.0404047759617745,True,23
+medgemma-2-e4b,medcat_entity_recall,MedCAT entity recall,qwen3-32b,40,0.01609643547957998,0.0013416580979728927,0.030465436833783156,True,26
+medgemma-2-e4b,medcat_entity_recall,MedCAT entity recall,medgemma-4b,39,0.1144145068063717,0.09118010914109266,0.1378176582357793,True,36
+medgemma-2-e4b,medcat_entity_recall,MedCAT entity recall,llama-4-scout,40,0.06178266789860605,0.04763303534676946,0.0751728785196377,True,37
+medgemma-2-e4b,medcat_entity_recall,MedCAT entity recall,amazon-ergo,40,-0.12729120207222935,-0.14132723702851616,-0.11371754616624966,True,0
+medgemma-2-e4b,medcat_entity_recall,MedCAT entity recall,amazon-ergo-1000w,40,-0.03966786318363215,-0.05366653254574258,-0.02534416895610381,True,8
+medgemma-2-e4b,medcat_entity_recall,MedCAT entity recall,kimi-k3.1-pro,40,-0.15122298517107263,-0.16048172578057435,-0.14176411123077176,True,0
+medgemma-2-e4b,medcat_entity_recall,MedCAT entity recall,medgemma-2-26b-a4b,40,0.007372575803005686,-0.003805251551501237,0.01857745752347938,False,24
+medgemma-2-e4b,scispacy_entity_recall,scispaCy entity recall,qwen3.8-27b,40,-0.05652869778457988,-0.07270930914596892,-0.040616282476634284,True,6
+medgemma-2-e4b,scispacy_entity_recall,scispaCy entity recall,gpt-oss-120b,40,0.018878995007746886,0.0025676893715114108,0.03684871750106963,True,23
+medgemma-2-e4b,scispacy_entity_recall,scispaCy entity recall,gpt-oss-20b,40,0.05036039862097329,0.031536323757463354,0.06892546235512141,True,32
+medgemma-2-e4b,scispacy_entity_recall,scispaCy entity recall,qwen3-32b,40,0.032132795961330576,0.013575586819284204,0.050598984380913405,True,28
+medgemma-2-e4b,scispacy_entity_recall,scispaCy entity recall,medgemma-4b,39,0.12291973872117357,0.097679416325741,0.14832797852588492,True,36
+medgemma-2-e4b,scispacy_entity_recall,scispaCy entity recall,llama-4-scout,40,0.06264207981897778,0.04497707440664366,0.07944170360066749,True,35
+medgemma-2-e4b,scispacy_entity_recall,scispaCy entity recall,amazon-ergo,40,-0.10489788799376465,-0.12168669219178051,-0.08896449515266054,True,0
+medgemma-2-e4b,scispacy_entity_recall,scispaCy entity recall,amazon-ergo-1000w,40,-0.02001138129235609,-0.03570932551768372,-0.0038939091244042396,True,8
+medgemma-2-e4b,scispacy_entity_recall,scispaCy entity recall,kimi-k3.1-pro,40,-0.12479875529353417,-0.1396613235570856,-0.10958518524717732,True,0
+medgemma-2-e4b,scispacy_entity_recall,scispaCy entity recall,medgemma-2-26b-a4b,40,0.0047260464553546076,-0.010185094555893295,0.01843257525808386,False,21
+medgemma-2-e4b,medcat_entity_precision,MedCAT entity precision,qwen3.8-27b,40,0.07404719925129608,0.05782284580758212,0.08956976925559457,True,35
+medgemma-2-e4b,medcat_entity_precision,MedCAT entity precision,gpt-oss-120b,40,0.14468549789355842,0.125838262737074,0.1623870969710425,True,40
+medgemma-2-e4b,medcat_entity_precision,MedCAT entity precision,gpt-oss-20b,40,0.10813111262039539,0.09073393625734297,0.12596288119358443,True,40
+medgemma-2-e4b,medcat_entity_precision,MedCAT entity precision,qwen3-32b,40,0.07663889839651065,0.06271698158939097,0.0896856566584052,True,39
+medgemma-2-e4b,medcat_entity_precision,MedCAT entity precision,medgemma-4b,39,-0.06808858166621518,-0.09720727606254881,-0.03893404751951983,True,10
+medgemma-2-e4b,medcat_entity_precision,MedCAT entity precision,llama-4-scout,40,-0.02992978974235281,-0.04787750588804763,-0.012180062820943529,True,12
+medgemma-2-e4b,medcat_entity_precision,MedCAT entity precision,amazon-ergo,40,0.11142280208416055,0.09616448226118922,0.12712561063567984,True,40
+medgemma-2-e4b,medcat_entity_precision,MedCAT entity precision,amazon-ergo-1000w,40,0.061293642785782886,0.04640188764759064,0.07639863683673201,True,37
+medgemma-2-e4b,medcat_entity_precision,MedCAT entity precision,kimi-k3.1-pro,40,0.10686593272957931,0.0928900819346775,0.12057368191998961,True,40
+medgemma-2-e4b,medcat_entity_precision,MedCAT entity precision,medgemma-2-26b-a4b,40,0.028378819351138184,0.016987836647034713,0.03988638376034762,True,31
+medgemma-2-e4b,scispacy_entity_precision,scispaCy entity precision,qwen3.8-27b,40,0.0719305512131155,0.05407749972752492,0.09035870101868963,True,34
+medgemma-2-e4b,scispacy_entity_precision,scispaCy entity precision,gpt-oss-120b,40,0.16778154141047644,0.14702307624156538,0.18886738469391004,True,40
+medgemma-2-e4b,scispacy_entity_precision,scispaCy entity precision,gpt-oss-20b,40,0.11390169035522599,0.09275965829932974,0.13578615234874095,True,40
+medgemma-2-e4b,scispacy_entity_precision,scispaCy entity precision,qwen3-32b,40,0.0774523427960506,0.05949713212506442,0.0954901293536361,True,37
+medgemma-2-e4b,scispacy_entity_precision,scispaCy entity precision,medgemma-4b,39,-0.09629388407593933,-0.13674632459757713,-0.05763345961702879,True,8
+medgemma-2-e4b,scispacy_entity_precision,scispaCy entity precision,llama-4-scout,40,-0.05451335095799925,-0.07826396254992234,-0.03166923230338781,True,9
+medgemma-2-e4b,scispacy_entity_precision,scispaCy entity precision,amazon-ergo,40,0.11895906287776677,0.09893050108000748,0.13798373505618508,True,38
+medgemma-2-e4b,scispacy_entity_precision,scispaCy entity precision,amazon-ergo-1000w,40,0.0631512061420224,0.04601315800791247,0.08165241816491862,True,36
+medgemma-2-e4b,scispacy_entity_precision,scispaCy entity precision,kimi-k3.1-pro,40,0.11016021637408233,0.09138768046537596,0.13004786470804267,True,38
+medgemma-2-e4b,scispacy_entity_precision,scispaCy entity precision,medgemma-2-26b-a4b,40,0.02459905889216503,0.010322807130359274,0.03874144519048451,True,29
+medgemma-2-e4b,bert_f1_full,BERTScore F1 (full text),qwen3.8-27b,40,0.000816789636050419,-0.0014972487393191001,0.0030983233144860393,False,23
+medgemma-2-e4b,bert_f1_full,BERTScore F1 (full text),gpt-oss-120b,40,0.008743622073457542,0.005626225566027819,0.011702802226256045,True,33
+medgemma-2-e4b,bert_f1_full,BERTScore F1 (full text),gpt-oss-20b,40,0.0032499020380088615,0.0004027640626078649,0.006071754980576238,True,25
+medgemma-2-e4b,bert_f1_full,BERTScore F1 (full text),qwen3-32b,40,-0.004394064063132206,-0.006756819150310842,-0.002075239504101173,True,11
+medgemma-2-e4b,bert_f1_full,BERTScore F1 (full text),medgemma-4b,39,0.006334722340381847,0.0004049741700891333,0.013381488443796507,True,25
+medgemma-2-e4b,bert_f1_full,BERTScore F1 (full text),llama-4-scout,40,-0.004580467628463364,-0.006941463456173186,-0.0022198876626004947,True,15
+medgemma-2-e4b,bert_f1_full,BERTScore F1 (full text),amazon-ergo,40,0.0025096505392453033,0.00017349902323792325,0.004779131216359443,True,23
+medgemma-2-e4b,bert_f1_full,BERTScore F1 (full text),amazon-ergo-1000w,40,0.0045874558574702014,0.002092448682560189,0.007015556498729355,True,29
+medgemma-2-e4b,bert_f1_full,BERTScore F1 (full text),kimi-k3.1-pro,40,0.00023118809427390418,-0.002122270925879887,0.002657525302713423,False,18
+medgemma-2-e4b,bert_f1_full,BERTScore F1 (full text),medgemma-2-26b-a4b,40,-0.0008340050433574414,-0.002861907806777592,0.0011699578826500872,False,20
+medgemma-2-e4b,sbert_full,SBERT (full text),qwen3.8-27b,40,-0.018640453368425368,-0.03126471932977438,-0.006229820400476457,True,16
+medgemma-2-e4b,sbert_full,SBERT (full text),gpt-oss-120b,40,-0.013276840001344681,-0.025941655803471804,-0.0013640828989446184,True,19
+medgemma-2-e4b,sbert_full,SBERT (full text),gpt-oss-20b,40,-0.017291636019945145,-0.030476829856634143,-0.0045143929868936535,True,18
+medgemma-2-e4b,sbert_full,SBERT (full text),qwen3-32b,40,-0.018504995852708817,-0.030149646624922755,-0.00700899045914412,True,16
+medgemma-2-e4b,sbert_full,SBERT (full text),medgemma-4b,39,0.0619176882199752,0.03035418865008232,0.09748098630553634,True,30
+medgemma-2-e4b,sbert_full,SBERT (full text),llama-4-scout,40,0.034142236411571505,0.020230269990861416,0.04728467423468828,True,36
+medgemma-2-e4b,sbert_full,SBERT (full text),amazon-ergo,40,0.0016821883618831635,-0.009126505628228187,0.012482349220663307,False,21
+medgemma-2-e4b,sbert_full,SBERT (full text),amazon-ergo-1000w,40,0.005496605485677719,-0.0078221270814538,0.018500801268965,False,20
+medgemma-2-e4b,sbert_full,SBERT (full text),kimi-k3.1-pro,40,-0.01805451586842537,-0.030462792366743086,-0.005750338491052391,True,10
+medgemma-2-e4b,sbert_full,SBERT (full text),medgemma-2-26b-a4b,40,-0.005145774036645889,-0.016692223958671093,0.006302541270852072,False,20
+medgemma-2-e4b,bge_large_full,BGE-large (full text),qwen3.8-27b,40,-0.01658335477113724,-0.022464252784848215,-0.010984986424446107,True,7
+medgemma-2-e4b,bge_large_full,BGE-large (full text),gpt-oss-120b,40,-0.011314146220684052,-0.016006598360836503,-0.006421434916555888,True,6
+medgemma-2-e4b,bge_large_full,BGE-large (full text),gpt-oss-20b,40,-0.002806055545806885,-0.008337439782917499,0.002567833848297587,False,18
+medgemma-2-e4b,bge_large_full,BGE-large (full text),qwen3-32b,40,-0.008925817906856537,-0.014699403457343578,-0.003266962394118313,True,12
+medgemma-2-e4b,bge_large_full,BGE-large (full text),medgemma-4b,39,0.016243818478706557,0.007139184192205087,0.02553612914605018,True,28
+medgemma-2-e4b,bge_large_full,BGE-large (full text),llama-4-scout,40,0.015149156749248504,0.008445804305374623,0.02160828631371259,True,30
+medgemma-2-e4b,bge_large_full,BGE-large (full text),amazon-ergo,40,-0.02179154008626938,-0.02739310059696436,-0.01636437203735113,True,6
+medgemma-2-e4b,bge_large_full,BGE-large (full text),amazon-ergo-1000w,40,-0.008919425308704376,-0.015238457173109055,-0.0027788056805729874,True,14
+medgemma-2-e4b,bge_large_full,BGE-large (full text),kimi-k3.1-pro,40,-0.030748753249645232,-0.03537592753767967,-0.026156132593750953,True,1
+medgemma-2-e4b,bge_large_full,BGE-large (full text),medgemma-2-26b-a4b,40,0.0005059033632278442,-0.00426878035068512,0.0052620309963822345,False,26
+medgemma-2-e4b,pubmedbert_full,S-PubMedBERT (full text),qwen3.8-27b,40,-0.0013112738728523255,-0.0026723209768533705,-3.980174660682779e-05,True,15
+medgemma-2-e4b,pubmedbert_full,S-PubMedBERT (full text),gpt-oss-120b,40,0.0005087301135063172,-0.0010012454539537429,0.0019761183112859725,False,21
+medgemma-2-e4b,pubmedbert_full,S-PubMedBERT (full text),gpt-oss-20b,40,0.0002685099840164185,-0.001332269012928009,0.0019273228570818898,False,21
+medgemma-2-e4b,pubmedbert_full,S-PubMedBERT (full text),qwen3-32b,40,-0.0014390796422958374,-0.0029594447463750836,4.352726042270614e-05,False,13
+medgemma-2-e4b,pubmedbert_full,S-PubMedBERT (full text),medgemma-4b,39,0.007074510439848289,0.0035071972853098162,0.011137102085810442,True,28
+medgemma-2-e4b,pubmedbert_full,S-PubMedBERT (full text),llama-4-scout,40,0.0034140288829803468,0.0016206968575716019,0.0052155513316392895,True,33
+medgemma-2-e4b,pubmedbert_full,S-PubMedBERT (full text),amazon-ergo,40,0.0005119964480400085,-0.0010292504355311394,0.0019271097704768167,False,21
+medgemma-2-e4b,pubmedbert_full,S-PubMedBERT (full text),amazon-ergo-1000w,40,0.002808767557144165,0.0010386676713824271,0.004393942132592198,True,29
+medgemma-2-e4b,pubmedbert_full,S-PubMedBERT (full text),kimi-k3.1-pro,40,-0.0017379924654960632,-0.003198942765593529,-0.0004167249053716667,True,14
+medgemma-2-e4b,pubmedbert_full,S-PubMedBERT (full text),medgemma-2-26b-a4b,40,0.0016999155282974242,0.0006661367788910866,0.002747467905282973,True,28
+medgemma-2-e4b,nli_supported_frac_transcript,NLI supported sentences (transcript),qwen3.8-27b,40,0.020177535695683018,-0.012476079425244502,0.05188738787274492,False,23
+medgemma-2-e4b,nli_supported_frac_transcript,NLI supported sentences (transcript),gpt-oss-120b,40,0.2751771211337128,0.2298284592529095,0.31590526460803325,True,38
+medgemma-2-e4b,nli_supported_frac_transcript,NLI supported sentences (transcript),gpt-oss-20b,40,0.21085805220172524,0.17110344657634788,0.24786698967514323,True,37
+medgemma-2-e4b,nli_supported_frac_transcript,NLI supported sentences (transcript),qwen3-32b,40,0.1263814395444757,0.08284317496208926,0.1653635999670643,True,36
+medgemma-2-e4b,nli_supported_frac_transcript,NLI supported sentences (transcript),medgemma-4b,39,-0.05879464165806507,-0.11874798467272059,0.00457174418469764,False,11
+medgemma-2-e4b,nli_supported_frac_transcript,NLI supported sentences (transcript),llama-4-scout,40,-0.012222598375638131,-0.04522233344330821,0.021020480778738724,False,16
+medgemma-2-e4b,nli_supported_frac_transcript,NLI supported sentences (transcript),amazon-ergo,40,0.07181435614011564,0.03662577188534717,0.10513000467239382,True,29
+medgemma-2-e4b,nli_supported_frac_transcript,NLI supported sentences (transcript),amazon-ergo-1000w,40,0.02501590606241668,-0.01617607398288007,0.06330504860647872,False,27
+medgemma-2-e4b,nli_supported_frac_transcript,NLI supported sentences (transcript),kimi-k3.1-pro,40,0.037824626946037554,0.005037483446081958,0.07025204629195157,True,25
+medgemma-2-e4b,nli_supported_frac_transcript,NLI supported sentences (transcript),medgemma-2-26b-a4b,40,0.04187107817894475,0.010832257095789988,0.07217870584121533,True,30
+medgemma-2-e4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),qwen3.8-27b,40,0.03288885898400773,0.009056285651782986,0.057337052640513614,True,24
+medgemma-2-e4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),gpt-oss-120b,40,0.31305399556426605,0.27580766853674166,0.3466199645348212,True,39
+medgemma-2-e4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),gpt-oss-20b,40,0.2558513446745071,0.22335891043042405,0.28881474612155345,True,39
+medgemma-2-e4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),qwen3-32b,40,0.16497521382453653,0.13001868870335814,0.19970135892788873,True,37
+medgemma-2-e4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),medgemma-4b,39,-0.03625638675253416,-0.0892622523534467,0.022923952875686448,False,14
+medgemma-2-e4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),llama-4-scout,40,-0.013968788932173144,-0.044965480666795385,0.016437763938749003,False,20
+medgemma-2-e4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),amazon-ergo,40,0.06467350277597463,0.038430793551903056,0.09242513781953719,True,34
+medgemma-2-e4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),amazon-ergo-1000w,40,0.03293739919637325,0.0014113806164183316,0.06484276233283144,True,26
+medgemma-2-e4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),kimi-k3.1-pro,40,0.053318077665354166,0.02743473737416204,0.07800232895131061,True,28
+medgemma-2-e4b,nli_supported_frac_inputs,NLI supported sentences (transcript + chart),medgemma-2-26b-a4b,40,0.017984824063187237,-0.00946323879410699,0.04631958241344529,False,22
+medgemma-2-e4b,nli_contra_transcript,NLI contradiction (transcript),qwen3.8-27b,40,0.01089441291987896,-0.0021269185934215786,0.023491037096828222,False,24
+medgemma-2-e4b,nli_contra_transcript,NLI contradiction (transcript),gpt-oss-120b,40,-0.026511369459331035,-0.044750975426286456,-0.008503898656927062,True,10
+medgemma-2-e4b,nli_contra_transcript,NLI contradiction (transcript),gpt-oss-20b,40,-0.023421160876750946,-0.0405750380596146,-0.007082087378948927,True,15
+medgemma-2-e4b,nli_contra_transcript,NLI contradiction (transcript),qwen3-32b,40,-0.02358356900513172,-0.03502287773415447,-0.011769297854043553,True,11
+medgemma-2-e4b,nli_contra_transcript,NLI contradiction (transcript),medgemma-4b,39,-0.0005209511862351344,-0.02193184891858926,0.019978665675108215,False,17
+medgemma-2-e4b,nli_contra_transcript,NLI contradiction (transcript),llama-4-scout,40,0.01467488780617714,3.136399202048816e-05,0.028978536473587137,True,26
+medgemma-2-e4b,nli_contra_transcript,NLI contradiction (transcript),amazon-ergo,40,0.006972832791507244,-0.007264912626706064,0.020234798560850312,False,24
+medgemma-2-e4b,nli_contra_transcript,NLI contradiction (transcript),amazon-ergo-1000w,40,0.010069694928824901,-0.0049903248390182845,0.024468417852185658,False,23
+medgemma-2-e4b,nli_contra_transcript,NLI contradiction (transcript),kimi-k3.1-pro,40,0.007407697848975658,-0.0054167513968423,0.02112044841516762,False,22
+medgemma-2-e4b,nli_contra_transcript,NLI contradiction (transcript),medgemma-2-26b-a4b,40,0.008523368835449218,-0.0048133782111108294,0.021848836918361484,False,22
+medgemma-2-e4b,nli_contra_inputs,NLI contradiction (transcript + chart),qwen3.8-27b,40,0.006426892057061195,-0.01823769008740783,0.03409199364483356,False,19
+medgemma-2-e4b,nli_contra_inputs,NLI contradiction (transcript + chart),gpt-oss-120b,40,-0.07235325817018748,-0.1009223806252703,-0.041127012968063356,True,7
+medgemma-2-e4b,nli_contra_inputs,NLI contradiction (transcript + chart),gpt-oss-20b,40,-0.04577071275562048,-0.0721170591423288,-0.017948693763464703,True,8
+medgemma-2-e4b,nli_contra_inputs,NLI contradiction (transcript + chart),qwen3-32b,40,0.0022586042061448095,-0.021379585228860378,0.02870552689302709,False,14
+medgemma-2-e4b,nli_contra_inputs,NLI contradiction (transcript + chart),medgemma-4b,39,-0.00208285527351575,-0.04680120854710157,0.042373572294719684,False,22
+medgemma-2-e4b,nli_contra_inputs,NLI contradiction (transcript + chart),llama-4-scout,40,0.020896732993423938,-0.001278878510929643,0.04529813643544912,False,23
+medgemma-2-e4b,nli_contra_inputs,NLI contradiction (transcript + chart),amazon-ergo,40,-0.0008580369874835014,-0.02282559919171035,0.024099393319338556,False,17
+medgemma-2-e4b,nli_contra_inputs,NLI contradiction (transcript + chart),amazon-ergo-1000w,40,0.002899794653058052,-0.019792596506886185,0.02676959341391921,False,18
+medgemma-2-e4b,nli_contra_inputs,NLI contradiction (transcript + chart),kimi-k3.1-pro,40,-0.001716386340558529,-0.023772792359814048,0.024164691930636754,False,15
+medgemma-2-e4b,nli_contra_inputs,NLI contradiction (transcript + chart),medgemma-2-26b-a4b,40,0.01692758183926344,-0.003682059277780354,0.04038161946460604,False,20

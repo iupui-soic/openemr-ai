@@ -41,9 +41,9 @@ The six institutional transcripts, extracts and reference notes hold institution
 
 ## LLM Judge
 
-Gemini 4 Neon scored every Fareez note with the fellows' instrument and the same blinded material: the 239 clinician-rated notes of the six models and the 120 notes of the two models the fellows did not rate, Amazon Ergo 1.0 (80 notes) and Kimi K3.1 Pro (40). It was chosen because it was closest to the fellows on a 95-note screening set (advantage probability 0.736, against 0.612 for Claude Opus 5.5 and 0.506 for GPT-6.2 Astra). Over the six rated models its composite follows the fellows' (Spearman rho 0.89 across the model means, 0.52 across the 239 notes).
+Gemini 4 Neon scored every Fareez note with the fellows' instrument and the same blinded material: the 239 clinician-rated notes of the six models and the 200 notes of the four models the fellows did not rate, which are Amazon Ergo 1.0 (80 notes), Kimi K3.1 Pro (40) and MedGemma 2 in its two sizes (40 each). It was chosen because it was closest to the fellows on a 95-note screening set (advantage probability 0.736, against 0.612 for Claude Opus 5.5 and 0.506 for GPT-6.2 Astra). Over the six rated models its composite follows the fellows' (Spearman rho 0.89 across the model means, 0.52 across the 239 notes).
 
-Amazon Ergo 1.0 and Kimi K3.1 Pro (both on Bedrock, which lists the second as Kimi K3.1 Pro - Highspeed) wrote their notes after the fellows had finished. They are the two models here without a clinician rating, so the judge and the automated metrics are their only evaluation.
+Amazon Ergo 1.0 and Kimi K3.1 Pro (both on Bedrock, which lists the second as Kimi K3.1 Pro - Highspeed) wrote their notes after the fellows had finished, and so did MedGemma 2 26B A4B and E4B (`google/medgemma-2-26B-A4B-it` and `google/medgemma-2-E4B-it`), which were run from their weights in bfloat16 with `models/run_fareez_local_weights.py`. These four models have no clinician rating, so the judge and the automated metrics are their only evaluation.
 
 | Model | Words | MedCAT recall | SBERT, full text | Clinician composite | Gemini 4 Neon composite |
 |-------|-------|---------------|------------------|---------------------|-------------------------|
@@ -56,11 +56,14 @@ Amazon Ergo 1.0 and Kimi K3.1 Pro (both on Bedrock, which lists the second as Ki
 | Amazon Ergo 1.0 | 1,382 | 0.548 | 0.631 | not rated | 4.58 |
 | Amazon Ergo 1.0, 1,000-word limit | 759 | 0.460 | 0.627 | not rated | 4.85 |
 | Kimi K3.1 Pro | 1,412 | 0.572 | 0.651 | not rated | 4.66 |
+| MedGemma 2 26B A4B | 668 | 0.413 | 0.638 | not rated | 3.95 |
+| MedGemma 2 E4B | 641 | 0.420 | 0.633 | not rated | 3.59 |
 
-Means over 40 conversations. According to the judge the two unrated models wrote the best notes. Ergo is 0.55 above Qwen3.8 27B (95% CI 0.45 to 0.66) and higher in 39 of 40 conversations, and 0.83 above it with the word limit. Kimi is 0.64 above Qwen3.8 27B (95% CI 0.52 to 0.76) and higher in 36 of 40. With the same prompt the judge does not separate Kimi from Ergo (0.09 higher, 95% CI -0.01 to 0.19). On full-text SBERT, the automated metric closest to the fellows' ratings, neither leads the rated models.
+Means over 40 conversations. According to the judge Ergo and Kimi wrote the best notes. Ergo is 0.55 above Qwen3.8 27B (95% CI 0.45 to 0.66) and higher in 39 of 40 conversations, and 0.83 above it with the word limit. Kimi is 0.64 above Qwen3.8 27B (95% CI 0.52 to 0.76) and higher in 36 of 40. With the same prompt the judge does not separate Kimi from Ergo (0.09 higher, 95% CI -0.01 to 0.19). On full-text SBERT, the automated metric closest to the fellows' ratings, neither leads the rated models. The judge does not separate MedGemma 2 26B A4B from Qwen3.8 27B (0.07 lower, 95% CI -0.21 to 0.06) and puts it 1.50 above MedGemma 4B (95% CI 1.30 to 1.70, higher in 39 of 39). MedGemma 2 E4B is 1.15 above MedGemma 4B (95% CI 0.94 to 1.38, higher in 39 of 39), 0.36 below the 26B (95% CI 0.22 to 0.50) and 0.43 below Qwen3.8 27B (95% CI 0.30 to 0.59). MedCAT recall and full-text SBERT do not separate the two sizes. Both keep more MedCAT terms than MedGemma 4B (0.11 more, 95% CI 0.08 to 0.13 for the 26B and 0.09 to 0.14 for E4B) and fewer than Qwen3.8 27B (0.08 and 0.07 fewer), in notes of 668 and 641 words against 565 and 927.
 
 Quirks to keep in mind:
 
+- **MedGemma 2 was not rated by the fellows either.** It ran at the settings of the rated models (temperature 0.3, no reasoning, 4,096 tokens), and the judge is the only evidence that it writes better notes than MedGemma 4B.
 - **Ergo and Kimi were not rated by the fellows.** Their place rests on one LLM judge and on automated metrics that follow the clinician ratings weakly (full-text SBERT, the closest, has Spearman rho 0.53, and 0.09 once model, conversation and note length are removed).
 - **Different generation settings.** Ergo and Kimi always reason, take no temperature and had a 32,768-token output limit. Kimi reasoned at its default, the highest effort. The rated models ran at temperature 0.3 without reasoning and with 2,048 or 4,096 tokens, except the two GPT-OSS models (temperature 1, medium reasoning effort).
 - **Longer notes.** With the same prompt Ergo wrote 1,382 words and Kimi 1,412, against 529 to 1,005, which accounts for part of their entity recall. Ergo's 1,000-word set had one extra prompt instruction that no other model was given, so that row is not like for like. Kimi was run with the study prompt only, so it compares with the first Ergo row.
