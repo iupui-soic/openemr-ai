@@ -8,6 +8,7 @@ results/prompts/.
     python run_prompt_experiments_41.py --models gpt-oss-20b gpt-oss-120b \
         --modes minimal structured --output-dir results/prompts/rerun
     python run_prompt_experiments_41.py --models qwen3-32b --local-weights     # open weights on local GPUs
+    python run_prompt_experiments_41.py --models medgemma-2-26b-a4b --local-weights --batch-size 1  # as stored
 
 Groq stopped serving Qwen3-32B and Llama 3.3 70B in 2026. --local-weights runs
 a model from its Hugging Face weights instead (LOCAL_WEIGHTS below), in bfloat16

@@ -346,8 +346,12 @@ Gemma 4 cells of these two conditions.
    which refuses a temperature for them. They always reason and had a limit
    of 32,768 output tokens, and no answer was cut. MedGemma 2 26B A4B and
    E4B ran from their bfloat16 weights at temperature 0.1 and top-p 0.95,
-   with no fixed seed and with thinking off (their chat template's default,
-   and the mode of Gemma 4 26B A4B and of the other models of 4B and below).
+   with thinking off (their chat template's default, and the mode of Gemma 4
+   26B A4B and of the other models of 4B and below). E4B's runner sets no
+   seed. The 26B's runner seeds the generator with 0 when it loads the model
+   (`load_local`), so its five trials are successive draws from one run, and
+   its prompt-study standard run, the first draw of its own run, repeats
+   main-table trial 1.
    None of the 1,230 answers of MedGemma 2 26B A4B was cut at the limit of
    4,096 tokens. 18 of them, all under the structured checklist, give the
    verdict on a "VERDICT:" line instead of the "VALID:" line and are scored

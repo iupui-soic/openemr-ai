@@ -13,8 +13,8 @@ X-axis: models grouped by tier (Open-weight Frontier | Hosted reference | Mid-ra
 A cell is correct when the model was correct in at least 3 of its 5 trials, so
 the percentage under each model is its majority-vote accuracy and can differ
 from the mean accuracy over trials. The trial files are read from
-results/multi_trial/, which holds the rerun of 2026-12-06 for the eight models
-of 4B and below.
+results/multi_trial/, which holds the rerun of 2026-12-06 for eight of the models
+of 4B and below, and the MedGemma 2 E4B run.
 
 Colors: colorblind-safe blue (#4575b4) for correct,
         orange (#d73027) for incorrect, with hatching as
