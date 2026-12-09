@@ -1,5 +1,5 @@
 """
-Speech LLM WER Calculator (Qwen3-ASR, Granite Speech, Ishiki ASR)
+Speech LLM WER Calculator (Qwen3-ASR, Granite Speech, Ishiki ASR, MedGemma 2 E4B)
 
 Transcribes with an open-weight speech LLM on Modal (ephemeral) and calculates
 Word Error Rate, in the same three modes as the other scripts in this folder:
@@ -9,6 +9,7 @@ Models (--model):
     qwen3-asr       Qwen/Qwen3-ASR-1.7B-hf             Alibaba, 2026-01, Apache 2.0
     granite-speech  ibm-granite/granite-speech-5.0-2b  IBM, 2026-10, Apache 2.0
     ishiki-asr      ishiki-labs/ishiki-asr-1.0         Ishiki Labs, 2026-11, CC BY 4.0
+    medgemma-2-e4b  google/medgemma-2-E4B-it           Google, 2026-12, Health AI Developer Foundations terms
 
 Every result file has two scores per recording:
     wer       the score of the other scripts in this folder (lower case, punctuation removed)
@@ -67,6 +68,16 @@ MODELS = {
         "batch_audio_s": 1200,
         "batch_max": 12,
     },
+    # Of the MedGemma 2 models only E4B takes audio, as clips of up to 30 s at
+    # 16 kHz (model card). Its pieces are transcribed one at a time, because #13
+    # showed that the padding of a batch can change this model family's output.
+    # It is gated, so make_transcriber gives its containers the Hugging Face token.
+    "medgemma-2-e4b": {
+        "model_id": "google/medgemma-2-E4B-it",
+        "max_chunk_s": 30,
+        "batch_audio_s": 30,
+        "batch_max": 1,
+    },
     # Seven speech models in one checkpoint (13.3 B parameters) with a router that
     # merges their outputs. It cuts long audio at silences itself. The model runs
     # Python code from its repository, so the revision is fixed, and its container
@@ -89,6 +100,14 @@ MODELS = {
 
 GRANITE_PROMPT = "<|audio|>transcribe the speech with proper punctuation and capitalization."
 
+# MedGemma 2 E4B's model card gives no transcription prompt. This one was posted on #14
+# before the run and is used unchanged on every dataset. The card puts the audio after
+# the text.
+MEDGEMMA_PROMPT = (
+    "Transcribe the following audio verbatim in English. "
+    "Output only the transcript, with no speaker labels and no commentary."
+)
+
 # ============================================================================
 # Modal App - Speech LLM Transcription (Ephemeral)
 # ============================================================================
@@ -98,7 +117,7 @@ app = modal.App("speech-llm-transcription")
 # Reference the Kaggle dataset volume (for --kaggle mode)
 kaggle_volume = modal.Volume.from_name("medical-speech-dataset")
 
-speech_llm_image = (
+speech_llm_packages = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("ffmpeg", "libsndfile1")
     .pip_install(
@@ -116,11 +135,17 @@ speech_llm_image = (
         "jiwer",
         "pandas",
     )
-    .add_local_file(
-        os.path.join(os.path.dirname(__file__), "wer_utils.py"),
-        "/root/wer_utils.py",
-    )
 )
+WER_UTILS = os.path.join(os.path.dirname(__file__), "wer_utils.py")
+speech_llm_image = speech_llm_packages.add_local_file(WER_UTILS, "/root/wer_utils.py")
+
+# MedGemma 2 E4B's processor also loads Gemma 4's image and video processors, which need
+# Pillow and torchvision. They go in an image of its own, with torch held at the version
+# installed above, so that the image the other models run in is unchanged.
+medgemma_image = speech_llm_packages.run_commands(
+    "python -c \"import torch; print('torch==' + torch.__version__.split('+')[0])\" > /tmp/torch.txt"
+    " && pip install -c /tmp/torch.txt pillow torchvision"
+).add_local_file(WER_UTILS, "/root/wer_utils.py")
 
 # The Ishiki weights (24.8 GiB) are downloaded while the image is built, because
 # the container that runs the model has no network access.
@@ -284,14 +309,9 @@ def plan_batches(lengths: list[int], sample_rate: int, batch_audio_s: float, bat
     return batches
 
 
-@app.cls(
-    image=speech_llm_image,
-    gpu="A10G",
-    timeout=3600,
-    volumes={"/data": kaggle_volume},
-)
-class SpeechLLM:
-    """One of the models in MODELS, chosen by model_key."""
+class SpeechLLMBase:
+    """One of the models in MODELS, chosen by model_key. SpeechLLM and MedGemmaSpeechLLM
+    below run it, each in its own image."""
 
     model_key: str = modal.parameter()
 
@@ -304,7 +324,7 @@ class SpeechLLM:
         model_id = self.config["model_id"]
         print(f"Loading {model_id}...")
         self.processor = AutoProcessor.from_pretrained(model_id)
-        if self.model_key == "qwen3-asr":
+        if self.model_key in ("qwen3-asr", "medgemma-2-e4b"):
             from transformers import AutoModelForMultimodalLM
 
             self.model = AutoModelForMultimodalLM.from_pretrained(
@@ -369,6 +389,32 @@ class SpeechLLM:
                 for wav_path in wav_paths:
                     if os.path.exists(wav_path):
                         os.unlink(wav_path)
+
+        if self.model_key == "medgemma-2-e4b":
+            conversations = [
+                [{"role": "user", "content": [
+                    {"type": "text", "text": MEDGEMMA_PROMPT},
+                    {"type": "audio", "audio": piece},
+                ]}]
+                for piece in pieces
+            ]
+            # Thinking off and greedy decoding, both set explicitly: the card recommends
+            # sampling at temperature 1.0, and the other models here decode greedily.
+            inputs = self.processor.apply_chat_template(
+                conversations, tokenize=True, return_dict=True, return_tensors="pt",
+                add_generation_prompt=True, padding=True, enable_thinking=False,
+            ).to(self.model.device, self.model.dtype)
+            with torch.inference_mode():
+                output_ids = self.model.generate(
+                    **inputs, max_new_tokens=max_new_tokens, do_sample=False
+                )
+            generated = output_ids[:, inputs["input_ids"].shape[1]:]
+            texts = self.processor.batch_decode(generated, skip_special_tokens=True)
+            # The one rule applied to E4B's output, named in the README: each run of whitespace,
+            # line breaks included, becomes one space. The basic score in wer_utils.py splits
+            # words at spaces, so a line break alone between two words would join them. No text
+            # is removed.
+            return [" ".join(t.split()) for t in texts]
 
         # granite-speech
         tokenizer = self.processor.tokenizer
@@ -463,6 +509,30 @@ class SpeechLLM:
 
 
 @app.cls(
+    image=speech_llm_image,
+    gpu="A10G",
+    timeout=3600,
+    volumes={"/data": kaggle_volume},
+)
+class SpeechLLM(SpeechLLMBase):
+    """Qwen3-ASR and Granite Speech."""
+
+    model_key: str = modal.parameter()
+
+
+@app.cls(
+    image=medgemma_image,
+    gpu="A10G",
+    timeout=3600,
+    volumes={"/data": kaggle_volume},
+)
+class MedGemmaSpeechLLM(SpeechLLMBase):
+    """MedGemma 2 E4B, in the image with Pillow and torchvision."""
+
+    model_key: str = modal.parameter()
+
+
+@app.cls(
     image=ishiki_image,
     gpu="L40S",
     timeout=3600,
@@ -554,6 +624,12 @@ def make_transcriber(model_key: str):
     """The Modal class instance that runs the model. Call inside app.run()."""
     if model_key == "ishiki-asr":
         return IshikiASR()
+    if model_key == "medgemma-2-e4b":
+        # The one gated model: its containers get the Hugging Face token from the Modal
+        # secret "huggingface", as MedASR's do (ASR_HF_SECRET names another one). It is
+        # attached here rather than on the class, so the other models need no such secret.
+        hf_secret = modal.Secret.from_name(os.environ.get("ASR_HF_SECRET", "huggingface"))
+        return MedGemmaSpeechLLM.with_options(secrets=[hf_secret])(model_key=model_key)
     return SpeechLLM(model_key=model_key)
 
 

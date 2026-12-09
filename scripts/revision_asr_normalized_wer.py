@@ -1,9 +1,9 @@
 """
-Normalized WER for all 11 ASR models on PriMock57 and Fareez, with paired bootstrap intervals.
+Normalized WER for all 12 ASR models on PriMock57 and Fareez, with paired bootstrap intervals.
 
 The main ASR table removes only case and punctuation before scoring. That counts "I've" against
 "i have" and "three" against "3" as errors, so a model that writes numbers as digits or expands
-contractions is penalised for formatting. Only the three models run by speech_llm_wer.py had a
+contractions is penalised for formatting. Only the four models run by speech_llm_wer.py had a
 normalized score (column wer_norm). This script gives every model one, from the stored reference
 and hypothesis text, so no audio is transcribed again.
 
@@ -17,7 +17,7 @@ text-encoding errors (RES0002, RES0054) are left out, as in revision_asr_fareez_
 
 The institutional and Kaggle result files of the WER workflow hold scores only, with no text
 (except kaggle-results-parakeet-tdt-06b-v2.csv), so they are not rescored here. Their normalized
-scores in the README are the means of the wer_norm column that each of the 11 models stores at run time.
+scores in the README are the means of the wer_norm column that each model stores at run time.
 
 Models are compared with a paired bootstrap over the files that both models of a pair completed
 (10,000 resamples of files). A difference is marked significant when its 95% interval excludes zero.
@@ -57,7 +57,12 @@ NAMES = {
     "whisper-turbo": "Whisper Large v3 Turbo",
     "ishiki-asr": "Ishiki ASR 1.0",
     "medasr": "MedASR",
+    "medgemma-2-e4b": "MedGemma 2 E4B",
 }
+# Models added after the first eleven. Their intervals, and those of the pairs they are in,
+# draw from generators of their own, so that the first eleven models' intervals and pairwise
+# resamples stay as they were.
+ADDED_LATER = {"medgemma-2-e4b"}
 DATASETS = {"primock57": "PriMock57", "fareez": "Fareez OSCE"}
 CORRUPT = {"RES0002", "RES0054"}
 PUNCT = {i: None for i in range(sys.maxunicode + 1) if unicodedata.category(chr(i)).startswith("P")}
@@ -149,6 +154,8 @@ def main():
     # A second generator for the BCa intervals, so that the percentile intervals and the
     # pairwise resamples draw the same numbers as before those intervals were added.
     rng_bca = np.random.default_rng(a.seed + 1)
+    rng_later = np.random.default_rng(a.seed + 2)
+    rng_later_bca = np.random.default_rng(a.seed + 3)
     pd.set_option("display.width", 250)
 
     per_file, summary, pairwise = [], [], []
@@ -170,7 +177,7 @@ def main():
               f"{len(in_common)} models (left out of the common subset: "
               f"{', '.join(NAMES[k] for k in NAMES if k not in in_common) or 'none'})\n{'=' * 110}")
 
-        # Check against the scores that speech_llm_wer.py stored for its three models. The basic
+        # Check against the scores that speech_llm_wer.py stored for its four models. The basic
         # WER reproduces the stored value exactly on every file. The normalized WER differs by a
         # fraction of a point on some files, because the normalizer's word lists differ between
         # versions of whisper-normalizer (1.0.1 here). Every model in this script goes through
@@ -187,8 +194,9 @@ def main():
         for k in NAMES:
             s = scores[k]
             x = s.wer_norm.to_numpy(dtype=float)
-            lo, hi = bootstrap_mean_ci(x, rng, a.resamples)
-            bca_lo, bca_hi = bca_mean_ci(x, rng_bca, a.resamples)
+            g, g_bca = (rng_later, rng_later_bca) if k in ADDED_LATER else (rng, rng_bca)
+            lo, hi = bootstrap_mean_ci(x, g, a.resamples)
+            bca_lo, bca_hi = bca_mean_ci(x, g_bca, a.resamples)
             summary.append(dict(
                 dataset=ds, key=k, model=NAMES[k], files=len(s),
                 wer_basic=round(100 * s.wer_basic.mean(), 2),
@@ -207,10 +215,11 @@ def main():
         for ka, kb in itertools.combinations(NAMES, 2):
             both = norm_w[[ka, kb]].dropna()
             d = (both[ka] - both[kb]).to_numpy(dtype=float)
-            idx = rng.integers(0, len(d), size=(a.resamples, len(d)))
+            g, g_bca = (rng_later, rng_later_bca) if ADDED_LATER & {ka, kb} else (rng, rng_bca)
+            idx = g.integers(0, len(d), size=(a.resamples, len(d)))
             boot = d[idx].mean(axis=1)
             lo, hi = np.percentile(boot, [2.5, 97.5])
-            bca_lo, bca_hi = bca_mean_ci(d, rng_bca, a.resamples)
+            bca_lo, bca_hi = bca_mean_ci(d, g_bca, a.resamples)
             # Two-sided bootstrap P value from the same resamples: twice the smaller share of
             # resampled mean differences on either side of zero.
             p = min(1.0, 2 * min((np.sum(boot <= 0) + 1) / (len(boot) + 1),
@@ -222,7 +231,7 @@ def main():
                                  significant=bool(lo > 0 or hi < 0),
                                  significant_bca=bool(bca_lo > 0 or bca_hi < 0), p_boot=p))
 
-        # Holm adjustment over the 55 pairs of this dataset.
+        # Holm adjustment over the 66 pairs of this dataset.
         rows = [r for r in pairwise if r["dataset"] == ds]
         for r, q in zip(rows, holm([r["p_boot"] for r in rows])):
             r["p_holm"] = round(float(q), 4)

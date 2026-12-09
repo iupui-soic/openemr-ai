@@ -11,6 +11,10 @@ on:
         description: 'Run Kaggle dataset evaluation'
         type: boolean
         default: true
+      model:
+        description: 'Run only this model, by its job name without "evaluate-" (such as medgemma-2-e4b); empty runs them all'
+        type: string
+        default: ''
 
 #      setup_volume:
 #        description: 'Setup Modal volume (only needed once)'
@@ -156,6 +160,7 @@ jobs:
 
   evaluate-whisper-turbo:
     needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'whisper-turbo'
     runs-on: ubuntu-latest
     outputs:
       ran: ${{ steps.check.outputs.ran }}
@@ -250,6 +255,7 @@ jobs:
 
   evaluate-whisper-v3:
     needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'whisper-v3'
     runs-on: ubuntu-latest
     outputs:
       ran: ${{ steps.check.outputs.ran }}
@@ -340,6 +346,7 @@ jobs:
 
   evaluate-canary:
     needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'canary'
     runs-on: ubuntu-latest
     outputs:
       ran: ${{ steps.check.outputs.ran }}
@@ -430,6 +437,7 @@ jobs:
 
   evaluate-groq:
     needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'groq'
     runs-on: ubuntu-latest
     outputs:
       ran: ${{ steps.check.outputs.ran }}
@@ -519,6 +527,7 @@ jobs:
 
   evaluate-parakeet:
     needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'parakeet'
     runs-on: ubuntu-latest
     outputs:
       ran: ${{ steps.check.outputs.ran }}
@@ -609,6 +618,7 @@ jobs:
 
   evaluate-medasr:
     needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'medasr'
     runs-on: ubuntu-latest
     outputs:
       ran: ${{ steps.check.outputs.ran }}
@@ -711,6 +721,7 @@ jobs:
   # Open-weight speech LLMs added in 2026-11. Both run from speech_llm_wer.py.
   evaluate-qwen3-asr:
     needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'qwen3-asr'
     runs-on: ubuntu-latest
     outputs:
       ran: ${{ steps.check.outputs.ran }}
@@ -801,6 +812,7 @@ jobs:
 
   evaluate-granite-speech:
     needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'granite-speech'
     runs-on: ubuntu-latest
     outputs:
       ran: ${{ steps.check.outputs.ran }}
@@ -891,6 +903,7 @@ jobs:
 
   evaluate-ishiki-asr:
     needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'ishiki-asr'
     runs-on: ubuntu-latest
     outputs:
       ran: ${{ steps.check.outputs.ran }}
@@ -981,6 +994,7 @@ jobs:
 
   evaluate-voxtral-mini:
     needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'voxtral-mini'
     runs-on: ubuntu-latest
     outputs:
       ran: ${{ steps.check.outputs.ran }}
@@ -1069,6 +1083,108 @@ jobs:
           path: openemr_whisper_wer/kaggle-results-voxtral-mini.csv
           retention-days: 90
 
+  evaluate-medgemma-2-e4b:
+    needs: detect-changes
+    if: github.event.inputs.model == '' || github.event.inputs.model == 'medgemma-2-e4b'
+    runs-on: ubuntu-latest
+    outputs:
+      ran: ${{ steps.check.outputs.ran }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check cache for previous results
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: openemr_whisper_wer/results-medgemma-2-e4b.csv
+          key: wer-medgemma-2-e4b-${{ needs.detect-changes.outputs.speechllm_hash }}-${{ needs.detect-changes.outputs.utils_hash }}
+
+      - name: Check cache for Kaggle results
+        id: kaggle-cache
+        uses: actions/cache@v4
+        with:
+          path: openemr_whisper_wer/kaggle-results-medgemma-2-e4b.csv
+          key: kaggle-medgemma-2-e4b-${{ needs.detect-changes.outputs.speechllm_hash }}-${{ needs.detect-changes.outputs.utils_hash }}
+
+      - name: Determine if evaluation needed
+        id: check
+        run: |
+          if [ "${{ github.event.inputs.force_all }}" == "true" ]; then
+            echo "ran=true" >> $GITHUB_OUTPUT
+          elif [ "${{ steps.cache.outputs.cache-hit }}" == "true" ]; then
+            echo "ran=false" >> $GITHUB_OUTPUT
+          else
+            echo "ran=true" >> $GITHUB_OUTPUT
+          fi
+
+          # Kaggle evaluation check (run by default on push, or when explicitly enabled)
+          if [ "${{ github.event.inputs.force_all }}" == "true" ]; then
+            echo "kaggle_run=true" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.inputs.run_kaggle }}" == "false" ]; then
+            echo "kaggle_run=false" >> $GITHUB_OUTPUT
+            echo "Kaggle evaluation disabled"
+          elif [ "${{ steps.kaggle-cache.outputs.cache-hit }}" == "true" ]; then
+            echo "kaggle_run=false" >> $GITHUB_OUTPUT
+            echo "Using cached Kaggle results"
+          else
+            echo "kaggle_run=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Set up Python
+        if: steps.check.outputs.ran == 'true' || steps.check.outputs.kaggle_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        if: steps.check.outputs.ran == 'true' || steps.check.outputs.kaggle_run == 'true'
+        run: pip install -r openemr_whisper_wer/requirements.txt
+
+      - name: Setup HuggingFace secret
+        if: steps.check.outputs.ran == 'true' || steps.check.outputs.kaggle_run == 'true'
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          modal token set --token-id $MODAL_TOKEN_ID --token-secret $MODAL_TOKEN_SECRET
+          modal secret create huggingface HF_TOKEN="$HF_TOKEN" 2>/dev/null || \
+          modal secret create huggingface HF_TOKEN="$HF_TOKEN" --force
+
+      - name: Run WER evaluation
+        if: steps.check.outputs.ran == 'true'
+        env:
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          cd openemr_whisper_wer
+          python speech_llm_wer.py --model medgemma-2-e4b --output results-medgemma-2-e4b.csv
+
+      - name: Run Kaggle evaluation
+        if: steps.check.outputs.kaggle_run == 'true'
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          cd openemr_whisper_wer
+          python speech_llm_wer.py --model medgemma-2-e4b --kaggle --output-dir .
+
+      - name: Upload results artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-medgemma-2-e4b
+          path: openemr_whisper_wer/results-medgemma-2-e4b.csv
+          retention-days: 90
+
+      - name: Upload Kaggle results artifact
+        if: steps.check.outputs.kaggle_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-results-medgemma-2-e4b
+          path: openemr_whisper_wer/kaggle-results-medgemma-2-e4b.csv
+          retention-days: 90
+
   # ============================================
   # Comparison table generation
   # ============================================
@@ -1086,6 +1202,7 @@ jobs:
       - evaluate-granite-speech
       - evaluate-ishiki-asr
       - evaluate-voxtral-mini
+      - evaluate-medgemma-2-e4b
     if: always()
     runs-on: ubuntu-latest
     permissions:
@@ -1141,6 +1258,7 @@ jobs:
               ('granite-speech-5.0-2b', 'results-granite-speech'),
               ('ishiki-asr-1.0', 'results-ishiki-asr'),
               ('voxtral-mini-3b', 'results-voxtral-mini'),
+              ('medgemma-2-e4b', 'results-medgemma-2-e4b'),
           ]
 
           # Kaggle dataset models
@@ -1155,6 +1273,7 @@ jobs:
               ('granite-speech', 'kaggle-results-granite-speech'),
               ('ishiki-asr', 'kaggle-results-ishiki-asr'),
               ('voxtral-mini', 'kaggle-results-voxtral-mini'),
+              ('medgemma-2-e4b', 'kaggle-results-medgemma-2-e4b'),
           ]
 
           def process_results(models, prefix="artifacts"):
@@ -1384,6 +1503,7 @@ jobs:
               'results-granite-speech': 'institutional-granite-speech.csv',
               'results-ishiki-asr': 'institutional-ishiki-asr.csv',
               'results-voxtral-mini': 'institutional-voxtral-mini.csv',
+              'results-medgemma-2-e4b': 'institutional-medgemma-2-e4b.csv',
               'kaggle-results-whisper-turbo': 'kaggle-whisper-turbo.csv',
               'kaggle-results-whisper-v3': 'kaggle-whisper-v3.csv',
               'kaggle-results-canary': 'kaggle-canary.csv',
@@ -1394,6 +1514,7 @@ jobs:
               'kaggle-results-granite-speech': 'kaggle-granite-speech.csv',
               'kaggle-results-ishiki-asr': 'kaggle-ishiki-asr.csv',
               'kaggle-results-voxtral-mini': 'kaggle-voxtral-mini.csv',
+              'kaggle-results-medgemma-2-e4b': 'kaggle-medgemma-2-e4b.csv',
           }
 
           for artifact, target in files.items():
