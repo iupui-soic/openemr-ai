@@ -18,7 +18,7 @@ Artificial Intelligence tooling for OpenEMR. This branch holds the research expe
 
 ## Ambient listening: ASR Model Evaluation (Word Error Rate)
 
-Twelve ASR models evaluated on four clinical speech datasets (MedGemma 2 E4B on two so far). The main metric is WER after text normalization, with confidence intervals and pairwise tests on the two datasets whose transcripts are stored (PriMock57 and Fareez OSCE). Run commands, per-model settings and the WER with only case and punctuation removed, which also covers Whisper Edge, are in [`openemr_whisper_wer/README.md`](openemr_whisper_wer/README.md); per-file CSVs live in `openemr_whisper_wer/results/`.
+Twelve ASR models evaluated on four clinical speech datasets. The main metric is WER after text normalization, with confidence intervals and pairwise tests on the two datasets whose transcripts are stored (PriMock57 and Fareez OSCE). Run commands, per-model settings and the WER with only case and punctuation removed, which also covers Whisper Edge, are in [`openemr_whisper_wer/README.md`](openemr_whisper_wer/README.md); per-file CSVs live in `openemr_whisper_wer/results/`.
 
 ### WER (%) after text normalization
 
@@ -36,12 +36,12 @@ Whisper `EnglishTextNormalizer` applied identically to every reference and trans
 | Granite Speech 5.0 2B | 5.97 | 13.59 | 15.14 | 14.23–16.09 | 10.86 | 10.60–11.11 |
 | Voxtral Mini 3B | **4.80** | 14.75 | 15.83 † | 13.73–18.58 | 10.15 | 9.89–10.42 |
 | Canary 1B-v2 | 6.40 | 14.89 | 17.30 | 15.84–19.02 | 12.49 | 11.98–13.05 |
-| MedGemma 2 E4B ‡ | Not run | Not run | 17.90 | 16.61–19.28 | 13.13 | 12.69–13.62 |
+| MedGemma 2 E4B ‡ | 6.41 | 23.86 | 17.90 | 16.61–19.28 | 13.13 | 12.69–13.62 |
 | MedASR | 38.58 | 38.07 | 65.98 | 62.99–68.91 | 41.56 | 39.72–43.41 |
 
 - § One Fareez recording (`MSK0008`) loops (`333.1%` WER; median across 270 files is `8.84%`, BCa CI `8.96–15.83%`).
 - † Two PriMock57 recordings make Voxtral loop. Normalization removes most of the repeated text (worst file `63.2%`, median `14.64%`; other 55 files average `14.11%`), so this table understates that failure: with only case and punctuation removed the two files score `300.6%` and `126.9%`.
-- ‡ MedGemma 2 E4B has not been run on Institutional or Kaggle yet; the `evaluate-medgemma-2-e4b` job of the WER workflow runs both. No file is above 100% WER (median `17.43%` and `12.55%`). On Fareez it writes a stray `ate]` 297 times in 151 transcripts, and in `MSK0009`, `MSK0020` and `RES0087` the normalizer drops the text between a stray `[` and the next `]` as a bracketed note: with that text kept, the worst file, `MSK0020`, scores `13.0%` instead of `38.2%`, and the Fareez mean would be `12.93%`.
+- ‡ One Kaggle clip loops (`845.8%` WER; median across 385 clips is `12.50%`, other 384 clips average `21.72%`). On Fareez, in `MSK0009`, `MSK0020` and `RES0087` the normalizer drops the text between a stray `[` and the next `]` as a bracketed note (with that text kept the Fareez mean is `12.93%`).
 - **Why normalized:** number format, contractions and fillers are not recognition errors. With only case and punctuation removed the order follows each model's output style: Ishiki ASR 1.0, which writes `"3"` and `"i have"`, is 11th of 12 on Fareez there and 1st here. That table is in [`openemr_whisper_wer/README.md`](openemr_whisper_wer/README.md#wer--with-case-and-punctuation-removed).
 
 ### Speed, GPU memory, and marginal cost

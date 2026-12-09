@@ -17,14 +17,14 @@ Bold = lowest in column.
 | Groq Whisper v3 Turbo | Groq API | 8.48 | 14.34 | 18.87 | 13.61 |
 | Whisper Large v3 Turbo (OpenAI) | RTX 6000 Ada / A100 / A10G | 8.48 | 14.35 | 18.69 | 13.39 |
 | Canary 1B-v2 (NVIDIA) | A10G | 8.58 | 15.07 | 21.54 | 15.25 |
+| MedGemma 2 E4B (Google) § | A10G / RTX 6000 Ada | 9.32 | 24.54 | 19.87 | 19.05 |
 | Whisper Edge | Not recorded | 9.93 | 35.01 | Not run | Not run |
 | Ishiki ASR 1.0 (Ishiki Labs) ‡ | L40S | 15.06 | **10.98** | 22.17 | 20.83 |
 | MedASR (Google) | A10G | 43.94 | 39.26 | 64.59 | 43.94 |
-| MedGemma 2 E4B (Google) § | A10G | Not run | Not run | 19.87 | 19.05 |
 
 - † Two PriMock57 recordings loop (300.6% and 126.9%). On the other 55 recordings Voxtral averages 18.79% (median over all 57: 19.35%).
 - ‡ Ishiki ASR 1.0 returns text that is already normalized ("i have", "3"), and each such rewrite counts as an error here.
-- § MedGemma 2 E4B has not been run on Institutional or Kaggle yet; the `evaluate-medgemma-2-e4b` workflow job runs both. Its pieces of at most 30 s are transcribed one at a time, and each run of whitespace in its output, line breaks included, is stored as one space. It repeats a word or short phrase 35 to 331 times in a row on 4 PriMock57 and 4 Fareez recordings, and on Fareez it also writes a stray "ate]" (151 transcripts), placeholders such as "[PatientName]" and dictation words such as "{period}", each an error here; no file is above 100% (worst 48.2% and 41.8%, median 19.15% and 18.67%).
+- § One Kaggle clip loops (922.7%). On the other 384 clips MedGemma 2 E4B averages 22.20% (median over all 385: 14.29%).
 - No model is lowest on every dataset, and the order differs from the normalized table. The rank of each model under both scorings, on PriMock57 and Fareez, is in `rag_models/results/revision/asr_normalized_wer_summary.csv` (`rank_basic_common`, `rank_norm_common`).
 - Whisper Edge has no normalized score, so it is in this table only.
 
@@ -95,6 +95,7 @@ Summary table of the institutional and Kaggle means: `cd .. && python scripts/ge
 - **Granite Speech 5.0 2B** cuts long recordings at quiet points into pieces of at most 100 s.
 - **Ishiki ASR 1.0** returns text that is already normalized ("i have", "3"), so it is penalized when only case and punctuation are removed.
 - **MedASR** ends its output with a `</s>` token, which is removed before scoring.
+- **MedGemma 2 E4B** takes at most 30 s of audio, so recordings are cut at quiet points and the pieces are transcribed one at a time. Each run of whitespace in its output, line breaks included, is stored as one space. PriMock57 and Fareez ran on Modal (A10G). The institutional recordings and Kaggle ran on an RTX 6000 Ada with the same transcription code, outside the WER workflow. It repeats a word, a short phrase or a brace 35 to 338 times in a row on 4 PriMock57 and 5 Fareez recordings and on one Kaggle clip. No PriMock57 or Fareez file is above 100% (worst 48.2% and 41.8%, median 19.15% and 18.67%). On Fareez it also writes a stray "ate]" (297 times in 151 transcripts), placeholders such as "[PatientName]" and dictation words such as "{period}", each an error in this table.
 - **Run-to-run variation.** Repeated workflow runs gave 13.22 to 13.36 for Qwen3-ASR-1.7B on Kaggle and 7.06 to 7.66 for Granite Speech 5.0 2B on the institutional recordings. With six recordings, a difference of about half a point between two models on the institutional set is within this variation.
 - **GPU prices.** Modal's on-demand prices on 2026-11-26 were $1.10 per hour for an A10G (24 GB), $1.95 for an L40S (48 GB) and $2.10 for an A100 (40 GB). CPU and memory are billed on top. The Whisper Edge transcripts were produced outside these scripts and their hardware is not recorded.
 
